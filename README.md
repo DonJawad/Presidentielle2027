@@ -10,13 +10,34 @@ Données arrêtées au **28 octobre 2026**. Premier tour le **18 avril 2027**.
 
 ## Démarrer
 
+Python 3.10 ou plus récent requis (`python3 --version` pour vérifier).
+
+**Mac / Linux**, depuis le dossier `presidentielle2027` :
+
 ```bash
-cd presidentielle2027
-pip3 install fastapi "uvicorn[standard]" yfinance pandas requests
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
 ```
 
-Puis ouvrir **http://127.0.0.1:8000**
+**Windows** :
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload --reload-include "*.json"
+```
+
+Puis ouvrir **http://127.0.0.1:8000**. Le terminal doit rester ouvert tant
+qu'on utilise l'app.
+
+Les fois suivantes, seules l'activation (`source .venv/bin/activate`) et la
+dernière commande sont nécessaires.
+
+> Pour partager le projet, n'envoyez pas les dossiers `.venv` et `cache` : ils
+> sont propres à votre machine et se recréent avec les commandes ci-dessus.
 
 > N'ouvrez pas `frontend/index.html` directement : la page a besoin du serveur
 > pour ses calculs. L'application le dit clairement si vous le faites.
@@ -81,6 +102,7 @@ tout seuls. Le cache vit dans `cache/prix.sqlite`, supprimable sans risque.
 ## Tests
 
 ```bash
+pip install pytest httpx
 python3 -m pytest
 ```
 

@@ -1,0 +1,12 @@
+# Dépendances de l'application.
+# Installation :  pip install -r requirements.txt
+# Python 3.10 ou plus récent requis.
+
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pandas>=2.1
+yfinance>=0.2.40
+requests>=2.31
+
+# Pour lancer les tests (facultatif) :
+#   pip install pytest httpx
