@@ -148,6 +148,24 @@ Un tableau d'objets. Chaque candidat :
 | `friction` | Ce qui bloque : droit, financement, jurisprudence |
 | `scores` | Par thème : `[intérêt pour les Français, faisabilité]`, deux notes sur 20 |
 | `leviers[]` | Le moteur du profil, décrit ci-dessous |
+| `en_bref` | Facultatif. 1 à 4 phrases courtes : l'essentiel du programme, affiché en tête de fiche et dans la comparaison |
+| `histoire` | Facultatif. L'onglet Histoire, décrit ci-dessous |
+
+**Anatomie de `histoire` :**
+
+```jsonc
+{
+  "positionnement": "Généralement classé à … ce que le parti conteste.", // classification la plus courante, contestation signalée
+  "parti": ["Fondé en …", "Présidé par …"],      // 2 à 4 phrases courtes sur le parti
+  "naissance": "Née le 5 août 1968 à Neuilly-sur-Seine.",
+  "reperes": [["2004–2017", "Députée européenne."]],  // frise : paires [date, texte]
+  "presidentielles": "Candidate en 2012 (17,90 %, 3e)…"
+}
+```
+
+Règle de rédaction : **des faits datés et vérifiables, aucun adjectif de
+jugement**. Le positionnement reprend la classification la plus courante chez
+les politologues et dans la presse ; si le parti la conteste, on l'écrit.
 
 **Anatomie d'un levier :**
 
@@ -332,6 +350,7 @@ n'existe donc que si on le photographie chaque jour. D'où le script `collecte.p
 | Fonction | Rôle |
 |---|---|
 | `_verifier_condition(condition, ou)` | Vérifie un `si` : champ connu, type correct, valeurs admises. `ou` décrit l'emplacement pour un message précis |
+| `_verifier_textes(c, nom)` | Vérifie `en_bref` (1 à 4 phrases) et `histoire` (champs texte présents, `reperes` en paires `[date, texte]`), seulement s'ils existent |
 | `_verifier_calcul(calc, ou)` | Vérifie un `calcul` : type connu, et paramètres obligatoires présents pour ce type (`cible_net`/`cible_brut`, `taux`, `euros_an`) |
 | `valider() → list[str]` | Contrôle tous les JSON : clés obligatoires, identifiants en double, scores dans 0-20, probabilités dans 0-1, calculs, priorités et devises valides. Renvoie la liste des problèmes, vide si tout va bien |
 
@@ -374,9 +393,9 @@ Documentation interactive générée automatiquement sur `/docs`.
 
 ### `index.html`
 
-La page contient sept sections, une par entrée de navigation : `#t-accueil`,
-`#t-situation`, `#t-programmes`, `#t-classement`, `#t-profil`, `#t-matieres`,
-`#t-methode`. Une seule est visible à la fois.
+La page contient huit sections, une par entrée de navigation : `#t-accueil`,
+`#t-situation`, `#t-programmes`, `#t-histoire`, `#t-classement`, `#t-profil`,
+`#t-matieres`, `#t-methode`. Une seule est visible à la fois.
 
 **La navigation** est une barre latérale (`<aside class="barre">`) avec une icône
 et un libellé par section. Chaque bouton porte deux libellés : `.long` pour
@@ -385,12 +404,23 @@ l'ordinateur (« Le classement ») et `.court` pour la barre du bas sur mobile
 page (`<symbol id="i-…">`) et réutilisés avec `<use href="#i-…">`.
 
 **Sur mobile** (moins de 860 px), la barre latérale devient une barre d'onglets
-fixée en bas de l'écran, et un en-tête `.entete-mobile` affiche le nom et le
-bouton de thème.
+fixée en bas de l'écran, et un en-tête `.entete-mobile` affiche le nom, un bouton
+« Méthode » (la méthode n'a pas de place dans la barre du bas, classe
+`.hors-mobile`) et le bouton de thème.
 
 **Le profil** est un formulaire en quatre étapes : quatre `<fieldset class="etape">`
 numérotés par `data-etape`, dont un seul est visible, et une liste `#etapes`
 qui sert d'indicateur de progression.
+
+**Lisibilité : pas de pavés.** Les textes sont découpés en trois formes
+réutilisables :
+- `ul.faits` : une liste de phrases courtes, une idée par ligne ;
+- `.bloc.essentiel` : « L'essentiel en 30 secondes » en tête de la Situation ;
+- `details.approfondir` : un bloc repliable « Pour aller plus loin », fermé par
+  défaut, pour le détail qu'on peut sauter.
+
+Règle à garder en modifiant : un paragraphe ne dépasse pas trois lignes ; au-delà,
+on le transforme en liste ou on le replie.
 
 **Le texte éditorial** est écrit en dur ici : onglet Situation (marchés,
 diagnostic, choc extérieur, contexte politique, deux grilles de lecture) et
@@ -417,6 +447,11 @@ Organisé en dix parties numérotées.
   `hidden` l'emporte toujours, même sur un élément dont le style fixe un
   affichage (boutons, blocs). C'est ce qui masque proprement les étapes et les
   vues.
+- **Histoire** : `.position` (encadré du positionnement), `.histoire-grille`
+  (parti / candidat sur deux colonnes, une seule sur mobile), `ol.reperes`
+  (frise verticale à pastilles), `.presidentielles`.
+- **Fiches** : `.en-bref` (encadré bleu), `details.mesure-d` (une mesure
+  repliable : titre visible, explication au clic).
 - **Responsive** à 1100 px (grilles qui passent sur une colonne) et à 860 px
   (barre du bas, formulaire sur une colonne, profils types sans description).
   `prefers-reduced-motion` est respecté.
@@ -446,7 +481,7 @@ Les fichiers de la police Onest (`.woff2`, latin et latin étendu, graisses 400 
 
 ### `app.js`
 
-Organisé en douze sections numérotées. **Aucun calcul économique** : chaque note,
+Organisé en douze sections numérotées (plus une « 6 bis » pour l'Histoire). **Aucun calcul économique** : chaque note,
 chaque montant en euros vient de Python.
 
 **1. Outils**
@@ -513,11 +548,20 @@ Adresses reconnues :
 |---|---|
 | `notesHtml(c)` | Les six lignes de notes d'un candidat (intérêt et faisabilité) |
 | `rendreSelecteur()` | La rangée de candidats en pastilles |
-| `choisirCandidat(id)` | Construit la fiche : remarque, ligne directrice, mesures, deux lectures, ce qui coince, notes. Applique le glossaire |
+| `enBrefHtml(c)` | L'encadré « En bref » à partir de `c.en_bref` (rien si absent) |
+| `choisirCandidat(id)` | Construit la fiche : remarque, en bref, mesures repliables une par une, « Ce qui coince » et « Deux lectures » repliés, notes. Applique le glossaire |
 | `changerModeProgrammes(mode)` | Bascule entre « Un candidat » et « Comparer deux candidats » |
 | `brancherProgrammes()` | Remplit les deux listes de la comparaison, branche les écouteurs |
 | `appliquerParamsProgrammes(params)` | Ouvre la fiche ou la comparaison demandée par l'adresse ; sans paramètre, garde l'affichage précédent |
-| `rendreComparaison()` | Les deux candidats côte à côte : notes par sujet, mesures dépliables, ce qui coince. Si les deux choix sont identiques, décale le second |
+| `rendreComparaison()` | Les deux candidats côte à côte : en bref, notes par sujet, mesures dépliables, ce qui coince. Si les deux choix sont identiques, décale le second |
+
+**6 bis. Histoire**
+
+| Fonction | Rôle |
+|---|---|
+| `brancherHistoire()` | Remplit la rangée de pastilles `#selecteur-histoire` et branche les clics |
+| `appliquerParamsHistoire(params)` | Ouvre le candidat demandé par l'adresse (`#histoire?c=lfi`), sinon le premier |
+| `choisirHistoire(id, memoriser)` | Construit la fiche : positionnement, « Le parti » (liste), « Le candidat » (naissance, frise des repères, présidentielles), bouton « Voir son programme » qui ouvre l'onglet Programmes sur ce candidat |
 
 **7. Classement**
 
@@ -587,9 +631,9 @@ par défaut).
 
 ## 6. Les tests (`tests/`)
 
-Lancer : `python3 -m pytest`. **22 tests**, aucun ne touche au réseau.
+Lancer : `python3 -m pytest`. **23 tests**, aucun ne touche au réseau.
 
-### `test_notation_profil.py` (16 tests)
+### `test_notation_profil.py` (17 tests)
 
 | Test | Ce qu'il garantit |
 |---|---|
@@ -606,6 +650,7 @@ Lancer : `python3 -m pytest`. **22 tests**, aucun ne touche au réseau.
 | `test_profils_types` (×4) | Pour chaque profil type : tri décroissant, notes dans 0-20 |
 | `test_beta_extremes` | À bêta = 1 la note finale vaut la note personnelle, à 0 la note pays |
 | `test_priorite_inconnue` | Une priorité qui n'existe pas est refusée |
+| `test_validation_controle_l_histoire` | Tous les candidats ont `en_bref` et `histoire` ; une frise mal formée ou un « en bref » vide est bloqué |
 
 ### `test_matieres_api.py` (6 tests)
 
@@ -870,6 +915,19 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 8 novembre 2026 (soir, suite) — onglet Histoire et textes allégés
+
+**Nouveau.** Onglet « Histoire » : pour chaque candidat, le positionnement
+généralement retenu (contestation signalée quand il y en a), quelques faits sur
+le parti, une frise de la carrière, les présidentielles précédentes. Données
+dans `candidats.json` (champ `histoire`), contrôlées au démarrage.
+
+**Lisibilité.** Chaque fiche commence par trois lignes « En bref » ; les mesures
+se déplient une par une ; « Ce qui coince » et « Deux lectures » sont repliés.
+Situation et Méthode réécrites en listes courtes avec le détail replié.
+
+**Notes.** Aucune note ni aucun levier modifié.
 
 ### 8 novembre 2026 (soir) — nouvelle interface
 

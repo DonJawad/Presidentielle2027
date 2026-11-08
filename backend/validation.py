@@ -43,6 +43,30 @@ def _verifier_calcul(calc: dict, ou: str) -> list[str]:
     return []
 
 
+def _verifier_textes(c: dict, nom: str) -> list[str]:
+    """Champs facultatifs « en_bref » et « histoire » : vérifiés seulement s'ils sont présents."""
+    problemes = []
+    ou = f"candidats.json [{nom}]"
+    bref = c.get("en_bref")
+    if bref is not None and not (isinstance(bref, list) and 1 <= len(bref) <= 4 and all(isinstance(x, str) and x for x in bref)):
+        problemes.append(f"{ou} : en_bref doit être une liste de 1 à 4 phrases")
+    h = c.get("histoire")
+    if h is None:
+        return problemes
+    if not isinstance(h, dict):
+        return problemes + [f"{ou} : histoire doit être un objet"]
+    for cle in ("positionnement", "naissance", "presidentielles"):
+        if not isinstance(h.get(cle), str) or not h.get(cle):
+            problemes.append(f"{ou} : histoire.{cle} doit être un texte")
+    if not (isinstance(h.get("parti"), list) and h["parti"] and all(isinstance(x, str) for x in h["parti"])):
+        problemes.append(f"{ou} : histoire.parti doit être une liste de phrases")
+    reperes = h.get("reperes")
+    if not (isinstance(reperes, list) and reperes
+            and all(isinstance(r, list) and len(r) == 2 and all(isinstance(x, str) and x for x in r) for r in reperes)):
+        problemes.append(f"{ou} : histoire.reperes doit être une liste de paires [date, texte]")
+    return problemes
+
+
 def valider() -> list[str]:
     problemes: list[str] = []
     try:
@@ -71,6 +95,7 @@ def valider() -> list[str]:
         for cle in ("nom", "parti", "couleur", "ligne", "mesures", "lecture_keynes", "lecture_neo", "friction", "scores"):
             if cle not in c:
                 problemes.append(f"candidats.json [{nom}] : clé manquante « {cle} »")
+        problemes += _verifier_textes(c, nom)
         scores = c.get("scores", {})
         for t in ids_themes:
             v = scores.get(t)

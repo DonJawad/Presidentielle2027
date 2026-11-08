@@ -6,6 +6,28 @@
     "couleur": "#14315C",
     "remarque": "Condamnée en appel le 7 juillet 2026 à 45 mois d'inéligibilité dont 30 avec sursis, sans exécution provisoire ; le pourvoi en cassation suspend la peine. Le procureur général vise une décision au plus tard début avril 2027, avant l'arrêt de la liste des candidats le 19 mars ou juste après. Jordan Bardella se présente comme son futur Premier ministre, et comme candidat de repli.",
     "ligne": "Un programme qui promet à la fois un allègement massif des prélèvements sur les ménages et un retour sous 3 % de déficit. Le contre-budget publié le 6 octobre a enfin mis des chiffres sur la table ; leur crédibilité est vivement contestée.",
+    "en_bref": [
+      "Baisser la TVA sur l'énergie, les carburants et une centaine de produits de base.",
+      "Retraite à 60 ans pour ceux qui ont commencé avant 20 ans, à 62 ans pour les autres.",
+      "Un contre-budget de 125 milliards d'économies, dont le chiffrage est contesté par plusieurs instituts."
+    ],
+    "histoire": {
+      "positionnement": "Généralement classé à l'extrême droite par les politologues et les médias, ce que le parti conteste.",
+      "parti": [
+        "Fondé en 1972 sous le nom de Front national par Jean-Marie Le Pen.",
+        "Rebaptisé Rassemblement national en 2018. Présidé par Jordan Bardella depuis novembre 2022.",
+        "Premier groupe de l'Assemblée nationale en nombre de députés depuis les législatives de 2024."
+      ],
+      "naissance": "Née le 5 août 1968 à Neuilly-sur-Seine.",
+      "reperes": [
+        ["1992", "Devient avocate au barreau de Paris."],
+        ["2004–2017", "Députée européenne."],
+        ["2011–2021", "Présidente du Front national, devenu Rassemblement national."],
+        ["Depuis 2017", "Députée du Pas-de-Calais ; présidente du groupe RN à l'Assemblée depuis 2022."],
+        ["Juillet 2026", "Condamnée en appel dans l'affaire des assistants parlementaires européens ; pourvoi en cassation. Déclare sa candidature le même jour."]
+      ],
+      "presidentielles": "Candidate en 2012 (17,90 %, 3e), 2017 (2e tour, 33,90 %) et 2022 (2e tour, 41,45 %)."
+    },
     "mesures": [
       {
         "titre": "TVA à 5,5 % sur l'énergie et les carburants, suppression de la TVA sur une centaine de produits de première nécessité",
@@ -136,6 +158,30 @@
     "couleur": "#C1272D",
     "remarque": "Nouvelle version du programme « L'Avenir en commun » publiée le 6 novembre 2026 (1 069 mesures, dont 238 nouvelles) et présentée au Bourget le 7 novembre. Le chiffrage complet est annoncé pour début 2027. Hors de toute primaire ; une partie des Écologistes plaide pour un ralliement, leurs adhérents trancheront du 10 au 13 décembre.",
     "ligne": "La rupture la plus assumée : relance par les salaires et la consommation populaire, refus du remboursement intégral de la dette détenue par la BCE, écologie placée en tête du programme avec une sortie progressive du nucléaire, et désobéissance aux règles européennes qui bloqueraient l'ensemble.",
+    "en_bref": [
+      "SMIC à 1 700 € net et salaires indexés sur l'inflation.",
+      "Retraite à 60 ans après 40 ans de cotisation.",
+      "Nouveaux impôts sur le patrimoine et les hauts revenus, et révision du rôle de la BCE face à la dette."
+    ],
+    "histoire": {
+      "positionnement": "Généralement classée à la gauche radicale ; ses adversaires la placent souvent à l'extrême gauche, ce que le mouvement conteste.",
+      "parti": [
+        "Mouvement fondé en février 2016 par Jean-Luc Mélenchon, sans adhésion payante : on le rejoint en signant sa charte.",
+        "Coordonné par Manuel Bompard depuis décembre 2022.",
+        "A participé aux alliances de gauche de 2022 (Nupes) et 2024 (Nouveau Front populaire)."
+      ],
+      "naissance": "Né le 19 août 1951 à Tanger (Maroc).",
+      "reperes": [
+        ["1976–2008", "Membre du Parti socialiste."],
+        ["1986–2010", "Sénateur de l'Essonne, avec une interruption."],
+        ["2000–2002", "Ministre délégué à l'Enseignement professionnel dans le gouvernement Jospin."],
+        ["2008", "Quitte le PS et fonde le Parti de gauche."],
+        ["2009–2017", "Député européen."],
+        ["2017–2022", "Député des Bouches-du-Rhône."],
+        ["Mai 2026", "Déclare sa candidature à la présidentielle de 2027."]
+      ],
+      "presidentielles": "Candidat en 2012 (11,10 %, 4e), 2017 (19,58 %, 4e) et 2022 (21,95 %, 3e)."
+    },
     "mesures": [
       {
         "titre": "SMIC à 1 700 euros net et indexation automatique des salaires sur l'inflation",
@@ -279,6 +325,28 @@
     "couleur": "#1D7BB9",
     "remarque": "Programme détaillé présenté le 8 octobre 2026 sur France 2.",
     "ligne": "L'orthodoxie budgétaire assumée, désormais chiffrée : retraite à 65 ans, une embauche publique sur trois non remplacée, chômage plus court, avec en contrepartie un soutien appuyé aux familles qui travaillent.",
+    "en_bref": [
+      "Retraite à 65 ans et un départ sur trois non remplacé dans la fonction publique.",
+      "Chômage indemnisé douze mois au plus pour les moins de 50 ans.",
+      "Heures supplémentaires exonérées et allocation familiale dès le premier enfant."
+    ],
+    "histoire": {
+      "positionnement": "Centre droit. Membre de la coalition qui soutient le président Emmanuel Macron depuis 2021.",
+      "parti": [
+        "Fondé en octobre 2021 par Édouard Philippe, qui le préside depuis.",
+        "Réunit principalement des élus venus de la droite et du centre."
+      ],
+      "naissance": "Né le 28 novembre 1970 à Rouen.",
+      "reperes": [
+        ["1997", "Sort de l'ENA, devient membre du Conseil d'État."],
+        ["2002–2017", "Membre de l'UMP puis des Républicains, après un passage au PS au début des années 1990."],
+        ["2010–2017", "Maire du Havre ; député de la Seine-Maritime de 2012 à 2017."],
+        ["2017–2020", "Premier ministre d'Emmanuel Macron."],
+        ["Depuis 2020", "De nouveau maire du Havre ; réélu en mars 2026 pour un troisième mandat."],
+        ["Septembre 2024", "Annonce sa candidature à la présidentielle de 2027."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle."
+    },
     "mesures": [
       {
         "titre": "Retraite à 65 ans et 45 annuités, avec un tiers des salariés exemptés",
@@ -400,6 +468,29 @@
     "couleur": "#D98A14",
     "remarque": "",
     "ligne": "La ligne de l'offre et de la croissance : baisser le coût du travail, simplifier massivement, investir dans les technologies d'avenir, avec un objectif affiché de doubler le rythme de croissance en dix ans.",
+    "en_bref": [
+      "Revenir sur les hausses du coût du travail intervenues depuis 2024.",
+      "200 milliards d'investissement dans l'IA et le quantique d'ici 2040, moitié public, moitié privé.",
+      "Un Code du travail allégé et une loi de stabilité fiscale de dix ans."
+    ],
+    "histoire": {
+      "positionnement": "Centre. Parti du président Emmanuel Macron.",
+      "parti": [
+        "Fondé en avril 2016 sous le nom d'En Marche ! par Emmanuel Macron, élu président en 2017 et réélu en 2022.",
+        "Devenu La République en marche en 2017, puis Renaissance en 2022.",
+        "Gabriel Attal en est le secrétaire général depuis décembre 2024."
+      ],
+      "naissance": "Né le 16 mars 1989 à Clamart.",
+      "reperes": [
+        ["2006–2016", "Membre du Parti socialiste, puis rejoint En Marche !"],
+        ["2017", "Élu député des Hauts-de-Seine ; réélu en 2022 et 2024."],
+        ["2018–2023", "Secrétaire d'État à la Jeunesse, porte-parole du gouvernement, puis ministre des Comptes publics."],
+        ["2023–2024", "Ministre de l'Éducation nationale, puis Premier ministre de janvier à septembre 2024, le plus jeune de la Ve République."],
+        ["Depuis 2024", "Président du groupe Renaissance à l'Assemblée et secrétaire général du parti."],
+        ["Mai 2026", "Déclare sa candidature à la présidentielle de 2027."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle."
+    },
     "mesures": [
       {
         "titre": "Annuler les hausses du coût du travail intervenues depuis 2024",
@@ -506,6 +597,29 @@
     "couleur": "#2D5FA8",
     "remarque": "Plan chiffré présenté le 12 octobre 2026.",
     "ligne": "Le programme le plus frontal sur la dépense publique, désormais chiffré : 197 milliards d'euros d'économies cumulées d'ici 2032, un déficit sous 3 % en 2031, et l'assurance de ne relever aucun impôt.",
+    "en_bref": [
+      "197 milliards d'économies d'ici 2032 et un déficit sous 3 % en 2031.",
+      "400 000 départs de fonctionnaires non remplacés.",
+      "Âge de départ à la retraite indexé sur l'espérance de vie."
+    ],
+    "histoire": {
+      "positionnement": "Droite. Héritier du mouvement gaulliste.",
+      "parti": [
+        "Issu du RPR (1976), devenu l'UMP en 2002, puis Les Républicains en 2015.",
+        "Sa famille politique a donné deux présidents : Jacques Chirac (1995–2007) et Nicolas Sarkozy (2007–2012).",
+        "Présidé par Bruno Retailleau depuis mai 2025."
+      ],
+      "naissance": "Né le 20 novembre 1960 à Cholet.",
+      "reperes": [
+        ["1988", "Élu au conseil général de la Vendée, qu'il préside de 2010 à 2015."],
+        ["2004–2024", "Sénateur de la Vendée ; président du groupe LR au Sénat de 2014 à 2024."],
+        ["2010", "Quitte le Mouvement pour la France de Philippe de Villiers pour l'UMP."],
+        ["2024–2025", "Ministre de l'Intérieur dans les gouvernements Barnier, Bayrou et Lecornu I."],
+        ["Mai 2025", "Élu président des Républicains avec 74,3 % des voix face à Laurent Wauquiez."],
+        ["Avril 2026", "Désigné candidat par les adhérents de LR, avec 73,8 % des voix."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle."
+    },
     "mesures": [
       {
         "titre": "197 milliards d'euros d'économies cumulées d'ici 2032 : 96 sur l'État, 91 sur le social, 10 sur les collectivités",
@@ -610,6 +724,28 @@
     "couleur": "#D9457A",
     "remarque": "Désigné dès le premier tour de la primaire « Choisir 2027 » le 11 octobre 2026, avec 66 % des voix devant Olivier Faure (14 %) et Ségolène Royal (8 %). Marine Tondelier et François Ruffin lui ont reproché « le choix du repli ».",
     "ligne": "Une social-démocratie qui refuse à la fois la dette et les coupes, présentée comme un « contrat patriotique » social, écologique et pro-européen : financer le pouvoir d'achat par un transfert fiscal des héritages vers les salaires, réindustrialiser autour de la transition.",
+    "en_bref": [
+      "Baisser la CSG sur les salaires en taxant davantage les très gros héritages.",
+      "Abroger la réforme des retraites de 2023, puis refonder le système sur la pénibilité.",
+      "Financer chaque dépense nouvelle par une recette nouvelle, sans dette supplémentaire."
+    ],
+    "histoire": {
+      "positionnement": "Gauche sociale-démocrate.",
+      "parti": [
+        "Le Parti socialiste, refondé en 1969 et 1971, a donné deux présidents : François Mitterrand (1981–1995) et François Hollande (2012–2017). Son premier secrétaire est Olivier Faure depuis 2018.",
+        "Place publique est un mouvement cofondé en 2018 par Raphaël Glucksmann.",
+        "Les deux partis, avec la Gauche républicaine et socialiste, ont désigné un candidat commun par la primaire « Choisir 2027 »."
+      ],
+      "naissance": "Né le 15 octobre 1979 à Boulogne-Billancourt.",
+      "reperes": [
+        ["Années 2000", "Essayiste et réalisateur de documentaires."],
+        ["2009–2012", "Conseiller du président géorgien Mikheïl Saakachvili."],
+        ["2018", "Cofonde Place publique."],
+        ["Depuis 2019", "Député européen ; tête de la liste PS-Place publique en 2019 (6,19 %) et en 2024 (13,83 %)."],
+        ["Octobre 2026", "Remporte la primaire « Choisir 2027 » dès le premier tour, avec 66 % des voix."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle."
+    },
     "mesures": [
       {
         "titre": "Baisser la CSG sur les salaires, financée par les droits de succession sur les très gros héritages",
@@ -694,6 +830,28 @@
     "couleur": "#22875B",
     "remarque": "Candidature en suspens. Les Écologistes ont enterré la primaire de la gauche unie le 21 septembre ; leurs adhérents choisiront du 10 au 13 décembre entre sa candidature et un ralliement. Le 26 octobre, elle s'est dite prête à se retirer en échange d'un accord de gouvernement, d'un accord aux législatives, d'un accord programmatique et d'un accord de campagne.",
     "ligne": "Le pouvoir d'achat par le salaire minimum, compensé pour les petites entreprises, adossé à une transition écologique présentée comme une politique industrielle plutôt que comme une contrainte.",
+    "en_bref": [
+      "SMIC à 2 000 € brut, avec une aide aux petites entreprises.",
+      "Abroger la réforme des retraites de 2023.",
+      "Planification écologique : rénovation, renouvelables, filières bas carbone."
+    ],
+    "histoire": {
+      "positionnement": "Gauche écologiste.",
+      "parti": [
+        "Issu des Verts, fondés en 1984, devenus Europe Écologie Les Verts en 2010 puis Les Écologistes en 2023.",
+        "Marine Tondelier en est la secrétaire nationale depuis décembre 2022.",
+        "N'a jamais accédé au second tour d'une présidentielle ; a participé à plusieurs gouvernements de gauche."
+      ],
+      "naissance": "Née le 23 août 1986 à Bois-Bernard (Pas-de-Calais).",
+      "reperes": [
+        ["2011–2017", "Assistante parlementaire, notamment de Cécile Duflot."],
+        ["2014", "Élue conseillère municipale d'opposition à Hénin-Beaumont."],
+        ["Depuis 2021", "Conseillère régionale des Hauts-de-France."],
+        ["2022", "Candidate aux législatives dans le Pas-de-Calais, battue au second tour par Marine Le Pen."],
+        ["Décembre 2022", "Élue secrétaire nationale du parti, avec 90,8 % des voix au second tour."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle, en attente du vote des adhérents de décembre 2026."
+    },
     "mesures": [
       {
         "titre": "Porter le SMIC à 2 000 euros brut, avec un plan d'aide aux TPE et PME",

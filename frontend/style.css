@@ -158,6 +158,25 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; marg
 .erreur { font-size: 14.5px; background: var(--surface); border: 1px solid var(--trait); border-left: 4px solid var(--alerte); border-radius: 12px; padding: 13px 16px; margin: 12px 0; line-height: 1.5; }
 .vide, .chargement { font-size: 14.5px; color: var(--doux); padding: 12px 0; }
 
+
+/* Listes de faits : une idée par ligne, l'idée principale en gras */
+ul.faits { list-style: none; padding: 0; margin: 0 0 18px; }
+ul.faits li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--trait); line-height: 1.55; }
+ul.faits li:first-child { border-top: none; }
+ul.faits li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.essentiel { margin: 0 0 26px; }
+.essentiel ul.faits { margin: 0; }
+.essentiel ul.faits li { font-size: 16.5px; }
+
+/* « En savoir plus » repliable */
+details.approfondir { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; margin: 0 0 22px; }
+details.approfondir > summary { cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+details.approfondir > summary::-webkit-details-marker { display: none; }
+details.approfondir > summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--accent); font-weight: 500; }
+details.approfondir[open] > summary::after { content: "−"; }
+details.approfondir > :not(summary) { margin: 0 16px 14px; font-size: 15.5px; line-height: 1.6; }
+details.approfondir > :not(summary):first-of-type { margin-top: 2px; }
+
 /* ---------------------------------------------------------- 5. accueil et situation */
 
 .choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
@@ -225,6 +244,22 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; marg
 .lectures { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .lectures > div { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.55; }
 .lectures h4 { margin-bottom: 4px; }
+
+/* Fiche : l'essentiel en trois lignes, puis les mesures repliables */
+.en-bref { background: var(--accent-pale); border-radius: 12px; padding: 14px 16px 6px; margin: 16px 0 6px; }
+.en-bref p { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--accent-sur-pale); }
+.en-bref ul.faits { margin: 0; }
+.en-bref ul.faits li { border-top-color: transparent; padding-top: 5px; padding-bottom: 5px; }
+.en-bref ul.faits li::before { top: 14px; }
+details.mesure-d { border-top: 1px solid var(--trait); }
+details.mesure-d:first-of-type { border-top: none; }
+details.mesure-d > summary { cursor: pointer; list-style: none; padding: 14px 30px 14px 0; font-weight: 600; font-size: 15.5px; line-height: 1.4; position: relative; }
+details.mesure-d > summary::-webkit-details-marker { display: none; }
+details.mesure-d > summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--accent); font-weight: 500; }
+details.mesure-d[open] > summary::after { content: "−"; }
+details.mesure-d > p { font-size: 15.5px; line-height: 1.55; margin: 0 0 10px; }
+details.mesure-d > .concret { margin-bottom: 14px; }
+.fiche-corps details.approfondir { margin: 14px 0 0; background: var(--surface-2); }
 
 .notes-legende { display: flex; gap: 16px; font-size: 13px; color: var(--doux); margin-bottom: 4px; }
 .notes-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
@@ -357,6 +392,19 @@ select:focus, .champ input:focus { outline: 2px solid var(--accent); outline-off
 .lecture-courbe { font-size: 12.5px; color: var(--pale); font-variant-numeric: tabular-nums; min-height: 18px; margin-top: 2px; }
 .famille { margin-top: 30px; }
 
+
+/* ---------------------------------------------------------- histoire */
+
+.position { grid-column: 1 / -1; margin: 12px 0 0; font-size: 14px; color: var(--doux); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; line-height: 1.45; }
+.histoire-grille { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; padding: 6px 22px 22px; }
+.histoire-grille h3 { font-size: 15px; color: var(--doux); margin: 14px 0 8px; font-weight: 600; }
+.naissance { font-size: 15px; margin: 0 0 10px; }
+ol.reperes { list-style: none; margin: 0 0 14px; padding: 0 0 0 16px; border-left: 2px solid var(--trait); }
+ol.reperes li { position: relative; padding: 0 0 14px 4px; font-size: 15px; line-height: 1.5; }
+ol.reperes li::before { content: ""; position: absolute; left: -22px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+ol.reperes b { display: block; font-size: 13px; color: var(--accent-sur-pale); font-weight: 600; }
+.presidentielles { font-size: 14.5px; color: var(--doux); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+
 /* ---------------------------------------------------------- 10. glossaire, méthode, mobile */
 
 .gl {
@@ -395,6 +443,11 @@ ul.liste li { margin-bottom: 8px; }
   }
   .entete-mobile .marque { padding: 0; }
   .entete-mobile .theme { margin: 0; }
+  .entete-actions { display: flex; gap: 6px; }
+  .entete-actions .theme { padding: 6px 10px; }
+  .entete-actions [data-bascule-theme] .lib { display: none; }
+  .nav .hors-mobile { display: none; }
+  .histoire-grille { grid-template-columns: 1fr; gap: 0; padding: 0 16px 18px; }
   .barre {
     position: fixed; z-index: 40; top: auto; bottom: 0; left: 0; right: 0; height: auto;
     padding: 6px 4px calc(env(safe-area-inset-bottom, 0px) + 6px);

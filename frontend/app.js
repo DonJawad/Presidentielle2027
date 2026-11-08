@@ -14,6 +14,7 @@
       4. Accueil       — le point du moment, les candidats
       5. Situation     — graphique de la dette
       6. Programmes    — fiche d'un candidat, comparaison de deux candidats
+      6 bis. Histoire  — le parti et le parcours de chaque candidat
       7. Classement    — curseurs de pondération, palmarès animé
       8. Profil        — assistant en quatre étapes, résultat, lien de partage
       9. Prix          — mouvements sur sept jours, cartes, courbes
@@ -27,7 +28,7 @@
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
-const ONGLETS = ["accueil", "situation", "programmes", "classement", "profil", "matieres", "methode"];
+const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "matieres", "methode"];
 const PRIORITES_MAX = 3;
 const SEUIL_ECART_SIGNIFICATIF = 0.5;   // en dessous, on refuse de désigner un vainqueur
 const ETAPES = 4;
@@ -35,7 +36,7 @@ const ETAPES = 4;
 const etat = {
   themes: [], candidats: [], contexte: null, glossaire: [],
   poids: {}, alpha: 0.5, requeteClassement: 0,
-  candidatFiche: null, modeProgrammes: "fiche", compA: null, compB: null,
+  candidatFiche: null, modeProgrammes: "fiche", compA: null, compB: null, candidatHistoire: null,
   options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
 };
@@ -117,7 +118,7 @@ function themeEffectif() {
 function majBoutonsTheme() {
   const sombre = themeEffectif() === "dark";
   $$("[data-bascule-theme]").forEach((b) => {
-    b.innerHTML = `<svg class="ico"><use href="#${sombre ? "i-soleil" : "i-lune"}"/></svg>${sombre ? "Mode clair" : "Mode sombre"}`;
+    b.innerHTML = `<svg class="ico"><use href="#${sombre ? "i-soleil" : "i-lune"}"/></svg><span class="lib">${sombre ? "Mode clair" : "Mode sombre"}</span>`;
     b.setAttribute("aria-label", sombre ? "Passer en mode clair" : "Passer en mode sombre");
   });
 }
@@ -159,6 +160,7 @@ function ouvrir(nom, { params = null, memoriser = true } = {}) {
   window.scrollTo({ top: 0 });
 
   if (nom === "programmes") appliquerParamsProgrammes(params);
+  if (nom === "histoire") appliquerParamsHistoire(params);
   if (nom === "profil") initialiserProfil(params);
   if (nom === "matieres") chargerMatieres();
 }
@@ -169,6 +171,7 @@ function brancherNavigation() {
     if (b) ouvrir(b.dataset.tab);
   });
   $$(".marque").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); ouvrir("accueil"); }));
+  $$("[data-tab-lien]").forEach((b) => b.addEventListener("click", () => ouvrir(b.dataset.tabLien)));
   window.addEventListener("hashchange", () => {
     const { nom, params } = lireAdresse();
     ouvrir(nom, { params, memoriser: false });
@@ -243,6 +246,12 @@ function notesHtml(c) {
   }).join("");
 }
 
+// L'essentiel d'un programme en trois lignes. À défaut, la ligne directrice.
+function enBrefHtml(c) {
+  const lignes = c.en_bref && c.en_bref.length ? c.en_bref : [c.ligne];
+  return `<div class="en-bref"><p>En bref</p><ul class="faits">${lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
+}
+
 const LEGENDE_NOTES = `<div class="notes-legende"><span><i style="background:var(--interet)"></i>Intérêt pour les Français</span><span><i style="background:var(--faisab)"></i>Faisabilité</span></div>`;
 
 function rendreSelecteur() {
@@ -266,19 +275,18 @@ function choisirCandidat(id, memoriser = true) {
       <p class="fiche-nom">${esc(c.nom)}</p>
       <p class="fiche-parti">${esc(c.parti)}</p>
       ${c.remarque ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
-      <p class="fiche-ligne">${esc(c.ligne)}</p>
     </div>
     <div class="fiche-corps">
+      ${enBrefHtml(c)}
+      <p class="sous-titre">Ses mesures, une par une</p>
       ${c.mesures.map((m) => `
-        <div class="mesure"><h4>${esc(m.titre)}</h4><p>${esc(m.explication)}</p>
-        <p class="concret">${esc(m.pour_vous)}</p></div>`).join("")}
-      <p class="sous-titre">Deux lectures</p>
-      <div class="lectures">
-        <div><h4>Lecture keynésienne</h4>${esc(c.lecture_keynes)}</div>
-        <div><h4>Lecture néoclassique</h4>${esc(c.lecture_neo)}</div>
-      </div>
-      <p class="sous-titre">Ce qui coince</p>
-      <p>${esc(c.friction)}</p>
+        <details class="mesure-d"><summary>${esc(m.titre)}</summary>
+          <p>${esc(m.explication)}</p><p class="concret">${esc(m.pour_vous)}</p></details>`).join("")}
+      <details class="approfondir"><summary>Ce qui coince</summary><p>${esc(c.friction)}</p></details>
+      <details class="approfondir"><summary>Deux lectures : keynésienne et néoclassique</summary>
+        <p><strong>Lecture keynésienne.</strong> ${esc(c.lecture_keynes)}</p>
+        <p><strong>Lecture néoclassique.</strong> ${esc(c.lecture_neo)}</p>
+      </details>
       <p class="sous-titre">Notes par sujet, sur 20</p>
       ${LEGENDE_NOTES}
       ${notesHtml(c)}
@@ -353,6 +361,8 @@ function rendreComparaison(memoriser = true) {
     <p class="sous-titre">Notes par sujet, sur 20</p>
     ${LEGENDE_NOTES}
     ${etat.themes.map((t) => `<div class="comp-ligne"><span>${esc(t.nom)}</span>${note(a, t)}${note(b, t)}</div>`).join("")}
+    <p class="sous-titre">En bref</p>
+    <div class="comp-cols"><div>${nomMobile(a)}${enBrefHtml(a)}</div><div>${nomMobile(b)}${enBrefHtml(b)}</div></div>
     <p class="sous-titre">Leurs mesures</p>
     <div class="comp-cols"><div>${mesures(a)}</div><div>${mesures(b)}</div></div>
     <p class="sous-titre">Ce qui coince</p>
@@ -362,6 +372,60 @@ function rendreComparaison(memoriser = true) {
     </div>`;
   appliquerGlossaire($("#comparaison"));
   if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ mode: "comparer", a: a.id, b: b.id }));
+}
+
+/* ---------------------------------------------------------- 6 bis. histoire */
+
+function brancherHistoire() {
+  const zone = $("#selecteur-histoire");
+  zone.innerHTML = etat.candidats.map((c) => `
+    <button type="button" role="radio" aria-checked="false" data-id="${esc(c.id)}">${pastille(c, "petit")}${esc(c.nom)}</button>`).join("");
+  zone.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id]");
+    if (b) choisirHistoire(b.dataset.id);
+  });
+}
+
+function appliquerParamsHistoire(params) {
+  if (!etat.candidats.length) return;
+  const id = params && candidat(params.get("c")) ? params.get("c") : etat.candidatHistoire;
+  choisirHistoire(id || etat.candidats[0].id, false);
+}
+
+function choisirHistoire(id, memoriser = true) {
+  const c = candidat(id) || etat.candidats[0];
+  etat.candidatHistoire = c.id;
+  $$("#selecteur-histoire button").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === c.id));
+  const h = c.histoire;
+  if (!h) {
+    $("#histoire").innerHTML = `<div class="fiche-tete">${pastille(c, "grand")}<p class="fiche-nom">${esc(c.nom)}</p><p class="fiche-parti">${esc(c.parti)}</p></div>
+      <p class="vide" style="padding:18px 22px">Pas encore de fiche pour ce candidat. Elle se remplit dans <code>backend/data/candidats.json</code>, champ « histoire ».</p>`;
+    return;
+  }
+  $("#histoire").innerHTML = `
+    <div class="fiche-tete">
+      ${pastille(c, "grand")}
+      <p class="fiche-nom">${esc(c.nom)}</p>
+      <p class="fiche-parti">${esc(c.parti)}</p>
+      <p class="position">${esc(h.positionnement)}</p>
+    </div>
+    <div class="histoire-grille">
+      <div>
+        <h3>Le parti</h3>
+        <ul class="faits">${h.parti.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div>
+        <h3>Le candidat</h3>
+        <p class="naissance">${esc(h.naissance)}</p>
+        <ol class="reperes">${h.reperes.map(([date, texte]) => `<li><b>${esc(date)}</b>${esc(texte)}</li>`).join("")}</ol>
+        <p class="presidentielles">${esc(h.presidentielles)}</p>
+        <button type="button" class="btn petit" data-voir-programme="${esc(c.id)}">Voir son programme</button>
+      </div>
+    </div>`;
+  $("#histoire [data-voir-programme]").addEventListener("click", (e) =>
+    ouvrir("programmes", { params: new URLSearchParams({ c: e.currentTarget.dataset.voirProgramme }) }));
+  appliquerGlossaire($("#histoire"));
+  if (memoriser) ecrireAdresse("histoire", new URLSearchParams({ c: c.id }));
 }
 
 /* ---------------------------------------------------------- 7. classement */
@@ -1080,6 +1144,7 @@ async function demarrer() {
     rendreAccueil();
     rendreSituation();
     brancherProgrammes();
+    brancherHistoire();
     rendreCurseurs();
     appliquerPoids(poidsParDefaut());
     rendreMethode();

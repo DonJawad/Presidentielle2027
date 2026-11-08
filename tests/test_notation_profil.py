@@ -126,3 +126,14 @@ def test_priorite_inconnue():
     p = dict(donnees.profils_types()[0]["profil"], priorites=["inexistant"])
     with pytest.raises(ValueError):
         profil.recommander(p)
+
+
+def test_validation_controle_l_histoire(monkeypatch):
+    candidats = donnees.candidats()
+    assert all("histoire" in c and "en_bref" in c for c in candidats)
+    candidats[0]["histoire"]["reperes"] = [["2004", "Une date sans texte", "en trop"]]
+    candidats[1]["en_bref"] = []
+    monkeypatch.setattr(donnees, "candidats", lambda: candidats)
+    problemes = valider()
+    assert any("histoire.reperes" in p for p in problemes)
+    assert any("en_bref" in p for p in problemes)

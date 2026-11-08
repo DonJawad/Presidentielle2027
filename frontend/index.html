@@ -18,6 +18,7 @@
   <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-situation" viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H3"/></symbol>
   <symbol id="i-programmes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.4 0 4 1.6 4.5 4"/></symbol>
+  <symbol id="i-histoire" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zm0 0v13"/></symbol>
   <symbol id="i-classement" viewBox="0 0 24 24"><path d="M5 20V12m7 8V4m7 16v-6"/></symbol>
   <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></symbol>
   <symbol id="i-prix" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/></symbol>
@@ -28,7 +29,10 @@
 
 <header class="entete-mobile">
   <a class="marque" href="#accueil"><i>27</i>Économie 2027</a>
-  <button class="theme" type="button" data-bascule-theme></button>
+  <div class="entete-actions">
+    <button class="theme" type="button" data-tab-lien="methode" aria-label="La méthode"><svg class="ico"><use href="#i-methode"/></svg>Méthode</button>
+    <button class="theme" type="button" data-bascule-theme></button>
+  </div>
 </header>
 
 <aside class="barre">
@@ -38,10 +42,11 @@
       <li><button type="button" data-tab="accueil"><svg class="ico"><use href="#i-accueil"/></svg><span class="long">Accueil</span><span class="court">Accueil</span></button></li>
       <li><button type="button" data-tab="situation"><svg class="ico"><use href="#i-situation"/></svg><span class="long">La situation</span><span class="court">Situation</span></button></li>
       <li><button type="button" data-tab="programmes"><svg class="ico"><use href="#i-programmes"/></svg><span class="long">Les programmes</span><span class="court">Candidats</span></button></li>
+      <li><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Histoire</span><span class="court">Histoire</span></button></li>
       <li><button type="button" data-tab="classement"><svg class="ico"><use href="#i-classement"/></svg><span class="long">Le classement</span><span class="court">Notes</span></button></li>
       <li><button type="button" data-tab="profil"><svg class="ico"><use href="#i-profil"/></svg><span class="long">Mon profil</span><span class="court">Profil</span></button></li>
       <li><button type="button" data-tab="matieres"><svg class="ico"><use href="#i-prix"/></svg><span class="long">Les prix</span><span class="court">Prix</span></button></li>
-      <li><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">La méthode</span><span class="court">Méthode</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">La méthode</span><span class="court">Méthode</span></button></li>
     </ul>
   </nav>
   <div class="pied-barre">
@@ -56,7 +61,7 @@
 <!-- ======================================================= ACCUEIL -->
 <section id="t-accueil" class="contenu" role="region" aria-labelledby="titre-accueil" hidden>
   <h1 id="titre-accueil">Présidentielle 2027 : qu'est-ce qui changerait pour vous ?</h1>
-  <p class="intro">Sept programmes économiques expliqués simplement, comparés aux comptes publics et à votre propre situation. Commencez par ce qui vous intéresse.</p>
+  <p class="intro">Sept programmes économiques expliqués simplement, comparés aux comptes publics et à votre situation. Commencez par ce qui vous intéresse.</p>
 
   <div class="choix">
     <button type="button" class="mis-en-avant" data-aller="profil"><strong>Voir ce qui change pour moi</strong><p>Âge, métier, logement, voiture : quatre étapes pour savoir quel programme vous serait le plus favorable.</p><span>Faire mon profil</span></button>
@@ -78,82 +83,93 @@
 </section>
 
 <!-- ======================================================= SITUATION -->
-<section id="t-situation" class="lecture article" role="region" aria-labelledby="titre-situation" hidden>
-  <h1 id="titre-situation">Où en est vraiment l'économie française</h1>
+<section id="t-situation" class="lecture" role="region" aria-labelledby="titre-situation" hidden>
+  <h1 id="titre-situation">Où en est l'économie française</h1>
+  <p class="intro">À cinq mois du premier tour, la France cumule quatre difficultés en même temps. C'est le décor dans lequel chaque programme doit s'inscrire.</p>
 
-  <p>La France entre dans le dernier semestre avant le premier tour, fixé au 18 avril 2027, dans une configuration qui s'est encore dégradée cet automne : une économie qui recule au troisième trimestre, une inflation au plus haut depuis début 2024, un chômage qui remonte, et une crise de confiance ouverte sur la dette. C'est cette contrainte que chaque programme doit affronter, quelles que soient ses intentions.</p>
-
-  <h3>Octobre : les marchés ont décroché</h3>
-  <p><strong>L'emprunt d'État à dix ans a franchi 5 %.</strong> Le 21 octobre, pour la première fois depuis juillet 2002, puis 5,14 % le lendemain. Cet été, il tournait autour de 4 %. L'écart avec l'Allemagne est passé d'environ 76 points de base en août à 104 mi-septembre, puis à 160 le 21 octobre. Le même jour, l'Italie empruntait à 4,57 % : <strong>la France payait environ 40 points de base de plus que l'Italie</strong>, pourtant plus endettée et moins bien notée. La tension s'est un peu relâchée depuis le maintien de la note par Moody's : le taux à dix ans est redescendu à 4,76 % le 6 novembre, un niveau qui reste très au-dessus de celui de l'été.</p>
-
-  <p><strong>Les institutions ont sonné l'alarme.</strong> Le gouverneur de la Banque de France a qualifié ces mouvements de « graves et préoccupants », en craignant que la France soit « progressivement étranglée par la hausse des taux » sans redressement budgétaire, tout en jugeant prématurée une intervention de la BCE. Le 23 octobre, Moody's a maintenu sa note Aa3 avec perspective négative, alors qu'une dégradation était largement attendue. Ce répit est explicitement conditionné à l'adoption d'un budget 2027 qui réduit le déficit. S&amp;P rendra son verdict le 27 novembre. Fitch note la France A+ depuis septembre 2025.</p>
-
-  <div class="note attention">
-    <h4>Pourquoi un taux à 5 % change tout</h4>
-    <p>La France a emprunté à taux quasi nul entre 2015 et 2021. Ces emprunts arrivent à échéance et doivent être remplacés par de nouveaux, aujourd'hui autour de 5 % sur dix ans. Même sans emprunter un euro de plus, la facture grossit mécaniquement chaque année. La charge de la dette, déjà premier poste du budget de l'État devant l'Éducation nationale, a bondi de 18 % sur un an au premier semestre. Un rapport remis au gouvernement évoquait jusqu'à 124 milliards d'euros d'intérêts par an en 2030 ; il supposait des taux plus bas qu'aujourd'hui.</p>
+  <div class="bloc essentiel">
+    <h2 class="bloc-titre">L'essentiel en 30 secondes</h2>
+    <ul class="faits">
+      <li><strong>L'activité recule</strong> : −0,1 % au troisième trimestre.</li>
+      <li><strong>Les prix montent</strong> : 3,4 % d'inflation en octobre, tirée par l'énergie.</li>
+      <li><strong>Emprunter coûte cher</strong> : l'État paie près de 5 % à dix ans, plus que l'Italie en octobre.</li>
+      <li><strong>Le budget 2027 est bloqué</strong> : les députés en ont rejeté les recettes à l'unanimité.</li>
+    </ul>
   </div>
 
+  <h2>La dette et les marchés</h2>
   <div class="chart" id="graphe-dette"></div>
   <p class="legende">Dette publique en % du PIB. Les barres claires sont des prévisions du gouvernement, établies avant la hausse des taux d'octobre.</p>
+  <ul class="faits">
+    <li><strong>Le taux à dix ans a dépassé 5 %</strong> le 21 octobre, une première depuis 2002. Il est redescendu à 4,76 % le 6 novembre. Cet été, il était autour de 4 %.</li>
+    <li><strong>L'écart avec l'Allemagne a doublé</strong> : 76 points de base en août, 160 le 21 octobre.</li>
+    <li><strong>La France a payé plus cher que l'Italie</strong>, d'environ 40 points de base, alors que l'Italie est plus endettée et moins bien notée.</li>
+    <li><strong>Les agences de notation surveillent</strong> : Moody's a maintenu sa note le 23 octobre, à condition qu'un budget réduise le déficit. S&amp;P se prononce le 27 novembre.</li>
+  </ul>
+  <details class="approfondir">
+    <summary>Pourquoi un taux à 5 % change tout</summary>
+    <p>Entre 2015 et 2021, la France empruntait presque gratuitement. Ces emprunts arrivent à échéance et sont remplacés par de nouveaux, autour de 5 %. La facture grossit donc chaque année, même sans emprunter un euro de plus.</p>
+    <p>Les intérêts sont déjà le premier poste du budget de l'État, devant l'Éducation nationale. Ils ont augmenté de 18 % en un an au premier semestre.</p>
+  </details>
 
-  <h3>Le diagnostic intérieur</h3>
-  <p><strong>L'économie a reculé au troisième trimestre.</strong> Selon la première estimation de l'Insee publiée le 30 octobre, le PIB a baissé de 0,1 % entre juillet et septembre, alors que les économistes attendaient +0,1 %. C'est le commerce extérieur qui tire l'activité vers le bas. Après −0,2 % au premier trimestre et 0 % au deuxième, l'acquis de croissance pour 2026 n'est plus que de 0,2 %, loin des 0,4 % encore prévus en septembre. Le ministre de l'Économie résume : « l'économie française est à l'arrêt ». La France n'est pas techniquement en récession, faute de deux trimestres de baisse consécutifs, mais une révision du deuxième trimestre attendue fin novembre suffirait à l'y faire basculer. Sur la même période, l'Allemagne a progressé de 0,2 % et l'Espagne de 0,6 %.</p>
+  <h2>Au quotidien</h2>
+  <ul class="faits">
+    <li><strong>Croissance</strong> : −0,1 % au troisième trimestre, après −0,2 % et 0 %. L'Allemagne (+0,2 %) et l'Espagne (+0,6 %) progressent sur la même période.</li>
+    <li><strong>Inflation</strong> : 3,4 % en octobre, au plus haut depuis début 2024. Sur un an, l'énergie a pris 21 %, le gazole 44 %.</li>
+    <li><strong>Chômage</strong> : 8,3 % au deuxième trimestre, 8,6 % attendus en fin d'année.</li>
+    <li><strong>Pouvoir d'achat</strong> : en recul sur l'année, selon l'Insee.</li>
+    <li><strong>Dans la rue</strong> : 550 000 à 600 000 manifestants le 17 octobre, selon le ministère de l'Intérieur, avec des violences dans une vingtaine de villes.</li>
+  </ul>
+  <details class="approfondir">
+    <summary>Le point que personne n'aime dire</summary>
+    <p>La France a la dépense publique la plus élevée de l'OCDE, autour de 57 % du PIB, et des impôts parmi les plus lourds, autour de 44 %.</p>
+    <p>Il n'existe donc pas de solution indolore : baisser des dépenses auxquelles les gens tiennent, augmenter des impôts déjà élevés, ou laisser les intérêts grossir. Octobre a montré que ces trois chemins sont contestés en même temps, dans la rue et sur les marchés.</p>
+  </details>
 
-  <p><strong>Le pouvoir d'achat recule.</strong> L'inflation a encore accéléré, à 3,4 % sur un an en octobre selon l'estimation provisoire de l'Insee, après 3,1 % en septembre : son plus haut depuis janvier 2024. Le moteur reste l'énergie, en hausse de 21,3 % sur un an en septembre, avec un gazole à +44,1 % et une essence à +25,7 %. Les fruits et légumes frais avaient pris 35,8 % après les vagues de chaleur de l'été. L'Insee anticipait en septembre une perte de pouvoir d'achat de 0,4 % par personne sur l'année ; les chiffres d'octobre la rendent plutôt optimiste.</p>
+  <h2>Le choc extérieur</h2>
+  <ul class="faits">
+    <li><strong>Guerre au Moyen-Orient</strong> depuis le 28 février 2026 : le détroit d'Ormuz, par où passe un baril de pétrole sur cinq, reste perturbé.</li>
+    <li><strong>Pétrole</strong> : le Brent a dépassé 110 dollars fin octobre. Le gazole a reculé à 2,21 € le litre le 6 novembre, après 2,38 € fin octobre.</li>
+    <li><strong>BCE</strong> : taux de dépôt maintenu à 2,5 % le 29 octobre. Christine Lagarde quittera la présidence le 7 février 2027.</li>
+  </ul>
+  <details class="approfondir">
+    <summary>Pourquoi cette combinaison est piégeuse</summary>
+    <p>La France subit un choc d'offre : ce n'est pas la demande qui manque, c'est l'énergie qui coûte cher.</p>
+    <p>Soutenir le pouvoir d'achat avec de l'argent public alimente l'inflation et inquiète les prêteurs. Réduire le déficit casse le peu de croissance qui reste et fait monter le chômage. Aucun candidat n'a de réponse gratuite.</p>
+  </details>
 
-  <p><strong>Le chômage remonte.</strong> 8,3 % au deuxième trimestre, et l'Insee attend 8,6 % en fin d'année. Le chiffre du troisième trimestre sera publié mi-novembre.</p>
-
-  <p><strong>La colère est descendue dans la rue.</strong> Le 17 octobre, entre 550 000 et 600 000 personnes ont manifesté pour le pouvoir d'achat, selon le ministère de l'Intérieur, plus du double du 13 octobre. La journée a dégénéré dans une vingtaine de villes : environ 1 000 membres des forces de l'ordre blessés, près de 2 400 interpellations, au moins 1 500 commerces détruits ou pillés, la mairie de Limoges incendiée. Ces violences ont directement nourri la hausse des taux de la semaine suivante : les investisseurs doutent qu'un gouvernement puisse imposer 54 milliards d'économies dans ce climat.</p>
-
-  <p><strong>Le point que personne n'aime dire.</strong> La France a le niveau de dépense publique le plus élevé de l'OCDE, autour de 57 % du PIB, et un niveau de prélèvements obligatoires proche de 44 %. Elle a donc à la fois les impôts les plus lourds et un déficit parmi les plus larges. Il n'existe pas de solution indolore : soit on baisse des dépenses auxquelles les gens tiennent, soit on lève des impôts sur une base déjà très sollicitée, soit on accepte que les intérêts mangent le budget. Octobre a montré que les trois chemins sont désormais contestés en même temps, dans la rue et sur les marchés.</p>
-
-  <h3>Le choc extérieur</h3>
-  <p><strong>La guerre au Moyen-Orient, déclenchée le 28 février 2026,</strong> continue de perturber le détroit d'Ormuz, par lequel transite environ un baril de pétrole sur cinq dans le monde. Le trafic du Golfe a retrouvé son niveau d'avant-guerre fin septembre, sous escorte américaine, mais les attaques de navires se sont multipliées en octobre. Une reprise des discussions diplomatiques est annoncée pour le 28 octobre.</p>
-
-  <p><strong>Le pétrole reste très volatil.</strong> Redescendu autour de 97 dollars fin septembre, le Brent a dépassé 110 dollars fin octobre. À la pompe, le gazole a ensuite reculé d'environ 15 centimes en une semaine, à 2,21 € le litre le 6 novembre, après 2,38 € fin octobre ; le SP95-E10 se paie environ 2,07 €. La page Les prix suit ces prix au jour le jour.</p>
-
-  <p><strong>La BCE marque une pause.</strong> Après deux hausses en juin et en septembre, elle a laissé son taux de dépôt à 2,5 % le 29 octobre, en soulignant que le durcissement des conditions de financement pèse déjà sur l'économie. Le même jour, Christine Lagarde a annoncé qu'elle quitterait la présidence de la BCE le 7 février 2027, environ neuf mois avant la fin de son mandat, sans en donner la raison. Son successeur sera désigné par les chefs d'État et de gouvernement européens. L'inflation de la zone euro dépasse 3 %.</p>
-
-  <div class="note">
-    <h4>Pourquoi cette combinaison est piégeuse</h4>
-    <p>La France subit un <strong>choc d'offre</strong> : ce n'est pas la demande qui manque, c'est l'énergie qui coûte cher. Or les deux réponses classiques se neutralisent. Soutenir le pouvoir d'achat par la dépense publique alimente l'inflation et inquiète les marchés qui financent la dette, et ces marchés viennent de montrer qu'ils ne laissaient plus de marge. Réduire le déficit en pleine stagnation casse le peu de croissance restante et fait remonter le chômage, et la rue vient de montrer qu'elle ne laissait plus de marge non plus. C'est le cœur du désaccord entre les candidats, et aucun n'a de réponse gratuite.</p>
-  </div>
-
-  <h3>Le contexte politique, qui compte autant que l'économie</h3>
-  <p><strong>Le budget 2027 a été rejeté à l'Assemblée.</strong> Présenté le 17 septembre avec 54 milliards d'euros d'effort pour ramener le déficit de 5,4 % à 5 % du PIB, le projet de loi de finances a été largement détricoté par les députés. Le 23 octobre, ils ont rejeté la première partie du budget de la Sécurité sociale par 115 voix contre 1. Le 4 novembre, ils ont rejeté la partie « recettes » du budget de l'État à l'unanimité, 458 voix contre 0. Selon le ministre des Comptes publics, la version issue des débats aurait porté le déficit à 5,9 % du PIB au lieu de 5 % ; la gauche conteste ce chiffre. Le texte initial du gouvernement part au Sénat. Pour l'adopter, le Premier ministre Sébastien Lecornu peut recourir au 49.3, au risque de la censure, ou appliquer le budget par ordonnance si le Parlement ne s'est pas prononcé au 17 décembre à minuit.</p>
-
-  <p><strong>La gauche s'est en partie recomposée.</strong> Raphaël Glucksmann a remporté la primaire socialiste dès le premier tour le 11 octobre, avec 66 % des voix devant Olivier Faure et Ségolène Royal ; il est le candidat commun du PS, de Place publique et de la Gauche républicaine et socialiste. La primaire de la gauche unie n'a pas eu lieu : les Écologistes l'ont enterrée le 21 septembre et voteront du 10 au 13 décembre entre la candidature de Marine Tondelier et un ralliement. Celle-ci s'est dite prête à se retirer en échange d'un accord de gouvernement et d'un accord aux législatives. De son côté, Jean-Luc Mélenchon a présenté le 7 novembre au Bourget la nouvelle version de son programme, « L'Avenir en commun », publiée la veille.</p>
-
-  <p><strong>Le calendrier.</strong> Le Conseil constitutionnel arrêtera la liste des candidats au plus tard le 19 mars 2027. La Cour de cassation doit statuer sur le pourvoi de Marine Le Pen au plus tard début avril, selon le procureur général. Le premier tour aura lieu le 18 avril. Le président élu héritera d'un budget voté, ou imposé, par d'autres, et devra composer avec l'Assemblée qui sortira des législatives suivantes.</p>
+  <h2>La politique</h2>
+  <ul class="faits">
+    <li><strong>Budget 2027</strong> : 54 milliards d'effort prévus pour ramener le déficit à 5 % du PIB. Les députés ont rejeté la partie Sécurité sociale le 23 octobre, puis les recettes de l'État le 4 novembre (458 voix contre 0). Le texte est au Sénat.</li>
+    <li><strong>La suite</strong> : le gouvernement peut recourir au 49.3, au risque d'une censure, ou appliquer le budget par ordonnance si le Parlement ne s'est pas prononcé au 17 décembre.</li>
+    <li><strong>À gauche</strong> : Raphaël Glucksmann a gagné la primaire socialiste le 11 octobre (66 %). Les Écologistes décident du 10 au 13 décembre s'ils maintiennent Marine Tondelier.</li>
+    <li><strong>Calendrier</strong> : liste officielle des candidats au plus tard le 19 mars 2027, décision de la Cour de cassation sur Marine Le Pen au plus tard début avril, premier tour le 18 avril.</li>
+  </ul>
 
   <h2>Deux façons de lire la même crise</h2>
-  <p>Pour juger un programme, il faut savoir de quelle logique il relève. Presque tout le débat économique français se joue entre deux traditions, résumées ici au plus simple.</p>
-
+  <p>Presque tout le débat économique se joue entre deux traditions. Aucune n'est « la bonne » : elles répondent à des questions différentes.</p>
   <div class="duo">
     <div>
       <h4>La lecture keynésienne</h4>
-      <p>L'économie peut rester durablement bloquée en dessous de ses capacités, parce que personne n'achète assez. Ce qui tire la production, c'est la demande.</p>
+      <p>Ce qui fait tourner l'économie, c'est la demande.</p>
       <ul>
-        <li>Quand l'activité ralentit, l'État doit dépenser ou baisser les impôts pour relancer.</li>
-        <li>Un euro dépensé par l'État en produit plus d'un dans l'économie : c'est l'effet multiplicateur.</li>
-        <li>Les salaires ne sont pas qu'un coût, ce sont aussi les revenus qui font tourner les commerces.</li>
-        <li>Un déficit en période de crise est légitime : il se résorbe quand la croissance revient.</li>
+        <li>En période de ralentissement, l'État doit dépenser ou baisser les impôts pour relancer.</li>
+        <li>Un euro dépensé par l'État peut en produire plus d'un : c'est l'effet multiplicateur.</li>
+        <li>Les salaires sont aussi les revenus qui font vivre les commerces.</li>
       </ul>
-      <p><em>Sa limite ici :</em> le multiplicateur fonctionne mal contre un choc d'énergie importée. Verser du pouvoir d'achat quand le pétrole manque fait surtout monter les prix et la facture d'importation.</p>
+      <p><em>Sa limite ici :</em> contre un choc d'énergie importée, distribuer du pouvoir d'achat fait surtout monter les prix.</p>
     </div>
     <div>
       <h4>La lecture néoclassique</h4>
-      <p>L'économie tend spontanément vers son équilibre. Ce qui détermine la richesse à long terme, c'est la capacité à produire : le capital, le travail, la technologie.</p>
+      <p>Ce qui fait la richesse à long terme, c'est la capacité à produire.</p>
       <ul>
-        <li>Ce qui compte, ce sont les incitations : travailler, investir, embaucher doivent rester rentables.</li>
-        <li>Quand l'État emprunte massivement, il capte l'épargne disponible et renchérit le crédit privé.</li>
-        <li>Un déficit d'aujourd'hui est un impôt de demain, que les ménages anticipent en épargnant.</li>
-        <li>Un salaire imposé au-dessus de ce que produit un travailleur détruit son emploi.</li>
+        <li>Travailler, investir et embaucher doivent rester rentables.</li>
+        <li>Quand l'État emprunte beaucoup, le crédit devient plus cher pour tout le monde.</li>
+        <li>Un déficit d'aujourd'hui est un impôt de demain.</li>
       </ul>
-      <p><em>Sa limite ici :</em> une consolidation budgétaire brutale pendant une stagnation fait souvent baisser le PIB plus vite que la dette, et le ratio dette sur PIB empire quand même.</p>
+      <p><em>Sa limite ici :</em> couper fort dans les dépenses en pleine stagnation peut faire baisser le PIB plus vite que la dette.</p>
     </div>
   </div>
-  <p>Aucune des deux n'est « vraie ». Elles répondent à des questions différentes et se trompent dans des situations différentes. En 2026, la lecture keynésienne explique bien pourquoi couper 54 milliards en pleine stagnation est risqué ; la lecture néoclassique explique bien pourquoi la France ne peut plus emprunter indéfiniment quand elle paie déjà plus de 5 %, et plus cher que l'Italie.</p>
 </section>
 
 <!-- ======================================================= PROGRAMMES -->
@@ -180,10 +196,20 @@
     <div class="bloc" id="comparaison" aria-live="polite"></div>
   </div>
 
-  <div class="note">
-    <h4>Les autres candidatures</h4>
-    <p>Les sept présentés ici sont ceux qui ont exposé un projet économique complet, d'abord au débat du Medef du 27 août 2026, puis dans leurs plans chiffrés d'octobre. Olivier Faure et Ségolène Royal sont sortis de la course avec la victoire de Raphaël Glucksmann à la primaire socialiste. Éric Zemmour, François Ruffin, Fabien Roussel, Xavier Bertrand, David Lisnard, Delphine Batho, Nicolas Dupont-Aignan ou Nathalie Arthaud n'ont pas encore publié de chiffrage économique détaillé. Pour en ajouter un, il suffit de compléter <code>backend/data/candidats.json</code>.</p>
-  </div>
+  <details class="approfondir">
+    <summary>Et les autres candidatures ?</summary>
+    <p>Les sept présentés ici sont ceux qui ont publié un projet économique complet. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
+    <p>Éric Zemmour, François Ruffin, Fabien Roussel, Xavier Bertrand, David Lisnard, Delphine Batho, Nicolas Dupont-Aignan et Nathalie Arthaud n'ont pas encore publié de chiffrage détaillé. Pour en ajouter un, il suffit de compléter <code>backend/data/candidats.json</code>.</p>
+  </details>
+</section>
+
+<!-- ======================================================= HISTOIRE -->
+<section id="t-histoire" class="contenu" role="region" aria-labelledby="titre-histoire" hidden>
+  <h1 id="titre-histoire">Les partis et les candidats</h1>
+  <p class="intro">D'où viennent les partis, qui sont les candidats. Uniquement des faits : des dates, des mandats, des résultats.</p>
+  <div class="selecteur" id="selecteur-histoire" role="radiogroup" aria-label="Choisir un candidat"></div>
+  <div class="bloc fiche" id="histoire" aria-live="polite"></div>
+  <p class="legende">Le positionnement indiqué est la classification la plus courante dans la presse et chez les politologues ; quand un parti la conteste, c'est précisé.</p>
 </section>
 
 <!-- ======================================================= CLASSEMENT -->
@@ -319,29 +345,42 @@
 <!-- ======================================================= MÉTHODE -->
 <section id="t-methode" class="lecture" role="region" aria-labelledby="titre-methode" hidden>
   <h1 id="titre-methode">La méthode</h1>
-  <h2>Comment la note nationale est construite</h2>
-  <p>Pour chaque candidat et chacun des six sujets, deux notes sur 20 sont attribuées :</p>
-  <ul class="liste">
-    <li><strong>Intérêt pour les Français</strong> : la mesure répond-elle à une attente réellement exprimée dans les enquêtes, et produit-elle un gain concret pour un ménage médian, effets de second tour compris ?</li>
-    <li><strong>Faisabilité</strong> : la mesure est-elle finançable, juridiquement applicable (Constitution, traités européens), et cohérente avec un choc d'offre, un cycle de hausse des taux et un climat social tendu ?</li>
+  <p class="intro">Comment les notes et le profil sont calculés, et ce qu'ils ne disent pas.</p>
+
+  <h2>La note de chaque programme</h2>
+  <ul class="faits">
+    <li><strong>Six sujets</strong> : pouvoir d'achat, finances publiques, emploi, retraites, industrie et énergie, climat.</li>
+    <li><strong>Deux notes sur 20 par sujet</strong> : l'intérêt pour les Français (la mesure répond-elle à une attente réelle ?) et la faisabilité (est-elle finançable et juridiquement possible ?).</li>
+    <li><strong>La note finale</strong> est la moyenne de ces douze notes, avec les poids que vous choisissez dans le classement.</li>
   </ul>
-  <p>La note finale est la moyenne pondérée de ces douze valeurs, avec les poids que vous choisissez.</p>
   <div class="defile"><table class="meth" id="table-themes"></table></div>
 
-  <h2>Comment le profil est calculé</h2>
-  <p>Chaque programme est découpé en leviers : une mesure, les situations qu'elle touche, et le nombre de points qu'elle apporte ou retire à chacune. Chaque levier porte aussi une <strong>probabilité d'application</strong> : une mesure contraire au droit européen ou non financée vaut moins qu'une mesure simple à décréter. L'impact attendu est la somme des points multipliés par ces probabilités.</p>
-  <p>Les programmes non financés portent un levier « écart de financement » négatif pour tout le monde : un trou budgétaire finit toujours payé, par des impôts, des coupes ou des taux plus élevés. Quand l'arithmétique est simple, un chiffrage en euros est affiché (hausse du SMIC, TVA sur les carburants) ; quand le candidat a lui-même chiffré le gain, son montant est repris et signalé comme tel. Le profil ne tient pas compte de la nationalité : la préférence nationale proposée par le Rassemblement national aurait un effet très négatif pour les résidents étrangers.</p>
+  <h2>Le calcul de votre profil</h2>
+  <ul class="faits">
+    <li><strong>Chaque programme est découpé en mesures</strong>, avec les situations qu'elles touchent et l'effet, positif ou négatif, sur chacune.</li>
+    <li><strong>Chaque mesure a une probabilité d'être appliquée</strong> : une mesure contraire au droit européen compte moins qu'une mesure qui se prend par simple décret.</li>
+    <li><strong>Les programmes non financés</strong> ont un effet négatif pour tout le monde : un trou budgétaire finit payé, par des impôts, des coupes ou des taux plus élevés.</li>
+    <li><strong>Les montants en euros</strong> sont calculés quand c'est simple (SMIC, TVA sur les carburants). Quand c'est le candidat qui les annonce, c'est indiqué.</li>
+  </ul>
+  <details class="approfondir">
+    <summary>Une limite à connaître</summary>
+    <p>Le profil ne tient pas compte de la nationalité. La préférence nationale proposée par le Rassemblement national aurait un effet très négatif pour les résidents étrangers, qui n'apparaît donc pas dans le calcul.</p>
+  </details>
 
   <h2>Ce que ces notes ne disent pas</h2>
-  <ul class="liste">
-    <li><strong>Ce ne sont pas des faits, ce sont des jugements argumentés.</strong> Les notes et probabilités s'appuient sur des chiffrages publics (IFRAP, Institut Montaigne, Institut de l'Entreprise, France Budget), la jurisprudence du Conseil constitutionnel et le droit européen, mais restent contestables. Elles sont toutes modifiables dans <code>backend/data/candidats.json</code>.</li>
-    <li><strong>Un programme n'est pas une politique.</strong> Ce qui sera appliqué dépendra de la majorité issue des législatives qui suivront.</li>
-    <li><strong>Seule l'économie est notée.</strong> Institutions, sécurité, immigration, santé, école, politique étrangère n'entrent pas dans le calcul.</li>
-    <li><strong>Les programmes bougent.</strong> Le RN, Édouard Philippe, Bruno Retailleau et Gabriel Attal ont publié des plans chiffrés en octobre, et Jean-Luc Mélenchon la nouvelle version de son programme le 6 novembre ; son chiffrage complet est annoncé pour début 2027. Raphaël Glucksmann doit encore publier le sien. Les Écologistes décideront mi-décembre s'ils maintiennent la candidature de Marine Tondelier.</li>
+  <ul class="faits">
+    <li><strong>Ce sont des jugements argumentés, pas des faits.</strong> Ils s'appuient sur des chiffrages publics (IFRAP, Institut Montaigne, Institut de l'Entreprise, France Budget), le droit européen et la jurisprudence du Conseil constitutionnel. Tout est modifiable dans <code>backend/data/candidats.json</code>.</li>
+    <li><strong>Un programme n'est pas une politique.</strong> Ce qui sera appliqué dépendra de la majorité issue des législatives.</li>
+    <li><strong>Seule l'économie est notée.</strong> Institutions, sécurité, immigration, santé, école et politique étrangère n'entrent pas dans le calcul.</li>
+    <li><strong>Les programmes bougent.</strong> Le chiffrage complet de La France insoumise est annoncé pour début 2027, celui de Raphaël Glucksmann est attendu, et les Écologistes décident mi-décembre s'ils maintiennent leur candidate.</li>
   </ul>
 
-  <h2>Sources des prix</h2>
-  <p>Cours des contrats à terme via Yahoo Finance (bibliothèque yfinance) : Brent, gazole et essence de New York, gaz TTF, blé, maïs, sucre, café, cacao, taux de change. Ce sont des prix de gros mondiaux, avant taxes et marges : ils annoncent les prix de détail avec un décalage de sept à quinze jours pour les carburants, de plusieurs mois pour l'alimentation. Prix à la pompe : flux officiel du ministère de l'Économie, moyenne de toutes les stations déclarées.</p>
+  <h2>D'où viennent les prix</h2>
+  <ul class="faits">
+    <li><strong>Marchés mondiaux</strong> : cours via Yahoo Finance (pétrole, gazole et essence de gros, gaz, blé, maïs, sucre, café, cacao, euro-dollar). Ce sont des prix avant taxes et marges.</li>
+    <li><strong>Décalage</strong> : ils se répercutent à la pompe en sept à quinze jours, dans l'alimentation en plusieurs mois.</li>
+    <li><strong>À la pompe</strong> : flux officiel du ministère de l'Économie, moyenne de toutes les stations déclarées.</li>
+  </ul>
   <p class="avertissement">Sources principales : Insee, ministère de l'Économie, Banque de France, BCE, Agence France Trésor, Moody's, Fitch, programmes et plans chiffrés des candidats, analyses de l'Institut de l'Entreprise, de l'IFRAP, de l'Institut Montaigne et de France Budget, ministère de l'Intérieur. Outil d'aide à la réflexion, pas un conseil de vote.</p>
 </section>
 

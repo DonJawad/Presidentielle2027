@@ -50,7 +50,8 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 |---|---|
 | **Accueil** | Trois entrées selon ce qu'on cherche, le point du moment en quatre chiffres, les sept candidats |
 | **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
-| **Les programmes** | La fiche de chaque candidat, ou **deux candidats côte à côte** : mesures, ce qu'elles changent, ce qui coince |
+| **Les programmes** | La fiche de chaque candidat (l'essentiel en trois lignes, puis les mesures à déplier), ou **deux candidats côte à côte** |
+| **Histoire** | En quelques lignes, d'où vient chaque candidat et son parti : positionnement, dates clés, présidentielles précédentes. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
 | **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
 | **Les prix** | Ce qui a le plus bougé en sept jours, les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
@@ -65,7 +66,7 @@ Tout ce qui est discutable est dans `backend/data/` :
 
 | Fichier | Contenu |
 |---|---|
-| `candidats.json` | Candidats, mesures, notes, leviers du moteur de profil |
+| `candidats.json` | Candidats, mesures, « en bref », histoire, notes, leviers du moteur de profil |
 | `themes.json` | Les six sujets et leur poids par défaut |
 | `parametres.json` | SMIC, TVA, prix de repli du gazole, échelles de notation |
 | `contexte.json` | Chiffres clés et trajectoire de dette |
@@ -111,7 +112,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-22 tests, aucun accès réseau : les sources externes sont simulées.
+23 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 
