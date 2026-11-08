@@ -1,0 +1,111 @@
+"""Vérifie la cohérence des fichiers JSON avant de démarrer le serveur.
+
+Lancer à la main :  python -m backend.validation
+"""
+from . import donnees
+from .profil import CHAMPS, TYPES_CALCUL
+
+
+def _verifier_condition(condition: dict, ou: str) -> list[str]:
+    problemes = []
+    for champ, attendu in condition.items():
+        if champ not in CHAMPS:
+            problemes.append(f"{ou} : champ inconnu « {champ} ». Champs possibles : {', '.join(sorted(CHAMPS))}")
+            continue
+        genre, admis = CHAMPS[champ]
+        if genre == "bool" and not isinstance(attendu, bool):
+            problemes.append(f"{ou} : « {champ} » attend true ou false")
+        elif genre == "num":
+            ok = (isinstance(attendu, list) and len(attendu) == 2
+                  and all(x is None or (isinstance(x, (int, float)) and not isinstance(x, bool)) for x in attendu))
+            if not ok:
+                problemes.append(f"{ou} : « {champ} » attend un intervalle [min, max] (null = sans borne)")
+        elif genre == "cat":
+            if not isinstance(attendu, list) or not attendu:
+                problemes.append(f"{ou} : « {champ} » attend une liste de valeurs")
+            else:
+                for v in attendu:
+                    if v not in admis:
+                        problemes.append(f"{ou} : valeur « {v} » inconnue pour « {champ} ». Admises : {', '.join(sorted(admis))}")
+    return problemes
+
+
+def _verifier_calcul(calc: dict, ou: str) -> list[str]:
+    genre = calc.get("type")
+    if genre not in TYPES_CALCUL:
+        return [f"{ou} : type de calcul inconnu « {genre} ». Types possibles : {', '.join(TYPES_CALCUL)}"]
+    if genre == "smic" and not ("cible_net" in calc or "cible_brut" in calc):
+        return [f"{ou} : un calcul smic demande cible_net ou cible_brut"]
+    if genre == "tva_carburant" and not isinstance(calc.get("taux"), (int, float)):
+        return [f"{ou} : un calcul tva_carburant demande un taux"]
+    if genre == "montant" and not isinstance(calc.get("euros_an"), (int, float)):
+        return [f"{ou} : un calcul montant demande euros_an"]
+    return []
+
+
+def valider() -> list[str]:
+    problemes: list[str] = []
+    try:
+        themes = donnees.themes()
+        candidats = donnees.candidats()
+        params = donnees.parametres()
+        donnees.contexte()
+        profils = donnees.profils_types()
+        conf_m = donnees.matieres()
+    except donnees.ErreurDonnees as e:
+        return [str(e)]
+
+    ids_themes = {t["id"] for t in themes}
+    for cle in ("smic_net_mensuel", "smic_brut_mensuel", "prix_carburant_repli", "consommation_l_100km",
+                "tva_normale", "seuil_voiture_quotidienne_km", "echelle_note_perso", "beta_defaut",
+                "poids_priorite", "poids_autre", "alpha_profil"):
+        if cle not in params:
+            problemes.append(f"parametres.json : clé manquante « {cle} »")
+
+    vus = set()
+    for c in candidats:
+        nom = c.get("id", "?")
+        if nom in vus:
+            problemes.append(f"candidats.json : identifiant en double « {nom} »")
+        vus.add(nom)
+        for cle in ("nom", "parti", "couleur", "ligne", "mesures", "lecture_keynes", "lecture_neo", "friction", "scores"):
+            if cle not in c:
+                problemes.append(f"candidats.json [{nom}] : clé manquante « {cle} »")
+        scores = c.get("scores", {})
+        for t in ids_themes:
+            v = scores.get(t)
+            if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) and 0 <= x <= 20 for x in v)):
+                problemes.append(f"candidats.json [{nom}] : scores.{t} doit être [intérêt, faisabilité], deux notes entre 0 et 20")
+        for inconnu in set(scores) - ids_themes:
+            problemes.append(f"candidats.json [{nom}] : thème inconnu dans scores « {inconnu} »")
+        for i, lev in enumerate(c.get("leviers", [])):
+            ou = f"candidats.json [{nom}] levier {i + 1} « {lev.get('mesure', '?')} »"
+            p = lev.get("probabilite")
+            if not isinstance(p, (int, float)) or not 0 <= p <= 1:
+                problemes.append(f"{ou} : probabilite doit être entre 0 et 1")
+            if lev.get("calcul"):
+                problemes += _verifier_calcul(lev["calcul"], ou)
+            for j, eff in enumerate(lev.get("effets", [])):
+                if not isinstance(eff.get("points"), (int, float)):
+                    problemes.append(f"{ou}, effet {j + 1} : points manquants")
+                problemes += _verifier_condition(eff.get("si", {}), f"{ou}, effet {j + 1}")
+
+    for p in profils:
+        for prio in p["profil"].get("priorites", []):
+            if prio not in ids_themes:
+                problemes.append(f"profils_types.json [{p['id']}] : priorité inconnue « {prio} »")
+
+    for m in conf_m.get("yahoo", []):
+        if m.get("devise") not in ("USD", "EUR", "aucune"):
+            problemes.append(f"matieres.json [{m.get('id')}] : devise doit valoir USD, EUR ou aucune")
+    return problemes
+
+
+if __name__ == "__main__":
+    liste = valider()
+    if liste:
+        print(f"{len(liste)} problème(s) :")
+        for p in liste:
+            print(" -", p)
+        raise SystemExit(1)
+    print("Données valides.")

@@ -1,0 +1,109 @@
+# Comparateur des programmes économiques — présidentielle 2027
+
+Application locale qui compare les programmes économiques des candidats à la
+présidentielle française de 2027, avec trois entrées : une note nationale dont
+**vous** fixez les priorités, une recommandation adaptée à votre situation
+personnelle, et un suivi quotidien des matières premières qui pèsent sur le
+budget des ménages.
+
+Données arrêtées au **28 octobre 2026**. Premier tour le **18 avril 2027**.
+
+## Démarrer
+
+```bash
+cd presidentielle2027
+pip3 install fastapi "uvicorn[standard]" yfinance pandas requests
+python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
+```
+
+Puis ouvrir **http://127.0.0.1:8000**
+
+> N'ouvrez pas `frontend/index.html` directement : la page a besoin du serveur
+> pour ses calculs. L'application le dit clairement si vous le faites.
+
+Documentation interactive de l'API : http://127.0.0.1:8000/docs
+
+## Les six onglets
+
+| Onglet | Contenu |
+|---|---|
+| **Situation** | L'état de l'économie française sans détour : taux à 5 %, spread, inflation, chômage, émeutes du 17 octobre, budget 2027 enlisé, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
+| **Programmes** | Sept candidats. Pour chacun : mesures expliquées simplement, ce que ça change concrètement, ce qui coince juridiquement ou financièrement |
+| **Classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
+| **Mon profil** | Votre situation → le programme qui vous serait le plus favorable économiquement, mesure par mesure, chiffré en euros quand c'est calculable |
+| **Matières premières** | Pétrole, gaz, blé, café, cacao, change, et les prix à la pompe. Mis à jour quotidiennement |
+| **Méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
+
+## Modifier les données
+
+Tout ce qui est discutable est dans `backend/data/` :
+
+| Fichier | Contenu |
+|---|---|
+| `candidats.json` | Candidats, mesures, notes, leviers du moteur de profil |
+| `themes.json` | Les six sujets et leur poids par défaut |
+| `parametres.json` | SMIC, TVA, prix de repli du gazole, échelles de notation |
+| `contexte.json` | Chiffres clés et trajectoire de dette |
+| `profils_types.json` | Les quatre profils préremplis |
+| `matieres.json` | Tickers, conversions, textes d'impact |
+
+Les fichiers sont relus à chaque appel : **modifiez, rechargez la page, c'est
+pris en compte**. Aucun redémarrage nécessaire.
+
+Vérifier la cohérence après modification :
+
+```bash
+python3 -m backend.validation
+```
+
+Le serveur lance cette vérification au démarrage et refuse de démarrer sur des
+données incohérentes, en indiquant le fichier et la ligne en cause.
+
+## Collecte quotidienne des prix
+
+L'API officielle des carburants ne donne que le prix de l'instant : l'historique
+à la pompe n'existe que si on le photographie chaque jour.
+
+```bash
+python3 -m backend.collecte
+```
+
+En tâche planifiée :
+
+```bash
+crontab -e
+30 7 * * * cd /chemin/vers/presidentielle2027 && /usr/bin/python3 -m backend.collecte >> cache/collecte.log 2>&1
+```
+
+Les cours Yahoo (pétrole, gaz, blé…) ont leur propre historique et se rattrapent
+tout seuls. Le cache vit dans `cache/prix.sqlite`, supprimable sans risque.
+
+## Tests
+
+```bash
+python3 -m pytest
+```
+
+22 tests, aucun accès réseau : les sources externes sont simulées.
+
+## Documentation complète
+
+`docs/ARBORESCENCE.md` décrit l'arborescence, chaque fichier, chaque fonction et
+les parcours étape par étape (démarrage, calcul du classement, calcul du profil,
+collecte des prix), avec des recettes de modification et un journal des mises à
+jour de données.
+
+## Ce que cet outil n'est pas
+
+Un outil d'aide à la réflexion, pas un conseil de vote. Les notes sont des
+jugements argumentés, appuyés sur des chiffrages publics (IFRAP, Institut
+Montaigne, Institut de l'Entreprise, France Budget), la jurisprudence du Conseil
+constitutionnel et le droit européen — mais elles restent contestables, et
+modifiables. Seule l'économie est notée : institutions, sécurité, santé, école,
+politique étrangère n'entrent pas dans le calcul.
+
+Les prochaines échéances qui feront bouger ces données : décision de la BCE le
+29 octobre, croissance du troisième trimestre le 30 octobre, chômage mi-novembre,
+verdict de S&P le 27 novembre, vote des Écologistes du 10 au 13 décembre,
+possible adoption du budget par ordonnance à partir du 18 décembre. Vérifiez les
+chiffres avant de les citer.

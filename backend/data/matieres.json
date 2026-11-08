@@ -1,0 +1,75 @@
+{
+  "_aide": "Pour ajouter une matière première : copiez un bloc de la liste « yahoo », changez le ticker Yahoo Finance et le facteur de conversion. valeur affichée = cours × facteur, divisée par le taux EUR/USD si devise = USD.",
+
+  "change": {"ticker": "EURUSD=X"},
+
+  "yahoo": [
+    {
+      "id": "brent", "ticker": "BZ=F", "nom": "Pétrole Brent", "famille": "Énergie",
+      "devise": "USD", "facteur": 1, "unite": "€/baril", "decimales": 2, "hausse_defavorable": true,
+      "impact": "Fixe l'essentiel du prix du carburant et du fioul. Une hausse de 10 $ du baril ajoute mécaniquement 6 à 7 centimes par litre à la pompe, TVA comprise, hors marges de raffinage. Comptez 7 à 15 jours avant que le mouvement arrive en station. Remonté au-dessus de 110 $ fin octobre avec la multiplication des attaques de navires près d'Ormuz."
+    },
+    {
+      "id": "gazole", "ticker": "HO=F", "nom": "Gazole, marché de gros", "famille": "Énergie",
+      "devise": "USD", "facteur": 0.264172, "unite": "€/litre avant taxes", "decimales": 3, "hausse_defavorable": true,
+      "impact": "Référence mondiale du diesel et du fioul domestique avant taxes (contrat new-yorkais). Le gazole est le carburant le plus consommé en France, et celui qui a le plus flambé : +44,1 % sur un an en septembre selon l'Insee."
+    },
+    {
+      "id": "essence", "ticker": "RB=F", "nom": "Essence, marché de gros", "famille": "Énergie",
+      "devise": "USD", "facteur": 0.264172, "unite": "€/litre avant taxes", "decimales": 3, "hausse_defavorable": true,
+      "impact": "La part du prix de l'essence qui dépend des marchés. Le reste est surtout fiscal : taxes et TVA représentent la moitié environ du prix à la pompe, ce qui amortit les variations en pourcentage. L'essence a pris 25,7 % sur un an en septembre."
+    },
+    {
+      "id": "gaz", "ticker": "TTF=F", "nom": "Gaz naturel européen (TTF)", "famille": "Énergie",
+      "devise": "EUR", "facteur": 1, "unite": "€/MWh", "decimales": 2, "hausse_defavorable": true,
+      "impact": "Prix de gros du gaz en Europe. Il se répercute sur les offres de gaz des ménages (+19 % sur un an en septembre) et, via les centrales à gaz, sur le prix de l'électricité sur le marché européen."
+    },
+    {
+      "id": "ble", "ticker": "ZW=F", "nom": "Blé", "famille": "Alimentation",
+      "devise": "USD", "facteur": 0.367437, "unite": "€/tonne", "decimales": 0, "hausse_defavorable": true,
+      "impact": "Pain, pâtes, farine, biscuits. Le blé ne représente qu'une petite part du prix d'une baguette, mais il se diffuse dans toute l'alimentation transformée et animale. Référence mondiale (Chicago), proche du blé européen."
+    },
+    {
+      "id": "mais", "ticker": "ZC=F", "nom": "Maïs", "famille": "Alimentation",
+      "devise": "USD", "facteur": 0.393679, "unite": "€/tonne", "decimales": 0, "hausse_defavorable": true,
+      "impact": "Essentiellement utilisé pour nourrir le bétail : il se retrouve dans le prix de la viande, des œufs et du lait avec plusieurs mois de décalage."
+    },
+    {
+      "id": "sucre", "ticker": "SB=F", "nom": "Sucre brut", "famille": "Alimentation",
+      "devise": "USD", "facteur": 22.0462, "unite": "€/tonne", "decimales": 0, "hausse_defavorable": true,
+      "impact": "Confiserie, boissons, pâtisserie industrielle. La France est un gros producteur de sucre de betterave, dont le prix suit en partie le marché mondial."
+    },
+    {
+      "id": "cafe", "ticker": "KC=F", "nom": "Café arabica", "famille": "Alimentation",
+      "devise": "USD", "facteur": 0.0220462, "unite": "€/kg", "decimales": 2, "hausse_defavorable": true,
+      "impact": "Répercussion assez rapide sur le prix du café en grande surface, qui a déjà fortement augmenté depuis 2024."
+    },
+    {
+      "id": "cacao", "ticker": "CC=F", "nom": "Cacao", "famille": "Alimentation",
+      "devise": "USD", "facteur": 1, "unite": "€/tonne", "decimales": 0, "hausse_defavorable": true,
+      "impact": "Chocolat et confiserie. Marché très volatil, dépendant de quelques pays producteurs d'Afrique de l'Ouest."
+    },
+    {
+      "id": "eurusd", "ticker": "EURUSD=X", "nom": "Euro contre dollar", "famille": "Change",
+      "devise": "aucune", "facteur": 1, "unite": "$ pour 1 €", "decimales": 4, "hausse_defavorable": false,
+      "impact": "Presque toutes les matières premières se paient en dollars. Quand l'euro monte, elles coûtent moins cher en euros : un euro fort amortit le choc pétrolier. À surveiller avec la décision de la BCE du 29 octobre et la hausse de taux attendue en décembre."
+    }
+  ],
+
+  "carburants": {
+    "actif": true,
+    "api": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets",
+    "dataset": "prix-des-carburants-en-france-flux-instantane-v2",
+    "_champs": "Laisser null pour détecter automatiquement les colonnes se terminant par _prix. Sinon, liste explicite, par exemple [\"gazole_prix\", \"e10_prix\"].",
+    "champs": null,
+    "libelles": {
+      "gazole": "Gazole",
+      "e10": "SP95-E10",
+      "sp95": "SP95",
+      "sp98": "SP98",
+      "e85": "E85 (superéthanol)",
+      "gplc": "GPL"
+    },
+    "ordre": ["gazole", "e10", "sp95", "sp98", "e85", "gplc"]
+  }
+}

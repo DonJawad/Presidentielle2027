@@ -1,0 +1,15 @@
+# Environnement Python : propre à chaque machine, se recrée avec requirements.txt
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Historique des prix : se reconstruit tout seul
+cache/
+
+# Fichiers système et éditeurs
+.DS_Store
+.vscode/
+.idea/
+*.bak

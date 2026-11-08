@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pouvoir_achat",
+    "nom": "Pouvoir d'achat et salaires",
+    "poids_defaut": 28,
+    "justification": "Première préoccupation dans toutes les enquêtes de 2026. L'inflation est remontée à 3,1 % en septembre, le gazole a pris 44 % en un an, et le pouvoir d'achat a mis entre 550 000 et 600 000 personnes dans la rue le 17 octobre."
+  },
+  {
+    "id": "finances_publiques",
+    "nom": "Finances publiques et dette",
+    "poids_defaut": 18,
+    "justification": "Devenue la contrainte de tout le reste depuis que l'emprunt à dix ans a franchi 5 % en octobre, un niveau inédit depuis 2002, et que le gouverneur de la Banque de France parle de mouvements « graves et préoccupants »."
+  },
+  {
+    "id": "emploi",
+    "nom": "Emploi et travail",
+    "poids_defaut": 15,
+    "justification": "Le chômage remonte vers 8,6 % attendus fin 2026 ; les inquiétudes sur l'emploi repartent après une décennie de baisse."
+  },
+  {
+    "id": "retraites",
+    "nom": "Retraites et protection sociale",
+    "poids_defaut": 15,
+    "justification": "L'avenir du système social est cité par 38 % des Français. Le sujet est revenu au centre de la campagne avec la retraite à 65 ans proposée par Édouard Philippe."
+  },
+  {
+    "id": "industrie_energie",
+    "nom": "Industrie, énergie, souveraineté",
+    "poids_defaut": 14,
+    "justification": "Le choc d'Ormuz a rendu la dépendance énergétique très concrète : le Brent est remonté au-dessus de 110 $ fin octobre et l'énergie coûte 21 % de plus qu'il y a un an."
+  },
+  {
+    "id": "climat",
+    "nom": "Climat et transition",
+    "poids_defaut": 10,
+    "justification": "Préoccupation réelle et durable, mais classée plus bas dans les priorités nationales immédiates."
+  }
+]
