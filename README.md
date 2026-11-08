@@ -66,7 +66,7 @@ Tout ce qui est discutable est dans `backend/data/` :
 
 | Fichier | Contenu |
 |---|---|
-| `candidats.json` | Candidats, mesures, « en bref », histoire, notes, leviers du moteur de profil |
+| `candidats.json` | Candidats, mesures, « en bref », histoire, liens officiels, notes, leviers du moteur de profil |
 | `themes.json` | Les six sujets et leur poids par défaut |
 | `parametres.json` | SMIC, TVA, prix de repli du gazole, échelles de notation |
 | `contexte.json` | Chiffres clés et trajectoire de dette |
@@ -112,7 +112,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-23 tests, aucun accès réseau : les sources externes sont simulées.
+24 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 

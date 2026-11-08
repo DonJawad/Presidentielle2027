@@ -5,6 +5,8 @@ Lancer à la main :  python -m backend.validation
 from . import donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
+TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
+
 
 def _verifier_condition(condition: dict, ou: str) -> list[str]:
     problemes = []
@@ -44,12 +46,21 @@ def _verifier_calcul(calc: dict, ou: str) -> list[str]:
 
 
 def _verifier_textes(c: dict, nom: str) -> list[str]:
-    """Champs facultatifs « en_bref » et « histoire » : vérifiés seulement s'ils sont présents."""
+    """Champs facultatifs « en_bref », « liens » et « histoire » : vérifiés seulement s'ils sont présents."""
     problemes = []
     ou = f"candidats.json [{nom}]"
     bref = c.get("en_bref")
     if bref is not None and not (isinstance(bref, list) and 1 <= len(bref) <= 4 and all(isinstance(x, str) and x for x in bref)):
         problemes.append(f"{ou} : en_bref doit être une liste de 1 à 4 phrases")
+    liens = c.get("liens")
+    if liens is not None:
+        if not isinstance(liens, list):
+            problemes.append(f"{ou} : liens doit être une liste")
+        else:
+            for i, l in enumerate(liens):
+                if not (isinstance(l, dict) and l.get("type") in TYPES_LIEN and isinstance(l.get("titre"), str)
+                        and l.get("titre") and isinstance(l.get("url"), str) and l["url"].startswith("https://")):
+                    problemes.append(f"{ou} : lien {i + 1} invalide (type parmi {', '.join(TYPES_LIEN)}, titre, url en https://)")
     h = c.get("histoire")
     if h is None:
         return problemes

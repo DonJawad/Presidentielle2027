@@ -396,6 +396,15 @@ select:focus, .champ input:focus { outline: 2px solid var(--accent); outline-off
 /* ---------------------------------------------------------- histoire */
 
 .position { grid-column: 1 / -1; margin: 12px 0 0; font-size: 14px; color: var(--doux); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; line-height: 1.45; }
+.liens-off { margin-top: 18px; }
+.liens-off ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.liens-off a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 10px; color: var(--encre); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+.liens-off a:hover, .liens-off a:focus-visible { border-color: var(--accent); background: var(--accent-pale); }
+.lien-type { flex: none; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: 3px 7px; border-radius: 6px; background: var(--surface-2); color: var(--doux); min-width: 74px; text-align: center; }
+.lien-type.t-programme, .lien-type.t-pdf { background: var(--accent-pale); color: var(--accent-sur-pale); }
+.lien-titre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lien-fleche { flex: none; color: var(--doux); }
+.lien-note { font-size: 13.5px; color: var(--doux); margin: 8px 0 0; }
 .histoire-grille { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; padding: 6px 22px 22px; }
 .histoire-grille h3 { font-size: 15px; color: var(--doux); margin: 14px 0 8px; font-weight: 600; }
 .naissance { font-size: 15px; margin: 0 0 10px; }

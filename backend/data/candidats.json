@@ -28,6 +28,9 @@
       ],
       "presidentielles": "Candidate en 2012 (17,90 %, 3e), 2017 (2e tour, 33,90 %) et 2022 (2e tour, 41,45 %)."
     },
+    "liens": [
+      {"type": "parti", "titre": "Site du Rassemblement national", "url": "https://rassemblementnational.fr/"}
+    ],
     "mesures": [
       {
         "titre": "TVA à 5,5 % sur l'énergie et les carburants, suppression de la TVA sur une centaine de produits de première nécessité",
@@ -182,6 +185,11 @@
       ],
       "presidentielles": "Candidat en 2012 (11,10 %, 4e), 2017 (19,58 %, 4e) et 2022 (21,95 %, 3e)."
     },
+    "liens": [
+      {"type": "programme", "titre": "L'Avenir en commun, version 2027", "url": "https://melenchon2027.fr/programme/laec/"},
+      {"type": "campagne", "titre": "Site de campagne Mélenchon 2027", "url": "https://melenchon2027.fr/"},
+      {"type": "parti", "titre": "Site de La France insoumise", "url": "https://lafranceinsoumise.fr/"}
+    ],
     "mesures": [
       {
         "titre": "SMIC à 1 700 euros net et indexation automatique des salaires sur l'inflation",
@@ -347,6 +355,11 @@
       ],
       "presidentielles": "Première candidature à la présidentielle."
     },
+    "liens": [
+      {"type": "campagne", "titre": "Site de campagne « Avec Édouard »", "url": "https://www.edouardphilippe.fr/"},
+      {"type": "programme", "titre": "Ses priorités : « Pour une France plus prospère »", "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"},
+      {"type": "parti", "titre": "Site d'Horizons", "url": "https://horizonsleparti.fr/"}
+    ],
     "mesures": [
       {
         "titre": "Retraite à 65 ans et 45 annuités, avec un tiers des salariés exemptés",
@@ -491,6 +504,9 @@
       ],
       "presidentielles": "Première candidature à la présidentielle."
     },
+    "liens": [
+      {"type": "parti", "titre": "Site de Renaissance", "url": "https://parti-renaissance.fr/"}
+    ],
     "mesures": [
       {
         "titre": "Annuler les hausses du coût du travail intervenues depuis 2024",
@@ -620,6 +636,10 @@
       ],
       "presidentielles": "Première candidature à la présidentielle."
     },
+    "liens": [
+      {"type": "programme", "titre": "Propositions LR : travail, 35 heures, salaires, retraites (mai 2026)", "url": "https://republicains.fr/actualites/2026/05/02/priorite-travail-france-35h-salaires-retraites/"},
+      {"type": "parti", "titre": "Site des Républicains", "url": "https://republicains.fr/"}
+    ],
     "mesures": [
       {
         "titre": "197 milliards d'euros d'économies cumulées d'ici 2032 : 96 sur l'État, 91 sur le social, 10 sur les collectivités",
@@ -746,6 +766,11 @@
       ],
       "presidentielles": "Première candidature à la présidentielle."
     },
+    "liens": [
+      {"type": "pdf", "titre": "Place publique : « Acte un », notre vision pour la France (2025)", "url": "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"},
+      {"type": "parti", "titre": "Site de Place publique", "url": "https://place-publique.eu/"},
+      {"type": "parti", "titre": "Site du Parti socialiste", "url": "https://parti-socialiste.fr/"}
+    ],
     "mesures": [
       {
         "titre": "Baisser la CSG sur les salaires, financée par les droits de succession sur les très gros héritages",
@@ -852,6 +877,10 @@
       ],
       "presidentielles": "Première candidature à la présidentielle, en attente du vote des adhérents de décembre 2026."
     },
+    "liens": [
+      {"type": "pdf", "titre": "« Pour une prospérité écologique », programme des Écologistes", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"},
+      {"type": "parti", "titre": "Site des Écologistes", "url": "https://lesecologistes.fr/"}
+    ],
     "mesures": [
       {
         "titre": "Porter le SMIC à 2 000 euros brut, avec un plan d'aide aux TPE et PME",

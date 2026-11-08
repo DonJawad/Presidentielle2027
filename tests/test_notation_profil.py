@@ -137,3 +137,12 @@ def test_validation_controle_l_histoire(monkeypatch):
     problemes = valider()
     assert any("histoire.reperes" in p for p in problemes)
     assert any("en_bref" in p for p in problemes)
+
+
+def test_validation_controle_les_liens(monkeypatch):
+    candidats = donnees.candidats()
+    assert all(c.get("liens") for c in candidats)
+    candidats[0]["liens"] = [{"type": "parti", "titre": "Site", "url": "http://non-securise.fr"}]
+    candidats[1]["liens"] = [{"type": "inconnu", "titre": "X", "url": "https://x.fr"}]
+    monkeypatch.setattr(donnees, "candidats", lambda: candidats)
+    assert sum("lien 1 invalide" in p for p in valider()) == 2

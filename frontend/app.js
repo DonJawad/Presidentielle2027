@@ -252,6 +252,22 @@ function enBrefHtml(c) {
   return `<div class="en-bref"><p>En bref</p><ul class="faits">${lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
 }
 
+// Liens vers les sources officielles : programme et PDF d'abord, puis sites.
+const LIBELLE_LIEN = { programme: "Programme", pdf: "PDF", campagne: "Campagne", parti: "Parti" };
+function liensHtml(c) {
+  const liens = c.liens || [];
+  if (!liens.length) return "";
+  const ordre = ["programme", "pdf", "campagne", "parti"];
+  const tries = [...liens].sort((a, b) => ordre.indexOf(a.type) - ordre.indexOf(b.type));
+  const sansProgramme = !liens.some((l) => l.type === "programme" || l.type === "pdf");
+  return `<div class="liens-off">
+    <p class="sous-titre">À la source</p>
+    <ul>${tries.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="lien-type t-${esc(l.type)}">${LIBELLE_LIEN[l.type] || ""}</span><span class="lien-titre">${esc(l.titre)}</span><span class="lien-fleche" aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+    ${sansProgramme ? `<p class="lien-note">Pas de programme complet publié en ligne repéré à cette date.</p>` : ""}
+  </div>`;
+}
+
 const LEGENDE_NOTES = `<div class="notes-legende"><span><i style="background:var(--interet)"></i>Intérêt pour les Français</span><span><i style="background:var(--faisab)"></i>Faisabilité</span></div>`;
 
 function rendreSelecteur() {
@@ -290,6 +306,7 @@ function choisirCandidat(id, memoriser = true) {
       <p class="sous-titre">Notes par sujet, sur 20</p>
       ${LEGENDE_NOTES}
       ${notesHtml(c)}
+      ${liensHtml(c)}
     </div>`;
   appliquerGlossaire($("#fiche"));
   if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ c: c.id }));
@@ -413,6 +430,7 @@ function choisirHistoire(id, memoriser = true) {
       <div>
         <h3>Le parti</h3>
         <ul class="faits">${h.parti.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${liensHtml(c)}
       </div>
       <div>
         <h3>Le candidat</h3>

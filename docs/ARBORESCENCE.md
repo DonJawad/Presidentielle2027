@@ -150,6 +150,7 @@ Un tableau d'objets. Chaque candidat :
 | `leviers[]` | Le moteur du profil, décrit ci-dessous |
 | `en_bref` | Facultatif. 1 à 4 phrases courtes : l'essentiel du programme, affiché en tête de fiche et dans la comparaison |
 | `histoire` | Facultatif. L'onglet Histoire, décrit ci-dessous |
+| `liens` | Facultatif. Liens officiels : `{"type", "titre", "url"}`, type parmi `programme`, `pdf`, `campagne`, `parti`, URL en `https://`. Affichés en bas de la fiche programme et dans l'onglet Histoire. Sans lien `programme` ni `pdf`, la page l'indique |
 
 **Anatomie de `histoire` :**
 
@@ -350,7 +351,7 @@ n'existe donc que si on le photographie chaque jour. D'où le script `collecte.p
 | Fonction | Rôle |
 |---|---|
 | `_verifier_condition(condition, ou)` | Vérifie un `si` : champ connu, type correct, valeurs admises. `ou` décrit l'emplacement pour un message précis |
-| `_verifier_textes(c, nom)` | Vérifie `en_bref` (1 à 4 phrases) et `histoire` (champs texte présents, `reperes` en paires `[date, texte]`), seulement s'ils existent |
+| `_verifier_textes(c, nom)` | Vérifie `liens` (types connus, URL en https), `en_bref` (1 à 4 phrases) et `histoire` (champs texte présents, `reperes` en paires `[date, texte]`), seulement s'ils existent |
 | `_verifier_calcul(calc, ou)` | Vérifie un `calcul` : type connu, et paramètres obligatoires présents pour ce type (`cible_net`/`cible_brut`, `taux`, `euros_an`) |
 | `valider() → list[str]` | Contrôle tous les JSON : clés obligatoires, identifiants en double, scores dans 0-20, probabilités dans 0-1, calculs, priorités et devises valides. Renvoie la liste des problèmes, vide si tout va bien |
 
@@ -548,6 +549,7 @@ Adresses reconnues :
 |---|---|
 | `notesHtml(c)` | Les six lignes de notes d'un candidat (intérêt et faisabilité) |
 | `rendreSelecteur()` | La rangée de candidats en pastilles |
+| `liensHtml(c)` | Bloc « À la source » : programmes et PDF d'abord, puis sites de campagne et de parti, ouverts dans un nouvel onglet |
 | `enBrefHtml(c)` | L'encadré « En bref » à partir de `c.en_bref` (rien si absent) |
 | `choisirCandidat(id)` | Construit la fiche : remarque, en bref, mesures repliables une par une, « Ce qui coince » et « Deux lectures » repliés, notes. Applique le glossaire |
 | `changerModeProgrammes(mode)` | Bascule entre « Un candidat » et « Comparer deux candidats » |
@@ -631,9 +633,9 @@ par défaut).
 
 ## 6. Les tests (`tests/`)
 
-Lancer : `python3 -m pytest`. **23 tests**, aucun ne touche au réseau.
+Lancer : `python3 -m pytest`. **24 tests**, aucun ne touche au réseau.
 
-### `test_notation_profil.py` (17 tests)
+### `test_notation_profil.py` (18 tests)
 
 | Test | Ce qu'il garantit |
 |---|---|
@@ -650,6 +652,7 @@ Lancer : `python3 -m pytest`. **23 tests**, aucun ne touche au réseau.
 | `test_profils_types` (×4) | Pour chaque profil type : tri décroissant, notes dans 0-20 |
 | `test_beta_extremes` | À bêta = 1 la note finale vaut la note personnelle, à 0 la note pays |
 | `test_priorite_inconnue` | Une priorité qui n'existe pas est refusée |
+| `test_validation_controle_les_liens` | Chaque candidat a des liens ; un lien en http ou d'un type inconnu est bloqué |
 | `test_validation_controle_l_histoire` | Tous les candidats ont `en_bref` et `histoire` ; une frise mal formée ou un « en bref » vide est bloqué |
 
 ### `test_matieres_api.py` (6 tests)
@@ -863,6 +866,13 @@ nouvelle section dans la page.
    passe dans le lien de partage.
 5. Utilisable immédiatement dans les `si` des leviers.
 
+### Ajouter ou mettre à jour un lien officiel
+
+Dans `candidats.json`, champ `liens` du candidat, ajouter
+`{"type": "programme", "titre": "…", "url": "https://…"}`. Types : `programme`
+(page web), `pdf`, `campagne`, `parti`. Le serveur refuse une URL qui ne
+commence pas par `https://`. Vérifier que le lien vient bien du site officiel.
+
 ### Ajouter un mot au glossaire
 
 Une entrée dans `frontend/glossaire.json` :
@@ -915,6 +925,13 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 8 novembre 2026 (soir, fin) — liens officiels
+
+Ajout des liens vers les sites des partis, des campagnes et les programmes ou
+PDF publiés (champ `liens`). Le Pen et Attal : pas de programme complet repéré
+en ligne à cette date, seul le site du parti est indiqué. À compléter dès qu'ils
+publient.
 
 ### 8 novembre 2026 (soir, suite) — onglet Histoire et textes allégés
 
