@@ -8,15 +8,18 @@
    Ce fichier demande des données, les met en forme, et gère les interactions.
 
    Plan du fichier :
-     1. Outils      — échappement, formats français, appels API
-     2. Onglets     — navigation, ancre dans l'URL
-     3. Situation   — chiffres clés + graphique de dette
-     4. Programmes  — sélecteur de candidat + fiche détaillée
-     5. Classement  — curseurs de pondération + palmarès animé
-     6. Profil      — formulaire, profils types, verdict personnalisé
-     7. Matières    — cartes de prix, courbes interactives, rafraîchissement
-     8. Méthode     — tableau des thèmes
-     9. Démarrage
+      1. Outils        — échappement, formats français, appels API, pastilles
+      2. Thème         — bascule clair / sombre
+      3. Navigation    — barre latérale, adresse de la page (#section?…)
+      4. Accueil       — le point du moment, les candidats
+      5. Situation     — graphique de la dette
+      6. Programmes    — fiche d'un candidat, comparaison de deux candidats
+      7. Classement    — curseurs de pondération, palmarès animé
+      8. Profil        — assistant en quatre étapes, résultat, lien de partage
+      9. Prix          — mouvements sur sept jours, cartes, courbes
+     10. Méthode       — tableau des thèmes
+     11. Glossaire     — mots soulignés, bulle d'explication
+     12. Démarrage
    ========================================================================== */
 
 /* ---------------------------------------------------------- 1. outils */
@@ -24,14 +27,16 @@
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
-const ONGLETS = ["situation", "programmes", "classement", "profil", "matieres", "methode"];
+const ONGLETS = ["accueil", "situation", "programmes", "classement", "profil", "matieres", "methode"];
 const PRIORITES_MAX = 3;
 const SEUIL_ECART_SIGNIFICATIF = 0.5;   // en dessous, on refuse de désigner un vainqueur
+const ETAPES = 4;
 
 const etat = {
-  themes: [], candidats: [], contexte: null,
+  themes: [], candidats: [], contexte: null, glossaire: [],
   poids: {}, alpha: 0.5, requeteClassement: 0,
-  options: null, profilsTypes: [], dernierProfil: null,
+  candidatFiche: null, modeProgrammes: "fiche", compA: null, compB: null,
+  options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
 };
 
@@ -68,7 +73,7 @@ async function api(chemin, options = {}) {
   try {
     reponse = await fetch(chemin, { headers: { "Content-Type": "application/json" }, ...options });
   } catch {
-    throw new Error("Impossible de joindre le serveur. Lancez « uvicorn backend.main:app --reload » dans le dossier du projet, puis ouvrez http://127.0.0.1:8000 (et non le fichier index.html directement).");
+    throw new Error("Impossible de joindre le serveur. Lancez « python3 -m uvicorn backend.main:app --reload » dans le dossier du projet, puis ouvrez http://127.0.0.1:8000 (et non le fichier index.html directement).");
   }
   let corps = null;
   try { corps = await reponse.json(); } catch { /* réponse sans contenu */ }
@@ -82,56 +87,121 @@ async function api(chemin, options = {}) {
   return corps;
 }
 
-/* ---------------------------------------------------------- 2. onglets */
+/* Pastille aux initiales et à la couleur du parti. Le texte passe en sombre sur
+   les couleurs claires pour rester lisible. */
+function initiales(nom) {
+  return nom.split(/[\s-]+/).filter(Boolean).map((m) => m[0]).join("").toUpperCase().slice(0, 3);
+}
 
-function ouvrir(nom, memoriser = true) {
-  if (!ONGLETS.includes(nom)) nom = "situation";
-  $$(".tabs button").forEach((b) => {
-    const actif = b.dataset.tab === nom;
-    b.setAttribute("aria-selected", actif);
-    b.tabIndex = actif ? 0 : -1;
+function texteSur(hex) {
+  const v = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#1B2333" : "#FFFFFF";
+}
+
+function pastille(c, taille = "") {
+  return `<span class="ini ${taille}" style="background:${esc(c.couleur)};color:${texteSur(c.couleur)}" aria-hidden="true">${esc(initiales(c.nom))}</span>`;
+}
+
+const candidat = (id) => etat.candidats.find((c) => c.id === id);
+
+/* ---------------------------------------------------------- 2. thème */
+
+function themeEffectif() {
+  const force = document.documentElement.dataset.theme;
+  if (force === "light" || force === "dark") return force;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function majBoutonsTheme() {
+  const sombre = themeEffectif() === "dark";
+  $$("[data-bascule-theme]").forEach((b) => {
+    b.innerHTML = `<svg class="ico"><use href="#${sombre ? "i-soleil" : "i-lune"}"/></svg>${sombre ? "Mode clair" : "Mode sombre"}`;
+    b.setAttribute("aria-label", sombre ? "Passer en mode clair" : "Passer en mode sombre");
+  });
+}
+
+function brancherTheme() {
+  $$("[data-bascule-theme]").forEach((b) => b.addEventListener("click", () => {
+    const nouveau = themeEffectif() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nouveau;
+    try { localStorage.setItem("theme", nouveau); } catch { /* navigation privée : le choix ne sera pas retenu */ }
+    majBoutonsTheme();
+  }));
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", majBoutonsTheme);
+  majBoutonsTheme();
+}
+
+/* ---------------------------------------------------------- 3. navigation */
+
+// L'adresse a la forme #section ou #section?cle=valeur&… (profil partagé, comparaison).
+function lireAdresse() {
+  const brut = location.hash.slice(1);
+  const [nom, requete = ""] = brut.split("?");
+  return { nom: ONGLETS.includes(nom) ? nom : "accueil", params: new URLSearchParams(requete) };
+}
+
+function ecrireAdresse(nom, params) {
+  const requete = params && [...params].length ? "?" + params.toString() : "";
+  history.replaceState(null, "", `#${nom}${requete}`);
+}
+
+function ouvrir(nom, { params = null, memoriser = true } = {}) {
+  if (!ONGLETS.includes(nom)) nom = "accueil";
+  $$(".nav button").forEach((b) => {
+    if (b.dataset.tab === nom) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
   });
   ONGLETS.forEach((o) => { $("#t-" + o).hidden = o !== nom; });
-  if (memoriser) history.replaceState(null, "", "#" + nom);
+  cacherBulle();
+  if (memoriser) ecrireAdresse(nom, params);
+  window.scrollTo({ top: 0 });
 
-  // Si l'on a déjà dépassé le titre, on recale la vue juste sous celui-ci.
-  const tete = $(".masthead");
-  const basTete = tete.offsetTop + tete.offsetHeight;
-  if (window.scrollY > basTete) window.scrollTo({ top: basTete });
-
-  if (nom === "profil") initialiserProfil();
+  if (nom === "programmes") appliquerParamsProgrammes(params);
+  if (nom === "profil") initialiserProfil(params);
   if (nom === "matieres") chargerMatieres();
 }
 
-function brancherOnglets() {
-  const liste = $(".tabs-inner");
-  liste.addEventListener("click", (e) => {
+function brancherNavigation() {
+  $(".nav").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-tab]");
     if (b) ouvrir(b.dataset.tab);
   });
-  liste.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const boutons = $$(".tabs button");
-    const i = boutons.indexOf(document.activeElement);
-    if (i < 0) return;
-    const j = (i + (e.key === "ArrowRight" ? 1 : -1) + boutons.length) % boutons.length;
-    boutons[j].focus();
-    ouvrir(boutons[j].dataset.tab);
+  $$(".marque").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); ouvrir("accueil"); }));
+  window.addEventListener("hashchange", () => {
+    const { nom, params } = lireAdresse();
+    ouvrir(nom, { params, memoriser: false });
   });
-  window.addEventListener("hashchange", () => ouvrir(location.hash.slice(1), false));
 }
 
-/* ---------------------------------------------------------- 3. situation */
+/* ---------------------------------------------------------- 4. accueil */
 
-function rendreSituation() {
+function rendreAccueil() {
   const c = etat.contexte;
-  $("#stamp").textContent = `Données arrêtées au ${fmtDate(c.date_arrete)}`;
-  $("#chiffres").innerHTML = c.chiffres.map((f) => `
-    <div class="fig"><span class="n">${esc(f.valeur)}</span>
-    <span class="l">${esc(f.libelle)}</span><span class="d">${esc(f.detail)}</span></div>`).join("");
-  $("#chiffres-source").textContent = "Sources : " + c.sources;
-  $("#graphe-dette").innerHTML = grapheDette(c.dette_pib);
+  $("#date-arrete").textContent = `Données au ${fmtDate(c.date_arrete)}`;
+  $("#titre-point").textContent = `Le point au ${fmtDate(c.date_arrete).replace(/ \d{4}$/, "")}`;
+  $("#points").innerHTML = c.chiffres.map((f) => `
+    <div class="point"><b>${esc(f.valeur)}</b><span>${esc(f.libelle)}. ${esc(f.detail)}.</span></div>`).join("")
+    + `<p class="legende">Sources : ${esc(c.sources)}</p>`;
+
+  $("#accueil-cands").innerHTML = etat.candidats.map((x) => `
+    <button type="button" class="cand" data-id="${esc(x.id)}">${pastille(x)}
+      <div>${esc(x.nom)}<small>${esc(x.parti)}</small></div></button>`).join("");
+  $("#accueil-cands").addEventListener("click", (e) => {
+    const b = e.target.closest(".cand");
+    if (b) ouvrir("programmes", { params: new URLSearchParams({ c: b.dataset.id }) });
+  });
+
+  $(".choix").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-aller]");
+    if (!b) return;
+    const params = b.dataset.mode ? new URLSearchParams({ mode: b.dataset.mode }) : null;
+    ouvrir(b.dataset.aller, { params });
+  });
 }
+
+/* ---------------------------------------------------------- 5. situation */
 
 function grapheDette(points) {
   const W = 640, H = 240, m = { g: 46, d: 12, h: 26, b: 30 };
@@ -143,72 +213,158 @@ function grapheDette(points) {
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dette publique en pourcentage du PIB, de ${points[0].annee} à ${points.at(-1).annee}">`;
   for (let v = bas; v <= haut; v += 5) {
-    svg += `<line x1="${m.g}" x2="${W - m.d}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--rule-soft)" stroke-width="1"/>`
-         + `<text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" style="fill:var(--ink-faint);font-family:var(--sans)">${v} %</text>`;
+    svg += `<line x1="${m.g}" x2="${W - m.d}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--trait)" stroke-width="1"/>`
+         + `<text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" style="fill:var(--pale);font-family:var(--police)">${v} %</text>`;
   }
   points.forEach((p, i) => {
     const cx = m.g + (iw * (i + 0.5)) / points.length;
     const top = y(p.valeur);
-    svg += `<rect x="${cx - largeur / 2}" y="${top}" width="${largeur}" height="${y(bas) - top}" style="fill:var(--signal);opacity:${p.prevision ? 0.38 : 1}"/>`
-         + `<text x="${cx}" y="${top - 7}" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink);font-family:var(--sans)">${nf(p.valeur)} %</text>`
-         + `<text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="12" style="fill:var(--ink-soft);font-family:var(--sans)">${p.annee}</text>`;
+    svg += `<rect x="${cx - largeur / 2}" y="${top}" width="${largeur}" height="${y(bas) - top}" rx="6" style="fill:var(--accent);opacity:${p.prevision ? 0.35 : 1}"/>`
+         + `<text x="${cx}" y="${top - 8}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--encre);font-family:var(--police)">${nf(p.valeur)} %</text>`
+         + `<text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="12" style="fill:var(--doux);font-family:var(--police)">${p.annee}</text>`;
   });
   return svg + "</svg>";
 }
 
-/* ---------------------------------------------------------- 4. programmes */
+function rendreSituation() {
+  $("#graphe-dette").innerHTML = grapheDette(etat.contexte.dette_pib);
+}
 
-function rendrePuces() {
-  const zone = $("#chips");
+/* ---------------------------------------------------------- 6. programmes */
+
+function notesHtml(c) {
+  return etat.themes.map((t) => {
+    const [interet, faisab] = c.scores[t.id];
+    return `<div class="ligne-note"><span>${esc(t.nom)}</span><span class="val">${interet} · ${faisab}</span>
+      <div class="barres">
+        <div class="barre-note int"><i style="width:${interet * 5}%"></i></div>
+        <div class="barre-note fai"><i style="width:${faisab * 5}%"></i></div>
+      </div></div>`;
+  }).join("");
+}
+
+const LEGENDE_NOTES = `<div class="notes-legende"><span><i style="background:var(--interet)"></i>Intérêt pour les Français</span><span><i style="background:var(--faisab)"></i>Faisabilité</span></div>`;
+
+function rendreSelecteur() {
+  const zone = $("#selecteur");
   zone.innerHTML = etat.candidats.map((c) => `
-    <button type="button" class="chip" role="radio" aria-checked="false" data-id="${esc(c.id)}">
-      <span class="swatch" style="background:${esc(c.couleur)}"></span>${esc(c.nom)}
-    </button>`).join("");
+    <button type="button" role="radio" aria-checked="false" data-id="${esc(c.id)}">${pastille(c, "petit")}${esc(c.nom)}</button>`).join("");
   zone.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
+    const b = e.target.closest("button[data-id]");
     if (b) choisirCandidat(b.dataset.id);
   });
 }
 
-function choisirCandidat(id) {
-  $$(".chip").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === id));
-  const c = etat.candidats.find((x) => x.id === id);
-  if (!c) return;
+function choisirCandidat(id, memoriser = true) {
+  const c = candidat(id) || etat.candidats[0];
+  etat.candidatFiche = c.id;
+  $$("#selecteur button").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === c.id));
 
-  const mesures = c.mesures.map((m) => `
-    <div class="msr"><h4>${esc(m.titre)}</h4><p>${esc(m.explication)}</p>
-    <p class="you">${esc(m.pour_vous)}</p></div>`).join("");
-
-  const notes = etat.themes.map((t) => {
-    const [interet, faisab] = c.scores[t.id];
-    return `<div class="srow"><span class="t">${esc(t.nom)}</span>
-      <span class="v">${interet} · ${faisab}</span>
-      <div class="bars">
-        <div class="bar int" title="Intérêt pour les Français"><i style="width:${interet * 5}%"></i></div>
-        <div class="bar fai" title="Faisabilité"><i style="width:${faisab * 5}%"></i></div>
-      </div></div>`;
-  }).join("");
-
-  $("#panel").innerHTML = `
-    <div class="panel-top" style="border-top-color:${esc(c.couleur)}">
-      <p class="pname">${esc(c.nom)}</p>
-      <p class="pparty">${esc(c.parti)}</p>
-      ${c.remarque ? `<p class="premarque">${esc(c.remarque)}</p>` : ""}
-      <p class="pline">${esc(c.ligne)}</p>
+  $("#fiche").innerHTML = `
+    <div class="fiche-tete">
+      ${pastille(c, "grand")}
+      <p class="fiche-nom">${esc(c.nom)}</p>
+      <p class="fiche-parti">${esc(c.parti)}</p>
+      ${c.remarque ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
+      <p class="fiche-ligne">${esc(c.ligne)}</p>
     </div>
-    <div class="panel-body">
-      ${mesures}
-      <p class="blocklabel">Deux lectures</p>
-      <div class="reading"><b>Lecture keynésienne</b>${esc(c.lecture_keynes)}</div>
-      <div class="reading"><b>Lecture néoclassique</b>${esc(c.lecture_neo)}</div>
-      <p class="blocklabel">Ce qui coince</p>
-      <p class="reading">${esc(c.friction)}</p>
-      <p class="blocklabel">Notes par sujet, sur 20 : intérêt pour les Français (bleu) · faisabilité (orange)</p>
-      ${notes}
+    <div class="fiche-corps">
+      ${c.mesures.map((m) => `
+        <div class="mesure"><h4>${esc(m.titre)}</h4><p>${esc(m.explication)}</p>
+        <p class="concret">${esc(m.pour_vous)}</p></div>`).join("")}
+      <p class="sous-titre">Deux lectures</p>
+      <div class="lectures">
+        <div><h4>Lecture keynésienne</h4>${esc(c.lecture_keynes)}</div>
+        <div><h4>Lecture néoclassique</h4>${esc(c.lecture_neo)}</div>
+      </div>
+      <p class="sous-titre">Ce qui coince</p>
+      <p>${esc(c.friction)}</p>
+      <p class="sous-titre">Notes par sujet, sur 20</p>
+      ${LEGENDE_NOTES}
+      ${notesHtml(c)}
     </div>`;
+  appliquerGlossaire($("#fiche"));
+  if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ c: c.id }));
 }
 
-/* ---------------------------------------------------------- 5. classement */
+function changerModeProgrammes(mode, memoriser = true) {
+  etat.modeProgrammes = mode;
+  $$("#t-programmes .segments button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  $("#vue-fiche").hidden = mode !== "fiche";
+  $("#vue-comparer").hidden = mode !== "comparer";
+  if (mode === "comparer") rendreComparaison(memoriser);
+  else choisirCandidat(etat.candidatFiche || etat.candidats[0].id, memoriser);
+}
+
+function brancherProgrammes() {
+  rendreSelecteur();
+  const options = etat.candidats.map((c) => `<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join("");
+  $("#comp-a").innerHTML = options;
+  $("#comp-b").innerHTML = options;
+  etat.compA = etat.candidats[0].id;
+  etat.compB = etat.candidats[1].id;
+
+  $("#t-programmes .segments").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-mode]");
+    if (b) changerModeProgrammes(b.dataset.mode);
+  });
+  $("#comp-a").addEventListener("change", (e) => { etat.compA = e.target.value; rendreComparaison(); });
+  $("#comp-b").addEventListener("change", (e) => { etat.compB = e.target.value; rendreComparaison(); });
+}
+
+function appliquerParamsProgrammes(params) {
+  if (!etat.candidats.length) return;
+  const p = params || new URLSearchParams();
+  if (!p.has("mode") && !p.has("c")) {
+    changerModeProgrammes(etat.modeProgrammes, false);   // retour par la navigation : on garde l'affichage
+  } else if (p.get("mode") === "comparer") {
+    if (candidat(p.get("a"))) etat.compA = p.get("a");
+    if (candidat(p.get("b"))) etat.compB = p.get("b");
+    changerModeProgrammes("comparer", false);
+  } else {
+    if (candidat(p.get("c"))) etat.candidatFiche = p.get("c");
+    changerModeProgrammes("fiche", false);
+  }
+}
+
+function rendreComparaison(memoriser = true) {
+  // Un candidat face à lui-même n'a pas d'intérêt : on décale le second.
+  if (etat.compA === etat.compB) {
+    const i = etat.candidats.findIndex((c) => c.id === etat.compA);
+    etat.compB = etat.candidats[(i + 1) % etat.candidats.length].id;
+  }
+  $("#comp-a").value = etat.compA;
+  $("#comp-b").value = etat.compB;
+  const a = candidat(etat.compA), b = candidat(etat.compB);
+
+  const tete = (c) => `<div>${pastille(c, "grand")}<div><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small></div></div>`;
+  const nomMobile = (c) => `<div class="comp-nom-mobile">${pastille(c, "petit")}${esc(c.nom)}</div>`;
+  const note = (c, t) => {
+    const [i, f] = c.scores[t.id];
+    return `<div><div class="val">${i} · ${f}</div><div class="barres">
+      <div class="barre-note int"><i style="width:${i * 5}%"></i></div>
+      <div class="barre-note fai"><i style="width:${f * 5}%"></i></div></div></div>`;
+  };
+  const mesures = (c) => nomMobile(c) + c.mesures.map((m) => `
+    <details><summary>${esc(m.titre)}</summary><p>${esc(m.explication)}</p><p>${esc(m.pour_vous)}</p></details>`).join("");
+
+  $("#comparaison").innerHTML = `
+    <div class="comp-tete">${tete(a)}${tete(b)}</div>
+    <p class="sous-titre">Notes par sujet, sur 20</p>
+    ${LEGENDE_NOTES}
+    ${etat.themes.map((t) => `<div class="comp-ligne"><span>${esc(t.nom)}</span>${note(a, t)}${note(b, t)}</div>`).join("")}
+    <p class="sous-titre">Leurs mesures</p>
+    <div class="comp-cols"><div>${mesures(a)}</div><div>${mesures(b)}</div></div>
+    <p class="sous-titre">Ce qui coince</p>
+    <div class="comp-cols">
+      <div>${nomMobile(a)}<p class="friction">${esc(a.friction)}</p></div>
+      <div>${nomMobile(b)}<p class="friction">${esc(b.friction)}</p></div>
+    </div>`;
+  appliquerGlossaire($("#comparaison"));
+  if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ mode: "comparer", a: a.id, b: b.id }));
+}
+
+/* ---------------------------------------------------------- 7. classement */
 
 const poidsParDefaut = () => Object.fromEntries(etat.themes.map((t) => [t.id, t.poids_defaut]));
 const poidsExclusif = (themeId) => Object.fromEntries(etat.themes.map((t) => [t.id, t.id === themeId ? 50 : 0]));
@@ -256,7 +412,7 @@ function majEtiquettes() {
 const recalculerClassement = debounce(async () => {
   const total = Object.values(etat.poids).reduce((a, b) => a + b, 0);
   if (total <= 0) {
-    $("#rank").innerHTML = `<p class="rank-empty">Donnez un poids à au moins un sujet pour obtenir un classement.</p>`;
+    $("#rank").innerHTML = `<p class="vide">Donnez un poids à au moins un sujet pour obtenir un classement.</p>`;
     return;
   }
   const numero = ++etat.requeteClassement;   // ignore les réponses arrivées dans le désordre
@@ -273,74 +429,122 @@ const recalculerClassement = debounce(async () => {
 
 function rendreClassement(liste) {
   const boite = $("#rank");
-  if ($$(".rk", boite).length !== liste.length) {
+  if ($$(".rang", boite).length !== liste.length) {
     boite.innerHTML = liste.map((l) => `
-      <div class="rk" data-id="${esc(l.id)}">
-        <span class="pos"></span><span class="who"></span><span class="sc"></span>
-        <div class="track"><i style="width:0;background:${esc(l.couleur)}"></i></div>
+      <div class="rang" data-id="${esc(l.id)}">
+        <span class="pos"></span>${pastille(l)}<span class="qui"></span><span class="sc"></span>
+        <div class="piste"><i style="width:0;background:${esc(l.couleur)}"></i></div>
       </div>`).join("");
   }
   liste.forEach((l, i) => {
-    const ligne = $(`.rk[data-id="${l.id}"]`, boite);
+    const ligne = $(`.rang[data-id="${l.id}"]`, boite);
     $(".pos", ligne).textContent = i + 1;
-    $(".who", ligne).innerHTML = `${esc(l.nom)}<em>${esc(l.parti)}</em>`;
+    $(".qui", ligne).innerHTML = `${esc(l.nom)}<small>${esc(l.parti)}</small>`;
     $(".sc", ligne).textContent = nf(l.note);
     boite.appendChild(ligne);   // réordonne sans recréer : les barres s'animent
-    requestAnimationFrame(() => { $(".track i", ligne).style.width = `${(l.note / 20) * 100}%`; });
+    requestAnimationFrame(() => { $(".piste i", ligne).style.width = `${(l.note / 20) * 100}%`; });
   });
 }
 
-/* ---------------------------------------------------------- 6. profil */
+/* ---------------------------------------------------------- 8. profil */
 
-async function initialiserProfil() {
-  if (etat.options) return;
-  try {
-    const [options, types] = await Promise.all([api("/api/profil/options"), api("/api/profils-types")]);
-    etat.options = options;
-    etat.profilsTypes = types;
+// Correspondance entre les champs du profil et les clés courtes du lien de partage.
+const CLES_PARTAGE = {
+  age: "age", statut: "statut", csp: "csp", revenu_net: "revenu", debut_carriere: "debut",
+  km_an: "km", chauffage: "chauffage", logement: "logement", enfants: "enfants",
+  patrimoine: "patrimoine", zone: "zone",
+};
 
-    // Le formulaire est construit depuis le serveur : ajouter une CSP dans
-    // modeles.py suffit à la faire apparaître ici.
-    for (const [champ, valeurs] of Object.entries(options.options)) {
-      const select = $("#f-" + champ);
-      if (!select) continue;
-      select.innerHTML = Object.entries(valeurs)
-        .map(([v, libelle]) => `<option value="${esc(v)}">${esc(libelle)}</option>`).join("");
+async function initialiserProfil(params) {
+  if (!etat.options) {
+    try {
+      const [options, types] = await Promise.all([api("/api/profil/options"), api("/api/profils-types")]);
+      etat.options = options;
+      etat.profilsTypes = types;
+      construireFormulaire(options, types);
+    } catch (e) {
+      etat.options = null;   // permet de réessayer au prochain passage
+      $("#profil-resultat").hidden = false;
+      $("#profil-resultat").innerHTML = erreurHtml(e.message);
+      return;
     }
-    $("#f-priorites").innerHTML = options.themes.map((t) => `
-      <label><input type="checkbox" name="priorites" value="${esc(t.id)}"> <span>${esc(t.nom)}</span></label>`).join("");
-    $("#beta").value = Math.round(options.beta_defaut * 100);
-    majBeta();
-
-    $("#presets").innerHTML = types.map((p) => `
-      <button type="button" class="preset" role="radio" aria-checked="false" data-id="${esc(p.id)}">
-        ${esc(p.nom)}<small>${esc(p.description)}</small>
-      </button>`).join("");
-
-    brancherProfil();
-    choisirProfilType(types[0].id);
-  } catch (e) {
-    etat.options = null;   // permet de réessayer au prochain passage sur l'onglet
-    $("#profil-resultat").innerHTML = erreurHtml(e.message);
+  }
+  if (params && params.has("age")) {
+    remplirDepuisLien(params);
+    calculerProfil();
   }
 }
 
-function brancherProfil() {
-  const form = $("#form-profil");
+function construireFormulaire(options, types) {
+  // Le formulaire est construit depuis le serveur : ajouter une valeur dans
+  // modeles.py suffit à la faire apparaître ici.
+  for (const [champ, valeurs] of Object.entries(options.options)) {
+    const select = $("#f-" + champ);
+    if (!select) continue;
+    select.innerHTML = Object.entries(valeurs)
+      .map(([v, libelle]) => `<option value="${esc(v)}">${esc(libelle)}</option>`).join("");
+  }
+  $("#f-priorites").innerHTML = options.themes.map((t) => `
+    <label><input type="checkbox" name="priorites" value="${esc(t.id)}"><span>${esc(t.nom)}</span></label>`).join("");
+  $("#beta").value = Math.round(options.beta_defaut * 100);
+  majBeta();
+
+  $("#presets").innerHTML = types.map((p) => `
+    <button type="button" aria-pressed="false" data-id="${esc(p.id)}"><b>${esc(p.nom)}</b><small>${esc(p.description)}</small></button>`).join("");
+
   $("#presets").addEventListener("click", (e) => {
-    const b = e.target.closest(".preset");
+    const b = e.target.closest("button[data-id]");
     if (b) choisirProfilType(b.dataset.id);
   });
-  form.addEventListener("submit", (e) => { e.preventDefault(); calculerProfil(); });
-  form.addEventListener("input", (e) => {
-    if (e.target.id === "beta") return;
-    $$(".preset").forEach((b) => b.setAttribute("aria-checked", "false"));
+  $("#form-profil").addEventListener("input", (e) => {
+    if (e.target.id !== "beta") $$("#presets button").forEach((b) => b.setAttribute("aria-pressed", "false"));
   });
+  $("#form-profil").addEventListener("submit", (e) => { e.preventDefault(); suivant(); });
   $("#f-priorites").addEventListener("change", limiterPriorites);
-  $("#beta").addEventListener("input", () => {
-    majBeta();
-    if (etat.dernierProfil) recalculerProfilDiffere();
+  $("#beta").addEventListener("input", majBeta);
+  $("#btn-suivant").addEventListener("click", suivant);
+  $("#btn-precedent").addEventListener("click", () => afficherEtape(etat.etape - 1));
+  afficherEtape(0);
+}
+
+function afficherEtape(i) {
+  etat.etape = Math.max(0, Math.min(ETAPES - 1, i));
+  $$(".etape").forEach((f) => { f.hidden = Number(f.dataset.etape) !== etat.etape; });
+  $$("#etapes li").forEach((li, j) => {
+    li.className = j < etat.etape ? "faite" : j === etat.etape ? "actuelle" : "";
+    if (j === etat.etape) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
   });
+  $("#btn-precedent").hidden = etat.etape === 0;
+  $("#btn-suivant").textContent = etat.etape === ETAPES - 1 ? "Voir mon résultat" : "Suivant";
+  $("#form-err").hidden = true;
+}
+
+function erreurEtape() {
+  const nombre = (n) => { const v = $("#f-" + n).value.trim(); return v === "" ? null : Number(v); };
+  if (etat.etape === 0) {
+    const age = nombre("age");
+    if (age === null || age < 16 || age > 110) return "Indiquez votre âge, entre 16 et 110 ans.";
+  }
+  if (etat.etape === 1) {
+    const r = nombre("revenu_net");
+    if (r === null || r < 0) return "Indiquez votre revenu net mensuel, en euros. Mettez 0 si vous n'en avez pas.";
+  }
+  return null;
+}
+
+function suivant() {
+  const err = erreurEtape();
+  if (err) {
+    $("#form-err").textContent = err;
+    $("#form-err").hidden = false;
+    return;
+  }
+  if (etat.etape < ETAPES - 1) {
+    afficherEtape(etat.etape + 1);
+    $(`.etape[data-etape="${etat.etape}"] input, .etape[data-etape="${etat.etape}"] select`)?.focus();
+  } else {
+    calculerProfil();
+  }
 }
 
 function limiterPriorites() {
@@ -354,34 +558,39 @@ function majBeta() {
   $("#beta-label").textContent = `personnel ${b} % · pays ${100 - b} %`;
 }
 
+function remplirFormulaire(profil, priorites) {
+  const form = $("#form-profil");
+  for (const [champ, valeur] of Object.entries(profil)) {
+    const el = form.elements.namedItem(champ);
+    if (el && !(el instanceof RadioNodeList)) el.value = valeur ?? "";
+  }
+  $$("#f-priorites input").forEach((c) => { c.disabled = false; c.checked = priorites.includes(c.value); });
+  limiterPriorites();
+}
+
 function choisirProfilType(id) {
   const type = etat.profilsTypes.find((p) => p.id === id);
   if (!type) return;
-  $$(".preset").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === id));
-  const form = $("#form-profil");
-  for (const [champ, valeur] of Object.entries(type.profil)) {
-    if (champ === "priorites") continue;
-    const el = form.elements.namedItem(champ);
-    if (el) el.value = valeur ?? "";
-  }
-  $$("#f-priorites input").forEach((c) => {
-    c.disabled = false;
-    c.checked = (type.profil.priorites || []).includes(c.value);
-  });
-  limiterPriorites();
+  const { priorites = [], ...profil } = type.profil;
+  remplirFormulaire(profil, priorites);
+  $$("#presets button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === id));
   calculerProfil();
+}
+
+function remplirDepuisLien(params) {
+  const profil = {};
+  for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
+    if (params.has(cle)) profil[champ] = params.get(cle);
+  }
+  const priorites = (params.get("prio") || "").split(",").filter(Boolean);
+  remplirFormulaire(profil, priorites);
+  if (params.has("beta")) { $("#beta").value = params.get("beta"); majBeta(); }
 }
 
 function lireFormulaire() {
   const form = $("#form-profil");
   const val = (n) => form.elements.namedItem(n).value;
-  const nombre = (n) => { const v = val(n).trim(); return v === "" ? null : Number(v); };
-
-  const manquants = [];
-  if (nombre("age") === null) manquants.push("votre âge");
-  if (nombre("revenu_net") === null) manquants.push("votre revenu net mensuel");
-  if (manquants.length) throw new Error(`Indiquez ${manquants.join(" et ")}.`);
-
+  const nombre = (n) => { const v = String(val(n)).trim(); return v === "" ? null : Number(v); };
   return {
     age: nombre("age"),
     statut: val("statut"),
@@ -398,40 +607,83 @@ function lireFormulaire() {
   };
 }
 
+function paramsPartage(profil, beta) {
+  const p = new URLSearchParams();
+  for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
+    if (profil[champ] !== null && profil[champ] !== undefined && profil[champ] !== "") p.set(cle, profil[champ]);
+  }
+  if (profil.priorites.length) p.set("prio", profil.priorites.join(","));
+  p.set("beta", beta);
+  return p;
+}
+
 async function calculerProfil() {
-  const err = $("#form-err");
-  err.hidden = true;
-  let profil;
-  try {
-    profil = lireFormulaire();
-  } catch (e) {
-    err.textContent = e.message;
-    err.hidden = false;
+  const profil = lireFormulaire();
+  if (profil.age === null || profil.revenu_net === null) {
+    afficherEtape(profil.age === null ? 0 : 1);
+    suivant();   // affiche le message d'erreur de l'étape
     return;
   }
   etat.dernierProfil = profil;
   await envoyerProfil(profil);
 }
 
-const recalculerProfilDiffere = debounce(() => envoyerProfil(etat.dernierProfil), 150);
-
 async function envoyerProfil(profil) {
   const zone = $("#profil-resultat");
+  const beta = Number($("#beta").value);
   try {
-    const r = await api("/api/profil", {
-      method: "POST",
-      body: JSON.stringify({ profil, beta: Number($("#beta").value) / 100 }),
-    });
-    zone.innerHTML = rendreResultatProfil(r);
+    const r = await api("/api/profil", { method: "POST", body: JSON.stringify({ profil, beta: beta / 100 }) });
+    const params = paramsPartage(profil, beta);
+    zone.innerHTML = rendreResultatProfil(r, params);
+    zone.hidden = false;
+    $("#assistant").hidden = true;
+    brancherResultat(params);
+    ecrireAdresse("profil", params);
+    window.scrollTo({ top: 0 });
   } catch (e) {
-    zone.innerHTML = erreurHtml(e.message);
+    $("#form-err").textContent = e.message;
+    $("#form-err").hidden = false;
   }
 }
 
-function rendreResultatProfil(r) {
+function brancherResultat(params) {
+  $("#btn-modifier").addEventListener("click", () => {
+    $("#profil-resultat").hidden = true;
+    $("#assistant").hidden = false;
+    afficherEtape(0);
+    ecrireAdresse("profil", null);
+  });
+  $("#beta-res").addEventListener("input", (e) => {
+    $("#beta").value = e.target.value;
+    majBeta();
+    $("#beta-res-label").textContent = $("#beta-label").textContent;
+    recalculerProfilDiffere();
+  });
+  $("#btn-partager").addEventListener("click", async () => {
+    const lien = `${location.origin}${location.pathname}#profil?${params.toString()}`;
+    const bouton = $("#btn-partager");
+    try {
+      await navigator.clipboard.writeText(lien);
+      bouton.textContent = "Lien copié";
+      setTimeout(() => { bouton.textContent = "Copier le lien de ce résultat"; }, 2200);
+    } catch {
+      // Presse-papiers indisponible (navigateur ancien, page non sécurisée) : on affiche le lien.
+      const boite = $("#lien-partage");
+      boite.hidden = false;
+      const champ = $("input", boite);
+      champ.value = lien;
+      champ.select();
+    }
+  });
+}
+
+const recalculerProfilDiffere = debounce(() => etat.dernierProfil && envoyerProfil(etat.dernierProfil), 180);
+
+function rendreResultatProfil(r, params) {
   const [p1, p2] = r.resultats;
   const serre = r.ecart_premier_second !== null && r.ecart_premier_second < SEUIL_ECART_SIGNIFICATIF;
   const pc = r.profil_calcule;
+  const beta = Number(params.get("beta"));
 
   const moteurs = p1.detail.filter((l) => l.attendu > 0).slice(0, 2).map((l) => l.mesure.toLowerCase());
   const pourquoi = moteurs.length
@@ -439,51 +691,60 @@ function rendreResultatProfil(r) {
     : `<p>Aucune mesure de ce programme ne vous touche directement : il arrive en tête grâce à vos priorités pour le pays.</p>`;
 
   const verdict = serre
-    ? `<p class="big">Pas de vainqueur net</p>
+    ? `<p class="gros">Pas de vainqueur net</p>
        <p>${esc(p1.nom)} (${nf(p1.note_finale, 2)}) et ${esc(p2.nom)} (${nf(p2.note_finale, 2)}) ne sont séparés que de ${nf(r.ecart_premier_second, 2)} point : trop peu pour les départager. Le détail des mesures ci-dessous est bien plus parlant que le classement lui-même.</p>`
-    : `<p class="big">${esc(p1.nom)} arrive en tête</p>
+    : `<p class="gros">${esc(p1.nom)} arrive en tête</p>
        <p>${nf(p1.note_finale, 1)} sur 20, devant ${esc(p2.nom)} (${nf(p2.note_finale, 1)}).</p>${pourquoi}`;
-
-  const contexteCalcul = `<p class="caption">Votre revenu représente ${nf(pc.revenu_en_smic, 2)} SMIC net.
-    Prix du gazole utilisé pour les chiffrages : ${nf(pc.prix_carburant_utilise, 2)} €/L (${esc(pc.prix_carburant_source)}).</p>`;
 
   const lignes = r.resultats.map((c, i) => {
     const detail = c.detail.length
       ? c.detail.map((l) => `
-          <div class="lev ${l.attendu > 0 ? "plus" : "moins"}">
+          <div class="levier ${l.attendu > 0 ? "plus" : "moins"}">
             <b>${esc(l.mesure)}</b>
             <span class="calc">${signe(l.points, 0)} point${Math.abs(l.points) > 1 ? "s" : ""} × ${Math.round(l.probabilite * 100)} % de chances d'être appliquée = ${signe(l.attendu, 2)}</span>
-            <span class="eur">${esc(l.raisons.join(" "))}</span>
-            ${l.chiffrage ? `<span class="eur"><strong>${esc(l.chiffrage.libelle)}</strong></span>` : ""}
+            <span class="ligne">${esc(l.raisons.join(" "))}</span>
+            ${l.chiffrage ? `<span class="euros">${esc(l.chiffrage.libelle)}</span>` : ""}
             ${l.note ? `<span class="nt">${esc(l.note)}</span>` : ""}
           </div>`).join("")
       : `<p class="vide">Aucune mesure de ce programme ne touche directement votre situation.</p>`;
     return `
       <details class="res"${i === 0 ? " open" : ""}>
         <summary>
-          <span class="pos">${i + 1}</span>
-          <span class="who">${esc(c.nom)}</span>
+          <span class="pos">${i + 1}</span>${pastille(candidat(c.id) || c, "petit")}
+          <span class="qui">${esc(c.nom)}</span>
           <span class="sc">${nf(c.note_finale)}</span>
-          <span class="sub">personnel ${nf(c.note_perso)} · pays ${nf(c.note_priorites)} · impact attendu ${signe(c.impact_attendu, 2)}</span>
+          <span class="sous">personnel ${nf(c.note_perso)} · pays ${nf(c.note_priorites)} · impact attendu ${signe(c.impact_attendu, 2)}</span>
         </summary>
         ${detail}
       </details>`;
   }).join("");
 
   return `
-    <div class="verdict">${verdict}${contexteCalcul}</div>
-    <p class="legend3"><span>Note finale sur 20</span><span>personnel : effet sur votre situation</span><span>pays : vos priorités nationales</span></p>
-    <div class="rank">${lignes}</div>`;
+    <div class="verdict">
+      ${verdict}
+      <p class="legende">Votre revenu représente ${nf(pc.revenu_en_smic, 2)} SMIC net. Prix du gazole utilisé pour les chiffrages : ${nf(pc.prix_carburant_utilise, 2)} €/L (${esc(pc.prix_carburant_source)}).</p>
+      <div class="ctl sep">
+        <label for="beta-res">Votre intérêt personnel face au pays<span id="beta-res-label">personnel ${beta} % · pays ${100 - beta} %</span></label>
+        <input type="range" id="beta-res" min="0" max="100" step="5" value="${beta}">
+      </div>
+      <div class="verdict-actions">
+        <button type="button" class="btn" id="btn-modifier">Modifier mes réponses</button>
+        <button type="button" class="btn" id="btn-partager">Copier le lien de ce résultat</button>
+      </div>
+      <div class="lien-partage" id="lien-partage" hidden>Copiez ce lien :<input type="text" readonly aria-label="Lien de ce résultat"></div>
+      <p class="legende">Le lien rouvre ce résultat dans l'application, chez vous ou chez quiconque l'a installée. Il contient vos réponses en clair.</p>
+    </div>
+    <div class="resultats">${lignes}</div>`;
 }
 
-/* ---------------------------------------------------------- 7. matières premières */
+/* ---------------------------------------------------------- 9. prix */
 
 function brancherMatieres() {
   $(".periodes").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-p]");
     if (!b) return;
     etat.periode = b.dataset.p;
-    majPeriode();
+    $$(".periodes button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.p === etat.periode));
     chargerMatieres();
   });
   $("#btn-rafraichir").addEventListener("click", async () => {
@@ -499,11 +760,6 @@ function brancherMatieres() {
       bouton.disabled = false;
     }
   });
-  majPeriode();
-}
-
-function majPeriode() {
-  $$(".periodes button").forEach((b) => b.setAttribute("aria-checked", b.dataset.p === etat.periode));
 }
 
 function planifierSondage() {
@@ -552,15 +808,32 @@ function texteStatut(d) {
   return t;
 }
 
-// Vert ou orange selon que la variation soulage ou pèse sur le budget des ménages.
+// Orange quand la variation pèse sur le budget des ménages, vert quand elle le soulage.
+const classeVariation = (v, hausseDefavorable) =>
+  !v ? "" : (v > 0) === hausseDefavorable ? "hausse" : "baisse";
+
 function variation(libelle, v, hausseDefavorable) {
   if (v === null || v === undefined) return "";
-  const classe = v === 0 ? "" : (v > 0) === hausseDefavorable ? "up" : "down";
-  return `<span class="${classe}">${libelle} ${signe(v, 1)} %</span>`;
+  return `<span class="${classeVariation(v, hausseDefavorable)}">${libelle} ${signe(v, 1)} %</span>`;
+}
+
+function rendreMouvements(d) {
+  const candidats = [
+    ...d.carburants.map((c) => ({ nom: `${c.nom} à la pompe`, v: c.var_7j, defav: true, date: c.date })),
+    ...d.series.filter((s) => s.disponible).map((s) => ({ nom: s.nom, v: s.var_7j, defav: s.hausse_defavorable, date: s.date })),
+  ].filter((x) => x.v !== null && x.v !== undefined)
+   .sort((a, b) => Math.abs(b.v) - Math.abs(a.v))
+   .slice(0, 3);
+
+  $("#mouvements").hidden = !candidats.length;
+  $("#liste-mouvements").innerHTML = candidats.map((x) => `
+    <div class="mouvement"><span>${esc(x.nom)}<small>${x.v > 0 ? "En hausse" : "En baisse"} sur les sept jours précédant le ${fmtDateCourt(x.date)}</small></span>
+      <b class="${classeVariation(x.v, x.defav)}">${signe(x.v, 1)} %</b></div>`).join("");
 }
 
 function rendreMatieres(d) {
   $("#mat-statut").textContent = texteStatut(d);
+  rendreMouvements(d);
   const courbes = [];   // index partagé entre le HTML généré et le branchement des curseurs
 
   // --- à la pompe
@@ -570,12 +843,12 @@ function rendreMatieres(d) {
       const k = courbes.push({ points: c.points, dec: 3, unite: "€/L" }) - 1;
       const graphe = c.jours_historique >= 2
         ? `<div class="courbe" data-k="${k}">${courbeSvg(c.points, true, `Évolution du prix du ${c.nom}`)}</div>
-           <p class="lecture">${c.jours_historique} jours collectés</p>`
-        : `<p class="caption">Historique en construction : ${c.jours_historique} jour collecté. Il s'enrichit à chaque collecte quotidienne.</p>`;
+           <p class="lecture-courbe">${c.jours_historique} jours collectés</p>`
+        : `<p class="legende">Historique en construction : ${c.jours_historique} jour collecté. Il s'enrichit à chaque collecte quotidienne.</p>`;
       return `
-        <div class="card">
+        <div class="carte">
           <h3>${esc(c.nom)}</h3>
-          <div class="val">${nf(c.prix, 3)}<span class="unit">€/L</span></div>
+          <div class="val">${nf(c.prix, 3)}<span class="unite">€/L</span></div>
           <div class="vars">
             ${variation("7 j", c.var_7j, true)}${variation("30 j", c.var_30j, true)}
             <span>${nf(c.stations, 0)} stations, relevé du ${fmtDateCourt(c.date)}</span>
@@ -598,8 +871,8 @@ function rendreMatieres(d) {
     f.series.push(s);
   });
   $("#familles").innerHTML = familles.map((f) => `
-    <h2 class="h2 famille">${esc(f.nom)}</h2>
-    <div class="cards">${f.series.map((s) => carteSerie(s, courbes)).join("")}</div>`).join("");
+    <h2 class="famille">${esc(f.nom)}</h2>
+    <div class="cartes">${f.series.map((s) => carteSerie(s, courbes)).join("")}</div>`).join("");
 
   $$(".courbe").forEach((el) => brancherCourbe(el, courbes[Number(el.dataset.k)]));
 }
@@ -607,7 +880,7 @@ function rendreMatieres(d) {
 function carteSerie(s, courbes) {
   if (!s.disponible) {
     return `
-      <div class="card">
+      <div class="carte">
         <h3>${esc(s.nom)}</h3>
         <p class="indispo">Données indisponibles${s.erreur ? ` : ${esc(court(s.erreur))}` : " pour le moment"}.</p>
         <p class="impact">${esc(s.impact)}</p>
@@ -615,16 +888,16 @@ function carteSerie(s, courbes) {
   }
   const k = courbes.push({ points: s.points, dec: s.decimales, unite: s.unite }) - 1;
   return `
-    <div class="card">
+    <div class="carte">
       <h3>${esc(s.nom)}</h3>
-      <div class="val">${nf(s.dernier, s.decimales)}<span class="unit">${esc(s.unite)}</span></div>
+      <div class="val">${nf(s.dernier, s.decimales)}<span class="unite">${esc(s.unite)}</span></div>
       <div class="vars">
         ${variation("1 j", s.var_1j, s.hausse_defavorable)}
         ${variation("1 mois", s.var_1m, s.hausse_defavorable)}
         ${variation("1 an", s.var_1a, s.hausse_defavorable)}
       </div>
       <div class="courbe" data-k="${k}">${courbeSvg(s.points, s.hausse_defavorable, `Évolution du cours : ${s.nom}`)}</div>
-      <p class="lecture">Au ${fmtDateCourt(s.date)} · plus bas ${nf(s.min_periode, s.decimales)} · plus haut ${nf(s.max_periode, s.decimales)}</p>
+      <p class="lecture-courbe">Au ${fmtDateCourt(s.date)} · plus bas ${nf(s.min_periode, s.decimales)} · plus haut ${nf(s.max_periode, s.decimales)}</p>
       <p class="impact">${esc(s.impact)}</p>
     </div>`;
 }
@@ -646,14 +919,14 @@ function courbeSvg(points, hausseDefavorable, titre) {
   const trace = xs.map((x, i) => `${i ? "L" : "M"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join("");
   const aire = `${trace}L${xs.at(-1).toFixed(1)},${bas}L${xs[0].toFixed(1)},${bas}Z`;
   const hausse = points.at(-1)[1] >= points[0][1];
-  const couleur = hausse === hausseDefavorable ? "var(--warn)" : "var(--ok)";
+  const couleur = hausse === hausseDefavorable ? "var(--alerte)" : "var(--ok)";
   return `
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre)}">
       <path d="${aire}" style="fill:${couleur};opacity:.1"/>
-      <path d="${trace}" fill="none" style="stroke:${couleur}" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-      <circle cx="${xs.at(-1)}" cy="${ys.at(-1)}" r="3" style="fill:${couleur}"/>
-      <line class="curseur" x1="0" x2="0" y1="0" y2="${H}" style="stroke:var(--ink-faint)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>
-      <circle class="pt-cur" r="3.5" style="fill:var(--ink)" visibility="hidden"/>
+      <path d="${trace}" fill="none" style="stroke:${couleur}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <circle cx="${xs.at(-1)}" cy="${ys.at(-1)}" r="3.2" style="fill:${couleur}"/>
+      <line class="curseur" x1="0" x2="0" y1="0" y2="${H}" style="stroke:var(--pale)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>
+      <circle class="pt-cur" r="3.5" style="fill:var(--encre)" visibility="hidden"/>
     </svg>`;
 }
 
@@ -689,7 +962,7 @@ function brancherCourbe(el, courbe) {
   el.addEventListener("pointerleave", cacher);
 }
 
-/* ---------------------------------------------------------- 8. méthode */
+/* ---------------------------------------------------------- 10. méthode */
 
 function rendreMethode() {
   $("#table-themes").innerHTML = `
@@ -699,32 +972,127 @@ function rendreMethode() {
     </tbody>`;
 }
 
-/* ---------------------------------------------------------- 9. démarrage */
+/* ---------------------------------------------------------- 11. glossaire */
+
+// Éléments dans lesquels on ne souligne jamais un mot : titres, boutons, liens, champs.
+const HORS_GLOSSAIRE = "h1, h2, h3, h4, button, a, summary, label, select, option, input, code, svg, script, style, .gl, .bulle, .legende";
+
+async function chargerGlossaire() {
+  try {
+    const r = await fetch("glossaire.json");
+    if (!r.ok) return;
+    const entrees = await r.json();
+    etat.glossaire = entrees.map((g) => {
+      const formes = [...g.formes].sort((a, b) => b.length - a.length)
+        .map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      return { ...g, regex: new RegExp(`(?<![\\p{L}\\p{N}])(${formes.join("|")})(?![\\p{L}\\p{N}])`, "iu") };
+    });
+  } catch { /* sans glossaire, la page fonctionne normalement */ }
+}
+
+/* Souligne la première occurrence de chaque terme dans une zone de la page. */
+function appliquerGlossaire(racine) {
+  if (!racine || !etat.glossaire.length) return;
+  etat.glossaire.forEach((g, index) => {
+    const marcheur = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.parentElement.closest(HORS_GLOSSAIRE) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    let noeud;
+    while ((noeud = marcheur.nextNode())) {
+      const m = g.regex.exec(noeud.nodeValue);
+      if (!m) continue;
+      const avant = noeud.splitText(m.index);
+      avant.splitText(m[0].length);
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "gl";
+      bouton.dataset.terme = index;
+      bouton.setAttribute("aria-expanded", "false");
+      bouton.textContent = avant.nodeValue;
+      avant.replaceWith(bouton);
+      break;
+    }
+  });
+}
+
+let bulleSource = null;
+
+function montrerBulle(bouton) {
+  const g = etat.glossaire[Number(bouton.dataset.terme)];
+  if (!g) return;
+  if (bulleSource && bulleSource !== bouton) bulleSource.setAttribute("aria-expanded", "false");
+  const bulle = $("#bulle");
+  bulle.innerHTML = `<b>${esc(g.terme)}</b>${esc(g.definition)}`;
+  bulle.hidden = false;
+  bouton.setAttribute("aria-expanded", "true");
+  bouton.setAttribute("aria-describedby", "bulle");
+  bulleSource = bouton;
+
+  const r = bouton.getBoundingClientRect();
+  const largeur = bulle.offsetWidth;
+  const gauche = Math.min(Math.max(8, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - largeur - 8);
+  let haut = r.bottom + window.scrollY + 8;
+  if (r.bottom + bulle.offsetHeight + 16 > window.innerHeight) haut = r.top + window.scrollY - bulle.offsetHeight - 8;
+  bulle.style.left = `${gauche}px`;
+  bulle.style.top = `${haut}px`;
+}
+
+function cacherBulle() {
+  const bulle = $("#bulle");
+  if (bulle) bulle.hidden = true;
+  if (bulleSource) {
+    bulleSource.setAttribute("aria-expanded", "false");
+    bulleSource.removeAttribute("aria-describedby");
+  }
+  bulleSource = null;
+}
+
+function brancherGlossaire() {
+  document.addEventListener("mouseover", (e) => { const b = e.target.closest(".gl"); if (b) montrerBulle(b); });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest(".gl") && !e.relatedTarget?.closest?.(".gl")) cacherBulle(); });
+  document.addEventListener("focusin", (e) => { const b = e.target.closest(".gl"); if (b) montrerBulle(b); });
+  document.addEventListener("focusout", (e) => { if (e.target.closest(".gl")) cacherBulle(); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".gl");
+    if (b) { bulleSource === b && !$("#bulle").hidden ? cacherBulle() : montrerBulle(b); }
+    else cacherBulle();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cacherBulle(); });
+  window.addEventListener("resize", cacherBulle);
+}
+
+/* ---------------------------------------------------------- 12. démarrage */
 
 async function demarrer() {
-  brancherOnglets();
+  brancherTheme();
+  brancherNavigation();
   brancherMatieres();
-  ouvrir(location.hash.slice(1) || "situation", false);
+  brancherGlossaire();
 
   try {
     const [contexte, themes, candidats] = await Promise.all([
-      api("/api/contexte"), api("/api/themes"), api("/api/candidats"),
+      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), chargerGlossaire(),
     ]);
     etat.contexte = contexte;
     etat.themes = themes;
     etat.candidats = candidats;
 
+    rendreAccueil();
     rendreSituation();
-    rendrePuces();
-    choisirCandidat(candidats[0].id);
+    brancherProgrammes();
     rendreCurseurs();
     appliquerPoids(poidsParDefaut());
     rendreMethode();
+    appliquerGlossaire($("#t-situation"));
+    appliquerGlossaire($("#t-methode"));
   } catch (e) {
     const zone = $("#erreur-globale");
     zone.innerHTML = erreurHtml(e.message);
     zone.hidden = false;
   }
+
+  const { nom, params } = lireAdresse();
+  ouvrir(nom, { params, memoriser: false });
 }
 
 document.addEventListener("DOMContentLoaded", demarrer);

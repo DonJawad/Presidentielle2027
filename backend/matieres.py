@@ -284,6 +284,7 @@ def lire(periode: str = "1a") -> dict:
             "dernier": round(actuel, dec),
             "date": dernier_jour.strftime("%Y-%m-%d"),
             "var_1j": _variation(actuel, float(valeurs.iloc[-2]) if len(valeurs) > 1 else None),
+            "var_7j": _variation(actuel, _valeur_avant(valeurs, dernier_jour - timedelta(days=7))),
             "var_1m": _variation(actuel, _valeur_avant(valeurs, dernier_jour - timedelta(days=30))),
             "var_1a": _variation(actuel, _valeur_avant(valeurs, dernier_jour - timedelta(days=365))),
             "var_periode": _variation(actuel, float(fenetre.iloc[0])),

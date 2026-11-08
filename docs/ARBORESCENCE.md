@@ -47,9 +47,11 @@ presidentielle2027/
 │       └── matieres.json        # Tickers Yahoo, conversions, textes d'impact
 │
 ├── frontend/                    # Tout l'affichage. Aucun calcul économique.
-│   ├── index.html               # Structure des 6 onglets + texte éditorial
-│   ├── style.css                # Identité visuelle, mode sombre, mobile
-│   └── app.js                   # Interactions, appels à l'API, graphiques SVG
+│   ├── index.html               # Les 7 sections, la barre latérale, le texte éditorial
+│   ├── style.css                # Identité visuelle, thèmes clair et sombre, mobile
+│   ├── app.js                   # Navigation, appels à l'API, profil en étapes, graphiques
+│   ├── glossaire.json           # Les mots expliqués au survol  (modifiable)
+│   └── polices/                 # Police Onest embarquée + sa licence
 │
 ├── tests/
 │   ├── test_notation_profil.py  # Notation, conditions, chiffrages, profils, validation
@@ -323,7 +325,7 @@ n'existe donc que si on le photographie chaque jour. D'où le script `collecte.p
 | `_valeur_avant(serie, jour)` | Dernière valeur à cette date ou avant (les marchés sont fermés le week-end) |
 | `_alleger(serie, decimales)` | Réduit la série à `POINTS_MAX_GRAPHIQUE` points en gardant toujours le dernier |
 | `prix_gazole_recent()` | Dernier prix du gazole collecté. **N'accède jamais au réseau** : utilisée par `profil.py` pour les chiffrages |
-| `lire(periode)` | Assemble tout : conversion en euros, variations 1 jour / 1 mois / 1 an, min et max, points du graphique, état de la dernière collecte |
+| `lire(periode)` | Assemble tout : conversion en euros, variations 1 jour / 7 jours / 1 mois / 1 an, min et max, points du graphique, état de la dernière collecte |
 
 ### `validation.py` — le garde-fou
 
@@ -372,116 +374,214 @@ Documentation interactive générée automatiquement sur `/docs`.
 
 ### `index.html`
 
-Six sections `role="tabpanel"` (`#t-situation`, `#t-programmes`, `#t-classement`,
-`#t-profil`, `#t-matieres`, `#t-methode`), une barre d'onglets collante, et les
-points d'ancrage que `app.js` remplit.
+La page contient sept sections, une par entrée de navigation : `#t-accueil`,
+`#t-situation`, `#t-programmes`, `#t-classement`, `#t-profil`, `#t-matieres`,
+`#t-methode`. Une seule est visible à la fois.
 
-Le **texte éditorial** est écrit en dur ici. L'onglet Situation est organisé en
-cinq blocs, dans cet ordre : *Octobre : les marchés ont décroché* →
-*Le diagnostic intérieur* → *Le choc extérieur* → *Le contexte politique* →
-*Deux façons de lire la même crise*. Le premier bloc change à chaque mise à jour
-d'actualité ; les deux grilles de lecture sont stables.
+**La navigation** est une barre latérale (`<aside class="barre">`) avec une icône
+et un libellé par section. Chaque bouton porte deux libellés : `.long` pour
+l'ordinateur (« Le classement ») et `.court` pour la barre du bas sur mobile
+(« Notes »). Les icônes sont des symboles SVG déclarés une fois en haut de la
+page (`<symbol id="i-…">`) et réutilisés avec `<use href="#i-…">`.
 
-Les nombres suivis de `%` ou `€` sont séparés par une **espace insécable** pour
-éviter qu'un « 4,57 » se retrouve en fin de ligne et son « % » au début de la
+**Sur mobile** (moins de 860 px), la barre latérale devient une barre d'onglets
+fixée en bas de l'écran, et un en-tête `.entete-mobile` affiche le nom et le
+bouton de thème.
+
+**Le profil** est un formulaire en quatre étapes : quatre `<fieldset class="etape">`
+numérotés par `data-etape`, dont un seul est visible, et une liste `#etapes`
+qui sert d'indicateur de progression.
+
+**Le texte éditorial** est écrit en dur ici : onglet Situation (marchés,
+diagnostic, choc extérieur, contexte politique, deux grilles de lecture) et
+onglet Méthode. Les chiffres du haut de l'accueil et le graphique de la dette
+viennent de `contexte.json`.
+
+Les nombres suivis de `%` ou `€` sont séparés par une **espace insécable**, pour
+qu'un « 4,57 » ne se retrouve pas en fin de ligne et son « % » au début de la
 suivante.
 
 ### `style.css`
 
-- Variables CSS dans `:root`, redéfinies pour le mode sombre (préférence système,
-  ou attribut `data-theme` forcé).
-- Deux familles : Archivo pour l'interface, Source Serif 4 pour le texte long.
-  Repli sur des polices système si Google Fonts est injoignable.
-- Responsive à partir de 620 px, `safe-area-inset` pour les écrans à encoche,
-  `prefers-reduced-motion` respecté.
+Organisé en dix parties numérotées.
+
+- **Jetons de couleur** dans `:root` : `--fond`, `--surface`, `--encre`,
+  `--doux`, `--pale`, `--trait`, `--accent` (bleu outremer `#3157D5`), `--ok`
+  (vert), `--alerte` (orange brûlé), `--interet` et `--faisab` pour les deux
+  barres de notes. Le thème sombre redéfinit les mêmes jetons, soit selon la
+  préférence du système, soit quand `<html data-theme="dark">` est forcé par
+  le bouton.
+- **Une seule famille de caractères**, Onest, embarquée dans `frontend/polices/`
+  pour fonctionner sans connexion (licence libre SIL OFL, voir `OFL.txt`).
+- **Règle générale `[hidden] { display: none !important; }`** : l'attribut
+  `hidden` l'emporte toujours, même sur un élément dont le style fixe un
+  affichage (boutons, blocs). C'est ce qui masque proprement les étapes et les
+  vues.
+- **Responsive** à 1100 px (grilles qui passent sur une colonne) et à 860 px
+  (barre du bas, formulaire sur une colonne, profils types sans description).
+  `prefers-reduced-motion` est respecté.
+
+### `glossaire.json`
+
+La liste des mots expliqués au survol. Chaque entrée :
+
+```json
+{"terme": "Spread", "formes": ["spread", "écart de taux"], "definition": "La différence entre…"}
+```
+
+- `terme` : le titre affiché dans la bulle.
+- `formes` : les façons dont le mot apparaît dans les textes (sans tenir compte
+  des majuscules). La plus longue est cherchée en premier.
+- `definition` : une ou deux phrases simples.
+
+Seule la **première occurrence** de chaque terme est soulignée dans chaque zone
+(la page Situation, une fiche candidat, une comparaison, la Méthode), pour ne
+pas transformer le texte en champ de pointillés. Les titres, boutons, libellés
+et légendes ne sont jamais soulignés.
+
+### `polices/`
+
+Les fichiers de la police Onest (`.woff2`, latin et latin étendu, graisses 400 à
+700), leur déclaration `onest.css`, et la licence `OFL.txt`.
 
 ### `app.js`
 
-Organisé en neuf sections numérotées. **Aucun calcul économique** : chaque nombre
-affiché vient de Python.
+Organisé en douze sections numérotées. **Aucun calcul économique** : chaque note,
+chaque montant en euros vient de Python.
 
 **1. Outils**
 
 | Fonction | Rôle |
 |---|---|
-| `$`, `$$` | Raccourcis de sélection DOM |
+| `$`, `$$` | Raccourcis de sélection |
 | `esc(s)` | Échappe le HTML. Appliqué à **toute** donnée insérée dans la page |
 | `nf(v, d)` | Nombre au format français (virgule décimale) |
 | `signe(v, d)` | Ajoute `+` ou `−`, `—` si la valeur est absente |
 | `dateDe`, `fmtDate`, `fmtDateCourt`, `fmtHeure` | Dates en français. Midi forcé pour éviter les décalages de fuseau |
 | `debounce(fn, ms)` | Temporise : évite d'appeler l'API à chaque pixel de curseur |
-| `erreurHtml(msg)` | Encadré d'erreur |
-| `court(msg, max)` | Tronque les messages réseau interminables (coupe au « . See » des erreurs curl, puis à 130 caractères) |
-| `api(chemin, options)` | Appel HTTP centralisé. Traduit une panne de connexion en message actionnable et déplie les erreurs de validation |
+| `erreurHtml(msg)`, `court(msg)` | Encadré d'erreur ; troncature des messages réseau trop longs |
+| `api(chemin, options)` | Appel HTTP centralisé. Traduit une panne de connexion en message actionnable |
+| `initiales(nom)` | « Jean-Luc Mélenchon » → « JLM » |
+| `texteSur(couleur)` | Choisit un texte blanc ou sombre selon la clarté de la couleur du parti, pour rester lisible |
+| `pastille(c, taille)` | La pastille ronde aux initiales et à la couleur du candidat |
+| `candidat(id)` | Retrouve un candidat chargé par son identifiant |
 
-**2. Onglets**
-
-| Fonction | Rôle |
-|---|---|
-| `ouvrir(nom, memoriser)` | Affiche une section, met à jour l'ancre de l'URL, déclenche le chargement paresseux du profil et des matières |
-| `brancherOnglets()` | Clic, flèches gauche/droite au clavier, retour arrière du navigateur |
-
-**3. Situation**
+**2. Thème**
 
 | Fonction | Rôle |
 |---|---|
-| `rendreSituation()` | Les 4 encadrés, la date d'arrêté, la ligne de sources |
-| `grapheDette(points)` | Génère le SVG à la main : grille, barres (translucides pour les prévisions), étiquettes |
+| `themeEffectif()` | Le thème réellement affiché : celui forcé par le bouton, sinon celui du système |
+| `majBoutonsTheme()` | Met à jour l'icône et le libellé des boutons (« Mode sombre » / « Mode clair ») |
+| `brancherTheme()` | Bascule au clic, mémorise le choix dans le navigateur (`localStorage`) |
 
-**4. Programmes**
+Un petit script en tête de `index.html` applique le thème mémorisé **avant**
+l'affichage, pour éviter un flash de la mauvaise couleur au chargement.
 
-| Fonction | Rôle |
-|---|---|
-| `rendrePuces()` | Les boutons de sélection, avec la couleur du parti |
-| `choisirCandidat(id)` | Construit la fiche : remarque, mesures, deux lectures, frictions, barres de notes |
-
-**5. Classement**
+**3. Navigation**
 
 | Fonction | Rôle |
 |---|---|
-| `poidsParDefaut()`, `poidsExclusif(id)` | Jeux de poids pour les boutons de raccourci |
-| `rendreCurseurs()` | Crée un curseur par thème et branche les écouteurs |
-| `appliquerPoids(poids)` | Applique un jeu de poids et relance le calcul |
-| `majEtiquettes()` | Convertit les poids en pourcentages lisibles |
+| `lireAdresse()` | Lit l'adresse de la page : `#section` ou `#section?cle=valeur&…` |
+| `ecrireAdresse(nom, params)` | Met à jour l'adresse sans créer d'entrée d'historique |
+| `ouvrir(nom, { params, memoriser })` | Affiche une section, marque l'entrée active (`aria-current`), et selon la section : applique les paramètres des programmes, initialise le profil (éventuellement depuis un lien partagé), charge les prix |
+| `brancherNavigation()` | Clics dans la barre, logo vers l'accueil, changement d'adresse à la main |
+
+Adresses reconnues :
+
+| Adresse | Effet |
+|---|---|
+| `#programmes?c=lfi` | Fiche d'un candidat |
+| `#programmes?mode=comparer&a=rn&b=horizons` | Comparaison de deux candidats |
+| `#profil?age=52&statut=…&prio=…&beta=60` | Résultat d'un profil (lien partagé) |
+
+**4. Accueil**
+
+| Fonction | Rôle |
+|---|---|
+| `rendreAccueil()` | Date d'arrêté dans la barre latérale, « Le point » (les quatre chiffres de `contexte.json` présentés en phrases), les sept candidats cliquables, et les trois grandes entrées |
+
+**5. Situation**
+
+| Fonction | Rôle |
+|---|---|
+| `grapheDette(points)` | Génère le SVG : grille, barres (translucides pour les prévisions), étiquettes. Les couleurs sont des variables CSS, donc le graphique suit le thème |
+| `rendreSituation()` | Insère le graphique |
+
+**6. Programmes**
+
+| Fonction | Rôle |
+|---|---|
+| `notesHtml(c)` | Les six lignes de notes d'un candidat (intérêt et faisabilité) |
+| `rendreSelecteur()` | La rangée de candidats en pastilles |
+| `choisirCandidat(id)` | Construit la fiche : remarque, ligne directrice, mesures, deux lectures, ce qui coince, notes. Applique le glossaire |
+| `changerModeProgrammes(mode)` | Bascule entre « Un candidat » et « Comparer deux candidats » |
+| `brancherProgrammes()` | Remplit les deux listes de la comparaison, branche les écouteurs |
+| `appliquerParamsProgrammes(params)` | Ouvre la fiche ou la comparaison demandée par l'adresse ; sans paramètre, garde l'affichage précédent |
+| `rendreComparaison()` | Les deux candidats côte à côte : notes par sujet, mesures dépliables, ce qui coince. Si les deux choix sont identiques, décale le second |
+
+**7. Classement**
+
+| Fonction | Rôle |
+|---|---|
+| `poidsParDefaut()`, `poidsExclusif(id)` | Jeux de poids des boutons de raccourci |
+| `rendreCurseurs()`, `appliquerPoids(poids)`, `majEtiquettes()` | Curseurs et pourcentages affichés |
 | `recalculerClassement()` | Temporisée à 120 ms. Numérote les requêtes pour **ignorer les réponses arrivées dans le désordre** |
-| `rendreClassement(liste)` | Réordonne les lignes existantes plutôt que de les recréer : les barres s'animent |
+| `rendreClassement(liste)` | Réordonne les lignes existantes plutôt que de les recréer : les barres glissent |
 
-**6. Profil**
+**8. Profil**
 
-| Fonction | Rôle |
+| Fonction / constante | Rôle |
 |---|---|
-| `initialiserProfil()` | Au premier affichage : récupère les options, **construit le formulaire depuis le serveur**, crée les boutons de profils types |
-| `brancherProfil()` | Soumission, changement de profil type, curseur bêta |
+| `CLES_PARTAGE` | Correspondance entre les champs du profil et les clés courtes du lien de partage (`revenu_net` → `revenu`…) |
+| `initialiserProfil(params)` | Au premier passage, charge les options et les profils types et construit le formulaire. Si l'adresse contient un profil, le remplit et affiche directement le résultat |
+| `construireFormulaire(options, types)` | Remplit les listes déroulantes **depuis le serveur**, crée les cases de priorités et les boutons de profils types |
+| `afficherEtape(i)` | Affiche l'étape `i` (0 à 3), met à jour l'indicateur de progression et les boutons |
+| `erreurEtape()` | Contrôle de l'étape en cours : âge à l'étape 1, revenu à l'étape 2 |
+| `suivant()` | Passe à l'étape suivante, ou calcule le résultat à la dernière |
 | `limiterPriorites()` | Désactive les cases au-delà de trois |
-| `majBeta()` | Met à jour l'étiquette personnel / pays |
-| `choisirProfilType(id)` | Remplit le formulaire et recalcule |
-| `lireFormulaire()` | Assemble l'objet à envoyer. Lève une erreur lisible si âge ou revenu manquent |
-| `calculerProfil()` | Valide puis envoie |
-| `envoyerProfil(profil)` | Appelle `POST /api/profil` |
-| `rendreResultatProfil(r)` | Le verdict. **Si l'écart est inférieur à 0,5 point, affiche « Pas de vainqueur net »** plutôt que de désigner un gagnant fictif. Puis le détail dépliable de chaque candidat, levier par levier, avec le chiffrage en euros |
+| `remplirFormulaire(profil, priorites)` | Remplit tous les champs d'un coup |
+| `choisirProfilType(id)` | Remplit avec un profil type et affiche directement le résultat |
+| `remplirDepuisLien(params)` | Remplit depuis un lien partagé |
+| `lireFormulaire()` | Assemble l'objet envoyé à l'API |
+| `paramsPartage(profil, beta)` | Construit les paramètres du lien de partage |
+| `calculerProfil()`, `envoyerProfil(profil)` | Appelle `POST /api/profil`, affiche le résultat, met l'adresse à jour |
+| `brancherResultat(params)` | Boutons « Modifier mes réponses » et « Copier le lien de ce résultat », curseur personnel / pays qui recalcule en direct |
+| `rendreResultatProfil(r, params)` | Le verdict. **Si l'écart est inférieur à 0,5 point, affiche « Pas de vainqueur net »** plutôt que de désigner un gagnant fictif. Puis le détail dépliable de chaque candidat, levier par levier |
 
-**7. Matières premières**
+Le lien de partage contient les réponses **en clair** dans l'adresse ; c'est dit
+sous le bouton. Il rouvre le résultat dans l'application, chez toute personne
+qui l'a installée. Si le presse-papiers n'est pas accessible, le lien s'affiche
+dans un champ à copier.
 
-| Fonction | Rôle |
-|---|---|
-| `brancherMatieres()` | Sélecteur de période, bouton de rafraîchissement |
-| `majPeriode()` | Marque la période active |
-| `planifierSondage()` | Programme une relecture dans 4 secondes |
-| `chargerMatieres(depuisSondage)` | Charge et, si une collecte tourne, redemande jusqu'à 40 fois |
-| `texteStatut(d)` | Phrase d'état : collecte en cours, date de dernière mise à jour, sources en panne |
-| `variation(libelle, v, hausseDefavorable)` | Colorie la variation selon qu'elle soulage ou pèse sur les ménages |
-| `rendreMatieres(d)` | Cartes à la pompe, puis cartes de marché groupées par famille |
-| `carteSerie(s, courbes)` | Une carte. Si la donnée manque, affiche le motif (tronqué) et quand même le texte d'impact |
-| `geometrie(points)` | Calcule les coordonnées. **Partagée** entre le tracé et le curseur, pour qu'ils ne divergent jamais |
-| `courbeSvg(points, hausseDefavorable, titre)` | Le sparkline : aire, ligne, point final, curseur caché |
-| `brancherCourbe(el, courbe)` | Au survol ou au toucher, affiche date et valeur sous la courbe |
-
-**8-9. Méthode et démarrage**
+**9. Prix**
 
 | Fonction | Rôle |
 |---|---|
-| `rendreMethode()` | Le tableau des thèmes et de leurs justifications |
-| `demarrer()` | Branche les onglets, charge contexte + thèmes + candidats **en parallèle**, remplit tout. En cas d'échec, affiche un message unique en haut de page |
+| `brancherMatieres()`, `planifierSondage()`, `chargerMatieres()` | Période des courbes, bouton de mise à jour, relecture toutes les 4 s pendant une collecte |
+| `texteStatut(d)` | Phrase d'état : collecte en cours, dernière mise à jour, sources en panne |
+| `classeVariation(v, defav)`, `variation(…)` | Orange quand la variation pèse sur le budget des ménages, vert quand elle le soulage |
+| `rendreMouvements(d)` | Le bloc « Ce qui a le plus bougé en sept jours » : les trois plus fortes variations, carburants et marchés confondus. Masqué s'il n'y a pas d'historique |
+| `rendreMatieres(d)`, `carteSerie(…)` | Cartes à la pompe, puis cartes de marché groupées par famille |
+| `geometrie`, `courbeSvg`, `brancherCourbe` | Petites courbes, et lecture de la date et de la valeur au survol ou au toucher |
+
+**10. Méthode** — `rendreMethode()` : le tableau des thèmes.
+
+**11. Glossaire**
+
+| Fonction | Rôle |
+|---|---|
+| `chargerGlossaire()` | Lit `glossaire.json` et prépare une expression de recherche par terme. Sans fichier, la page fonctionne normalement |
+| `appliquerGlossaire(racine)` | Souligne la première occurrence de chaque terme dans une zone, en évitant titres, boutons et légendes (`HORS_GLOSSAIRE`) |
+| `montrerBulle(bouton)`, `cacherBulle()` | Affiche la définition sous le mot, ou au-dessus s'il n'y a pas la place |
+| `brancherGlossaire()` | Survol, focus clavier, clic (pour le mobile), touche Échap |
+
+Chaque mot souligné est un vrai bouton : il est accessible au clavier, et la
+bulle lui est reliée par `aria-describedby`.
+
+**12. Démarrage** — `demarrer()` : branche le thème, la navigation, les prix et
+le glossaire, charge en parallèle contexte, thèmes, candidats et glossaire,
+remplit toutes les sections, puis ouvre celle demandée par l'adresse (l'accueil
+par défaut).
 
 ---
 
@@ -541,16 +641,21 @@ le cache est écrit dans un dossier temporaire.
 ### B. Ouverture de la page
 
 ```
-1.  Le navigateur charge index.html, style.css, app.js
-2.  DOMContentLoaded → demarrer()
-3.  Trois appels EN PARALLÈLE : /api/contexte, /api/themes, /api/candidats
-4.  rendreSituation()   → encadrés + graphique de dette
-    rendrePuces()       → boutons candidats
-    choisirCandidat()   → première fiche
-    rendreCurseurs()    → un curseur par thème
-    appliquerPoids()    → premier classement
-    rendreMethode()     → tableau des thèmes
-5.  Les onglets Profil et Matières ne chargent rien tant qu'on ne les ouvre pas.
+1.  Le navigateur charge index.html. Un petit script applique tout de suite le
+    thème mémorisé (clair ou sombre), avant tout affichage.
+2.  Chargement de polices/onest.css, style.css, app.js
+3.  DOMContentLoaded → demarrer()
+4.  Quatre chargements EN PARALLÈLE : /api/contexte, /api/themes, /api/candidats,
+    glossaire.json
+5.  rendreAccueil()        → le point du moment, les candidats, les trois entrées
+    rendreSituation()      → graphique de dette
+    brancherProgrammes()   → pastilles des candidats, listes de la comparaison
+    rendreCurseurs()       → un curseur par thème, puis premier classement
+    rendreMethode()        → tableau des thèmes
+    appliquerGlossaire()   → mots soulignés dans Situation et Méthode
+6.  lireAdresse() → ouvrir() la section demandée (l'accueil par défaut).
+    Une adresse #profil?… rouvre directement un résultat partagé.
+7.  Le profil et les prix ne chargent rien tant qu'on ne les ouvre pas.
 ```
 
 ### C. L'utilisateur déplace un curseur de pondération
@@ -572,12 +677,16 @@ le cache est écrit dans un dossier temporaire.
 ### D. L'utilisateur calcule son profil
 
 ```
-1.  Premier affichage de l'onglet → initialiserProfil()
+1.  Premier affichage de la section → initialiserProfil()
       GET /api/profil/options   → construit les listes déroulantes
-      GET /api/profils-types    → crée les 4 boutons
-      puis sélectionne le premier profil type et calcule
-2.  L'utilisateur modifie un champ ou clique « Calculer »
-3.  lireFormulaire() assemble l'objet ; âge et revenu manquants → message clair
+      GET /api/profils-types    → crée les 4 boutons de profils types
+2.  Deux chemins :
+      a. un profil type        → choisirProfilType() remplit tout et calcule
+      b. l'assistant           → quatre étapes (Vous, Revenus et famille,
+                                  Logement et trajets, Vos priorités) ;
+                                  suivant() contrôle chaque étape (âge, revenu)
+      (c. un lien partagé #profil?… → remplirDepuisLien() puis calcul direct)
+3.  lireFormulaire() assemble l'objet
 4.  POST /api/profil { profil, beta }
 5.  Pydantic valide (valeurs connues, bornes respectées) → 422 si non
 6.  profil.recommander()
@@ -594,17 +703,20 @@ le cache est écrit dans un dossier temporaire.
            note_prio   = note_nationale(poids des priorités)
            note_finale = beta × perso + (1−beta) × prio
       e. tri + calcul de l'écart entre le 1er et le 2e
-7.  rendreResultatProfil()
+7.  rendreResultatProfil() remplace l'assistant ; l'adresse devient #profil?…
       écart < 0,5 → « Pas de vainqueur net »
       sinon       → « X arrive en tête » + les deux mesures les plus favorables
       puis le détail dépliable : chaque levier, ses points, sa probabilité,
       la phrase d'explication, et le chiffrage en euros s'il existe.
+8.  Depuis le résultat : curseur personnel / pays (recalcul en direct),
+    « Modifier mes réponses » (retour à l'étape 1, réponses conservées),
+    « Copier le lien de ce résultat ».
 ```
 
 ### E. Collecte des prix
 
 ```
-Déclencheurs : démarrage du serveur, ouverture de l'onglet Matières (si le cache
+Déclencheurs : démarrage du serveur, ouverture de la page des prix (si le cache
 a plus de 6 h), clic sur « Mettre à jour maintenant », ou cron quotidien.
 
 1.  rafraichir_en_fond() → fil séparé, la page ne se bloque pas
@@ -699,9 +811,30 @@ nouvelle section dans la page.
 
 1. `modeles.py` : ajouter le champ à `OPTIONS` (pour un choix) et à la classe `Profil`.
 2. `profil.py` : l'ajouter à `CHAMPS` avec son type.
-3. `index.html` : un `<div class="field">` avec `id="f-<nom>"` et `name="<nom>"`.
-   Pour une liste déroulante, `app.js` la remplit toute seule.
-4. Utilisable immédiatement dans les `si` des leviers.
+3. `index.html` : un `<div class="champ">` avec `id="f-<nom>"` et `name="<nom>"`,
+   dans l'étape (`<fieldset class="etape">`) qui lui correspond. Pour une liste
+   déroulante, `app.js` la remplit toute seule.
+4. `app.js` : l'ajouter à `lireFormulaire()` et à `CLES_PARTAGE` pour qu'il
+   passe dans le lien de partage.
+5. Utilisable immédiatement dans les `si` des leviers.
+
+### Ajouter un mot au glossaire
+
+Une entrée dans `frontend/glossaire.json` :
+
+```json
+{"terme": "Dette publique", "formes": ["dette publique"], "definition": "Ce que l'État, les collectivités et la Sécurité sociale doivent à leurs prêteurs."}
+```
+
+Rechargez la page : la première occurrence du mot est soulignée dans chaque
+section. Mettez dans `formes` toutes les façons dont il apparaît dans les textes.
+
+### Changer les couleurs ou la police
+
+Tout passe par les jetons en haut de `frontend/style.css` (`--accent`,
+`--fond`…), une fois pour le thème clair et une fois pour le sombre. Pour la
+police, remplacer les fichiers de `frontend/polices/` et `onest.css`, puis la
+variable `--police`.
 
 ### Ajouter un nouveau type de calcul
 
@@ -737,6 +870,18 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 8 novembre 2026 (soir) — nouvelle interface
+
+**Front.** Refonte complète en direction « appli guidée » : barre de navigation
+verticale (barre d'onglets en bas sur mobile), page d'accueil avec trois entrées
+et le point du moment, comparaison de deux candidats côte à côte, profil en
+quatre étapes, lien de partage d'un résultat, glossaire au survol
+(`glossaire.json`, 22 termes), bascule clair / sombre mémorisée, bloc « Ce qui a
+le plus bougé en sept jours » sur la page des prix. Police Onest embarquée.
+
+**Back.** Une seule addition : la variation sur sept jours (`var_7j`) des cours
+mondiaux dans `matieres.lire()`, testée. Aucune donnée ni aucune note modifiée.
 
 ### 8 novembre 2026
 

@@ -44,16 +44,20 @@ dernière commande sont nécessaires.
 
 Documentation interactive de l'API : http://127.0.0.1:8000/docs
 
-## Les six onglets
+## Les sections
 
-| Onglet | Contenu |
+| Section | Contenu |
 |---|---|
-| **Situation** | L'état de l'économie française sans détour : taux à 5 %, spread, inflation, chômage, émeutes du 17 octobre, budget 2027 enlisé, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
-| **Programmes** | Sept candidats. Pour chacun : mesures expliquées simplement, ce que ça change concrètement, ce qui coince juridiquement ou financièrement |
-| **Classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
-| **Mon profil** | Votre situation → le programme qui vous serait le plus favorable économiquement, mesure par mesure, chiffré en euros quand c'est calculable |
-| **Matières premières** | Pétrole, gaz, blé, café, cacao, change, et les prix à la pompe. Mis à jour quotidiennement |
-| **Méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
+| **Accueil** | Trois entrées selon ce qu'on cherche, le point du moment en quatre chiffres, les sept candidats |
+| **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
+| **Les programmes** | La fiche de chaque candidat, ou **deux candidats côte à côte** : mesures, ce qu'elles changent, ce qui coince |
+| **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
+| **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
+| **Les prix** | Ce qui a le plus bougé en sept jours, les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
+| **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
+
+Les mots techniques (spread, OAT, flat tax…) sont soulignés : un survol ou un
+appui affiche leur définition. Un bouton bascule entre mode clair et sombre.
 
 ## Modifier les données
 
@@ -67,6 +71,7 @@ Tout ce qui est discutable est dans `backend/data/` :
 | `contexte.json` | Chiffres clés et trajectoire de dette |
 | `profils_types.json` | Les quatre profils préremplis |
 | `matieres.json` | Tickers, conversions, textes d'impact |
+| `frontend/glossaire.json` | Les mots expliqués au survol |
 
 Les fichiers sont relus à chaque appel : **modifiez, rechargez la page, c'est
 pris en compte**. Aucun redémarrage nécessaire.

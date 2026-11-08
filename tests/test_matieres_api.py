@@ -47,6 +47,8 @@ def test_collecte_et_conversion(base_temporaire, sources_fictives):
     # Le TTF est déjà en euros : pas de conversion
     assert gaz["dernier"] == pytest.approx(40.0 * (1 + 399 / 1000), rel=1e-3)
     assert gaz["var_1a"] is not None and gaz["var_1a"] > 0
+    # Série fictive en hausse de 0,1 % par jour : environ +0,5 % sur sept jours
+    assert gaz["var_7j"] == pytest.approx((1 + 399 / 1000) / (1 + 392 / 1000) * 100 - 100, abs=0.01)
     assert len(brent["points"]) <= config.POINTS_MAX_GRAPHIQUE + 1
 
     assert [c["id"] for c in donnees["carburants"]] == ["gazole", "e10"]
