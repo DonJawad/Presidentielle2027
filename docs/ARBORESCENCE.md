@@ -110,7 +110,7 @@ ignorés par le code.
 | Clé | Rôle |
 |---|---|
 | `smic_net_mensuel`, `smic_brut_mensuel` | Base du calcul « votre revenu en SMIC » et des chiffrages de hausse du SMIC |
-| `prix_carburant_repli` | Prix du gazole utilisé tant qu'aucune collecte n'a réussi (2,38 € au 26 octobre 2026) |
+| `prix_carburant_repli` | Prix du gazole utilisé tant qu'aucune collecte n'a réussi (2,21 € au 6 novembre 2026) |
 | `consommation_l_100km` | Sert à convertir des kilomètres en litres |
 | `tva_normale` | Taux de référence pour calculer une baisse de TVA |
 | `seuil_voiture_quotidienne_km` | Au-dessus, le profil est classé « roule beaucoup » |
@@ -633,7 +633,7 @@ a plus de 6 h), clic sur « Mettre à jour maintenant », ou cron quotidien.
 
 ### Mettre à jour l'actualité (la recette la plus fréquente)
 
-C'est ce qui a été fait le 28 octobre 2026. Dans l'ordre :
+C'est ce qui a été fait le 28 octobre puis le 8 novembre 2026. Dans l'ordre :
 
 1. **`contexte.json`** : `date_arrete`, les 4 `chiffres`, la ligne `sources`.
 2. **`parametres.json`** : `prix_carburant_repli` (prix moyen du gazole du jour),
@@ -737,6 +737,40 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 8 novembre 2026
+
+**Contexte.** PIB du troisième trimestre à −0,1 % (première estimation Insee du
+30 octobre), acquis de croissance 2026 ramené à 0,2 %. Inflation à 3,4 % en
+octobre (estimation provisoire). BCE : taux de dépôt inchangé à 2,5 % le
+29 octobre, Christine Lagarde annonce son départ au 7 février 2027. OAT 10 ans
+redescendue à 4,76 % le 6 novembre après le pic de 5,14 % du 22 octobre. Partie
+« recettes » du budget 2027 rejetée à l'unanimité (458 voix contre 0) le
+4 novembre ; texte transmis au Sénat, ordonnance possible au 17 décembre à
+minuit. Gazole à environ 2,21 €/L le 6 novembre (2,38 € fin octobre) : valeur de
+repli mise à jour dans `parametres.json`.
+
+Chiffres clés du haut de page : le spread avec l'Allemagne (160 pb au
+21 octobre) est remplacé par le PIB du troisième trimestre, faute de valeur
+récente fiable ; l'inflation passe de septembre (3,1 %) à octobre (3,4 %).
+
+**Candidats.**
+- *Mélenchon* : nouvelle version de « L'Avenir en commun » publiée le 6 novembre
+  et présentée au Bourget le 7. SMIC porté de 1 600 à 1 700 € net (chiffrage
+  `smic` mis à jour, probabilité 0,55 → 0,5), point d'indice et APL +10 %,
+  garantie d'autonomie à 1 337 €, révision des traités pour la BCE, impôt à
+  14 tranches, héritage plafonné à 12 M€, sortie progressive du nucléaire.
+  Mesures, lectures et friction réécrites ; trois leviers ajoutés (point
+  d'indice, APL, garantie d'autonomie) et seuils du levier SMIC décalés
+  (1,08/1,35 SMIC → 1,15/1,4).
+  Notes : pouvoir d'achat [16, 5] → [17, 4] (gain plus élevé, hausse de 15 %
+  d'un coup plus difficile à tenir) ; industrie et énergie [14, 8] → [13, 7]
+  (abandon du nouveau nucléaire en plein choc énergétique, sans chiffrage).
+- Autres candidats : inchangés.
+
+**Effet.** Mélenchon passe de 9,6 à 9,5 au classement national par défaut et
+reste dernier. Pour le profil type Karine, le gain chiffré de la hausse du SMIC
+passe d'environ 600 à 1 800 € par an.
 
 ### 28 octobre 2026
 

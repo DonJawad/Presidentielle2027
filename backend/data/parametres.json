@@ -5,8 +5,8 @@
   "smic_brut_mensuel": 1867.02,
   "_smic_source": "Montants en vigueur depuis le 1er juin 2026 (revalorisation automatique de 2,41 %), info.gouv.fr. Prochaine revalorisation au 1er janvier 2027.",
 
-  "prix_carburant_repli": 2.38,
-  "_prix_carburant_repli": "€/L. Utilisé seulement si aucun prix à la pompe n'a encore été collecté. Dès qu'une collecte réussit, le prix moyen réel du gazole le remplace. Repère au 26 octobre 2026 : gazole à 2,378 €/L, SP95-E10 à 2,146 €/L.",
+  "prix_carburant_repli": 2.21,
+  "_prix_carburant_repli": "€/L. Utilisé seulement si aucun prix à la pompe n'a encore été collecté. Dès qu'une collecte réussit, le prix moyen réel du gazole le remplace. Repère au 6 novembre 2026 : gazole à environ 2,21 €/L, SP95-E10 à environ 2,07 €/L.",
   "consommation_l_100km": 6.5,
   "tva_normale": 0.20,
   "seuil_voiture_quotidienne_km": 10000,

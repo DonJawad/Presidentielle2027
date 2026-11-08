@@ -6,7 +6,7 @@ présidentielle française de 2027, avec trois entrées : une note nationale don
 personnelle, et un suivi quotidien des matières premières qui pèsent sur le
 budget des ménages.
 
-Données arrêtées au **28 octobre 2026**. Premier tour le **18 avril 2027**.
+Données arrêtées au **8 novembre 2026**. Premier tour le **18 avril 2027**.
 
 ## Démarrer
 
@@ -124,8 +124,9 @@ constitutionnel et le droit européen — mais elles restent contestables, et
 modifiables. Seule l'économie est notée : institutions, sécurité, santé, école,
 politique étrangère n'entrent pas dans le calcul.
 
-Les prochaines échéances qui feront bouger ces données : décision de la BCE le
-29 octobre, croissance du troisième trimestre le 30 octobre, chômage mi-novembre,
-verdict de S&P le 27 novembre, vote des Écologistes du 10 au 13 décembre,
-possible adoption du budget par ordonnance à partir du 18 décembre. Vérifiez les
-chiffres avant de les citer.
+Les prochaines échéances qui feront bouger ces données : chômage du troisième
+trimestre mi-novembre, examen du budget au Sénat, verdict de S&P le 27 novembre,
+comptes trimestriels révisés fin novembre, vote des Écologistes du 10 au 13
+décembre, possible application du budget par ordonnance si le Parlement ne s'est
+pas prononcé au 17 décembre à minuit, chiffrage complet du programme de LFI début
+2027. Vérifiez les chiffres avant de les citer.

@@ -1,16 +1,48 @@
 {
-  "date_arrete": "2026-10-28",
+  "date_arrete": "2026-11-08",
   "chiffres": [
-    {"valeur": "5,14 %", "libelle": "Taux d'emprunt de l'État à 10 ans", "detail": "Plus haut depuis 2002 (22 octobre)"},
-    {"valeur": "160 pb", "libelle": "Écart de taux avec l'Allemagne", "detail": "Contre 76 pb cet été"},
-    {"valeur": "3,1 %", "libelle": "Inflation en septembre", "detail": "Gazole +44 % sur un an"},
-    {"valeur": "121,7 %", "libelle": "Dette publique prévue en 2027", "detail": "115,7 % fin 2025"}
+    {
+      "valeur": "4,76 %",
+      "libelle": "Taux d'emprunt de l'État à 10 ans",
+      "detail": "6 novembre ; pic à 5,14 % le 22 octobre"
+    },
+    {
+      "valeur": "−0,1 %",
+      "libelle": "PIB au troisième trimestre",
+      "detail": "Première estimation de l'Insee"
+    },
+    {
+      "valeur": "3,4 %",
+      "libelle": "Inflation en octobre",
+      "detail": "Plus haut depuis janvier 2024"
+    },
+    {
+      "valeur": "121,7 %",
+      "libelle": "Dette publique prévue en 2027",
+      "detail": "115,7 % fin 2025"
+    }
   ],
   "dette_pib": [
-    {"annee": 2024, "valeur": 113.2, "prevision": false},
-    {"annee": 2025, "valeur": 115.7, "prevision": false},
-    {"annee": 2026, "valeur": 119.3, "prevision": true},
-    {"annee": 2027, "valeur": 121.7, "prevision": true}
+    {
+      "annee": 2024,
+      "valeur": 113.2,
+      "prevision": false
+    },
+    {
+      "annee": 2025,
+      "valeur": 115.7,
+      "prevision": false
+    },
+    {
+      "annee": 2026,
+      "valeur": 119.3,
+      "prevision": true
+    },
+    {
+      "annee": 2027,
+      "valeur": 121.7,
+      "prevision": true
+    }
   ],
-  "sources": "Insee (inflation de septembre, note de conjoncture), ministère de l'Économie (projet de budget 2027), Agence France Trésor, Moody's (23 octobre), marchés obligataires au 22 octobre 2026."
+  "sources": "Insee (PIB du troisième trimestre et inflation d'octobre, estimations provisoires), ministère de l'Économie (projet de budget 2027), Agence France Trésor, BCE (29 octobre), Moody's (23 octobre), marchés obligataires au 6 novembre 2026."
 }

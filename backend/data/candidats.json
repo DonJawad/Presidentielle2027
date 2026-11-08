@@ -134,57 +134,85 @@
     "nom": "Jean-Luc Mélenchon",
     "parti": "La France insoumise",
     "couleur": "#C1272D",
-    "remarque": "Hors de toute primaire. Une partie des Écologistes, autour de Sandrine Rousseau, plaide pour un ralliement derrière lui ; les adhérents écologistes trancheront du 10 au 13 décembre.",
-    "ligne": "La rupture la plus assumée : relance par les salaires, refus du remboursement intégral de la dette, planification écologique, et désobéissance aux règles européennes qui bloqueraient l'ensemble.",
+    "remarque": "Nouvelle version du programme « L'Avenir en commun » publiée le 6 novembre 2026 (1 069 mesures, dont 238 nouvelles) et présentée au Bourget le 7 novembre. Le chiffrage complet est annoncé pour début 2027. Hors de toute primaire ; une partie des Écologistes plaide pour un ralliement, leurs adhérents trancheront du 10 au 13 décembre.",
+    "ligne": "La rupture la plus assumée : relance par les salaires et la consommation populaire, refus du remboursement intégral de la dette détenue par la BCE, écologie placée en tête du programme avec une sortie progressive du nucléaire, et désobéissance aux règles européennes qui bloqueraient l'ensemble.",
     "mesures": [
       {
-        "titre": "SMIC à 1 600 euros net et indexation automatique des salaires sur l'inflation",
-        "explication": "Le salaire minimum est relevé immédiatement par décret, et tous les salaires suivent ensuite automatiquement la hausse des prix.",
-        "pour_vous": "Gain immédiat et important pour les bas salaires, qui pèse davantage avec une inflation remontée à 3,1 %. Mais l'indexation générale est ce qui a provoqué la spirale prix-salaires des années 1970 : les prix montent, les salaires suivent, les entreprises répercutent, les prix remontent."
+        "titre": "SMIC à 1 700 euros net et indexation automatique des salaires sur l'inflation",
+        "explication": "Le salaire minimum est relevé immédiatement par décret, contre 1 600 € dans la version précédente du programme, et tous les salaires suivent ensuite automatiquement la hausse des prix.",
+        "pour_vous": "Une hausse d'environ 15 % du salaire net pour un salarié au SMIC actuel (1 478 €). Avec une inflation remontée à 3,4 %, c'est le gain le plus fort du panel pour les bas salaires. Mais l'indexation générale est ce qui a provoqué la spirale prix-salaires des années 1970 : les prix montent, les salaires suivent, les entreprises répercutent, les prix remontent."
+      },
+      {
+        "titre": "Point d'indice des fonctionnaires et aides au logement (APL) relevés de 10 %, garantie d'autonomie au seuil de pauvreté (1 337 €)",
+        "explication": "Revalorisation immédiate du traitement de tous les agents publics et des aides au logement, et création d'un revenu garanti au niveau du seuil de pauvreté pour les jeunes en formation.",
+        "pour_vous": "Hausse directe de revenu pour les 5,7 millions d'agents publics et pour les locataires qui touchent les APL. Le coût de ces mesures n'est pas encore chiffré dans le programme."
       },
       {
         "titre": "Retraite à 60 ans avec 40 annuités",
-        "explication": "Abrogation complète de la réforme de 2023 et retour au système antérieur à 2010.",
-        "pour_vous": "C'est la mesure la plus coûteuse du programme. L'Institut Montaigne l'évalue à plus de 85 milliards d'euros par an à terme, à comparer aux 150 milliards de recettes nouvelles revendiquées pour l'ensemble du programme."
+        "explication": "Abrogation complète de la réforme de 2023 et retour au système antérieur à 2010, présenté désormais comme un objectif « à terme ». Fin des avantages fiscaux de la retraite par capitalisation.",
+        "pour_vous": "C'est la mesure la plus coûteuse du programme. L'Institut Montaigne l'évaluait à plus de 85 milliards d'euros par an à terme."
       },
       {
-        "titre": "Restructuration d'une partie de la dette, notamment celle détenue par la BCE",
-        "explication": "Renégocier ou annuler une fraction de ce que la France doit, en visant en priorité les titres rachetés par la banque centrale dans les années 2010 et 2020.",
-        "pour_vous": "Si cela réussissait, la charge d'intérêts baisserait fortement. Si cela échouait, la France perdrait l'accès aux marchés pour financer ses dépenses courantes, salaires et pensions compris. Le débat n'est plus théorique avec un taux à dix ans au-dessus de 5 %."
+        "titre": "Geler la dette détenue par la BCE et réviser les traités pour qu'elle prête directement aux États",
+        "explication": "La part de la dette française rachetée par la banque centrale, que le candidat évalue à 18 % du total, serait transformée en dette perpétuelle à taux zéro. Nouveauté : réviser le traité européen et les statuts de la BCE pour qu'elle achète la dette publique sans passer par les banques privées, et lui interdire de revendre ce qu'elle détient.",
+        "pour_vous": "Si cela réussissait, la charge d'intérêts baisserait fortement. Des économistes interrogés par l'AFP jugent la mesure à peu près neutre sur le plan comptable ; ses critiques craignent surtout l'inflation et la perte de confiance des créanciers, dans un pays qui emprunte déjà près de 5 % à dix ans."
       },
       {
-        "titre": "ISF, taxe Zucman, taux marginal à 90 % au-delà de 400 000 euros de revenu annuel, fin de la flat tax",
-        "explication": "Refonte complète de la fiscalité du patrimoine et des hauts revenus pour financer le reste.",
-        "pour_vous": "Neuf ménages sur dix paieraient moins d'impôt selon le chiffrage du mouvement. Le débat porte sur le rendement réel, très sensible aux départs de contribuables et à la détention d'actifs à l'étranger."
+        "titre": "ISF climatique, impôt sur le revenu à 14 tranches, fin de la flat tax, taxe Zucman, héritage plafonné à 12 millions d'euros",
+        "explication": "Refonte de la fiscalité du patrimoine et des hauts revenus, complétée par un écart de salaire maximal de 1 à 20 dans les entreprises. Le « budget rectificatif » présenté le 14 octobre chiffre les recettes de la première année à 106,4 milliards d'euros, dont 15 pour la taxe Zucman, 20 pour les droits de succession, 10 pour l'ISF climatique et 9 pour la fin de la flat tax.",
+        "pour_vous": "Neuf ménages sur dix paieraient moins d'impôt selon le mouvement. Le rendement réel est très sensible aux départs de contribuables et à la détention d'actifs à l'étranger. La taxe Zucman a déjà été rejetée par les députés en octobre 2025."
       },
       {
-        "titre": "Blocage des prix des produits de première nécessité et planification écologique",
-        "explication": "L'État fixe un prix maximum sur l'alimentaire de base, les carburants et l'hygiène, et pilote l'investissement dans l'industrie et l'énergie.",
-        "pour_vous": "Protection immédiate du budget des ménages, mais un prix bloqué en dessous du coût de production provoque des ruptures d'approvisionnement si le choc dure."
+        "titre": "Blocage des prix des produits de première nécessité, sortie progressive du nucléaire et 100 % d'énergies renouvelables en 2060 au plus tard",
+        "explication": "L'État fixe un prix maximum sur l'alimentaire de base, les carburants et l'hygiène. Le programme renonce au nouveau nucléaire et réoriente les investissements vers l'éolien en mer, les hydroliennes et la géothermie, avec une baisse de 65 % des émissions de gaz à effet de serre en 2033.",
+        "pour_vous": "Protection immédiate du budget des ménages, mais un prix bloqué en dessous du coût de production provoque des ruptures d'approvisionnement si le choc dure. Sur l'énergie, RTE jugeait en 2021 que tous les scénarios de neutralité carbone exigent beaucoup de renouvelables, et que le nouveau nucléaire restait économiquement pertinent ; ses scénarios doivent être mis à jour fin 2026."
       }
     ],
-    "lecture_keynes": "C'est le programme le plus explicitement keynésien, et il l'assume. Hausse des salaires pour soutenir la demande, investissement public massif, garantie d'emploi pour les chômeurs de longue durée, refus de l'austérité. La logique est cohérente : couper les dépenses en pleine stagnation aggrave la récession et le ratio de dette. Keynes lui-même aurait toutefois distingué un choc de demande, où cette politique fonctionne, d'un choc d'offre énergétique, où elle alimente surtout l'inflation.",
-    "lecture_neo": "Rejet frontal. Un taux marginal à 90 % et une taxation lourde du patrimoine sont vus comme une destruction des incitations à investir et à créer. La hausse imposée du salaire minimum est analysée comme une mise hors marché des travailleurs les moins qualifiés. Et la restructuration de la dette est considérée comme l'erreur maximale : elle règle un problème de flux en détruisant la crédibilité, donc en renchérissant durablement tout emprunt futur, public comme privé.",
-    "friction": "Les traités européens interdisent le financement monétaire des États et la BCE est une institution indépendante : annuler les titres qu'elle détient supposerait une renégociation des traités, ce que le candidat revendique mais qui exige l'unanimité des Vingt-Sept. Édouard Philippe résume l'objection en une formule : cela mettrait la France « en interdit bancaire ». Sur le chiffrage, le coût des seules retraites absorbe plus de la moitié des recettes nouvelles annoncées pour l'ensemble du programme. L'argument porte d'autant plus que la France paie désormais environ 40 points de base de plus que l'Italie pour emprunter.",
+    "lecture_keynes": "C'est le programme le plus explicitement keynésien, et il l'assume : Jean-Luc Mélenchon a présenté au Bourget la « consommation populaire » comme le moteur de sa relance. Hausse des salaires pour soutenir la demande, investissement public massif, garantie d'emploi, refus de l'austérité. La logique est cohérente : couper les dépenses alors que le PIB recule aggrave la récession et le ratio de dette. Keynes lui-même aurait toutefois distingué un choc de demande, où cette politique fonctionne, d'un choc d'offre énergétique, où elle alimente surtout l'inflation.",
+    "lecture_neo": "Rejet frontal. Un ISF, un impôt à 14 tranches et un plafond sur l'héritage sont vus comme une destruction des incitations à investir et à créer. Un SMIC à 1 700 € net, près de 15 % au-dessus du niveau actuel, est analysé comme une mise hors marché des travailleurs les moins qualifiés. Et la transformation de la dette détenue par la BCE en dette perpétuelle est considérée comme l'erreur maximale : elle règle un problème de flux en détruisant la crédibilité, donc en renchérissant durablement tout emprunt futur, public comme privé.",
+    "friction": "Les traités européens interdisent le financement monétaire des États et la BCE est une institution indépendante : réviser le traité et ses statuts, comme le propose désormais le programme, exige l'unanimité des Vingt-Sept. Édouard Philippe résume l'objection en parlant d'économie « administrée ». Le « budget rectificatif » du 14 octobre affiche 106,4 milliards de recettes nouvelles pour 81,7 milliards de dépenses, mais il ne couvre que 2027, alors que la retraite à 60 ans et la sortie du nucléaire pèsent surtout ensuite ; le chiffrage complet des 1 069 mesures n'est annoncé que pour début 2027. L'argument de crédibilité porte d'autant plus que la France a payé en octobre environ 40 points de base de plus que l'Italie pour emprunter.",
     "scores": {
-      "pouvoir_achat": [16, 5],
+      "pouvoir_achat": [17, 4],
       "finances_publiques": [7, 3],
       "emploi": [13, 6],
       "retraites": [16, 4],
-      "industrie_energie": [14, 8],
+      "industrie_energie": [13, 7],
       "climat": [17, 9]
     },
     "leviers": [
       {
-        "mesure": "SMIC à 1 600 € net et indexation des salaires sur l'inflation",
-        "probabilite": 0.55,
-        "note": "Juridiquement simple (un décret suffit), mais difficile à tenir sans destruction d'emplois si la productivité ne suit pas.",
-        "calcul": {"type": "smic", "cible_net": 1600},
+        "mesure": "SMIC à 1 700 € net et indexation des salaires sur l'inflation",
+        "probabilite": 0.5,
+        "note": "Juridiquement simple (un décret suffit), mais une hausse de 15 % d'un coup est difficile à tenir sans destruction d'emplois si la productivité ne suit pas.",
+        "calcul": {"type": "smic", "cible_net": 1700},
         "effets": [
-          {"si": {"salarie": true, "revenu_smic": [null, 1.08]}, "points": 3, "pourquoi": "Vous êtes au SMIC ou juste au-dessus : hausse directe de salaire."},
-          {"si": {"salarie": true, "revenu_smic": [1.08, 1.35]}, "points": 2, "pourquoi": "Les salaires proches du SMIC seraient rattrapés par effet de grille."},
-          {"si": {"salarie": true, "revenu_smic": [1.35, null]}, "points": 1, "pourquoi": "Votre salaire suivrait automatiquement l'inflation."},
+          {"si": {"salarie": true, "revenu_smic": [null, 1.15]}, "points": 3, "pourquoi": "Vous êtes au SMIC ou juste au-dessus : hausse directe de salaire."},
+          {"si": {"salarie": true, "revenu_smic": [1.15, 1.4]}, "points": 2, "pourquoi": "Les salaires proches du nouveau SMIC seraient rattrapés par effet de grille."},
+          {"si": {"salarie": true, "revenu_smic": [1.4, null]}, "points": 1, "pourquoi": "Votre salaire suivrait automatiquement l'inflation."},
           {"si": {"statut": ["chef_entreprise"]}, "points": -2, "pourquoi": "Votre masse salariale augmenterait nettement."}
+        ]
+      },
+      {
+        "mesure": "Point d'indice des fonctionnaires relevé de 10 %",
+        "probabilite": 0.45,
+        "note": "Mesure de décret, mais au coût élevé, non chiffré à ce jour.",
+        "effets": [
+          {"si": {"statut": ["fonctionnaire"]}, "points": 3, "pourquoi": "Votre traitement augmenterait de 10 %."}
+        ]
+      },
+      {
+        "mesure": "Aides au logement (APL) relevées de 10 %",
+        "probabilite": 0.45,
+        "effets": [
+          {"si": {"logement": ["locataire"], "revenu_smic": [null, 1.3]}, "points": 1, "pourquoi": "Locataire au revenu modeste : vous touchez probablement les APL."}
+        ]
+      },
+      {
+        "mesure": "Garantie d'autonomie au seuil de pauvreté (1 337 €)",
+        "probabilite": 0.3,
+        "note": "Les conditions exactes d'accès (âge, formation, revenus des parents) seront précisées dans le chiffrage annoncé pour début 2027.",
+        "effets": [
+          {"si": {"statut": ["etudiant"]}, "points": 3, "pourquoi": "En formation : vous pourriez toucher un revenu garanti au niveau du seuil de pauvreté."}
         ]
       },
       {
@@ -215,12 +243,12 @@
         ]
       },
       {
-        "mesure": "Retour de l'ISF, taxe Zucman, taux marginal à 90 % au-delà de 400 000 €, fin de la flat tax",
+        "mesure": "ISF climatique, impôt à 14 tranches, fin de la flat tax, taxe Zucman, héritage plafonné à 12 M€",
         "probabilite": 0.5,
         "effets": [
           {"si": {"patrimoine": ["eleve"]}, "points": -3, "pourquoi": "Votre patrimoine serait taxé chaque année et à sa transmission."},
           {"si": {"revenu_net": [6000, null]}, "points": -2, "pourquoi": "Hausse marquée de l'impôt sur vos revenus."},
-          {"si": {"actif": true, "revenu_net": [null, 4000]}, "points": 1, "pourquoi": "Le mouvement annonce une baisse d'impôt pour 92 % des ménages."}
+          {"si": {"actif": true, "revenu_net": [null, 4000]}, "points": 1, "pourquoi": "Le mouvement annonce une baisse d'impôt pour neuf ménages sur dix."}
         ]
       },
       {
@@ -231,9 +259,9 @@
         ]
       },
       {
-        "mesure": "Écart de financement et restructuration de la dette",
+        "mesure": "Écart de financement et gel de la dette détenue par la BCE",
         "probabilite": 0.55,
-        "note": "L'Institut Montaigne chiffre les seules retraites à plus de 85 Md€ par an pour 150 Md€ de recettes revendiquées. Une restructuration de dette ferait monter les taux pour tous les emprunteurs français.",
+        "note": "Le budget rectificatif du 14 octobre ne couvre que 2027 ; la retraite à 60 ans, que l'Institut Montaigne évaluait à plus de 85 Md€ par an à terme, et la sortie du nucléaire pèsent surtout ensuite. Une remise en cause de la dette ferait monter les taux pour tous les emprunteurs français.",
         "effets": [
           {"si": {}, "points": -2, "pourquoi": "Un programme non financé se paie plus tard, par tout le monde : hausse d'impôts, coupes ou taux d'intérêt."},
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Vous êtes en âge d'acheter : une hausse des taux renchérirait votre futur crédit."},
