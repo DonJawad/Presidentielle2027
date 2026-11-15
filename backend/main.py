@@ -6,13 +6,14 @@ Puis ouvrir http://127.0.0.1:8000 (documentation de l'API : /docs).
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, donnees, matieres, notation
+from . import config, debats, donnees, indicateurs, matieres, notation, planification, synchro
 from . import profil as moteur_profil
-from .modeles import OPTIONS, DemandeClassement, DemandeProfil
+from .modeles import (OPTIONS, DemandeArgument, DemandeClassement, DemandeInscription, DemandePosition,
+                      DemandeProfil, DemandeRencontre)
 from .validation import valider
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
@@ -27,14 +28,13 @@ async def cycle_de_vie(app: FastAPI):
             log.error(p)
         raise RuntimeError(f"{len(problemes)} problème(s) dans les fichiers de données, voir ci-dessus.")
     log.info("Données valides : %d candidats.", len(donnees.candidats()))
-    if config.COLLECTE_AU_DEMARRAGE:
-        matieres.rafraichir_en_fond()
+    planification.demarrer()   # deux mises à jour par jour, et rattrapage immédiat si l'une a été manquée
     yield
 
 
 app = FastAPI(
     title="Présidentielle 2027 : comparateur économique",
-    version="2.1",
+    version="3.0",
     lifespan=cycle_de_vie,
 )
 
@@ -42,6 +42,47 @@ app = FastAPI(
 @app.exception_handler(donnees.ErreurDonnees)
 async def _erreur_donnees(request: Request, exc: donnees.ErreurDonnees):
     return JSONResponse(status_code=500, content={"detail": str(exc)})
+
+
+@app.exception_handler(debats.Refus)
+async def _refus(request: Request, exc: debats.Refus):
+    return JSONResponse(status_code=exc.code, content={"detail": str(exc)})
+
+
+# ------------------------------------------------------------ mises à jour
+
+@app.get("/api/etat", tags=["Mises à jour"])
+def lire_etat():
+    """Appelée à chaque ouverture de la page : lance les mises à jour dues et dit où l'on en est."""
+    lance = planification.tout_rafraichir()
+    return {
+        "lance": lance,
+        "en_cours": indicateurs.en_cours() or matieres.en_cours() or synchro.en_cours(),
+        "heures_maj": sorted(config.HEURES_MAJ),
+        "indicateurs": {"derniere_maj": indicateurs.derniere_maj(), "en_cours": indicateurs.en_cours()},
+        "prix": {"derniere_maj": matieres.derniere_maj(), "en_cours": matieres.en_cours()},
+        "donnees": synchro.resume(),
+    }
+
+
+@app.post("/api/etat/rafraichir", tags=["Mises à jour"])
+def tout_mettre_a_jour():
+    """Bouton « Mettre à jour maintenant » : force les trois collectes."""
+    if not config.COLLECTE_AU_DEMARRAGE:
+        return {"lance": False}
+    return {"lance": any([indicateurs.rafraichir_en_fond(force=True), matieres.rafraichir_en_fond(force=True),
+                          synchro.synchroniser_en_fond(force=True)])}
+
+
+@app.get("/api/indicateurs", tags=["Mises à jour"])
+def lire_indicateurs():
+    return indicateurs.lire()
+
+
+@app.get("/api/journal", tags=["Mises à jour"])
+def lire_journal(limite: int = Query(8, ge=1, le=50)):
+    entrees = sorted(donnees.journal(), key=lambda e: e["date"], reverse=True)
+    return {"version": synchro.version_active(), "entrees": entrees[:limite]}
 
 
 # ------------------------------------------------------------ contenus
@@ -112,6 +153,68 @@ def lire_matieres(periode: str = Query("1a", pattern="^(1m|6m|1a|5a)$")):
 def forcer_rafraichissement():
     lance = matieres.rafraichir_en_fond(force=True)
     return {"lance": lance, "en_cours": matieres.en_cours()}
+
+
+# ------------------------------------------------------------ débats et rencontres
+
+Participant = Header(None, alias="X-Participant", max_length=100)
+
+
+@app.get("/api/debats", tags=["Débats"])
+def lister_debats(participant: str | None = Participant):
+    return debats.lister(participant)
+
+
+@app.get("/api/debats/{sujet}", tags=["Débats"])
+def lire_debat(sujet: str, participant: str | None = Participant):
+    return debats.detail(sujet, participant)
+
+
+@app.post("/api/debats/{sujet}/position", tags=["Débats"])
+def se_placer(sujet: str, demande: DemandePosition, participant: str | None = Participant):
+    return debats.se_placer(sujet, participant, demande.position, demande.etape)
+
+
+@app.post("/api/debats/{sujet}/arguments", tags=["Débats"])
+def argumenter(sujet: str, demande: DemandeArgument, participant: str | None = Participant):
+    return debats.argumenter(sujet, participant, demande.camp, demande.texte, demande.pseudo)
+
+
+@app.post("/api/arguments/{identifiant}/reflechir", tags=["Débats"])
+def reagir(identifiant: int, participant: str | None = Participant):
+    return debats.reagir(identifiant, participant)
+
+
+@app.post("/api/{cible}s/{identifiant}/signaler", tags=["Débats"])
+def signaler(cible: str, identifiant: int, participant: str | None = Participant):
+    return debats.signaler(cible, identifiant, participant)
+
+
+@app.delete("/api/{cible}s/{identifiant}", tags=["Débats"])
+def supprimer(cible: str, identifiant: int, participant: str | None = Participant,
+              jeton: str | None = Header(None, alias="X-Admin")):
+    return debats.supprimer(cible, identifiant, participant, jeton)
+
+
+@app.get("/api/rencontres", tags=["Rencontres"])
+def lister_rencontres(mode: str | None = Query(None, pattern="^(en_vrai|en_ligne)$"),
+                      participant: str | None = Participant):
+    return debats.rencontres(participant, mode)
+
+
+@app.post("/api/rencontres", tags=["Rencontres"])
+def creer_rencontre(demande: DemandeRencontre, participant: str | None = Participant):
+    return debats.creer_rencontre(participant, demande.model_dump())
+
+
+@app.post("/api/rencontres/{identifiant}/inscription", tags=["Rencontres"])
+def rejoindre(identifiant: int, demande: DemandeInscription, participant: str | None = Participant):
+    return debats.inscrire(identifiant, participant, demande.pseudo)
+
+
+@app.delete("/api/rencontres/{identifiant}/inscription", tags=["Rencontres"])
+def quitter(identifiant: int, participant: str | None = Participant):
+    return debats.inscrire(identifiant, participant, None, quitter=True)
 
 
 # ------------------------------------------------------------ frontend (en dernier)

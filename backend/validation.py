@@ -6,6 +6,7 @@ from . import donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
 TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
+TYPES_JOURNAL = ("programme", "candidat", "contexte", "outil")
 
 
 def _verifier_condition(condition: dict, ou: str) -> list[str]:
@@ -78,6 +79,68 @@ def _verifier_textes(c: dict, nom: str) -> list[str]:
     return problemes
 
 
+def _verifier_mises_a_jour(ids_themes: set, ids_candidats: set) -> list[str]:
+    """Fichiers ajoutés avec les mises à jour automatiques : version, journal, indicateurs, débats."""
+    problemes = []
+    try:
+        version = donnees.version()
+        journal = donnees.journal()
+        indic = donnees.indicateurs()
+        deb = donnees.debats()
+    except donnees.ErreurDonnees as e:
+        return [str(e)]
+
+    if not isinstance(version.get("numero"), int) or version["numero"] < 1:
+        problemes.append("version.json : « numero » doit être un entier à partir de 1")
+
+    for i, e in enumerate(journal if isinstance(journal, list) else []):
+        ou = f"journal.json, entrée {i + 1}"
+        if not (isinstance(e.get("date"), str) and len(e["date"]) == 10 and e.get("titre") and e.get("detail")):
+            problemes.append(f"{ou} : date (AAAA-MM-JJ), titre et detail sont obligatoires")
+        if e.get("type") not in TYPES_JOURNAL:
+            problemes.append(f"{ou} : type parmi {', '.join(TYPES_JOURNAL)}")
+        if e.get("candidat") and e["candidat"] not in ids_candidats:
+            problemes.append(f"{ou} : candidat inconnu « {e['candidat']} »")
+    if not isinstance(journal, list):
+        problemes.append("journal.json doit être une liste")
+
+    vus = set()
+    for c in indic.get("indicateurs", []):
+        ou = f"indicateurs.json [{c.get('id', '?')}]"
+        if c.get("id") in vus:
+            problemes.append(f"{ou} : identifiant en double")
+        vus.add(c.get("id"))
+        for cle in ("nom", "unite", "origine", "explication"):
+            if not c.get(cle):
+                problemes.append(f"{ou} : clé manquante « {cle} »")
+        requis = {"bce": ("flux", "cle"), "bce_ecart": ("flux", "cle", "cle_reference"),
+                  "eurostat": ("jeu", "filtres"), "yahoo": ("ticker",)}.get(c.get("source"))
+        if requis is None:
+            problemes.append(f"{ou} : source inconnue « {c.get('source')} »")
+        else:
+            problemes += [f"{ou} : une source {c['source']} demande « {cle} »" for cle in requis if not c.get(cle)]
+        if c.get("variation", "points") not in ("points", "pourcentage"):
+            problemes.append(f"{ou} : variation vaut points ou pourcentage")
+
+    if not (isinstance(deb.get("charte"), list) and deb["charte"]):
+        problemes.append("debats.json : « charte » doit être une liste de phrases")
+    vus = set()
+    for s in deb.get("sujets", []):
+        ou = f"debats.json [{s.get('id', '?')}]"
+        if not s.get("id") or s["id"] in vus:
+            problemes.append(f"{ou} : identifiant manquant ou en double")
+        vus.add(s.get("id"))
+        for cle in ("affirmation", "pour", "contre"):
+            if not isinstance(s.get(cle), str) or not s.get(cle):
+                problemes.append(f"{ou} : clé manquante « {cle} »")
+        if s.get("theme") not in ids_themes:
+            problemes.append(f"{ou} : thème inconnu « {s.get('theme')} »")
+        for c in s.get("candidats", []):
+            if c not in ids_candidats:
+                problemes.append(f"{ou} : candidat inconnu « {c} »")
+    return problemes
+
+
 def valider() -> list[str]:
     problemes: list[str] = []
     try:
@@ -130,6 +193,8 @@ def valider() -> list[str]:
         for prio in p["profil"].get("priorites", []):
             if prio not in ids_themes:
                 problemes.append(f"profils_types.json [{p['id']}] : priorité inconnue « {prio} »")
+
+    problemes += _verifier_mises_a_jour(ids_themes, vus)
 
     for m in conf_m.get("yahoo", []):
         if m.get("devise") not in ("USD", "EUR", "aucune"):

@@ -5,8 +5,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Historique des prix : se reconstruit tout seul
+# Historique des prix et copie des données reçues : se reconstruisent tout seuls
 cache/
+
+# Débats et rencontres écrits par les visiteurs : propres à chaque installation
+communaute/
 
 # Fichiers système et éditeurs
 .DS_Store

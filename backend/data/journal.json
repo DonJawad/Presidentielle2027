@@ -1,0 +1,34 @@
+[
+  {
+    "date": "2026-11-15",
+    "type": "outil",
+    "titre": "Indicateurs en direct, débats et mises à jour automatiques",
+    "detail": "Les chiffres de l'économie se mettent à jour deux fois par jour. Un nouvel onglet permet de se positionner sur une affirmation, de lire les arguments des deux camps et d'organiser une rencontre."
+  },
+  {
+    "date": "2026-11-08",
+    "type": "programme",
+    "candidat": "lfi",
+    "titre": "Jean-Luc Mélenchon précise son programme",
+    "detail": "SMIC à 1 700 € net, point d'indice et APL relevés de 10 %, garantie d'autonomie : la fiche et les notes ont été revues."
+  },
+  {
+    "date": "2026-11-08",
+    "type": "contexte",
+    "titre": "Le taux à dix ans redescend à 4,76 %",
+    "detail": "Après un pic à 5,14 % le 22 octobre. PIB du troisième trimestre à −0,1 %, inflation d'octobre à 3,4 %."
+  },
+  {
+    "date": "2026-10-28",
+    "type": "contexte",
+    "titre": "Le budget 2027 en difficulté à l'Assemblée",
+    "detail": "Rejet de la partie Sécurité sociale le 23 octobre. Moody's maintient sa note, sous condition d'un budget qui réduise le déficit."
+  },
+  {
+    "date": "2026-10-11",
+    "type": "candidat",
+    "candidat": "ps",
+    "titre": "Raphaël Glucksmann remporte la primaire",
+    "detail": "66 % des voix au premier tour de « Choisir 2027 ». Il devient le candidat commun de Place publique, du PS et de la GRS."
+  }
+]

@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Économie 2027 : comparateur des programmes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233157D5'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232438C9'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
 <script>
   // Thème choisi lors d'une visite précédente, appliqué avant l'affichage pour éviter un flash.
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="stylesheet" href="polices/onest.css">
+<link rel="stylesheet" href="polices/bricolage.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,6 +24,9 @@
   <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></symbol>
   <symbol id="i-prix" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/></symbol>
   <symbol id="i-methode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.2v.2"/></symbol>
+  <symbol id="i-debattre" viewBox="0 0 24 24"><path d="M4 5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9l-3.5 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M18 9.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-1.5v2.5L15.5 17H12"/></symbol>
+  <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol>
 </svg>
@@ -30,28 +34,33 @@
 <header class="entete-mobile">
   <a class="marque" href="#accueil"><i>27</i>Économie 2027</a>
   <div class="entete-actions">
-    <button class="theme" type="button" data-tab-lien="methode" aria-label="La méthode"><svg class="ico"><use href="#i-methode"/></svg>Méthode</button>
+    <button class="theme" type="button" data-ouvrir-recherche aria-label="Rechercher"><svg class="ico"><use href="#i-recherche"/></svg>Rechercher</button>
     <button class="theme" type="button" data-bascule-theme></button>
   </div>
 </header>
 
 <aside class="barre">
   <a class="marque" href="#accueil"><i>27</i>Économie 2027</a>
+  <button class="chercher" type="button" data-ouvrir-recherche><svg class="ico"><use href="#i-recherche"/></svg><span>Rechercher</span><kbd id="raccourci-recherche">Ctrl K</kbd></button>
   <nav aria-label="Sections">
     <ul class="nav">
       <li><button type="button" data-tab="accueil"><svg class="ico"><use href="#i-accueil"/></svg><span class="long">Accueil</span><span class="court">Accueil</span></button></li>
-      <li><button type="button" data-tab="situation"><svg class="ico"><use href="#i-situation"/></svg><span class="long">La situation</span><span class="court">Situation</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="situation"><svg class="ico"><use href="#i-situation"/></svg><span class="long">La situation</span><span class="court">Situation</span></button></li>
       <li><button type="button" data-tab="programmes"><svg class="ico"><use href="#i-programmes"/></svg><span class="long">Les programmes</span><span class="court">Candidats</span></button></li>
-      <li><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Histoire</span><span class="court">Histoire</span></button></li>
-      <li><button type="button" data-tab="classement"><svg class="ico"><use href="#i-classement"/></svg><span class="long">Le classement</span><span class="court">Notes</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Histoire</span><span class="court">Histoire</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="classement"><svg class="ico"><use href="#i-classement"/></svg><span class="long">Le classement</span><span class="court">Notes</span></button></li>
       <li><button type="button" data-tab="profil"><svg class="ico"><use href="#i-profil"/></svg><span class="long">Mon profil</span><span class="court">Profil</span></button></li>
-      <li><button type="button" data-tab="matieres"><svg class="ico"><use href="#i-prix"/></svg><span class="long">Les prix</span><span class="court">Prix</span></button></li>
+      <li><button type="button" data-tab="debattre"><svg class="ico"><use href="#i-debattre"/></svg><span class="long">Débattre</span><span class="court">Débattre</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="matieres"><svg class="ico"><use href="#i-prix"/></svg><span class="long">Les prix</span><span class="court">Prix</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">La méthode</span><span class="court">Méthode</span></button></li>
+      <li class="mobile-seul"><button type="button" data-ouvrir-recherche><svg class="ico"><use href="#i-menu"/></svg><span class="court">Menu</span></button></li>
     </ul>
   </nav>
   <div class="pied-barre">
-    <span id="date-arrete">Comparateur économique</span><br>Premier tour le 18 avril 2027
-    <br><button class="theme" type="button" data-bascule-theme></button>
+    <button class="fraicheur" type="button" id="fraicheur" title="Mettre à jour maintenant"><i></i><span>Mises à jour automatiques</span></button>
+    <p id="compte-a-rebours">Premier tour le 18 avril 2027</p>
+    <p id="date-arrete">Comparateur économique</p>
+    <button class="theme" type="button" data-bascule-theme></button>
   </div>
 </aside>
 
@@ -60,24 +69,47 @@
 
 <!-- ======================================================= ACCUEIL -->
 <section id="t-accueil" class="contenu" role="region" aria-labelledby="titre-accueil" hidden>
-  <h1 id="titre-accueil">Présidentielle 2027 : qu'est-ce qui changerait pour vous ?</h1>
-  <p class="intro">Sept programmes économiques expliqués simplement, comparés aux comptes publics et à votre situation. Commencez par ce qui vous intéresse.</p>
-
-  <div class="choix">
-    <button type="button" class="mis-en-avant" data-aller="profil"><strong>Voir ce qui change pour moi</strong><p>Âge, métier, logement, voiture : quatre étapes pour savoir quel programme vous serait le plus favorable.</p><span>Faire mon profil</span></button>
-    <button type="button" data-aller="programmes" data-mode="comparer"><strong>Comparer les candidats</strong><p>Leurs mesures côte à côte, ce qu'elles coûtent et ce qui les bloque.</p><span>Comparer deux programmes</span></button>
-    <button type="button" data-aller="situation"><strong>Comprendre la situation</strong><p>Dette, inflation, taux : où en est l'économie avant le vote.</p><span>Lire le point complet</span></button>
+  <div class="hero">
+    <h1 id="titre-accueil">Le 18 avril 2027, vous votez. Voici ce que chaque programme changerait pour vous.</h1>
+    <p class="intro">Sept programmes économiques expliqués simplement, confrontés aux comptes publics et à votre situation. Aucune consigne de vote : des faits, des chiffres et leurs sources.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn principal" data-aller="profil">Voir ce qui change pour moi</button>
+      <button type="button" class="btn" data-aller="programmes" data-mode="comparer">Comparer deux programmes</button>
+    </div>
   </div>
 
+  <section aria-labelledby="titre-cands">
+    <div class="rang-titre">
+      <h2 id="titre-cands">Les candidats</h2>
+      <p>Même place pour chacun, comme sur les panneaux devant votre bureau de vote. L'ordre est tiré au sort à chaque visite.</p>
+    </div>
+    <div class="panneaux" id="accueil-cands"></div>
+  </section>
+
+  <section aria-labelledby="titre-direct">
+    <div class="rang-titre">
+      <h2 id="titre-direct">L'économie aujourd'hui</h2>
+      <p id="direct-etat">Chiffres mis à jour deux fois par jour.</p>
+    </div>
+    <div class="tuiles" id="direct"></div>
+    <p><button type="button" class="lien" data-aller="situation">Voir tous les indicateurs et le point complet</button></p>
+  </section>
+
   <div class="deux-col">
+    <section class="bloc" aria-labelledby="titre-journal">
+      <h2 class="bloc-titre" id="titre-journal">Ce qui a changé</h2>
+      <div id="journal"></div>
+    </section>
     <section class="bloc" aria-labelledby="titre-point">
       <h2 class="bloc-titre" id="titre-point">Le point</h2>
       <div id="points"></div>
     </section>
-    <section class="bloc" aria-labelledby="titre-cands">
-      <h2 class="bloc-titre" id="titre-cands">Les sept candidats</h2>
-      <div class="cands" id="accueil-cands"></div>
-    </section>
+  </div>
+
+  <div class="choix">
+    <button type="button" data-aller="debattre"><strong>Débattre</strong><p>Placez-vous sur une affirmation, lisez d'abord le camp d'en face, voyez si vous bougez.</p><span>Choisir un débat</span></button>
+    <button type="button" data-aller="situation"><strong>Comprendre la situation</strong><p>Dette, inflation, taux : où en est l'économie avant le vote.</p><span>Lire le point complet</span></button>
+    <button type="button" data-aller="matieres"><strong>Suivre les prix</strong><p>Carburants, énergie, alimentation : ce qui a bougé cette semaine.</p><span>Voir les prix</span></button>
   </div>
   <p class="avertissement">Outil d'aide à la réflexion, pas un conseil de vote. Vérifiez les chiffres avant de les citer.</p>
 </section>
@@ -86,6 +118,15 @@
 <section id="t-situation" class="lecture" role="region" aria-labelledby="titre-situation" hidden>
   <h1 id="titre-situation">Où en est l'économie française</h1>
   <p class="intro">À cinq mois du premier tour, la France cumule quatre difficultés en même temps. C'est le décor dans lequel chaque programme doit s'inscrire.</p>
+
+  <section class="direct-complet" aria-labelledby="titre-direct-complet">
+    <div class="rang-titre">
+      <h2 id="titre-direct-complet">Les indicateurs, mis à jour tout seuls</h2>
+      <p id="direct-etat-complet"></p>
+    </div>
+    <div class="tuiles" id="direct-complet"></div>
+    <p class="legende">Ces chiffres viennent directement de la BCE, d'Eurostat et de Yahoo Finance, deux fois par jour. Le texte ci-dessous est, lui, rédigé à la main : sa date figure en bas de la barre de navigation.</p>
+  </section>
 
   <div class="bloc essentiel">
     <h2 class="bloc-titre">L'essentiel en 30 secondes</h2>
@@ -342,6 +383,63 @@
   <div id="familles"></div>
 </section>
 
+<!-- ======================================================= DÉBATTRE -->
+<section id="t-debattre" class="contenu" role="region" aria-labelledby="titre-debattre" hidden>
+  <h1 id="titre-debattre">Débattre sans se fâcher</h1>
+  <p class="intro">Une affirmation, une ligne, deux camps. Vous vous placez, vous lisez d'abord les arguments d'en face, puis vous vous replacez. Personne ne désigne de vainqueur : on regarde seulement qui a bougé.</p>
+
+  <div class="segments" role="group" aria-label="Affichage" id="debat-vues">
+    <button type="button" data-vue="sujets" aria-pressed="true">Les débats</button>
+    <button type="button" data-vue="rencontres" aria-pressed="false">Se rencontrer</button>
+    <button type="button" data-vue="animer" aria-pressed="false">Animer un débat</button>
+  </div>
+
+  <div class="note" id="debat-local" hidden>
+    <p><strong>Vous êtes seul pour l'instant.</strong> L'application tourne sur votre ordinateur : les positions et les rencontres ne sont visibles que par vous. Pour débattre à plusieurs, il faut la mettre en ligne (voir « Mettre en ligne » dans le README). « Animer un débat » fonctionne dès maintenant, autour d'une table.</p>
+  </div>
+
+  <div id="vue-sujets">
+    <div class="debats" id="liste-debats"></div>
+    <div id="debat" aria-live="polite" hidden></div>
+  </div>
+
+  <div id="vue-rencontres" hidden>
+    <div class="rencontres-tete">
+      <div class="segments" role="group" aria-label="Filtrer" id="filtre-rencontres">
+        <button type="button" data-mode="" aria-pressed="true">Toutes</button>
+        <button type="button" data-mode="en_vrai" aria-pressed="false">En vrai</button>
+        <button type="button" data-mode="en_ligne" aria-pressed="false">En ligne</button>
+      </div>
+      <button type="button" class="btn principal" id="btn-proposer">Proposer une rencontre</button>
+    </div>
+    <div class="rencontres" id="liste-rencontres"></div>
+    <p class="legende">Pour une rencontre en vrai, choisissez un lieu public (café, médiathèque, maison de quartier). Le lieu précis et le lien de visio ne sont montrés qu'aux inscrits. Aucun nom réel ni adresse e-mail n'est demandé.</p>
+  </div>
+
+  <div id="vue-animer" hidden>
+    <div class="bloc animer">
+      <h2 class="bloc-titre">Animer un débat autour d'une table</h2>
+      <ul class="faits">
+        <li><strong>Placement</strong> : chacun dit où il se situe, sans se justifier.</li>
+        <li><strong>Parole</strong> : un camp puis l'autre, temps égal, on ne coupe pas.</li>
+        <li><strong>Replacement</strong> : chacun se replace. Qui a bougé ?</li>
+      </ul>
+      <div class="grille-champs">
+        <div class="champ"><label for="anim-sujet">Affirmation</label><select id="anim-sujet"></select></div>
+        <div class="champ"><label for="anim-libre">Ou la vôtre</label><input id="anim-libre" type="text" maxlength="140" placeholder="Une phrase tranchée, sur laquelle on peut être pour ou contre"></div>
+        <div class="champ"><label for="anim-duree">Temps de parole par tour</label><select id="anim-duree"><option value="60">1 minute</option><option value="90" selected>1 minute 30</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></div>
+        <div class="champ"><label for="anim-tours">Nombre de tours de parole</label><select id="anim-tours"><option value="4">4 (deux par camp)</option><option value="6" selected>6 (trois par camp)</option><option value="8">8 (quatre par camp)</option></select></div>
+      </div>
+      <button type="button" class="btn principal" id="btn-animer">Ouvrir l'écran d'animation</button>
+    </div>
+  </div>
+
+  <details class="approfondir charte">
+    <summary>La charte du débat</summary>
+    <ul class="faits" id="charte"></ul>
+  </details>
+</section>
+
 <!-- ======================================================= MÉTHODE -->
 <section id="t-methode" class="lecture" role="region" aria-labelledby="titre-methode" hidden>
   <h1 id="titre-methode">La méthode</h1>
@@ -387,6 +485,46 @@
 </main>
 
 <div class="bulle" id="bulle" role="tooltip" hidden></div>
+
+<dialog id="recherche" aria-label="Rechercher">
+  <div class="recherche-champ">
+    <svg class="ico"><use href="#i-recherche"/></svg>
+    <input type="search" id="recherche-saisie" placeholder="Un candidat, une mesure, un mot : SMIC, retraite, dette…" autocomplete="off" aria-controls="recherche-resultats">
+    <button type="button" class="btn petit" data-fermer>Fermer</button>
+  </div>
+  <ul id="recherche-resultats" role="listbox"></ul>
+</dialog>
+
+<dialog id="fenetre-rencontre" aria-labelledby="titre-fenetre-rencontre">
+  <form id="form-rencontre" novalidate>
+    <h2 id="titre-fenetre-rencontre">Proposer une rencontre</h2>
+    <div class="segments" role="group" aria-label="Type de rencontre" id="rencontre-mode">
+      <button type="button" data-mode="en_vrai" aria-pressed="true">En vrai</button>
+      <button type="button" data-mode="en_ligne" aria-pressed="false">En ligne</button>
+    </div>
+    <div class="grille-champs">
+      <div class="champ large"><label for="r-titre">Titre</label><input id="r-titre" name="titre" maxlength="80" placeholder="Débat sur les retraites autour d'un café"></div>
+      <div class="champ large"><label for="r-sujet">Affirmation débattue</label><select id="r-sujet" name="sujet"></select></div>
+      <div class="champ"><label for="r-debut">Date et heure</label><input id="r-debut" name="debut" type="datetime-local"></div>
+      <div class="champ"><label for="r-places">Participants, vous compris</label><input id="r-places" name="places" type="number" min="2" max="50" value="8" inputmode="numeric"></div>
+      <div class="champ" data-si="en_vrai"><label for="r-ville">Ville</label><input id="r-ville" name="ville" maxlength="60"></div>
+      <div class="champ" data-si="en_vrai"><label for="r-lieu">Lieu public</label><input id="r-lieu" name="lieu" maxlength="120" placeholder="Café, médiathèque, maison de quartier"><span class="aide">Montré seulement aux inscrits.</span></div>
+      <div class="champ large" data-si="en_ligne" hidden><label for="r-lien">Lien de la visio</label><input id="r-lien" name="lien" type="url" maxlength="300" placeholder="https://"><span class="aide">Montré seulement aux inscrits.</span></div>
+      <div class="champ"><label for="r-pseudo">Votre pseudo</label><input id="r-pseudo" name="pseudo" maxlength="24"></div>
+      <div class="champ large"><label for="r-description">Un mot sur le déroulé</label><textarea id="r-description" name="description" maxlength="400" rows="2" placeholder="Facultatif"></textarea></div>
+    </div>
+    <p class="erreur-form" id="rencontre-err" role="alert" hidden></p>
+    <div class="actions-etape">
+      <button type="button" class="btn" data-fermer>Annuler</button>
+      <button type="submit" class="btn principal">Publier la rencontre</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="scene" id="scene" role="dialog" aria-modal="true" aria-label="Écran d'animation" hidden></div>
+
 <script src="app.js"></script>
+<script src="direct.js"></script>
+<script src="debats.js"></script>
 </body>
 </html>

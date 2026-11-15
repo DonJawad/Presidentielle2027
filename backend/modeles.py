@@ -83,6 +83,35 @@ class Profil(BaseModel):
         return v
 
 
+class DemandePosition(BaseModel):
+    position: int = Field(ge=1, le=5, description="1 = pas d'accord, 5 = d'accord.")
+    etape: str = Field("avant", pattern="^(avant|apres)$")
+
+
+class DemandeArgument(BaseModel):
+    camp: str = Field(pattern="^(pour|contre)$")
+    texte: str = Field(max_length=2000)
+    pseudo: str = Field(max_length=100)
+
+
+class DemandeRencontre(BaseModel):
+    titre: str = Field(max_length=300)
+    pseudo: str = Field(max_length=100)
+    mode: str
+    sujet: str | None = None
+    ville: str | None = Field(None, max_length=300)
+    lieu: str | None = Field(None, max_length=300)
+    lien: str | None = Field(None, max_length=600)
+    debut: str = Field(max_length=40)
+    duree_min: int = 90
+    places: int = 8
+    description: str | None = Field(None, max_length=2000)
+
+
+class DemandeInscription(BaseModel):
+    pseudo: str = Field(max_length=100)
+
+
 class DemandeProfil(BaseModel):
     profil: Profil
     beta: float | None = Field(None, ge=0, le=1, description="Part de l'intérêt personnel dans la note finale.")

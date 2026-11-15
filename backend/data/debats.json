@@ -1,0 +1,76 @@
+{
+  "_aide": "Les affirmations soumises au débat. Chaque affirmation est une phrase tranchée, sur laquelle on peut être d'accord ou non. « pour » et « contre » résument en une phrase l'argument le plus courant de chaque camp, avec la même longueur et le même ton. « candidats » liste ceux qui portent une mesure proche (identifiants de candidats.json). Ne jamais réutiliser un identifiant supprimé : les votes y sont rattachés.",
+
+  "charte": [
+    "On critique une idée, jamais une personne.",
+    "On écoute jusqu'au bout avant de répondre.",
+    "On donne un fait ou un exemple vécu, pas une étiquette.",
+    "On a le droit de changer d'avis, et de le dire."
+  ],
+
+  "sujets": [
+    {
+      "id": "smic-1700", "theme": "pouvoir_achat",
+      "affirmation": "Il faut porter le SMIC à 1 700 € net.",
+      "pour": "Les prix ont augmenté plus vite que les bas salaires, et un salaire plus élevé est dépensé tout de suite dans les commerces.",
+      "contre": "Les petites entreprises ne pourraient pas suivre, et des emplois peu qualifiés disparaîtraient.",
+      "candidats": ["lfi", "ecologistes"]
+    },
+    {
+      "id": "tva-energie", "theme": "pouvoir_achat",
+      "affirmation": "Il faut baisser la TVA sur l'énergie et les carburants à 5,5 %.",
+      "pour": "C'est la baisse la plus rapide et la plus visible : elle se lit directement sur la facture et à la pompe.",
+      "contre": "Elle coûte très cher à l'État, profite aussi aux plus aisés, et le droit européen l'encadre.",
+      "candidats": ["rn"]
+    },
+    {
+      "id": "retraite-65", "theme": "retraites",
+      "affirmation": "L'âge de départ à la retraite doit reculer à 65 ans.",
+      "pour": "On vit plus longtemps et il y a moins d'actifs par retraité : travailler plus longtemps finance le système sans baisser les pensions.",
+      "contre": "L'effort pèse d'abord sur ceux qui ont commencé tôt et exercent des métiers pénibles.",
+      "candidats": ["horizons"]
+    },
+    {
+      "id": "retraite-60", "theme": "retraites",
+      "affirmation": "Il faut revenir à la retraite à 60 ans.",
+      "pour": "Les dernières années de travail sont les plus dures, et partir plus tôt libère des emplois pour les jeunes.",
+      "contre": "Le coût se chiffre en dizaines de milliards par an, à financer par des cotisations ou de la dette.",
+      "candidats": ["lfi"]
+    },
+    {
+      "id": "dette-dabord", "theme": "finances_publiques",
+      "affirmation": "Réduire la dette doit passer avant toute nouvelle dépense.",
+      "pour": "Avec des taux proches de 5 %, chaque euro emprunté coûte plus cher et réduit les marges des années suivantes.",
+      "contre": "Couper dans les dépenses en pleine stagnation freine l'activité, et la dette peut baisser moins vite que le PIB.",
+      "candidats": []
+    },
+    {
+      "id": "taxer-patrimoines", "theme": "finances_publiques",
+      "affirmation": "Il faut taxer davantage les très gros patrimoines et les très gros héritages.",
+      "pour": "Les plus grandes fortunes paient proportionnellement moins d'impôt que les classes moyennes, et l'héritage creuse les écarts.",
+      "contre": "Les capitaux et les entrepreneurs peuvent partir, et les recettes réelles sont souvent inférieures aux prévisions.",
+      "candidats": ["lfi", "ps"]
+    },
+    {
+      "id": "moins-fonctionnaires", "theme": "finances_publiques",
+      "affirmation": "Il faut réduire le nombre de fonctionnaires.",
+      "pour": "La dépense publique française est la plus élevée de l'OCDE, et les salaires en sont une grande part.",
+      "contre": "Hôpitaux, écoles et tribunaux manquent déjà de personnel : moins d'agents, c'est moins de service.",
+      "candidats": ["lr", "horizons"]
+    },
+    {
+      "id": "chomage-12-mois", "theme": "emploi",
+      "affirmation": "Il faut réduire la durée d'indemnisation du chômage.",
+      "pour": "Une indemnisation plus courte incite à reprendre un emploi plus vite, alors que des postes restent vacants.",
+      "contre": "Quand le chômage remonte, les emplois manquent : on appauvrit des gens sans créer de postes.",
+      "candidats": ["horizons"]
+    },
+    {
+      "id": "sortie-nucleaire", "theme": "industrie_energie",
+      "affirmation": "La France doit sortir progressivement du nucléaire.",
+      "pour": "Les renouvelables coûtent de moins en moins cher, sans déchets à gérer pendant des millénaires ni risque d'accident.",
+      "contre": "Le nucléaire fournit une électricité sans carbone, pilotable et produite en France, que le vent et le soleil ne garantissent pas.",
+      "candidats": ["lfi"]
+    }
+  ]
+}

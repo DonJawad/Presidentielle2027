@@ -48,12 +48,13 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 
 | Section | Contenu |
 |---|---|
-| **Accueil** | Trois entrées selon ce qu'on cherche, le point du moment en quatre chiffres, les sept candidats |
+| **Accueil** | Les candidats, les chiffres de l'économie mis à jour deux fois par jour, ce qui a changé récemment |
 | **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
 | **Les programmes** | La fiche de chaque candidat (l'essentiel en trois lignes, puis les mesures à déplier), ou **deux candidats côte à côte** |
 | **Histoire** | En quelques lignes, d'où vient chaque candidat et son parti : positionnement, dates clés, présidentielles précédentes. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
 | **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
+| **Débattre** | Se placer sur une affirmation, lire d'abord le camp d'en face, se replacer. Proposer ou rejoindre une rencontre, en vrai ou en ligne. Animer un débat autour d'une table |
 | **Les prix** | Ce qui a le plus bougé en sept jours, les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
 | **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
 
@@ -86,24 +87,51 @@ python3 -m backend.validation
 Le serveur lance cette vérification au démarrage et refuse de démarrer sur des
 données incohérentes, en indiquant le fichier et la ligne en cause.
 
-## Collecte quotidienne des prix
+## Mises à jour automatiques
 
-L'API officielle des carburants ne donne que le prix de l'instant : l'historique
-à la pompe n'existe que si on le photographie chaque jour.
+Tant que le serveur tourne, tout se met à jour **deux fois par jour (8 h et
+18 h)**, et à chaque ouverture de la page si une échéance a été manquée :
+
+| Quoi | D'où | Comment |
+|---|---|---|
+| Indicateurs (taux, inflation, chômage, PIB, dette, CAC 40, euro) | BCE, Eurostat, Yahoo Finance | Automatique |
+| Prix (carburants, énergie, alimentation) | Yahoo Finance, data.economie.gouv.fr | Automatique |
+| Programmes, candidats, contexte, débats | Le dépôt du projet | Automatique dès qu'une nouvelle version y est publiée |
+
+Les programmes ne sont pas réécrits par une machine : quelqu'un corrige
+`backend/data`, augmente le numéro de `version.json` et pousse. Chaque
+installation récupère alors la nouvelle version, la contrôle, et l'utilise.
+Vos fichiers locaux ne sont jamais modifiés.
 
 ```bash
-python3 -m backend.collecte
+python3 -m backend.indicateurs   # vérifier chaque source d'indicateur
+python3 -m backend.collecte      # tout mettre à jour maintenant
 ```
 
-En tâche planifiée :
+Pour désactiver : `P2027_SANS_SYNCHRO=1` (garder strictement les fichiers
+locaux) ou `P2027_SANS_COLLECTE=1` (aucun téléchargement).
 
-```bash
-crontab -e
+Si le serveur ne tourne pas en continu, une ligne de `crontab -e` garde
+l'historique des prix à la pompe sans trou :
+
+```
 30 7 * * * cd /chemin/vers/presidentielle2027 && /usr/bin/python3 -m backend.collecte >> cache/collecte.log 2>&1
 ```
 
-Les cours Yahoo (pétrole, gaz, blé…) ont leur propre historique et se rattrapent
-tout seuls. Le cache vit dans `cache/prix.sqlite`, supprimable sans risque.
+## Mettre en ligne
+
+Lancée sur votre ordinateur, l'application n'est visible que par vous : les
+débats et les rencontres n'ont de sens qu'une fois l'application hébergée.
+
+```bash
+docker build -t economie2027 .
+docker run -p 8000:8000 -v economie2027:/donnees -e P2027_JETON_ADMIN=un-secret economie2027
+```
+
+Le volume `/donnees` garde les débats, les rencontres et l'historique des prix.
+`P2027_JETON_ADMIN` permet de supprimer un contenu signalé. La modération est
+minimale (pas de liens, limite par heure, masquage après trois signalements) :
+prévoyez quelqu'un pour relire avant d'ouvrir à un large public.
 
 ## Tests
 
@@ -112,7 +140,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-24 tests, aucun accès réseau : les sources externes sont simulées.
+47 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 

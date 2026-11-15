@@ -195,6 +195,17 @@ def en_cours() -> bool:
     return _etat["en_cours"]
 
 
+def derniere_maj() -> str | None:
+    try:
+        con = _connexion()
+        try:
+            return _meta(con, "derniere_maj")
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return None
+
+
 # ---------------------------------------------------------------- lecture
 
 def _variation(actuel: float, reference) -> float | None:

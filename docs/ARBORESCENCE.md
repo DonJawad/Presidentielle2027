@@ -34,8 +34,12 @@ presidentielle2027/
 │   ├── notation.py              # Note nationale sur 20 et classement
 │   ├── profil.py                # Moteur de recommandation personnalisée
 │   ├── matieres.py              # Collecte et lecture des prix (Yahoo + pompe)
+│   ├── planification.py         # Mises à jour deux fois par jour et à la connexion
+│   ├── indicateurs.py           # Indicateurs économiques en direct (BCE, Eurostat, Yahoo)
+│   ├── synchro.py               # Récupère la dernière version des programmes et candidats
+│   ├── debats.py                # Débats, arguments, rencontres (contenu des visiteurs)
 │   ├── validation.py            # Contrôle de cohérence des JSON au démarrage
-│   ├── collecte.py              # Script de collecte quotidienne (cron)
+│   ├── collecte.py              # Mise à jour complète à la main ou par cron
 │   ├── main.py                  # Serveur FastAPI, définition des routes
 │   │
 │   └── data/                    # ← LES FICHIERS QUE VOUS MODIFIEREZ LE PLUS
@@ -44,18 +48,26 @@ presidentielle2027/
 │       ├── contexte.json        # Chiffres clés + trajectoire de dette
 │       ├── candidats.json       # Candidats, mesures, notes, leviers  (le plus gros)
 │       ├── profils_types.json   # Les 4 profils préremplis
-│       └── matieres.json        # Tickers Yahoo, conversions, textes d'impact
+│       ├── matieres.json        # Tickers Yahoo, conversions, textes d'impact
+│       ├── indicateurs.json     # Indicateurs en direct : sources et explications
+│       ├── debats.json          # Affirmations soumises au débat + charte
+│       ├── journal.json         # « Ce qui a changé », affiché sur l'accueil
+│       └── version.json         # Numéro de version des données (synchronisation)
 │
 ├── frontend/                    # Tout l'affichage. Aucun calcul économique.
-│   ├── index.html               # Les 7 sections, la barre latérale, le texte éditorial
+│   ├── index.html               # Les 9 sections, la barre latérale, le texte éditorial
 │   ├── style.css                # Identité visuelle, thèmes clair et sombre, mobile
 │   ├── app.js                   # Navigation, appels à l'API, profil en étapes, graphiques
+│   ├── direct.js                # Indicateurs en direct, journal, fraîcheur, recherche
+│   ├── debats.js                # Onglet Débattre : ligne, arguments, rencontres, animation
 │   ├── glossaire.json           # Les mots expliqués au survol  (modifiable)
-│   └── polices/                 # Police Onest embarquée + sa licence
+│   └── polices/                 # Polices Onest (texte) et Bricolage Grotesque (titres) + licences
 │
 ├── tests/
 │   ├── test_notation_profil.py  # Notation, conditions, chiffrages, profils, validation
-│   └── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
+│   ├── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
+│   ├── test_mises_a_jour.py     # Planification, indicateurs, synchronisation
+│   └── test_debats.py           # Placement, arguments, signalements, rencontres
 │
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
@@ -229,6 +241,39 @@ sous le nom), et `profil` (un objet identique à ce que le formulaire envoie).
 
 ---
 
+### `indicateurs.json`
+
+Les indicateurs mis à jour tout seuls. Un bloc par indicateur :
+
+| Champ | Rôle |
+|---|---|
+| `id`, `nom`, `unite`, `decimales`, `famille` | Affichage |
+| `source` | `bce`, `bce_ecart`, `eurostat` ou `yahoo` |
+| `flux`, `cle` (+ `cle_reference`) | Pour la BCE : le flux (`IRS`, `FM`) et la clé de série. `bce_ecart` soustrait `cle_reference` de `cle` |
+| `jeu`, `filtres` | Pour Eurostat : le code du jeu de données et les filtres. Ils ne doivent laisser varier que le temps |
+| `ticker` | Pour Yahoo Finance |
+| `variation` | `points` (défaut, pour un taux) ou `pourcentage` (pour un cours) |
+| `observations` | Nombre de points gardés pour la petite courbe (24 par défaut) |
+| `hausse_defavorable` | Décide de la couleur : rouge si la hausse est une mauvaise nouvelle |
+| `origine`, `explication` | Affichés sous la valeur |
+
+### `debats.json`
+
+`charte` : les règles affichées dans l'onglet. `sujets` : les affirmations.
+Chaque sujet a un `id` (ne jamais le réutiliser : les votes y sont rattachés),
+un `theme`, une `affirmation`, l'argument le plus courant `pour` et `contre`
+(même longueur, même ton) et les `candidats` qui portent une mesure proche.
+
+### `journal.json` et `version.json`
+
+`journal.json` : liste d'entrées `{date, type, titre, detail, candidat?}`, type
+parmi `programme`, `candidat`, `contexte`, `outil`. Affichée sur l'accueil
+(« Ce qui a changé »).
+
+`version.json` : `{"numero": 12, "date": "…"}`. **À augmenter d'une unité à
+chaque modification des données.** C'est ce numéro que les autres installations
+comparent pour savoir s'il y a du nouveau (voir `synchro.py`).
+
 ## 4. Les modules Python (`backend/`)
 
 ### `config.py` — réglages techniques
@@ -346,6 +391,72 @@ n'existe donc que si on le photographie chaque jour. D'où le script `collecte.p
 | `prix_gazole_recent()` | Dernier prix du gazole collecté. **N'accède jamais au réseau** : utilisée par `profil.py` pour les chiffrages |
 | `lire(periode)` | Assemble tout : conversion en euros, variations 1 jour / 7 jours / 1 mois / 1 an, min et max, points du graphique, état de la dernière collecte |
 
+### `planification.py` — quand mettre à jour
+
+Une seule règle pour toutes les collectes : **une mise à jour est due si la
+dernière réussie date d'avant la dernière échéance passée** (8 h ou 18 h,
+`config.HEURES_MAJ`).
+
+| Fonction | Rôle |
+|---|---|
+| `echeance_precedente(maintenant)` | Dernière heure de mise à jour déjà passée (la veille à 18 h s'il est 7 h) |
+| `echeance_suivante(maintenant)` | La prochaine, affichée dans l'interface |
+| `est_due(derniere_maj, maintenant)` | Applique la règle. Vrai aussi si rien n'a jamais été collecté |
+| `tout_rafraichir()` | Lance en arrière-plan chaque collecte due (indicateurs, prix, données). Ne bloque jamais |
+| `demarrer()` | Lance le planificateur : un fil qui appelle `tout_rafraichir()` toutes les dix minutes |
+
+### `indicateurs.py` — les chiffres en direct
+
+Stockage dans `cache/prix.sqlite`, table `indicateurs(id, periode, valeur)`.
+
+| Fonction | Rôle |
+|---|---|
+| `lire_csv_bce(texte)` | Réponse CSV de la BCE → `[(période, valeur)]` |
+| `lire_jsonstat(corps)` | Réponse JSON-stat d'Eurostat → `[(période, valeur)]`. Refuse une réponse où les filtres laissent plusieurs séries |
+| `_bce`, `_eurostat`, `_yahoo` | Les trois téléchargements |
+| `telecharger(conf)` | Aiguille selon `source` ; calcule l'écart pour `bce_ecart` |
+| `rafraichir(force)` | Télécharge tout. Une source en panne n'arrête pas les autres : la dernière valeur connue reste affichée |
+| `rafraichir_en_fond(force)` | Idem dans un fil séparé, seulement si la mise à jour est due |
+| `lire()` | Pour chaque indicateur : valeur, période, valeur précédente, écart, série courte |
+| `python -m backend.indicateurs` | Diagnostic : teste chaque source et affiche OK ou ÉCHEC |
+
+### `synchro.py` — programmes et candidats à jour partout
+
+Les indicateurs sont des chiffres : ils se mettent à jour sans relecture. Un
+programme ou une nouvelle candidature demande un jugement : ils sont corrigés
+dans le dépôt, et chaque installation vient y chercher la dernière version.
+
+| Fonction | Rôle |
+|---|---|
+| `_source()` | Clone git : `git fetch` puis lecture des fichiers de la branche distante (fonctionne avec un dépôt privé). Sinon : téléchargement depuis `config.URL_DONNEES` |
+| `synchroniser(force)` | Compare `version.json` ; si la version publiée est plus grande, télécharge les fichiers dans un dossier provisoire, les **contrôle avec `valider()`**, puis les installe dans `cache/donnees/` |
+| `_controler(dossier)` | Lance `valider()` sur un autre dossier grâce à `donnees.depuis()` |
+| `version_active()`, `resume()` | Version servie, origine (`projet` ou `depot`), dernière vérification, dernière erreur |
+
+Garanties : les fichiers de `backend/data` ne sont jamais modifiés ; une
+version invalide est refusée et l'ancienne reste en place ; après un
+`git pull`, les fichiers du projet reprennent la main (`donnees.dossier_actif()`).
+
+### `debats.py` — débats et rencontres
+
+Base `communaute/debats.sqlite` (hors du cache : c'est du contenu, pas une copie).
+Pas de compte : le navigateur envoie un identifiant aléatoire dans l'en-tête
+`X-Participant`, le serveur n'en garde qu'une empreinte.
+
+| Fonction | Rôle |
+|---|---|
+| `empreinte(con, participant)` | SHA-256 de l'identifiant, avec un sel propre à l'installation |
+| `_propre(texte, mini, maxi, quoi, liens)` | Nettoie un texte, contrôle sa longueur, refuse les liens |
+| `lister(participant)` | Les affirmations, avec le nombre de participants et la position du visiteur |
+| `detail(sujet, participant)` | Un débat. **La répartition et les arguments ne sont renvoyés qu'à ceux qui se sont placés** |
+| `se_placer(sujet, participant, position, etape)` | `avant` : une seule fois, ne se réécrit pas. `apres` : modifiable |
+| `argumenter(…)` | 20 à 400 caractères, sans lien, 5 par heure au plus |
+| `reagir(argument, participant)` | Bascule « m'a fait réfléchir » (pas sur son propre argument) |
+| `signaler(cible, id, participant)` | Trois signalements de personnes différentes masquent le contenu |
+| `supprimer(cible, id, participant, jeton)` | Par l'auteur, ou par l'administrateur (`P2027_JETON_ADMIN`) |
+| `rencontres`, `creer_rencontre`, `inscrire` | Rencontres à venir ; le lieu précis et le lien de visio ne sont renvoyés qu'aux inscrits |
+| `Refus` | Exception dont le message est montré tel quel au visiteur |
+
 ### `validation.py` — le garde-fou
 
 | Fonction | Rôle |
@@ -456,6 +567,35 @@ Organisé en dix parties numérotées.
 - **Responsive** à 1100 px (grilles qui passent sur une colonne) et à 860 px
   (barre du bas, formulaire sur une colonne, profils types sans description).
   `prefers-reduced-motion` est respecté.
+
+### `direct.js`
+
+| Fonction | Rôle |
+|---|---|
+| `verifierEtat()` | Appelle `/api/etat` à l'ouverture, au retour sur l'onglet et toutes les 20 minutes. Tant qu'une mise à jour tourne, repasse toutes les 4 secondes puis recharge les chiffres |
+| `afficherFraicheur(e)` | La pastille en bas de la barre : « Chiffres mis à jour il y a 2 h », « Mise à jour en cours… », ou « Programmes mis à jour : recharger » |
+| `forcerMiseAJour()` | Clic sur la pastille : `/api/etat/rafraichir` |
+| `afficherCompteARebours()` | « Premier tour dans N jours » |
+| `libellePeriode(p)` | `2026-10` → octobre 2026, `2026-Q3` → 3e trimestre 2026 |
+| `tuileIndicateur(i)`, `petiteCourbe(points, couleur)` | Une tuile : valeur, écart, courbe, source, explication repliée |
+| `rendreIndicateurs(d)` | Quatre tuiles sur l'accueil, toutes sur la page Situation |
+| `chargerJournal()` | « Ce qui a changé » |
+| `indexRecherche()`, `rendreRecherche()`, `ouvrirRecherche()` | Recherche (Ctrl K ou ⌘ K) dans les sections, candidats, mesures, débats, mots du glossaire, indicateurs. Sur téléphone, elle sert aussi de menu |
+| `brancherDirect()`, `demarrerDirect()` | Écouteurs, puis premier chargement |
+
+### `debats.js`
+
+| Fonction | Rôle |
+|---|---|
+| `participant()` | Identifiant aléatoire gardé dans le navigateur |
+| `rendreListeDebats()` | Les cartes d'affirmations |
+| `ligneHtml(nom, options)` | La ligne à cinq arrêts ; avec `repartition`, elle montre où sont les autres |
+| `rendreDebat(s)` | Les trois temps : se placer, lire (le camp d'en face en premier), se replacer |
+| `bilanHtml(s)` | « Vous avez bougé d'un cran… », avant et après côte à côte |
+| `clicDebat`, `publierArgument` | Toutes les actions d'un débat |
+| `rencontreHtml`, `chargerRencontres`, `publierRencontre`, `clicRencontres` | L'onglet « Se rencontrer » |
+| `lancerAnimation`, `rendreScene`, `basculerChrono`, `clicScene` | L'écran d'animation : placement, parole chronométrée, replacement, bilan. Tout se passe dans le navigateur, rien n'est envoyé |
+| `ouvrirDebats(params)`, `brancherDebats()` | Ouverture de l'onglet (`#debattre?d=smic-1700`, `#debattre?vue=rencontres`) |
 
 ### `glossaire.json`
 
@@ -633,7 +773,7 @@ par défaut).
 
 ## 6. Les tests (`tests/`)
 
-Lancer : `python3 -m pytest`. **24 tests**, aucun ne touche au réseau.
+Lancer : `python3 -m pytest`. **47 tests**, aucun ne touche au réseau.
 
 ### `test_notation_profil.py` (18 tests)
 
@@ -670,6 +810,21 @@ le cache est écrit dans un dossier temporaire.
 | `test_api` | Toutes les routes, y compris les codes 404 et 422 attendus |
 
 ---
+
+### `test_mises_a_jour.py` (13 tests)
+
+Échéances et règle « est due » ; lecture des formats BCE et Eurostat ; collecte
+avec une source en panne ; écart entre deux séries ; synchronisation contre un
+vrai dépôt git créé dans un dossier temporaire (installation d'une nouvelle
+version, refus de données invalides, retour aux fichiers du projet après un
+`git pull`) ; routes `/api/etat`, `/api/journal`, `/api/indicateurs`.
+
+### `test_debats.py` (10 tests)
+
+On ne voit rien avant de se placer ; la première position ne se réécrit pas ;
+mesure de ceux qui ont bougé ; arguments (longueur, liens, limite horaire) ;
+réactions ; trois signalements masquent ; suppression par l'auteur ou
+l'administrateur ; rencontres (lieu réservé aux inscrits, places, dates) ; routes.
 
 ## 7. Les parcours, étape par étape
 
@@ -789,6 +944,29 @@ a plus de 6 h), clic sur « Mettre à jour maintenant », ou cron quotidien.
 
 ---
 
+### F. Une mise à jour automatique
+
+1. Au démarrage, `planification.demarrer()` lance un fil qui se réveille toutes
+   les dix minutes.
+2. À chaque réveil, et à chaque ouverture de la page (`/api/etat`),
+   `tout_rafraichir()` demande à chaque collecte si elle est due.
+3. Indicateurs et prix : téléchargement, enregistrement dans `cache/prix.sqlite`.
+4. Données : `synchro.synchroniser()` compare les numéros de version ; s'il y a
+   du nouveau, télécharge, contrôle, installe dans `cache/donnees/`.
+5. La page, qui interroge `/api/etat` toutes les 4 secondes pendant la mise à
+   jour, recharge les tuiles. Si les programmes ont changé, la pastille propose
+   de recharger la page.
+
+### G. Un débat
+
+1. `GET /api/debats` : les affirmations. Rien sur les positions des autres.
+2. Clic sur un arrêt de la ligne : `POST /api/debats/{id}/position` (`avant`).
+3. La réponse contient alors la répartition et les arguments. La page affiche
+   en premier le camp opposé à la position choisie.
+4. Argument : `POST /api/debats/{id}/arguments`. Réaction :
+   `POST /api/arguments/{id}/reflechir`.
+5. Replacement : `POST …/position` (`apres`). Le bilan compare les deux.
+
 ## 8. Recettes de modification
 
 ### Mettre à jour l'actualité (la recette la plus fréquente)
@@ -873,6 +1051,33 @@ Dans `candidats.json`, champ `liens` du candidat, ajouter
 (page web), `pdf`, `campagne`, `parti`. Le serveur refuse une URL qui ne
 commence pas par `https://`. Vérifier que le lien vient bien du site officiel.
 
+### Publier une mise à jour des programmes (reçue partout automatiquement)
+
+1. Modifier `candidats.json` (ou `contexte.json`, `debats.json`…).
+2. Ajouter une entrée en tête de `journal.json`.
+3. **Augmenter `numero` de 1 dans `version.json`.**
+4. `python -m backend.validation`, puis commit et push.
+
+Toutes les installations la récupèrent à la prochaine échéance (8 h ou 18 h) ou
+à la prochaine ouverture de la page. Sans l'étape 3, rien ne se propage.
+
+### Ajouter un indicateur en direct
+
+Copier un bloc de `indicateurs.json`, changer la source, puis vérifier :
+`python -m backend.indicateurs`.
+
+### Ajouter une affirmation à débattre
+
+Ajouter un bloc dans `debats.json` : une phrase tranchée, et l'argument le plus
+courant de chaque camp, de même longueur. Puis publier comme ci-dessus.
+
+### Mettre en ligne (pour débattre à plusieurs)
+
+Sur un ordinateur personnel, chacun est seul dans son installation. Pour que
+des gens se rencontrent, il faut un serveur commun : le `Dockerfile` à la racine
+suffit pour la plupart des hébergeurs. Définir `P2027_JETON_ADMIN` pour pouvoir
+supprimer un contenu (`DELETE /api/arguments/{id}` avec l'en-tête `X-Admin`).
+
 ### Ajouter un mot au glossaire
 
 Une entrée dans `frontend/glossaire.json` :
@@ -925,6 +1130,21 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 15 novembre 2026 — version 3
+
+**Mises à jour automatiques.** Deux fois par jour (8 h, 18 h) et à l'ouverture
+de la page : indicateurs (BCE, Eurostat, Yahoo), prix, et dernière version des
+programmes et candidats publiée dans le dépôt.
+
+**Débattre.** Nouvel onglet : se placer sur une affirmation, lire le camp d'en
+face, se replacer ; proposer ou rejoindre une rencontre, en vrai ou en ligne ;
+animer un débat autour d'une table.
+
+**Interface.** Titres en Bricolage Grotesque, candidats présentés comme sur des
+panneaux électoraux (ordre tiré au sort), accueil en direct, recherche.
+
+**Notes.** Aucune note ni aucun levier modifié.
 
 ### 8 novembre 2026 (soir, fin) — liens officiels
 

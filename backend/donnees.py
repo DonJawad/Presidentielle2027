@@ -2,18 +2,32 @@
 
 Les fichiers sont relus à chaque appel : une modification d'un JSON est visible
 au rechargement de la page, sans redémarrer le serveur.
+
+Deux dossiers possibles :
+  - backend/data            les fichiers du projet, ceux que l'on modifie à la main ;
+  - cache/donnees           la copie la plus récente reçue du dépôt (voir synchro.py).
+La copie reçue n'est utilisée que si son numéro de version est strictement plus
+grand que celui du projet. Après un « git pull », le projet reprend donc la main.
 """
+import contextvars
 import json
+from contextlib import contextmanager
+from pathlib import Path
 
 from . import config
+
+# Fichiers éditoriaux : ce que la synchronisation a le droit de remplacer.
+FICHIERS = ("version.json", "journal.json", "candidats.json", "themes.json", "contexte.json",
+            "parametres.json", "profils_types.json", "matieres.json", "indicateurs.json", "debats.json")
+
+_dossier_force: contextvars.ContextVar = contextvars.ContextVar("dossier_force", default=None)
 
 
 class ErreurDonnees(Exception):
     """Fichier de données absent ou mal formé."""
 
 
-def charger(nom: str):
-    chemin = config.DATA / nom
+def _lire(chemin: Path, nom: str):
     try:
         return json.loads(chemin.read_text(encoding="utf-8"))
     except FileNotFoundError as e:
@@ -22,6 +36,37 @@ def charger(nom: str):
         raise ErreurDonnees(
             f"JSON invalide dans {nom}, ligne {e.lineno}, colonne {e.colno} : {e.msg}"
         ) from e
+
+
+def _numero(dossier: Path) -> int:
+    try:
+        return int(json.loads((dossier / "version.json").read_text(encoding="utf-8"))["numero"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return -1
+
+
+def dossier_actif() -> Path:
+    """Le dossier d'où viennent les données servies en ce moment."""
+    force = _dossier_force.get()
+    if force is not None:
+        return force
+    if config.SYNCHRO_ACTIVE and _numero(config.DONNEES_SYNCHRO) > _numero(config.DATA):
+        return config.DONNEES_SYNCHRO
+    return config.DATA
+
+
+@contextmanager
+def depuis(dossier: Path):
+    """Lit temporairement les données dans un autre dossier (contrôle d'une copie reçue)."""
+    jeton = _dossier_force.set(Path(dossier))
+    try:
+        yield
+    finally:
+        _dossier_force.reset(jeton)
+
+
+def charger(nom: str):
+    return _lire(dossier_actif() / nom, nom)
 
 
 def themes():
@@ -53,3 +98,19 @@ def profils_types():
 
 def matieres():
     return charger("matieres.json")
+
+
+def indicateurs():
+    return charger("indicateurs.json")
+
+
+def debats():
+    return charger("debats.json")
+
+
+def journal():
+    return charger("journal.json")
+
+
+def version():
+    return charger("version.json")

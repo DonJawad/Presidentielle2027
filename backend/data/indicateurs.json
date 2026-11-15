@@ -1,0 +1,69 @@
+{
+  "_aide": "Indicateurs mis à jour automatiquement (deux fois par jour et à la connexion). Sources : « bce » (flux + cle), « bce_ecart » (cle moins cle_reference), « eurostat » (jeu + filtres, qui ne doivent laisser varier que le temps), « yahoo » (ticker). variation : « points » (défaut, pour un taux) ou « pourcentage » (pour un cours). Vérifier une source : python -m backend.indicateurs",
+
+  "indicateurs": [
+    {
+      "id": "taux10", "nom": "Taux d'emprunt de l'État à 10 ans", "famille": "Marchés",
+      "unite": "%", "decimales": 2, "hausse_defavorable": true,
+      "source": "bce", "flux": "IRS", "cle": "M.FR.L.L40.CI.0000.EUR.N.Z",
+      "origine": "BCE, moyenne du mois",
+      "explication": "Ce que l'État paie pour emprunter sur dix ans. Plus il monte, plus la dette coûte cher, et plus les crédits immobiliers suivent."
+    },
+    {
+      "id": "ecart_allemagne", "nom": "Écart de taux avec l'Allemagne", "famille": "Marchés",
+      "unite": "pt", "decimales": 2, "hausse_defavorable": true,
+      "source": "bce_ecart", "flux": "IRS", "cle": "M.FR.L.L40.CI.0000.EUR.N.Z", "cle_reference": "M.DE.L.L40.CI.0000.EUR.N.Z",
+      "origine": "BCE, moyenne du mois",
+      "explication": "La différence entre le taux français et le taux allemand, en points. Elle mesure la confiance des prêteurs : plus elle grandit, plus la France est jugée risquée."
+    },
+    {
+      "id": "taux_bce", "nom": "Taux directeur de la BCE", "famille": "Marchés",
+      "unite": "%", "decimales": 2, "hausse_defavorable": true, "observations": 260,
+      "source": "bce", "flux": "FM", "cle": "D.U2.EUR.4F.KR.DFR.LEV",
+      "origine": "BCE, taux de la facilité de dépôt",
+      "explication": "Le taux fixé par la Banque centrale européenne. Il oriente le coût de tous les crédits de la zone euro."
+    },
+    {
+      "id": "cac40", "nom": "CAC 40", "famille": "Marchés",
+      "unite": "points", "decimales": 0, "hausse_defavorable": false, "variation": "pourcentage", "observations": 60,
+      "source": "yahoo", "ticker": "^FCHI",
+      "origine": "Yahoo Finance, dernière clôture",
+      "explication": "L'indice des quarante plus grandes entreprises cotées à Paris. Il reflète l'humeur des investisseurs, pas l'état des ménages."
+    },
+    {
+      "id": "eurusd", "nom": "Un euro en dollars", "famille": "Marchés",
+      "unite": "$", "decimales": 4, "hausse_defavorable": false, "variation": "pourcentage", "observations": 60,
+      "source": "yahoo", "ticker": "EURUSD=X",
+      "origine": "Yahoo Finance, dernier cours",
+      "explication": "Le pétrole se paie en dollars : quand l'euro baisse, le carburant renchérit même si le baril ne bouge pas."
+    },
+    {
+      "id": "inflation", "nom": "Inflation sur un an", "famille": "Économie",
+      "unite": "%", "decimales": 1, "hausse_defavorable": true,
+      "source": "eurostat", "jeu": "prc_hicp_manr", "filtres": {"geo": "FR", "coicop": "CP00", "unit": "RCH_A"},
+      "origine": "Eurostat, indice harmonisé (IPCH)",
+      "explication": "La hausse des prix sur douze mois, mesurée de la même façon dans toute l'Europe. Ce chiffre diffère un peu de celui de l'Insee, qui utilise un panier légèrement différent."
+    },
+    {
+      "id": "chomage", "nom": "Taux de chômage", "famille": "Économie",
+      "unite": "%", "decimales": 1, "hausse_defavorable": true,
+      "source": "eurostat", "jeu": "une_rt_m", "filtres": {"geo": "FR", "s_adj": "SA", "age": "TOTAL", "sex": "T", "unit": "PC_ACT"},
+      "origine": "Eurostat, chiffre mensuel corrigé des saisons",
+      "explication": "La part des actifs sans emploi qui en cherchent un. L'Insee publie de son côté un chiffre par trimestre, légèrement différent."
+    },
+    {
+      "id": "pib", "nom": "Croissance du trimestre", "famille": "Économie",
+      "unite": "%", "decimales": 1, "hausse_defavorable": false,
+      "source": "eurostat", "jeu": "namq_10_gdp", "filtres": {"geo": "FR", "unit": "CLV_PCH_PRE", "s_adj": "SCA", "na_item": "B1GQ"},
+      "origine": "Eurostat, PIB en volume par rapport au trimestre précédent",
+      "explication": "L'évolution de la richesse produite en trois mois. En dessous de zéro, l'économie recule."
+    },
+    {
+      "id": "dette", "nom": "Dette publique", "famille": "Économie",
+      "unite": "% du PIB", "decimales": 1, "hausse_defavorable": true,
+      "source": "eurostat", "jeu": "gov_10q_ggdebt", "filtres": {"geo": "FR", "unit": "PC_GDP", "sector": "S13", "na_item": "GD"},
+      "origine": "Eurostat, fin de trimestre",
+      "explication": "Tout ce que doivent l'État, la Sécurité sociale et les collectivités, comparé à la richesse produite en un an."
+    }
+  ]
+}

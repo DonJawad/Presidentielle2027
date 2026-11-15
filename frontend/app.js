@@ -15,6 +15,9 @@
       5. Situation     — graphique de la dette
       6. Programmes    — fiche d'un candidat, comparaison de deux candidats
       6 bis. Histoire  — le parti et le parcours de chaque candidat
+   Deux autres fichiers complètent celui-ci et réutilisent ses outils :
+      direct.js  — indicateurs en direct, journal, fraîcheur des données, recherche
+      debats.js  — débats, rencontres, écran d'animation
       7. Classement    — curseurs de pondération, palmarès animé
       8. Profil        — assistant en quatre étapes, résultat, lien de partage
       9. Prix          — mouvements sur sept jours, cartes, courbes
@@ -28,7 +31,7 @@
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
-const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "matieres", "methode"];
+const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "debattre", "matieres", "methode"];
 const PRIORITES_MAX = 3;
 const SEUIL_ECART_SIGNIFICATIF = 0.5;   // en dessous, on refuse de désigner un vainqueur
 const ETAPES = 4;
@@ -154,15 +157,23 @@ function ouvrir(nom, { params = null, memoriser = true } = {}) {
     if (b.dataset.tab === nom) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
-  ONGLETS.forEach((o) => { $("#t-" + o).hidden = o !== nom; });
+  const basculer = () => {
+    ONGLETS.forEach((o) => { $("#t-" + o).hidden = o !== nom; });
+    window.scrollTo({ top: 0 });
+  };
+  // Fondu entre deux sections, quand le navigateur le permet et que la personne n'a pas demandé moins d'animations.
+  const dejaOuvert = !$("#t-" + nom).hidden;
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !calme && !dejaOuvert) document.startViewTransition(basculer);
+  else basculer();
   cacherBulle();
   if (memoriser) ecrireAdresse(nom, params);
-  window.scrollTo({ top: 0 });
 
   if (nom === "programmes") appliquerParamsProgrammes(params);
   if (nom === "histoire") appliquerParamsHistoire(params);
   if (nom === "profil") initialiserProfil(params);
   if (nom === "matieres") chargerMatieres();
+  if (nom === "debattre") ouvrirDebats(params);
 }
 
 function brancherNavigation() {
@@ -188,19 +199,23 @@ function rendreAccueil() {
     <div class="point"><b>${esc(f.valeur)}</b><span>${esc(f.libelle)}. ${esc(f.detail)}.</span></div>`).join("")
     + `<p class="legende">Sources : ${esc(c.sources)}</p>`;
 
-  $("#accueil-cands").innerHTML = etat.candidats.map((x) => `
-    <button type="button" class="cand" data-id="${esc(x.id)}">${pastille(x)}
-      <div>${esc(x.nom)}<small>${esc(x.parti)}</small></div></button>`).join("");
+  // Les panneaux : même format pour tous, ordre tiré au sort à chaque visite.
+  const ordre = [...etat.candidats];
+  for (let i = ordre.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ordre[i], ordre[j]] = [ordre[j], ordre[i]];
+  }
+  $("#titre-cands").textContent = `Les ${ordre.length} candidats`;
+  $("#accueil-cands").innerHTML = ordre.map((x, i) => `
+    <button type="button" class="affiche" data-id="${esc(x.id)}" style="--parti:${esc(x.couleur)};--sur-parti:${texteSur(x.couleur)};--rang:${i}">
+      <span class="affiche-tete" aria-hidden="true">${esc(initiales(x.nom))}</span>
+      <span class="affiche-nom">${esc(x.nom)}</span>
+      <span class="affiche-parti">${esc(x.parti)}</span>
+      <span class="affiche-bref">${esc((x.en_bref && x.en_bref[0]) || x.ligne)}</span>
+    </button>`).join("");
   $("#accueil-cands").addEventListener("click", (e) => {
-    const b = e.target.closest(".cand");
+    const b = e.target.closest(".affiche");
     if (b) ouvrir("programmes", { params: new URLSearchParams({ c: b.dataset.id }) });
-  });
-
-  $(".choix").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-aller]");
-    if (!b) return;
-    const params = b.dataset.mode ? new URLSearchParams({ mode: b.dataset.mode }) : null;
-    ouvrir(b.dataset.aller, { params });
   });
 }
 
@@ -1150,6 +1165,8 @@ async function demarrer() {
   brancherNavigation();
   brancherMatieres();
   brancherGlossaire();
+  brancherDirect();
+  brancherDebats();
 
   try {
     const [contexte, themes, candidats] = await Promise.all([
@@ -1168,6 +1185,7 @@ async function demarrer() {
     rendreMethode();
     appliquerGlossaire($("#t-situation"));
     appliquerGlossaire($("#t-methode"));
+    demarrerDirect();
   } catch (e) {
     const zone = $("#erreur-globale");
     zone.innerHTML = erreurHtml(e.message);
