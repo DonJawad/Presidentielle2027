@@ -83,6 +83,15 @@ class Profil(BaseModel):
         return v
 
 
+class LignePanier(BaseModel):
+    id: str = Field(max_length=40)
+    quantite: float = Field(ge=0, le=10_000, description="Quantité achetée par mois, dans l'unité du produit.")
+
+
+class DemandePanier(BaseModel):
+    lignes: list[LignePanier] = Field(max_length=60)
+
+
 class DemandeProfil(BaseModel):
     profil: Profil
     beta: float | None = Field(None, ge=0, le=1, description="Part de l'intérêt personnel dans la note finale.")

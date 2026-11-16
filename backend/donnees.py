@@ -56,5 +56,10 @@ def profils_types():
     return charger("profils_types.json")
 
 
+def conso():
+    """Séries Insee : inflation et prix de détail, catalogue du panier."""
+    return charger("conso.json")
+
+
 def matieres():
     return charger("matieres.json")

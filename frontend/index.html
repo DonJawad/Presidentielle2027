@@ -91,7 +91,7 @@
     <h2 class="bloc-titre">L'essentiel en 30 secondes</h2>
     <ul class="faits">
       <li><strong>L'activité recule</strong> : −0,1 % au troisième trimestre.</li>
-      <li><strong>Les prix montent</strong> : 3,4 % d'inflation en octobre, tirée par l'énergie.</li>
+      <li><strong>Les prix montent</strong> : <span data-inflation>3,4 % d'inflation en octobre</span>, tirée par l'énergie.</li>
       <li><strong>Emprunter coûte cher</strong> : l'État paie près de 5 % à dix ans, plus que l'Italie en octobre.</li>
       <li><strong>Le budget 2027 est bloqué</strong> : les députés en ont rejeté les recettes à l'unanimité.</li>
     </ul>
@@ -177,7 +177,11 @@
   <h1 id="titre-programmes">Les programmes</h1>
   <div id="vue-galerie">
     <p class="intro">Choisissez un candidat pour lire son programme : toutes ses propositions, rangées par thématique et expliquées simplement.</p>
+    <h2 class="titre-galerie">Les principaux candidats</h2>
     <div class="galerie" id="galerie" aria-label="Choisir un candidat"></div>
+    <h2 class="titre-galerie" id="titre-autres">Les autres candidatures</h2>
+    <p class="intro" id="intro-autres">Candidats déclarés ou en réflexion, du plus au moins fourni en propositions. Pour les programmes très longs, seules les mesures principales sont reprises.</p>
+    <div class="galerie" id="galerie-autres" aria-label="Choisir un autre candidat"></div>
   </div>
 
   <div id="vue-programme" hidden>
@@ -186,9 +190,8 @@
   </div>
 
   <details class="approfondir">
-    <summary>Et les autres candidatures ?</summary>
-    <p>Les sept présentés ici sont ceux qui ont publié un projet économique complet à la date de collecte. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
-    <p>Éric Zemmour, François Ruffin, Fabien Roussel, Xavier Bertrand, David Lisnard, Delphine Batho, Nicolas Dupont-Aignan et Nathalie Arthaud n'ont pas encore publié de chiffrage détaillé. Pour en ajouter un, il suffit de compléter <code>backend/data/candidats.json</code>.</p>
+    <summary>Pourquoi deux groupes de candidats ?</summary>
+    <p>Les principaux candidats sont aussi notés dans le classement et le calcul personnalisé. Les autres candidatures apparaissent seulement ici, avec leurs propositions quand elles sont publiées. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
   </details>
 </section>
 
@@ -305,23 +308,74 @@
 
 <!-- ======================================================= PRIX -->
 <section id="t-matieres" class="contenu" role="region" aria-labelledby="titre-prix" hidden>
-  <h1 id="titre-prix">Les prix qui pèsent sur votre budget</h1>
-  <p class="intro">Carburants, énergie, alimentation : les prix suivis chaque jour, avec ce qu'ils changent pour les ménages. Les cours mondiaux sont convertis en euros au taux du jour.</p>
+  <h1 id="titre-prix">Les prix de votre quotidien</h1>
+  <p class="intro">L'inflation du moment, les prix de ce que vous achetez vraiment, et votre propre panier pour savoir si vous la subissez plus que la moyenne.</p>
+
+  <div class="ticker" id="ticker-zone" hidden>
+    <span class="ticker-etiquette">Sur un an</span>
+    <div class="ticker-fenetre" aria-label="Évolution des prix"><div class="ticker-piste" id="ticker"></div></div>
+  </div>
 
   <div class="etat">
     <p id="mat-statut"></p>
     <button class="btn petit" type="button" id="btn-rafraichir">Mettre à jour maintenant</button>
   </div>
 
+  <section class="bloc infla" id="bloc-inflation" aria-labelledby="titre-inflation">
+    <div class="infla-tete">
+      <div>
+        <h2 class="bloc-titre" id="titre-inflation">L'inflation en France</h2>
+        <div class="infla-chiffre" id="infla-chiffre"><span class="chargement">Chargement…</span></div>
+        <p class="infla-sous" id="infla-sous"></p>
+      </div>
+      <div class="infla-courbe">
+        <div class="courbe" id="infla-courbe"></div>
+        <p class="lecture-courbe" id="infla-lecture"></p>
+      </div>
+    </div>
+    <h3 class="infla-h3">Ce qui monte, ce qui baisse <span>(prix sur un an)</span></h3>
+    <div class="barres-infla" id="infla-categories"></div>
+    <p class="legende" id="infla-source"></p>
+  </section>
+
+  <section class="bloc panier" id="bloc-panier" aria-labelledby="titre-panier">
+    <h2 class="bloc-titre" id="titre-panier">Mon panier</h2>
+    <p class="panier-intro">Composez ce que vous achetez dans un mois. Le calcul compare son coût au dernier mois publié et un an plus tôt : c'est <strong>votre</strong> inflation. Votre panier reste enregistré dans ce navigateur.</p>
+    <div class="panier-grille">
+      <div class="panier-edition">
+        <ul class="panier-lignes" id="panier-lignes"></ul>
+        <div class="panier-ajout">
+          <label class="sr" for="panier-choix">Produit à ajouter</label>
+          <select id="panier-choix"></select>
+          <button type="button" class="btn petit principal" id="panier-ajouter">Ajouter</button>
+        </div>
+        <div class="panier-actions">
+          <button type="button" class="btn petit" id="panier-type">Panier type</button>
+          <button type="button" class="btn petit" id="panier-vider">Vider</button>
+        </div>
+      </div>
+      <div class="panier-resultat" id="panier-resultat" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="titre-filtres">
+    <h2>Les prix du quotidien</h2>
+    <div class="puces" id="filtres-quotidien" role="group" aria-label="Filtrer les produits"></div>
+  </div>
+  <p class="legende">Prix moyens de vente constatés par l'Insee dans les magasins de métropole, chaque mois.</p>
+  <div class="cartes cartes-quotidien" id="quotidien"></div>
+
   <section class="bloc mouvements" id="mouvements" hidden aria-labelledby="titre-mouvements">
     <h2 class="bloc-titre" id="titre-mouvements">Ce qui a le plus bougé en sept jours</h2>
     <div id="liste-mouvements"></div>
   </section>
 
-  <h2>À la pompe</h2>
+  <h2>À la pompe aujourd'hui</h2>
   <p class="legende">Moyenne nationale des stations, source officielle prix-carburants.gouv.fr. L'historique se construit à chaque collecte quotidienne.</p>
   <div class="cartes" id="pompe"></div>
 
+  <h2>Les marchés mondiaux</h2>
+  <p class="legende">Les cours qui annoncent les prix de demain : une hausse du pétrole ou du blé arrive en magasin quelques semaines ou quelques mois plus tard.</p>
   <div class="segments periodes" role="group" aria-label="Période des courbes">
     <button type="button" data-p="1m" aria-pressed="false">1 mois</button>
     <button type="button" data-p="6m" aria-pressed="false">6 mois</button>

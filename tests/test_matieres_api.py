@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from backend import config, matieres
+from backend import config, conso, matieres
 
 
 @pytest.fixture
@@ -32,6 +32,18 @@ def sources_fictives(monkeypatch):
 
     monkeypatch.setattr(matieres, "_telecharger_yahoo", yahoo)
     monkeypatch.setattr(matieres, "_telecharger_pompe", lambda conf: [("gazole", 2.38, 9000), ("e10", 2.15, 8500)])
+
+    def insee(conf):
+        # Prix fictifs : la baguette (4 €/kg) gagne 10 % en un an, le gazole 20 % ; inflation à 3 %
+        lignes = []
+        for a in (2025, 2026):
+            for m in range(1, 13):
+                per = f"{a}-{m:02d}"
+                lignes.append(("000442423", per, 4.0 if a == 2025 else 4.4))
+                lignes.append(("000442588", per, 2.0 if a == 2025 else 2.4))
+                lignes.append(("011814632", per, 3.0))
+        return lignes
+    monkeypatch.setattr(conso, "_telecharger", insee)
 
 
 def test_collecte_et_conversion(base_temporaire, sources_fictives):
@@ -99,10 +111,19 @@ def test_api(base_temporaire, sources_fictives):
 
         prog = client.get("/api/programmes").json()
         ids_themes_prog = {t["id"] for t in prog["themes"]}
-        assert set(prog["candidats"]) == {c["id"] for c in candidats.json()}
-        for fiche in prog["candidats"].values():
-            assert client.get("/" + fiche["photo"]["fichier"]).status_code == 200
+        ids_classement = {c["id"] for c in candidats.json()}
+        assert ids_classement <= set(prog["candidats"])
+        for cid, fiche in prog["candidats"].items():
+            if cid not in ids_classement:   # candidat présent seulement dans l'onglet Programmes
+                assert fiche["nom"] and fiche["parti"] and fiche["couleur"]
+            if fiche["photo"]:
+                assert client.get("/" + fiche["photo"]["fichier"]).status_code == 200
             assert all(b["id"] in ids_themes_prog and b["propositions"] for b in fiche["themes"])
+            for b in fiche["themes"]:
+                for p in b["propositions"]:
+                    assert p["titre"] and p["explication"] and p["icone"]
+                    detail = [p.get(k) for k in ("probleme", "pourquoi", "comment", "cout", "juridique", "but")]
+                    assert all(detail) or not any(detail)   # fiche détaillée complète, ou absente
 
         themes = client.get("/api/themes").json()
         r = client.post("/api/classement", json={"poids": {t["id"]: 1 for t in themes}, "alpha": 0.5})
@@ -115,5 +136,33 @@ def test_api(base_temporaire, sources_fictives):
         assert client.post("/api/profil", json={"profil": mauvais}).status_code == 422
 
         assert client.get("/api/matieres?periode=6m").status_code == 200
+        assert client.get("/api/conso").status_code == 200
+        ctx = client.get("/api/contexte").json()
+        auto = next(ch for ch in ctx["chiffres"] if ch.get("auto") == "inflation")
+        assert auto["valeur"] and auto["libelle"].startswith("Inflation en")
+        assert client.post("/api/panier", json={"lignes": [{"id": "inconnu", "quantite": 1}]}).status_code == 422
         assert client.get("/api/matieres?periode=3j").status_code == 422
         assert client.get("/").status_code == 200
+
+
+def test_inflation_et_panier(base_temporaire, sources_fictives):
+    matieres.rafraichir(force=True)
+    d = conso.lire()
+    assert d["ensemble"]["valeur"] == 3.0
+    baguette = next(p for p in d["produits"] if p["id"] == "baguette")
+    assert baguette["prix"] == pytest.approx(1.1)          # 4,40 €/kg × 0,25 = la baguette
+    assert baguette["var_1a"] == pytest.approx(10.0)
+    assert not next(p for p in d["produits"] if p["id"] == "tomates")["disponible"]
+
+    # 20 baguettes (22 € contre 20 €) et 50 L de gazole (120 € contre 100 €)
+    r = conso.panier([{"id": "baguette", "quantite": 20}, {"id": "gazole", "quantite": 50}, {"id": "tomates", "quantite": 2}])
+    assert r["cout"] == pytest.approx(142.0) and r["cout_ref"] == pytest.approx(120.0)
+    assert r["inflation_perso"] == pytest.approx(18.3, abs=0.05)
+    assert r["inflation_officielle"] == 3.0
+    assert r["ecartes"] == ["Tomates"]                      # pas de prix collecté : écarté et signalé
+    assert r["detail"][0]["id"] == "gazole"                 # la plus forte hausse en euros vient en tête
+
+    with pytest.raises(ValueError):
+        conso.panier([{"id": "inconnu", "quantite": 1}])
+    with pytest.raises(ValueError):
+        conso.panier([{"id": "baguette", "quantite": 0}])

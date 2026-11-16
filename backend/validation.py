@@ -6,6 +6,8 @@ from . import config, donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
 TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
+# Champs facultatifs de la fiche détaillée d'une proposition (programmes.json).
+CHAMPS_DETAIL = ("icone", "probleme", "pourquoi", "comment", "cout", "juridique", "but")
 
 
 def _verifier_condition(condition: dict, ou: str) -> list[str]:
@@ -87,15 +89,21 @@ def _verifier_programmes(prog: dict, ids_candidats: set) -> list[str]:
         problemes.append(f"programmes.json : aucun programme pour le candidat « {nom} »")
     for nom, fiche in fiches.items():
         ou = f"programmes.json [{nom}]"
-        if nom not in ids_candidats:
-            problemes.append(f"{ou} : candidat absent de candidats.json")
-        photo = fiche.get("photo") or {}
-        if not photo.get("fichier") or not (config.FRONTEND / photo["fichier"]).is_file():
+        hors_classement = nom not in ids_candidats
+        if hors_classement:
+            # Candidat présent seulement dans l'onglet Programmes : son identité est ici.
+            for cle in ("nom", "parti", "couleur"):
+                if not fiche.get(cle):
+                    problemes.append(f"{ou} : « {cle} » obligatoire pour un candidat absent de candidats.json")
+        photo = fiche.get("photo")
+        if photo is None and not hors_classement:
+            problemes.append(f"{ou} : photo obligatoire pour les candidats du classement")
+        if photo is not None and (not photo.get("fichier") or not (config.FRONTEND / photo["fichier"]).is_file()):
             problemes.append(f"{ou} : photo introuvable dans frontend/ (« {photo.get('fichier')} »)")
         for s in fiche.get("sources", []):
             if not (s.get("titre") and str(s.get("url", "")).startswith("https://")):
                 problemes.append(f"{ou} : source invalide (titre, url en https://)")
-        if not fiche.get("themes"):
+        if not fiche.get("themes") and not hors_classement:
             problemes.append(f"{ou} : aucune proposition")
         for bloc in fiche.get("themes", []):
             if bloc.get("id") not in ids_themes:
@@ -104,6 +112,9 @@ def _verifier_programmes(prog: dict, ids_candidats: set) -> list[str]:
                 if not (isinstance(p.get("titre"), str) and p["titre"].strip()
                         and isinstance(p.get("explication"), str) and p["explication"].strip()):
                     problemes.append(f"{ou} {bloc.get('id')}, proposition {i + 1} : titre et explication obligatoires")
+                for cle in CHAMPS_DETAIL:
+                    if cle in p and not (isinstance(p[cle], str) and p[cle].strip()):
+                        problemes.append(f"{ou} {bloc.get('id')}, proposition {i + 1} : « {cle} » doit être un texte non vide")
     return problemes
 
 
@@ -116,6 +127,7 @@ def valider() -> list[str]:
         donnees.contexte()
         profils = donnees.profils_types()
         conf_m = donnees.matieres()
+        conf_c = donnees.conso()
         prog = donnees.programmes()
     except donnees.ErreurDonnees as e:
         return [str(e)]
@@ -165,6 +177,21 @@ def valider() -> list[str]:
         if m.get("devise") not in ("USD", "EUR", "aucune"):
             problemes.append(f"matieres.json [{m.get('id')}] : devise doit valoir USD, EUR ou aucune")
     problemes += _verifier_programmes(prog, vus)
+    vus_c = set()
+    for groupe in ("inflation", "produits"):
+        for s in conf_c.get(groupe, []):
+            ou = f"conso.json [{s.get('id', '?')}]"
+            if s.get("id") in vus_c:
+                problemes.append(f"{ou} : identifiant en double")
+            vus_c.add(s.get("id"))
+            if not (isinstance(s.get("idbank"), str) and s["idbank"].isdigit() and len(s["idbank"]) == 9):
+                problemes.append(f"{ou} : idbank doit faire 9 chiffres, entre guillemets")
+            if groupe == "produits":
+                for cle in ("nom", "unite", "famille", "icone"):
+                    if not s.get(cle):
+                        problemes.append(f"{ou} : « {cle} » manquant")
+                if not isinstance(s.get("facteur"), (int, float)) or s["facteur"] <= 0:
+                    problemes.append(f"{ou} : facteur doit être un nombre positif")
     return problemes
 
 
