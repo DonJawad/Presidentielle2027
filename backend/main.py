@@ -69,6 +69,11 @@ def lire_candidat(identifiant: str):
     return c
 
 
+@app.get("/api/programmes", tags=["Contenus"])
+def lire_programmes():
+    return donnees.programmes()
+
+
 # ------------------------------------------------------------ notation
 
 @app.post("/api/classement", tags=["Notation"])

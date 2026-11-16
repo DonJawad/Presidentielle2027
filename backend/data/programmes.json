@@ -1,0 +1,2995 @@
+{
+  "date_collecte": "2026-11-16",
+  "themes": [
+    {
+      "id": "pouvoir_achat",
+      "nom": "Pouvoir d'achat et salaires"
+    },
+    {
+      "id": "travail",
+      "nom": "Travail et emploi"
+    },
+    {
+      "id": "retraites",
+      "nom": "Retraites"
+    },
+    {
+      "id": "finances",
+      "nom": "Impôts et finances publiques"
+    },
+    {
+      "id": "economie",
+      "nom": "Entreprises, industrie et numérique"
+    },
+    {
+      "id": "energie_climat",
+      "nom": "Énergie, climat et environnement"
+    },
+    {
+      "id": "agriculture",
+      "nom": "Agriculture et alimentation"
+    },
+    {
+      "id": "logement",
+      "nom": "Logement"
+    },
+    {
+      "id": "sante",
+      "nom": "Santé et handicap"
+    },
+    {
+      "id": "education",
+      "nom": "École, université et recherche"
+    },
+    {
+      "id": "famille",
+      "nom": "Famille et enfance"
+    },
+    {
+      "id": "securite",
+      "nom": "Sécurité et justice"
+    },
+    {
+      "id": "immigration",
+      "nom": "Immigration"
+    },
+    {
+      "id": "institutions",
+      "nom": "Institutions et services publics"
+    },
+    {
+      "id": "europe_monde",
+      "nom": "Europe, défense et international"
+    },
+    {
+      "id": "societe",
+      "nom": "Société, culture et égalité"
+    },
+    {
+      "id": "outre_mer",
+      "nom": "Outre-mer"
+    }
+  ],
+  "candidats": {
+    "rn": {
+      "photo": {
+        "fichier": "images/candidats/rn.jpg",
+        "auteur": "Vox España",
+        "licence": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg"
+      },
+      "note": "Le site du Rassemblement national bloque la collecte automatique. Les propositions viennent d'un recensement tiers qui cite le site du parti ; elles reprennent en grande partie le projet de 2022, complété par le contre-budget d'octobre 2026.",
+      "sources": [
+        {
+          "titre": "Mesures du RN recensées par thème (Votons 2027, d'après le site du parti)",
+          "url": "https://votons-2027.fr/candidats/le-pen/programme"
+        },
+        {
+          "titre": "Les 22 mesures du Rassemblement national",
+          "url": "https://rassemblementnational.fr/22-mesures"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "TVA à 5,5 % sur l'énergie et les carburants",
+              "explication": "La TVA est la taxe payée à chaque achat. Elle passerait de 20 % à 5,5 % sur l'essence, le fioul, le gaz et l'électricité, ce qui baisse directement le prix payé."
+            },
+            {
+              "titre": "Plus de TVA sur 100 produits de première nécessité",
+              "explication": "Une liste de produits de base serait vendue sans TVA."
+            },
+            {
+              "titre": "Hausse des salaires de 10 % sans cotisations patronales",
+              "explication": "Une entreprise qui augmente ses salariés de 10 % (jusqu'à trois fois le SMIC) ne paierait pas de cotisations sur cette hausse."
+            },
+            {
+              "titre": "Pas d'impôt sur le revenu avant 30 ans",
+              "explication": "Tous les jeunes actifs en seraient exonérés jusqu'à leurs 30 ans."
+            },
+            {
+              "titre": "Renationaliser les autoroutes pour baisser les péages de 15 %",
+              "explication": "L'État reprendrait la gestion des autoroutes aujourd'hui confiée à des sociétés privées."
+            },
+            {
+              "titre": "Privatiser l'audiovisuel public",
+              "explication": "France Télévisions et Radio France seraient vendus, pour supprimer leur financement par l'impôt."
+            },
+            {
+              "titre": "Supprimer l'impôt sur l'héritage pour les familles modestes et les classes moyennes",
+              "explication": "Les successions en ligne directe ne seraient plus taxées pour ces familles."
+            },
+            {
+              "titre": "Donations exonérées jusqu'à 100 000 € par enfant tous les dix ans",
+              "explication": "Parents et grands-parents pourraient donner cette somme sans payer de droits."
+            },
+            {
+              "titre": "Indexer le barème de l'impôt sur le revenu et de la CSG sur l'inflation",
+              "explication": "Les seuils suivraient la hausse des prix, pour qu'une augmentation de salaire qui compense l'inflation ne fasse pas payer plus d'impôt."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Un chèque-formation de 200 à 300 € par mois pour les apprentis",
+              "explication": "Versé aux apprentis, aux alternants et à leurs employeurs."
+            },
+            {
+              "titre": "Pas d'impôt sur les sociétés pendant cinq ans pour les entrepreneurs de moins de 30 ans",
+              "explication": "Pour encourager les jeunes à créer leur entreprise en France."
+            },
+            {
+              "titre": "Priorité nationale pour l'emploi",
+              "explication": "À compétences égales, un Français serait prioritaire à l'embauche."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Retraite à 60 ans pour ceux qui ont commencé à travailler avant 20 ans",
+              "explication": "À condition d'avoir cotisé 40 années."
+            },
+            {
+              "titre": "Refuser tout recul de l'âge de départ",
+              "explication": "Pas d'allongement de l'âge légal de la retraite."
+            },
+            {
+              "titre": "Indexer les retraites sur l'inflation",
+              "explication": "Les pensions augmenteraient chaque année au même rythme que les prix."
+            },
+            {
+              "titre": "Minimum vieillesse à 1 000 € par mois",
+              "explication": "Et hausse des petites retraites."
+            },
+            {
+              "titre": "Rétablir la demi-part fiscale des veuves et des veufs",
+              "explication": "Cet avantage, supprimé en 2014, réduit l'impôt sur le revenu des personnes veuves."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Remplacer l'impôt sur la fortune immobilière par un impôt sur la fortune financière",
+              "explication": "L'impôt ne porterait plus sur les biens immobiliers mais sur les placements financiers."
+            },
+            {
+              "titre": "Taxer les rachats d'actions et les super-dividendes",
+              "explication": "Deux nouvelles taxes sur les grands groupes qui reversent beaucoup d'argent à leurs actionnaires."
+            },
+            {
+              "titre": "Un ministère de la lutte contre les fraudes",
+              "explication": "Il regrouperait la lutte contre la fraude fiscale, sociale et douanière."
+            },
+            {
+              "titre": "Baisser la contribution de la France au budget européen",
+              "explication": "La France verserait moins d'argent chaque année à l'Union européenne."
+            },
+            {
+              "titre": "Un contre-budget d'économies présenté le 6 octobre 2026",
+              "explication": "Le parti annonce un retour du déficit sous 3 %, avec des économies sur l'immigration, les agences de l'État et la contribution européenne, et une « règle d'or » soumise à référendum."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Supprimer la CFE et les impôts de production",
+              "explication": "Ces impôts sont payés par les entreprises quel que soit leur bénéfice. Leur suppression vise à favoriser les usines et les PME locales."
+            },
+            {
+              "titre": "Patriotisme économique",
+              "explication": "Donner la priorité aux entreprises françaises, notamment aux PME, dans les marchés publics."
+            },
+            {
+              "titre": "Réserver les subventions aux entreprises qui créent des emplois",
+              "explication": "Les aides publiques dépendraient des embauches réalisées."
+            },
+            {
+              "titre": "Revoir les accords de libre-échange",
+              "explication": "Ceux jugés contraires aux intérêts français seraient renégociés ou refusés."
+            },
+            {
+              "titre": "Un fonds souverain français",
+              "explication": "Un fonds public où les Français placeraient leur épargne, investie dans des secteurs stratégiques."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Relancer le nucléaire, l'hydroélectricité et l'hydrogène",
+              "explication": "Ces trois filières seraient la priorité de la politique énergétique."
+            },
+            {
+              "titre": "Arrêter l'éolien",
+              "explication": "Plus de nouveaux projets, et démontage progressif des parcs existants."
+            },
+            {
+              "titre": "Supprimer les subventions aux énergies intermittentes",
+              "explication": "Les tarifs d'achat garantis pour l'éolien et le solaire seraient arrêtés, et l'argent rendu aux ménages."
+            },
+            {
+              "titre": "Sortir du marché européen de l'électricité",
+              "explication": "La France fixerait elle-même le prix de son électricité, au lieu qu'il dépende des règles européennes."
+            },
+            {
+              "titre": "Supprimer le plan vélo et réduire le Fonds vert",
+              "explication": "Le Fonds vert ne financerait plus que la prévention des inondations et des feux de forêt."
+            },
+            {
+              "titre": "Remplacer MaPrimeRénov' par « 100 % Rénov »",
+              "explication": "Une nouvelle aide à la rénovation des logements."
+            },
+            {
+              "titre": "Baisser durablement les taxes sur les carburants et abandonner la future taxe carbone européenne",
+              "explication": "Le RN refuse l'extension du marché européen du carbone aux carburants et au chauffage (ETS2)."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Garantir des prix rémunérateurs aux agriculteurs",
+              "explication": "Et limiter les marges de la grande distribution."
+            },
+            {
+              "titre": "Interdire les importations qui ne respectent pas les normes françaises",
+              "explication": "Un produit agricole étranger devrait respecter les mêmes règles que ceux produits en France."
+            },
+            {
+              "titre": "80 % de produits français dans les cantines",
+              "explication": "Obligation pour la restauration collective."
+            },
+            {
+              "titre": "Étiquetage de l'origine sur tous les aliments",
+              "explication": "L'origine et la qualité devraient être indiquées partout."
+            },
+            {
+              "titre": "Interdire l'abattage sans étourdissement",
+              "explication": "Dans le cadre d'un « plan abattoirs »."
+            }
+          ]
+        },
+        {
+          "id": "logement",
+          "propositions": [
+            {
+              "titre": "Construire 100 000 logements sociaux par an",
+              "explication": "Dont 20 000 pour les étudiants et les jeunes travailleurs."
+            },
+            {
+              "titre": "Priorité nationale pour le logement social",
+              "explication": "Les Français seraient prioritaires pour obtenir un logement social."
+            },
+            {
+              "titre": "Supprimer la loi SRU",
+              "explication": "Cette loi oblige les communes à avoir un minimum de logements sociaux, sous peine d'amende."
+            },
+            {
+              "titre": "Un fonds de garantie des loyers",
+              "explication": "Il protégerait les propriétaires contre les impayés."
+            },
+            {
+              "titre": "Rénover l'habitat ancien",
+              "explication": "Un plan d'aides à la réhabilitation des logements anciens."
+            }
+          ]
+        },
+        {
+          "id": "sante",
+          "propositions": [
+            {
+              "titre": "Un plan d'urgence de 20 milliards d'euros pour la santé",
+              "explication": "Avec l'arrêt des fermetures de lits et de maternités."
+            },
+            {
+              "titre": "Supprimer les agences régionales de santé",
+              "explication": "Et limiter à 10 % les postes administratifs à l'hôpital pour financer des soignants."
+            },
+            {
+              "titre": "Lutter contre les déserts médicaux",
+              "explication": "Par des incitations financières fortes et davantage de maisons de santé."
+            },
+            {
+              "titre": "Augmenter les salaires des soignants",
+              "explication": "Revalorisation des personnels hospitaliers."
+            },
+            {
+              "titre": "Vendre les médicaments à l'unité",
+              "explication": "Le pharmacien délivrerait le nombre exact de comprimés prescrits."
+            },
+            {
+              "titre": "Rapatrier la fabrication des médicaments",
+              "explication": "Pour ne plus dépendre de l'étranger."
+            },
+            {
+              "titre": "Plus de personnel médical dans les EHPAD",
+              "explication": "Avec un droit de visite garanti pour les familles et des urgences réservées aux personnes âgées."
+            },
+            {
+              "titre": "Revaloriser l'allocation adulte handicapé",
+              "explication": "Sans tenir compte des revenus du conjoint."
+            },
+            {
+              "titre": "Scolariser les enfants handicapés et rendre les lieux publics accessibles",
+              "explication": "Application réelle de la loi sur l'accessibilité."
+            },
+            {
+              "titre": "Mieux aider les proches aidants",
+              "explication": "Des aides plus élevées et plus longues pour ceux qui s'occupent d'un proche dépendant."
+            },
+            {
+              "titre": "Contrôler systématiquement les affections de longue durée",
+              "explication": "Vérifier que les patients pris en charge à 100 % y ont bien droit."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "Priorité au français, aux mathématiques et à l'histoire",
+              "explication": "Ces matières seraient remises au centre des programmes."
+            },
+            {
+              "titre": "Uniforme au primaire et au collège",
+              "explication": "Avec des sanctions contre les absences et les incivilités."
+            },
+            {
+              "titre": "Augmenter le salaire des enseignants",
+              "explication": "Et revoir leur formation."
+            },
+            {
+              "titre": "Réduire l'administration de l'Éducation nationale",
+              "explication": "Pour baisser le nombre d'élèves par classe et arrêter les fermetures d'écoles."
+            },
+            {
+              "titre": "Construire 100 000 logements étudiants en cinq ans",
+              "explication": "Avec une priorité d'accès pour les jeunes Français."
+            },
+            {
+              "titre": "Augmenter les frais d'inscription des étudiants étrangers",
+              "explication": "Sauf accord entre la France et leur pays."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Une part fiscale complète dès le deuxième enfant",
+              "explication": "Aujourd'hui le deuxième enfant ne donne droit qu'à une demi-part. L'impôt des familles de deux enfants baisserait."
+            },
+            {
+              "titre": "Doubler le soutien aux mères isolées",
+              "explication": "Avec des contrôles renforcés contre la fraude."
+            },
+            {
+              "titre": "Un prêt à 0 % pour les jeunes familles françaises",
+              "explication": "Il n'aurait plus à être remboursé à la naissance d'un troisième enfant."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Rétablir les peines planchers",
+              "explication": "Une peine minimale s'appliquerait automatiquement à chaque crime ou délit."
+            },
+            {
+              "titre": "Supprimer les réductions et aménagements de peine",
+              "explication": "En particulier pour les violences contre les personnes."
+            },
+            {
+              "titre": "Une perpétuité réelle",
+              "explication": "Certains condamnés à perpétuité ne pourraient jamais sortir de prison."
+            },
+            {
+              "titre": "Présomption de légitime défense pour les forces de l'ordre",
+              "explication": "Un policier qui fait usage de son arme serait d'abord considéré comme en état de légitime défense."
+            },
+            {
+              "titre": "85 000 places de prison",
+              "explication": "Objectif fixé pour 2027."
+            },
+            {
+              "titre": "Doubler le nombre de magistrats",
+              "explication": "Pour juger plus vite."
+            },
+            {
+              "titre": "Inscrire les harceleurs de rue au fichier des délinquants sexuels",
+              "explication": "Ce fichier recense les auteurs d'infractions sexuelles."
+            },
+            {
+              "titre": "Combattre les idéologies islamistes",
+              "explication": "Dissolution de leurs réseaux sur le territoire."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Un référendum sur l'immigration",
+              "explication": "Les Français voteraient directement sur la politique migratoire."
+            },
+            {
+              "titre": "Réserver les aides sociales aux Français",
+              "explication": "Les étrangers n'auraient accès aux prestations de solidarité qu'après cinq années de travail en France."
+            },
+            {
+              "titre": "Traiter les demandes d'asile uniquement à l'étranger",
+              "explication": "Les demandes seraient déposées dans les ambassades et consulats, pas sur le sol français."
+            },
+            {
+              "titre": "Expulser les clandestins et les délinquants étrangers",
+              "explication": "De manière systématique."
+            },
+            {
+              "titre": "Supprimer le droit du sol",
+              "explication": "Naître en France ne donnerait plus droit à la nationalité, qui s'obtiendrait seulement par naturalisation."
+            },
+            {
+              "titre": "Mettre fin au regroupement familial",
+              "explication": "Un étranger installé en France ne pourrait plus y faire venir sa famille."
+            },
+            {
+              "titre": "Fin du séjour après un an sans emploi",
+              "explication": "Un étranger qui n'a pas travaillé depuis un an perdrait son autorisation de séjour."
+            },
+            {
+              "titre": "Mettre fin à l'accord de 1968 avec l'Algérie et au visa pour soins",
+              "explication": "L'accord donne aux Algériens des règles d'installation particulières."
+            }
+          ]
+        },
+        {
+          "id": "institutions",
+          "propositions": [
+            {
+              "titre": "Référendum d'initiative citoyenne",
+              "explication": "Les citoyens pourraient eux-mêmes déclencher un référendum."
+            },
+            {
+              "titre": "Élections à la proportionnelle",
+              "explication": "Le nombre de députés de chaque parti dépendrait de son pourcentage de voix."
+            },
+            {
+              "titre": "Un ministère de la Mer et de l'Outre-mer",
+              "explication": "Avec le rang de ministère d'État."
+            },
+            {
+              "titre": "Supprimer les conseils économiques et sociaux régionaux",
+              "explication": "Ces assemblées consultatives (CESER) seraient fermées."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Budget de la défense à 55 milliards d'euros",
+              "explication": "Avec des équipements renforcés pour les soldats."
+            },
+            {
+              "titre": "Renforcer la souveraineté de la France",
+              "explication": "La France reprendrait la main sur des décisions aujourd'hui prises au niveau européen."
+            }
+          ]
+        }
+      ]
+    },
+    "lfi": {
+      "photo": {
+        "fichier": "images/candidats/lfi.jpg",
+        "auteur": "jlm2017.fr",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"
+      },
+      "note": "L'Avenir en commun compte plusieurs centaines de mesures. Sont reprises ici la mesure clé de chaque section des 23 chapitres et les mesures chiffrées les plus marquantes.",
+      "sources": [
+        {
+          "titre": "L'Avenir en commun, le programme en ligne",
+          "url": "https://melenchon2027.fr/programme/livre/"
+        },
+        {
+          "titre": "Site de campagne Mélenchon 2027",
+          "url": "https://melenchon2027.fr/"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "SMIC à 1 700 € net par mois",
+              "explication": "Hausse immédiate du salaire minimum et des minima sociaux."
+            },
+            {
+              "titre": "Indexer les salaires sur l'inflation",
+              "explication": "Dans le privé comme dans le public, les salaires augmenteraient automatiquement quand les prix montent."
+            },
+            {
+              "titre": "Bloquer les prix des produits de première nécessité",
+              "explication": "Alimentation, énergie et carburant auraient des prix plafonnés. Réduire la quantité d'un produit sans baisser son prix serait interdit."
+            },
+            {
+              "titre": "Une garantie d'autonomie au niveau du seuil de pauvreté",
+              "explication": "Personne ne vivrait avec moins de 1 337 € par mois : une aide compléterait les revenus jusqu'à ce montant, y compris pour les jeunes."
+            },
+            {
+              "titre": "Augmenter de 10 % le point d'indice des fonctionnaires",
+              "explication": "C'est la valeur qui sert à calculer le salaire de tous les agents publics."
+            },
+            {
+              "titre": "Limiter l'écart des salaires de 1 à 20 dans une entreprise",
+              "explication": "Le salaire le plus élevé ne pourrait pas dépasser vingt fois le plus bas."
+            },
+            {
+              "titre": "Un accès minimal gratuit à Internet",
+              "explication": "Reconnu comme un droit."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Garantie d'emploi pour les chômeurs de longue durée",
+              "explication": "L'État proposerait à chacun un emploi payé au moins au SMIC dans un secteur utile."
+            },
+            {
+              "titre": "Revenir réellement aux 35 heures",
+              "explication": "Les heures supplémentaires seraient mieux payées, pour inciter à embaucher plutôt qu'à allonger les journées."
+            },
+            {
+              "titre": "Limiter les contrats précaires",
+              "explication": "Pas plus de 10 % de CDD et d'intérim dans les PME, 5 % dans les grandes entreprises."
+            },
+            {
+              "titre": "Annuler les réformes de l'assurance chômage",
+              "explication": "Retour à des règles d'indemnisation plus favorables, et fin de l'obligation de 15 heures d'activité pour toucher une allocation."
+            },
+            {
+              "titre": "Objectif zéro mort au travail",
+              "explication": "Renforcement de la prévention et des contrôles."
+            },
+            {
+              "titre": "36 heures de formation par an pour chaque salarié",
+              "explication": "Utilisables librement, avec des droits qui suivent le salarié d'un emploi à l'autre."
+            },
+            {
+              "titre": "Majorer la paie des horaires décalés",
+              "explication": "Tôt le matin, le soir ou le week-end."
+            },
+            {
+              "titre": "Permettre aux salariés de reprendre leur entreprise en coopérative",
+              "explication": "Ils seraient prioritaires pour la racheter en cas de vente ou de fermeture."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Retraite à 60 ans avec 40 années de cotisation",
+              "explication": "Abrogation de la réforme de 2023, puis baisse de l'âge légal."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Un impôt sur le revenu à 14 tranches",
+              "explication": "Contre 5 aujourd'hui, pour que l'impôt augmente plus progressivement avec le revenu."
+            },
+            {
+              "titre": "Taxe de 2 % sur le patrimoine au-delà de 100 millions d'euros",
+              "explication": "Dite « taxe Zucman », du nom de l'économiste qui l'a proposée."
+            },
+            {
+              "titre": "Un héritage maximal de 12 millions d'euros",
+              "explication": "Au-delà, tout reviendrait à l'État. En dessous de 150 000 €, l'héritage ne serait pas taxé."
+            },
+            {
+              "titre": "Une taxe sur les transactions financières",
+              "explication": "Chaque achat ou vente de titres en bourse serait taxé."
+            },
+            {
+              "titre": "Faire racheter la dette publique par la Banque centrale européenne",
+              "explication": "La BCE prêterait directement aux États, ce que les traités européens interdisent aujourd'hui. Il faudrait donc les modifier."
+            },
+            {
+              "titre": "Rétablir une taxe d'habitation selon les revenus",
+              "explication": "80 % des ménages en resteraient exonérés."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Revenir sur les privatisations",
+              "explication": "Aéroports, autoroutes ou Française des jeux reviendraient sous contrôle public."
+            },
+            {
+              "titre": "Relocaliser les productions essentielles",
+              "explication": "Notamment 80 molécules nécessaires aux médicaments stratégiques, en cinq ans."
+            },
+            {
+              "titre": "Un grand plan d'investissements écologiques et sociaux",
+              "explication": "L'État financerait massivement les chantiers jugés utiles à la transition."
+            },
+            {
+              "titre": "Protéger l'industrie de la concurrence déloyale",
+              "explication": "Mesures d'urgence contre les importations à prix cassés dans l'acier, l'automobile et la pharmacie."
+            },
+            {
+              "titre": "Un pôle public bancaire",
+              "explication": "Des banques publiques financeraient les projets utiles plutôt que les plus rentables."
+            },
+            {
+              "titre": "Sanctionner les retards de paiement des grands groupes",
+              "explication": "Pour protéger la trésorerie des petites entreprises."
+            },
+            {
+              "titre": "Un cloud public et une mission nationale sur l'IA",
+              "explication": "Des centres de données publics, et un groupe de chercheurs chargé d'encadrer l'intelligence artificielle."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Inscrire la « règle verte » dans la Constitution",
+              "explication": "Ne pas prendre à la nature plus que ce qu'elle peut reconstituer."
+            },
+            {
+              "titre": "Baisser de 65 % les émissions de gaz à effet de serre d'ici 2033",
+              "explication": "Un objectif plus ambitieux que les engagements actuels de la France."
+            },
+            {
+              "titre": "100 % d'énergies renouvelables au plus tard en 2060",
+              "explication": "Sortie des énergies fossiles avant 2050, grâce aux renouvelables et aux économies d'énergie."
+            },
+            {
+              "titre": "Sortir progressivement du nucléaire",
+              "explication": "Pas de centrale prolongée au-delà de 60 ans et arrêt des projets de nouveaux réacteurs."
+            },
+            {
+              "titre": "45 gigawatts d'éolien en mer en 2050",
+              "explication": "Soit l'équivalent en puissance de plusieurs dizaines de réacteurs."
+            },
+            {
+              "titre": "Isoler au moins 700 000 logements par an",
+              "explication": "Pour réduire les factures et la consommation d'énergie."
+            },
+            {
+              "titre": "Un pôle public des transports",
+              "explication": "Avec l'interdiction des vols de nuit entre 23 h et 6 h."
+            },
+            {
+              "titre": "Une « règle bleue » pour l'eau",
+              "explication": "Ne pas prélever ni polluer l'eau au-delà de ce que la nature peut supporter."
+            },
+            {
+              "titre": "Interdire les coupes rases en forêt",
+              "explication": "Et laisser 25 % de la forêt française évoluer librement."
+            },
+            {
+              "titre": "Un service public du réemploi",
+              "explication": "Pour réparer et réutiliser les objets, vers une France « zéro déchet »."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Des prix planchers pour les agriculteurs",
+              "explication": "Le prix d'achat ne pourrait pas descendre sous un minimum garanti."
+            },
+            {
+              "titre": "Créer 500 000 emplois agricoles",
+              "explication": "Grâce à une agriculture plus locale, plus diversifiée et écologique."
+            },
+            {
+              "titre": "Interdire les fermes-usines",
+              "explication": "Et diviser par deux la consommation moyenne de protéines animales."
+            },
+            {
+              "titre": "Cantines 100 % bio et locales",
+              "explication": "Dans les écoles et la restauration collective."
+            },
+            {
+              "titre": "Réserver la bande côtière aux pêcheurs artisans",
+              "explication": "Les navires-usines seraient interdits à moins de 12 milles des côtes."
+            }
+          ]
+        },
+        {
+          "id": "logement",
+          "propositions": [
+            {
+              "titre": "Construire 200 000 logements publics par an",
+              "explication": "Plus 30 000 logements pour les jeunes, pendant cinq ans."
+            },
+            {
+              "titre": "30 % de logements sociaux dans les villes",
+              "explication": "Le minimum légal imposé aux communes serait relevé."
+            },
+            {
+              "titre": "Zéro sans-abri",
+              "explication": "Droit à un hébergement d'urgence pour tous, sans condition."
+            }
+          ]
+        },
+        {
+          "id": "sante",
+          "propositions": [
+            {
+              "titre": "Soins remboursés à 100 % par la Sécurité sociale",
+              "explication": "Les mutuelles seraient intégrées à la Sécu : plus de reste à payer sur les soins prescrits."
+            },
+            {
+              "titre": "Reconstruire l'hôpital public",
+              "explication": "Réouverture d'urgences, de maternités et d'EHPAD publics, et fin du financement à l'acte."
+            },
+            {
+              "titre": "Arrêts maladie payés à 100 %, sans jour de carence",
+              "explication": "Le salaire serait maintenu dès le premier jour."
+            },
+            {
+              "titre": "10 000 places en EHPAD publics par an",
+              "explication": "Dans le cadre d'un service public de la dépendance."
+            },
+            {
+              "titre": "Mieux rembourser les psychologues",
+              "explication": "Au-delà de 12 séances par an, avec plus de moyens pour les centres médico-psychologiques."
+            },
+            {
+              "titre": "Légaliser le cannabis",
+              "explication": "Production et vente seraient contrôlées par un monopole d'État."
+            },
+            {
+              "titre": "Revaloriser l'allocation adulte handicapé",
+              "explication": "Pour garantir l'autonomie financière des personnes handicapées."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "Une école publique vraiment gratuite",
+              "explication": "Cantine, transports, manuels, fournitures et activités périscolaires compris."
+            },
+            {
+              "titre": "Moins de 19 élèves par classe",
+              "explication": "En commençant par les maternelles et l'éducation prioritaire."
+            },
+            {
+              "titre": "Augmenter le salaire des enseignants",
+              "explication": "Rattrapage du gel des salaires depuis 2010."
+            },
+            {
+              "titre": "Supprimer Parcoursup",
+              "explication": "Chaque bachelier pourrait s'inscrire dans la formation de son choix, sans sélection."
+            },
+            {
+              "titre": "Plus de lycées professionnels et agricoles publics",
+              "explication": "Pour qualifier tous les jeunes."
+            },
+            {
+              "titre": "Augmenter le budget public de la recherche",
+              "explication": "Pour rester une grande nation scientifique."
+            },
+            {
+              "titre": "Faire disparaître l'illettrisme d'ici 2032",
+              "explication": "Chez les jeunes sortis de l'école comme chez les adultes."
+            },
+            {
+              "titre": "Une conscription citoyenne écologique",
+              "explication": "Un service rémunéré pour les jeunes, consacré à des missions d'intérêt général."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Un service public de la petite enfance",
+              "explication": "500 000 nouvelles places d'accueil et des crèches publiques gratuites."
+            },
+            {
+              "titre": "Un congé de 20 semaines pour chaque parent",
+              "explication": "Identique et obligatoire pour les deux parents à l'arrivée d'un enfant."
+            },
+            {
+              "titre": "Aider les mères isolées",
+              "explication": "Allocation de soutien familial augmentée et pensions alimentaires non imposées."
+            },
+            {
+              "titre": "Un plan contre les violences sexuelles faites aux enfants",
+              "explication": "Avec un accompagnement jusqu'à 25 ans pour les jeunes sortant de l'aide sociale à l'enfance."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Rétablir la police de proximité",
+              "explication": "Des policiers présents au quotidien dans les quartiers. Les brigades anticriminalité (BAC) seraient supprimées."
+            },
+            {
+              "titre": "Un récépissé à chaque contrôle d'identité",
+              "explication": "Le policier remettrait un reçu, pour lutter contre les contrôles au faciès."
+            },
+            {
+              "titre": "Une justice plus accessible",
+              "explication": "Hausse de l'aide juridictionnelle, retour des tribunaux de proximité, gratuité des procédures courantes."
+            },
+            {
+              "titre": "Le Parlement fixe la politique pénale",
+              "explication": "Un débat et un vote chaque année."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "La carte de séjour de dix ans comme titre de référence",
+              "explication": "Et un accès facilité aux visas."
+            },
+            {
+              "titre": "Droit du sol intégral",
+              "explication": "Tout enfant né en France serait français, sur tout le territoire."
+            },
+            {
+              "titre": "Intégrer l'aide médicale d'État à la Sécurité sociale",
+              "explication": "Les étrangers sans papiers seraient soignés dans le système commun."
+            }
+          ]
+        },
+        {
+          "id": "institutions",
+          "propositions": [
+            {
+              "titre": "Passer à la 6e République",
+              "explication": "Une assemblée élue pour cela écrirait une nouvelle Constitution, avec moins de pouvoirs pour le président et plus pour le Parlement."
+            },
+            {
+              "titre": "Référendum d'initiative citoyenne",
+              "explication": "Avec assez de signatures, les citoyens pourraient proposer ou abroger une loi, ou révoquer un élu."
+            },
+            {
+              "titre": "Supprimer l'article 49.3",
+              "explication": "Le gouvernement ne pourrait plus faire adopter une loi sans vote."
+            },
+            {
+              "titre": "Des parrainages citoyens pour la présidentielle",
+              "explication": "À la place des 500 signatures d'élus."
+            },
+            {
+              "titre": "Démanteler les empires médiatiques",
+              "explication": "Limiter le nombre de médias qu'un même milliardaire peut posséder."
+            },
+            {
+              "titre": "Remplacer les régions par des éco-régions",
+              "explication": "Découpées selon la géographie naturelle, comme les bassins de fleuves."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Sortir de l'OTAN",
+              "explication": "D'abord du commandement militaire intégré, puis par étapes de l'alliance."
+            },
+            {
+              "titre": "Refuser de consacrer 5 % du PIB à la défense",
+              "explication": "Objectif demandé par les États-Unis à leurs alliés."
+            },
+            {
+              "titre": "Désobéir aux règles européennes jugées libérales",
+              "explication": "La France n'appliquerait pas les règles contraires à son programme."
+            },
+            {
+              "titre": "L'ONU comme seul cadre de sécurité collective",
+              "explication": "Avec une réforme du Conseil de sécurité."
+            },
+            {
+              "titre": "Reconnaître la souveraineté de l'État de Palestine",
+              "explication": "Sur l'ensemble des territoires occupés depuis 1967, et faire appliquer les mandats de la Cour pénale internationale."
+            },
+            {
+              "titre": "Reconnaître le crime d'écocide",
+              "explication": "La destruction grave de la nature deviendrait un crime international."
+            },
+            {
+              "titre": "0,7 % du revenu national pour l'aide au développement",
+              "explication": "L'objectif fixé par l'ONU."
+            }
+          ]
+        },
+        {
+          "id": "societe",
+          "propositions": [
+            {
+              "titre": "Égalité salariale entre femmes et hommes",
+              "explication": "Sanctions plus lourdes pour les entreprises et lutte contre le temps partiel subi."
+            },
+            {
+              "titre": "3 milliards d'euros contre les violences faites aux femmes",
+              "explication": "Le montant demandé par les associations."
+            },
+            {
+              "titre": "Garantir l'accès à l'IVG",
+              "explication": "Suppression de la clause de conscience spécifique des médecins."
+            },
+            {
+              "titre": "1 milliard d'euros contre le racisme et les discriminations",
+              "explication": "Un plan contre l'islamophobie, l'antisémitisme et toutes les formes de racisme."
+            },
+            {
+              "titre": "1 % du PIB pour la culture",
+              "explication": "Budget public consacré à l'art et à la création."
+            },
+            {
+              "titre": "Sport gratuit en priorité pour les plus modestes",
+              "explication": "Avec une association sportive et culturelle dans chaque école primaire."
+            },
+            {
+              "titre": "Un jour férié en mémoire des victimes de l'esclavage",
+              "explication": "Le 4 février."
+            }
+          ]
+        },
+        {
+          "id": "outre_mer",
+          "propositions": [
+            {
+              "titre": "Indépendance de la Kanaky-Nouvelle-Calédonie au 1er janvier 2028",
+              "explication": "Après un référendum."
+            },
+            {
+              "titre": "Un plan d'investissement pour les Outre-mer",
+              "explication": "Services publics, accès garanti à l'eau potable, et 50 % de recrutements locaux dans la fonction publique."
+            }
+          ]
+        }
+      ]
+    },
+    "horizons": {
+      "photo": {
+        "fichier": "images/candidats/horizons.jpg",
+        "auteur": "Wasasaq8",
+        "licence": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg"
+      },
+      "note": "Propositions relevées sur les quinze pages thématiques du site de campagne, mises à jour le 12 novembre 2026.",
+      "sources": [
+        {
+          "titre": "Programme d'Édouard Philippe, par thématique",
+          "url": "https://www.edouardphilippe.fr/programme"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "Augmenter le salaire net en finançant la protection sociale autrement que par le travail",
+              "explication": "Aujourd'hui, une grande partie de la Sécurité sociale est payée par des cotisations prélevées sur les salaires. L'idée est d'en baisser le poids pour que l'écart entre le brut et le net se réduise."
+            },
+            {
+              "titre": "Heures au-delà de 35 h sans cotisations ni impôt",
+              "explication": "Les heures travaillées au-dessus de 35 h par semaine ne seraient plus soumises aux cotisations ni à l'impôt sur le revenu. Pour un salarié au SMIC qui passe à 37 h, le gain annoncé est d'environ 1 000 € par an."
+            },
+            {
+              "titre": "Doubler les plafonds de donation aux enfants et petits-enfants",
+              "explication": "Pendant les trois premières années du mandat, on pourrait donner deux fois plus d'argent à ses enfants ou petits-enfants sans payer de droits."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Laisser chaque entreprise fixer son temps de travail",
+              "explication": "Les 35 heures ne seraient plus obligatoires : la durée du travail serait décidée par accord dans chaque entreprise. Au-delà de la 37e heure, l'employeur ne paierait plus de cotisation patronale."
+            },
+            {
+              "titre": "Limiter l'indemnisation chômage à 12 mois pour les moins de 50 ans",
+              "explication": "La durée maximale passerait de 18 à 12 mois, sur le modèle allemand. Les plus de 50 ans ne seraient pas concernés."
+            },
+            {
+              "titre": "Trois jours de carence pour tous en cas d'arrêt maladie",
+              "explication": "Les trois premiers jours d'un arrêt maladie ne seraient pas payés, dans le public comme dans le privé."
+            },
+            {
+              "titre": "Un délai de 3 à 6 mois entre un arrêt maladie et une rupture conventionnelle",
+              "explication": "L'objectif est qu'un arrêt maladie ne puisse plus servir de moyen de pression pour obtenir un départ négocié."
+            },
+            {
+              "titre": "Un droit à la reconversion pour les métiers menacés par l'IA",
+              "explication": "Les salariés dont le métier est bouleversé par l'intelligence artificielle auraient droit à une formation pour en changer."
+            },
+            {
+              "titre": "Développer l'apprentissage et l'emploi des seniors",
+              "explication": "Former et recruter davantage après 50 ans, et faciliter la retraite progressive et le cumul d'un emploi avec une pension."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Départ à 65 ans et 45 années de cotisation",
+              "explication": "L'âge légal et la durée de cotisation monteraient progressivement, en moins de dix ans, pour ceux qui peuvent travailler plus longtemps."
+            },
+            {
+              "titre": "Un Français sur trois pourrait partir avant 65 ans",
+              "explication": "Les âges actuels sont maintenus pour le handicap (55 ans), l'incapacité permanente (60 ans) et l'invalidité (62 ans), ainsi que les départs anticipés pour carrière longue."
+            },
+            {
+              "titre": "Ni hausse des cotisations ni baisse générale des pensions",
+              "explication": "La réforme repose sur l'allongement de la durée de travail, pas sur une ponction supplémentaire sur les actifs ou les retraités."
+            },
+            {
+              "titre": "Une retraite par capitalisation collective pour tous les salariés",
+              "explication": "En plus de la pension classique, chaque salarié se constituerait une épargne retraite gérée collectivement, comme les fonctionnaires en ont déjà une."
+            },
+            {
+              "titre": "Un plan d'épargne retraite pour chaque Français, avec 500 € versés par l'État au premier emploi",
+              "explication": "Chacun commencerait sa vie active avec un petit capital placé jusqu'à sa retraite."
+            },
+            {
+              "titre": "Confier la gestion des retraites aux syndicats et au patronat",
+              "explication": "Une fois le système revenu à l'équilibre, ce sont les partenaires sociaux qui le piloteraient. Ils négocieraient aussi les critères de pénibilité."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Une « règle d'or » budgétaire dans la Constitution, adoptée par référendum",
+              "explication": "La Constitution interdirait au Parlement de voter un déficit supérieur à 3 % de la richesse nationale."
+            },
+            {
+              "titre": "Ramener le déficit de plus de 5 % à 2 % du PIB en fin de mandat",
+              "explication": "L'effort porterait pour moitié sur les dépenses sociales, pour un quart sur l'État et les collectivités, le dernier quart venant de la croissance."
+            },
+            {
+              "titre": "Aucun nouvel impôt pendant cinq ans",
+              "explication": "Engagement de ne créer aucune taxe nouvelle durant tout le quinquennat."
+            },
+            {
+              "titre": "Ne pas remplacer un fonctionnaire sur trois partant à la retraite",
+              "explication": "Cela représente environ 250 000 postes en moins sur cinq ans, sans licenciement."
+            },
+            {
+              "titre": "Regrouper, supprimer ou privatiser les agences de l'État qui font doublon",
+              "explication": "Des dizaines d'opérateurs, d'agences et de comités publics seraient fusionnés ou fermés."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "50 milliards d'impôts de production en moins, contre 50 milliards d'aides en moins",
+              "explication": "Les impôts de production sont payés par les entreprises avant même de faire un bénéfice. Ils seraient baissés, et financés par la suppression d'aides publiques jugées peu utiles."
+            },
+            {
+              "titre": "Aucune nouvelle norme pendant le quinquennat",
+              "explication": "Les règles existantes seraient allégées et la France n'ajouterait plus d'exigences à celles déjà fixées par l'Europe."
+            },
+            {
+              "titre": "Un « livret capital France »",
+              "explication": "Un nouveau livret d'épargne dont l'argent servirait à financer les entreprises technologiques françaises."
+            },
+            {
+              "titre": "Protéger le marché européen face à la concurrence chinoise",
+              "explication": "Dans les secteurs stratégiques, les entreprises chinoises devraient partager leurs technologies, respecter des quotas ou s'associer à des entreprises européennes."
+            },
+            {
+              "titre": "Achever le marché unique européen et l'union des marchés de capitaux",
+              "explication": "L'épargne des Européens pourrait financer plus facilement les entreprises de tout le continent."
+            },
+            {
+              "titre": "Conserver le pacte Dutreil",
+              "explication": "Ce dispositif réduit les droits à payer quand une entreprise familiale est transmise aux enfants."
+            },
+            {
+              "titre": "Faire de la France le leader européen de la puissance de calcul",
+              "explication": "Des « zones d'accélération IA » offriraient aux centres de données des raccordements électriques facilités et des permis plus rapides."
+            },
+            {
+              "titre": "Priorité européenne dans les achats de technologie",
+              "explication": "Les États européens achèteraient en priorité, et parfois ensemble, auprès d'entreprises technologiques européennes."
+            },
+            {
+              "titre": "Transformer les services publics grâce à l'IA",
+              "explication": "L'intelligence artificielle serait utilisée pour simplifier les démarches et réorganiser l'administration."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Construire 14 nouveaux réacteurs nucléaires EPR",
+              "explication": "Huit réacteurs s'ajouteraient aux six déjà prévus, pour produire une électricité sans carbone."
+            },
+            {
+              "titre": "Développer les énergies renouvelables là où elles sont efficaces",
+              "explication": "Éolien et solaire seraient développés en complément du nucléaire."
+            },
+            {
+              "titre": "Électrifier massivement les usages",
+              "explication": "Remplacer le pétrole et le gaz par l'électricité dans les transports, le chauffage et l'industrie."
+            },
+            {
+              "titre": "Un prix du carbone aux frontières de l'Europe",
+              "explication": "Les produits importés paieraient pour la pollution liée à leur fabrication, afin de ne pas désavantager les usines européennes."
+            },
+            {
+              "titre": "La même aide pour une voiture électrique d'occasion que pour une neuve",
+              "explication": "Le bonus à l'achat ne serait plus réservé aux véhicules neufs."
+            },
+            {
+              "titre": "Un fonds d'adaptation au changement climatique de 2 milliards d'euros par an",
+              "explication": "Il regrouperait des fonds existants pour financer la protection contre les inondations, la chaleur ou les incendies."
+            },
+            {
+              "titre": "Climatiser les lieux accueillant des personnes fragiles et planter des arbres en ville",
+              "explication": "Maisons de retraite, écoles et logements sociaux seraient équipés en priorité face aux canicules."
+            },
+            {
+              "titre": "Revoir l'assurance des risques climatiques",
+              "explication": "Notamment pour les maisons fissurées par la sécheresse ou menacées par le recul du littoral."
+            },
+            {
+              "titre": "Stocker davantage l'eau et réutiliser 10 % des eaux usées",
+              "explication": "Les retenues d'eau pour l'agriculture seraient facilitées et les eaux traitées resserviraient pour l'arrosage ou le nettoyage."
+            },
+            {
+              "titre": "Un plan baignade national",
+              "explication": "Rendre les rivières baignables et rénover les piscines."
+            },
+            {
+              "titre": "Fabriquer en France des avions bombardiers d'eau et créer des réserves communales de volontaires",
+              "explication": "Pour mieux faire face aux incendies et aux catastrophes naturelles, avec une journée nationale d'alerte chaque année."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Zéro règle française ajoutée aux règles européennes pour l'agriculture",
+              "explication": "Les agriculteurs français ne se verraient plus imposer de contraintes supplémentaires par rapport à leurs voisins européens."
+            },
+            {
+              "titre": "Un plan de transmission des exploitations",
+              "explication": "La transmission d'une ferme à un jeune serait largement exonérée d'impôt, sur le modèle de ce qui existe pour les entreprises familiales."
+            },
+            {
+              "titre": "100 territoires de souveraineté alimentaire",
+              "explication": "Des zones où la production locale serait organisée pour nourrir la population alentour."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "Augmenter le salaire des enseignants de 20 % en moyenne",
+              "explication": "L'objectif est d'atteindre au moins la moyenne européenne, surtout en milieu de carrière."
+            },
+            {
+              "titre": "Plus de liberté pour chaque établissement",
+              "explication": "Le chef d'établissement pourrait adapter les horaires et les méthodes, décider de l'uniforme, fixer les règles de discipline et participer au recrutement de son équipe."
+            },
+            {
+              "titre": "Un soutien scolaire public et gratuit pour tous",
+              "explication": "Il serait assuré par d'anciens professeurs, des étudiants volontaires et un assistant d'intelligence artificielle."
+            },
+            {
+              "titre": "Moins d'élèves par classe en maternelle et en primaire",
+              "explication": "Pour mieux suivre chaque enfant au moment où il apprend à lire, écrire et compter."
+            },
+            {
+              "titre": "Apprendre à lire dès la maternelle et recentrer le primaire sur lire, écrire, compter",
+              "explication": "Les savoirs de base passeraient avant le reste du programme."
+            },
+            {
+              "titre": "Interdire strictement le téléphone portable du primaire au lycée",
+              "explication": "En cas d'usage, le téléphone serait confisqué et rendu uniquement aux parents."
+            },
+            {
+              "titre": "Une amende pour les parents d'élèves harceleurs, perturbateurs ou absentéistes",
+              "explication": "Cette « amende de responsabilisation scolaire » serait prononcée par le maire sur proposition de l'équipe éducative."
+            },
+            {
+              "titre": "Publier les résultats de chaque établissement",
+              "explication": "Parents et élus locaux auraient accès aux évaluations des écoles, collèges et lycées."
+            },
+            {
+              "titre": "Recréer des écoles normales pour former les professeurs",
+              "explication": "La formation initiale des enseignants serait plus centrée sur les savoirs fondamentaux."
+            },
+            {
+              "titre": "Pas d'IA avant le collège",
+              "explication": "L'intelligence artificielle serait introduite par étapes, une fois la lecture et l'écriture maîtrisées."
+            },
+            {
+              "titre": "Un tuteur pour chaque élève et une orientation dès la 5e",
+              "explication": "Un ancien élève ou un professionnel accompagnerait chaque jeune dans ses choix d'études et de métier."
+            },
+            {
+              "titre": "Former 100 000 ingénieurs par an au lieu de 40 000",
+              "explication": "Objectif à atteindre en cinq ans."
+            },
+            {
+              "titre": "Avancer la rentrée d'une à deux semaines pour les élèves qui en ont besoin",
+              "explication": "Les établissements volontaires pourraient raccourcir les vacances d'été de certains élèves, et les notes de juin compteraient."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Une allocation familiale unique de 350 € par mois dès le premier enfant",
+              "explication": "Elle remplacerait les aides actuelles, qui commencent au deuxième enfant. Son montant diminuerait quand le revenu augmente."
+            },
+            {
+              "titre": "Pas d'impôt sur le revenu pour les classes moyennes pendant les trois premières années de l'enfant",
+              "explication": "Les familles plus aisées qui travaillent auraient une réduction d'impôt de 3 000 € par an sur la même période."
+            },
+            {
+              "titre": "Un prêt à taux zéro à chaque naissance",
+              "explication": "Pour aider les parents à déménager quand la famille s'agrandit."
+            },
+            {
+              "titre": "Un temps partiel parental payé à 100 %",
+              "explication": "Après un congé parental, le parent pourrait travailler à 80 % en étant payé 100 % pendant deux mois."
+            },
+            {
+              "titre": "Un « plan Marshall » pour la garde d'enfants",
+              "explication": "Un grand plan pour créer des places en crèche et chez les assistantes maternelles."
+            },
+            {
+              "titre": "Un « droit de savoir » pour les parents",
+              "explication": "Les parents pourraient demander à la police de vérifier qu'un adulte en contact avec leur enfant n'a pas d'antécédents."
+            },
+            {
+              "titre": "Crimes sur mineurs poursuivis sans limite de temps",
+              "explication": "Ces crimes deviendraient imprescriptibles : une plainte resterait possible toute la vie."
+            },
+            {
+              "titre": "Une protection immédiate dès qu'une plainte concerne un enfant",
+              "explication": "L'enfant serait mis à l'abri sans attendre la fin de l'enquête."
+            },
+            {
+              "titre": "Une Inspection nationale de l'enfance",
+              "explication": "Crèches, centres de loisirs et colonies seraient contrôlés au moins tous les trois ans, contre dix aujourd'hui."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Un « état d'urgence narco » dans les zones les plus touchées par le trafic de drogue",
+              "explication": "Pour une durée limitée, la police aurait des pouvoirs renforcés : interpellations de nuit à domicile, gardes à vue prolongées, recours ciblé à la reconnaissance faciale."
+            },
+            {
+              "titre": "Des amendes plus fortes pour les consommateurs de drogue",
+              "explication": "Avec des contrôles dans les boîtes de nuit et les festivals."
+            },
+            {
+              "titre": "Prélever les amendes impayées sur les aides sociales",
+              "explication": "Une amende non réglée pourrait être retenue directement sur les prestations versées."
+            },
+            {
+              "titre": "Un pouvoir de sanction pour les maires",
+              "explication": "Le maire pourrait punir lui-même les incivilités du quotidien."
+            },
+            {
+              "titre": "Rétablir les peines planchers",
+              "explication": "Une peine minimale s'appliquerait automatiquement aux infractions les plus graves, notamment les agressions de policiers, pompiers ou professeurs."
+            },
+            {
+              "titre": "Des peines de prison courtes dès le premier délit",
+              "explication": "Plutôt que d'attendre la récidive, une sanction brève et rapide serait prononcée dès la première infraction."
+            },
+            {
+              "titre": "Supprimer le juge d'application des peines",
+              "explication": "Ce juge peut aujourd'hui aménager une peine après le jugement. Sa suppression vise à ce que la peine prononcée soit celle qui est exécutée."
+            },
+            {
+              "titre": "Fin de l'excuse de minorité pour le trafic de drogue",
+              "explication": "Les mineurs impliqués dans le narcotrafic pourraient être jugés en comparution immédiate, sans peine réduite."
+            },
+            {
+              "titre": "Accélérer la construction de prisons",
+              "explication": "Une loi spéciale simplifierait les procédures pour ouvrir de nouvelles places."
+            },
+            {
+              "titre": "Le retour des juges de paix",
+              "explication": "Des juges de proximité trancheraient rapidement les petits litiges du quotidien."
+            },
+            {
+              "titre": "Autoriser le ministre de la Justice à donner des instructions aux procureurs",
+              "explication": "Y compris dans des affaires précises, ce qui est interdit aujourd'hui."
+            },
+            {
+              "titre": "Combattre l'islamisme et les Frères musulmans",
+              "explication": "Les organisations liées à ce mouvement seraient dissoutes et poursuivies."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Diviser l'immigration par deux",
+              "explication": "C'est l'objectif général fixé pour le quinquennat."
+            },
+            {
+              "titre": "Des quotas pour l'immigration de travail",
+              "explication": "La France fixerait chaque année le nombre et le profil des travailleurs étrangers qu'elle accueille."
+            },
+            {
+              "titre": "Suspendre le regroupement familial pendant cinq ans",
+              "explication": "Le droit de faire venir sa famille en France serait gelé pendant tout le mandat."
+            },
+            {
+              "titre": "Mettre fin à l'accord de 1968 avec l'Algérie",
+              "explication": "Cet accord donne aux Algériens des règles d'installation plus favorables que celles des autres étrangers."
+            },
+            {
+              "titre": "Expulser immédiatement les étrangers délinquants",
+              "explication": "Un étranger condamné pour un délit serait expulsé et perdrait ses aides sociales."
+            },
+            {
+              "titre": "Des « centres de retour » à l'étranger",
+              "explication": "Les personnes sans droit au séjour seraient envoyées dans des centres situés hors d'Europe en attendant leur retour."
+            },
+            {
+              "titre": "Réformer le droit d'asile",
+              "explication": "Le Parlement voterait chaque année la liste des pays considérés comme sûrs, et la protection ne serait plus accordée à vie."
+            },
+            {
+              "titre": "Aligner les aides sociales des étrangers sur la moyenne européenne",
+              "explication": "Les aides versées aux étrangers seraient réduites au niveau moyen pratiqué en Europe."
+            },
+            {
+              "titre": "Pas de régularisation massive en Europe sans accord commun",
+              "explication": "Un pays européen ne pourrait plus régulariser seul un grand nombre de sans-papiers."
+            },
+            {
+              "titre": "Intégration par la langue, le travail et les valeurs républicaines",
+              "explication": "Apprendre le français, travailler et respecter les règles communes seraient exigés de ceux qui s'installent."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Une loi pour agrandir les armées",
+              "explication": "Plus de soldats, de munitions, de drones et de navires, avec un plan pour produire beaucoup plus d'obus."
+            },
+            {
+              "titre": "Un service militaire volontaire pour 50 000 jeunes par an",
+              "explication": "Contre 3 000 places aujourd'hui."
+            },
+            {
+              "titre": "Passer de 45 000 à 250 000 réservistes",
+              "explication": "Des citoyens formés, mobilisables en cas de crise tout en gardant leur métier."
+            },
+            {
+              "titre": "Des armes fabriquées en Europe",
+              "explication": "Les pays européens de l'OTAN consacreraient au moins 1 % de leur richesse à des équipements produits en Europe."
+            },
+            {
+              "titre": "Soutien à l'Ukraine et modernisation de la dissuasion nucléaire",
+              "explication": "Maintien de l'aide à l'Ukraine et renouvellement de l'arsenal nucléaire français."
+            }
+          ]
+        },
+        {
+          "id": "outre_mer",
+          "propositions": [
+            {
+              "titre": "Faire baisser la vie chère outre-mer",
+              "explication": "En modernisant l'octroi de mer, une taxe sur les produits qui arrivent dans ces territoires, et en ouvrant les transports à la concurrence."
+            },
+            {
+              "titre": "Un deuxième hôpital et une nouvelle piste d'aéroport à Mayotte",
+              "explication": "Deux équipements jugés indispensables pour l'île."
+            },
+            {
+              "titre": "Arrêt total de l'immigration à Mayotte pendant cinq ans",
+              "explication": "Suspension du droit du sol, de l'immigration familiale et des demandes d'asile, à Mayotte et, pour l'asile, en Guyane."
+            },
+            {
+              "titre": "Doubler les navires de la Marine aux Antilles",
+              "explication": "Pour intercepter la drogue en mer."
+            }
+          ]
+        }
+      ]
+    },
+    "renaissance": {
+      "photo": {
+        "fichier": "images/candidats/renaissance.jpg",
+        "auteur": "Ismail Aissoub",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg"
+      },
+      "note": "Les 96 premières mesures publiées sur le site de campagne, regroupées quand elles vont ensemble.",
+      "sources": [
+        {
+          "titre": "« Mes chantiers capitaux » : les mesures annoncées par Gabriel Attal",
+          "url": "https://attalpresident.fr/programme"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "« Droit au brut » : l'équivalent d'un treizième mois pour les classes moyennes",
+              "explication": "Réduire l'écart entre le salaire brut et le salaire net pour ceux qui gagnent trop pour être aidés mais peinent à finir le mois."
+            },
+            {
+              "titre": "Des aides directes plutôt que des baisses de taxes sur le carburant",
+              "explication": "Face à la hausse des prix à la pompe, une aide temporaire et ciblée irait à ceux qui ont besoin de leur voiture pour travailler, surtout en zone rurale."
+            },
+            {
+              "titre": "Un bouclier tarifaire sur le prix de l'eau",
+              "explication": "Un prix bas garanti pour l'eau du quotidien."
+            },
+            {
+              "titre": "Étendre l'intéressement aux petites entreprises",
+              "explication": "Les salariés de très petites structures pourraient eux aussi toucher une part des résultats de leur entreprise."
+            },
+            {
+              "titre": "Garantir la stabilité des prix de l'électricité pendant cinq ans",
+              "explication": "Engagement de ne pas laisser les tarifs varier fortement sur le mandat."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Remplacer le Code du travail par une « Constitution du travail »",
+              "explication": "Un texte d'une cinquantaine de pages fixerait les grands principes ; le reste serait négocié."
+            },
+            {
+              "titre": "Un statut « Auto-TPE » pour embaucher son premier salarié",
+              "explication": "Des règles simplifiées pour les très petites entreprises qui recrutent pour la première fois."
+            },
+            {
+              "titre": "Réformer l'assurance chômage",
+              "explication": "Reprise de la réforme interrompue en 2024, avec 5 milliards d'euros d'économies attendus."
+            },
+            {
+              "titre": "Former 20 millions de salariés à l'IA d'ici 2030",
+              "explication": "À tous les niveaux de qualification et dans toutes les tailles d'entreprise."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Ajouter une part de capitalisation",
+              "explication": "À côté de la retraite classique, chacun épargnerait pour sa propre retraite, et cet argent serait investi dans l'économie."
+            },
+            {
+              "titre": "La moitié de l'intéressement placée en épargne retraite",
+              "explication": "50 % des primes d'intéressement et de participation iraient obligatoirement sur un plan d'épargne retraite."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Aucune hausse d'impôts pendant cinq ans",
+              "explication": "Y compris sur les successions et l'assurance-vie, avec une baisse des impôts de production."
+            },
+            {
+              "titre": "150 milliards d'euros d'économies",
+              "explication": "Pour ramener le déficit sous 3 % avant 2032 et équilibrer l'ensemble des comptes publics en 2037."
+            },
+            {
+              "titre": "100 000 postes en moins dans l'État et les collectivités",
+              "explication": "L'État devrait montrer l'exemple dans l'effort d'économies."
+            },
+            {
+              "titre": "Équilibrer la Sécurité sociale en 2032",
+              "explication": "Par une année de gel des prestations, la réforme de l'assurance chômage et une nouvelle réforme des retraites."
+            },
+            {
+              "titre": "Supprimer un échelon de collectivité",
+              "explication": "Un niveau d'administration locale disparaîtrait pour éviter que plusieurs fassent la même chose."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Une loi fixant les règles économiques, fiscales et énergétiques pour dix ans",
+              "explication": "Les entreprises sauraient à l'avance quelles règles s'appliquent, notamment pour le crédit d'impôt recherche."
+            },
+            {
+              "titre": "Un « test PME » avant chaque loi",
+              "explication": "Chaque nouveau texte serait d'abord évalué pour son effet sur les petites entreprises."
+            },
+            {
+              "titre": "Deux mois maximum pour répondre à un porteur de projet",
+              "explication": "L'administration aurait un délai limite pour donner sa réponse."
+            },
+            {
+              "titre": "Un seul recours par projet, tranché en 18 mois",
+              "explication": "Pour qu'un chantier ne soit plus bloqué pendant des années par des procédures successives."
+            },
+            {
+              "titre": "Investir 200 milliards d'euros dans l'intelligence artificielle",
+              "explication": "Moitié argent public, moitié argent privé, pour faire de la France la première puissance européenne de l'IA en dix ans."
+            },
+            {
+              "titre": "Une politique européenne commune de l'IA",
+              "explication": "Sur le modèle de la politique agricole commune, financée par le budget européen et un emprunt commun, pour multiplier par sept la puissance de calcul en Europe."
+            },
+            {
+              "titre": "Un assistant médical IA pour chaque Français",
+              "explication": "Un outil pour obtenir un premier conseil et être mieux orienté, en appui des médecins."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Réduire la dépendance au pétrole et au gaz",
+              "explication": "La part des énergies fossiles passerait de près de 60 % à 40 % en 2030 puis 30 % en 2035, en les remplaçant par l'électricité."
+            },
+            {
+              "titre": "Multiplier par cinq la géothermie d'ici 2035",
+              "explication": "Cette énergie puisée dans le sol chauffe et rafraîchit les bâtiments. Les subventions seraient doublées et les forages simplifiés."
+            },
+            {
+              "titre": "Recherche européenne sur la fusion nucléaire",
+              "explication": "Une technologie d'avenir qui pourrait produire une électricité abondante et sans carbone."
+            },
+            {
+              "titre": "Un droit à la climatisation",
+              "explication": "Les copropriétés et les règles de protection du patrimoine ne pourraient plus bloquer l'installation de climatiseurs ou de volets."
+            },
+            {
+              "titre": "Un plan d'urgence pour climatiser écoles et établissements",
+              "explication": "Après les canicules de 2026."
+            },
+            {
+              "titre": "Un ministère de l'Eau",
+              "explication": "Il coordonnerait la gestion de l'eau, sans impôt nouveau, en réaffectant 600 millions d'euros de crédits existants."
+            },
+            {
+              "titre": "Réparer les 500 réseaux d'eau les plus abîmés",
+              "explication": "Un litre d'eau sur cinq se perd aujourd'hui dans des canalisations qui fuient."
+            },
+            {
+              "titre": "Dépister les polluants éternels dans l'eau potable",
+              "explication": "Les PFAS seraient recherchés automatiquement dans tous les captages, et les pollueurs sanctionnés."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Des prix planchers pour les agriculteurs",
+              "explication": "Dans le lait, la viande et les céréales, le prix d'achat ne pourrait pas descendre sous le coût de production."
+            },
+            {
+              "titre": "Des contrats de trois à cinq ans avec la grande distribution",
+              "explication": "Les supermarchés devraient s'engager dans la durée auprès des producteurs."
+            },
+            {
+              "titre": "Refuser le traité Mercosur et imposer des clauses miroir",
+              "explication": "Les produits importés devraient respecter les mêmes normes que ceux des agriculteurs français."
+            },
+            {
+              "titre": "Défendre une PAC renforcée",
+              "explication": "Plus de moyens pour la politique agricole commune européenne."
+            },
+            {
+              "titre": "Faciliter l'agrandissement des élevages et l'installation des jeunes",
+              "explication": "Procédures simplifiées et fiscalité allégée pour l'achat de terres agricoles."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "Un certificat d'études en fin de CM2",
+              "explication": "Un examen vérifierait le niveau avant le collège. Ceux qui échouent suivraient une année passerelle centrée sur lire, écrire et compter."
+            },
+            {
+              "titre": "Le brevet obligatoire pour entrer au lycée",
+              "explication": "Il ne suffirait plus de le passer : il faudrait l'obtenir."
+            },
+            {
+              "titre": "Rétablir les groupes de niveau et le redoublement",
+              "explication": "Au collège, les élèves seraient regroupés par niveau en français et en mathématiques."
+            },
+            {
+              "titre": "200 à 500 € nets de plus par mois pour les enseignants",
+              "explication": "200 € dès la rentrée 2027, jusqu'à 500 € en milieu de carrière."
+            },
+            {
+              "titre": "Garantir le remplacement des professeurs absents",
+              "explication": "Chaque établissement aurait les moyens et la responsabilité de l'organiser."
+            },
+            {
+              "titre": "Un barème national des sanctions et un conseil de discipline dès le primaire",
+              "explication": "Les mêmes sanctions s'appliqueraient dans tous les établissements."
+            },
+            {
+              "titre": "Généraliser la méthode de Singapour en mathématiques",
+              "explication": "Une méthode d'apprentissage progressive, partant du concret."
+            },
+            {
+              "titre": "Plan Voltaire : 30 minutes d'esprit critique par jour",
+              "explication": "Pour apprendre aux élèves à trier l'information."
+            },
+            {
+              "titre": "Un tuteur IA gratuit pour chaque élève",
+              "explication": "Un outil validé par l'Éducation nationale, qui réexplique les notions et propose des exercices adaptés. L'usage de l'IA serait enseigné comme un savoir de base, et tous les professeurs y seraient formés."
+            },
+            {
+              "titre": "Un seul ministre de l'Éducation pendant cinq ans",
+              "explication": "Pour assurer la continuité des réformes."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Une carte « famille monoparentale »",
+              "explication": "Comme la carte famille nombreuse, elle donnerait des réductions sur les transports, les loisirs et la garde d'enfants."
+            },
+            {
+              "titre": "Pensions alimentaires non imposées",
+              "explication": "Le parent qui reçoit une pension pour ses enfants ne paierait plus d'impôt dessus."
+            },
+            {
+              "titre": "Un droit au répit pour les parents seuls",
+              "explication": "Des heures de garde mobilisables le soir, le week-end ou en urgence."
+            },
+            {
+              "titre": "Un accompagnement de la CAF lors des séparations",
+              "explication": "Pour simplifier les démarches après une rupture."
+            },
+            {
+              "titre": "Rendre imprescriptibles les crimes sexuels sur mineurs",
+              "explication": "Une plainte resterait possible toute la vie."
+            },
+            {
+              "titre": "Un parquet national et un service de renseignement contre la pédocriminalité",
+              "explication": "Des magistrats et des enquêteurs spécialisés, sur le modèle de l'antiterrorisme."
+            },
+            {
+              "titre": "Enquête sous 48 heures et jugement en moins de trois mois pour les crimes sur mineurs",
+              "explication": "Des délais maximums à chaque étape."
+            },
+            {
+              "titre": "Vérifier le passé de toute personne travaillant avec des enfants",
+              "explication": "L'attestation d'honorabilité serait étendue à tous les métiers au contact de mineurs."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Comparution immédiate pour les mineurs récidivistes",
+              "explication": "Ils pourraient être jugés dans la journée, comme les adultes."
+            },
+            {
+              "titre": "Faire payer les dégradations, même commises par des mineurs",
+              "explication": "Les auteurs devraient rembourser ce qu'ils ont cassé."
+            },
+            {
+              "titre": "Perpétuité réelle pour les prédateurs sexuels en série",
+              "explication": "Sans possibilité de sortie."
+            },
+            {
+              "titre": "Recruter 3 000 magistrats et greffiers",
+              "explication": "Pour raccourcir les délais de jugement."
+            },
+            {
+              "titre": "Utiliser l'IA dans les tribunaux",
+              "explication": "Pour les tâches administratives et l'étude des dossiers ; la décision reste au juge."
+            },
+            {
+              "titre": "Relier les fichiers de la police, de la justice et de l'Éducation nationale",
+              "explication": "Une information connue d'un service serait accessible aux autres."
+            },
+            {
+              "titre": "Sanctionner les occupations illégales de terrain par les gens du voyage",
+              "explication": "Nouveau délit, amendes majorées, saisie de véhicules, facturation au tarif d'un camping et dossier obligatoire pour chaque convoi."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Une immigration choisie par un système à points",
+              "explication": "Inspiré du Canada : offre d'emploi, logement, maîtrise du français et respect des valeurs."
+            },
+            {
+              "titre": "Des quotas votés tous les deux ans par le Parlement",
+              "explication": "Fixés par métier et par origine, selon les besoins de l'économie."
+            },
+            {
+              "titre": "Durcir le regroupement familial",
+              "explication": "La priorité serait donnée à l'immigration de travail."
+            }
+          ]
+        },
+        {
+          "id": "institutions",
+          "propositions": [
+            {
+              "titre": "Une journée de référendums chaque année",
+              "explication": "À date fixe, les Français répondraient à plusieurs questions sur les grands choix du pays."
+            },
+            {
+              "titre": "Faciliter les référendums locaux",
+              "explication": "Les conditions pour en organiser seraient allégées."
+            },
+            {
+              "titre": "Donner plus de pouvoir aux maires",
+              "explication": "Davantage de décisions seraient prises au niveau de la commune."
+            },
+            {
+              "titre": "Réformer les nominations aux hautes fonctions de l'État",
+              "explication": "Pour limiter le copinage."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Un bouclier antimissile européen",
+              "explication": "Un « dôme de fer » contre les missiles et les drones, construit avec les pays volontaires."
+            },
+            {
+              "titre": "Préférence européenne pour les achats d'armement",
+              "explication": "La France achèterait davantage de matériel fabriqué en Europe, et réduirait de moitié sa dépendance à l'étranger."
+            },
+            {
+              "titre": "Un nouveau Livre blanc de la défense et un audit des programmes d'armement",
+              "explication": "Faire le point sur les coûts et les délais avant de voter les budgets militaires."
+            },
+            {
+              "titre": "Soutenir les PME de la défense",
+              "explication": "Des fonds d'investissement dédiés et des règles d'achat public simplifiées."
+            }
+          ]
+        },
+        {
+          "id": "societe",
+          "propositions": [
+            {
+              "titre": "Une amende dès le premier acte de maltraitance animale",
+              "explication": "Avec un fichier national des personnes interdites de détenir un animal."
+            },
+            {
+              "titre": "Encadrer la vente d'animaux en ligne",
+              "explication": "Pour limiter les achats impulsifs."
+            }
+          ]
+        }
+      ]
+    },
+    "lr": {
+      "photo": {
+        "fichier": "images/candidats/lr.jpg",
+        "auteur": "Anthonymontardyfr",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg"
+      },
+      "note": "Les Républicains publient leur projet livret par livret (travail, industrie, agriculture, famille, électricité, logement, IA, école). Aucun livret sur la sécurité ou l'immigration n'était en ligne à la date de collecte.",
+      "sources": [
+        {
+          "titre": "« Nos propositions » : les livrets thématiques des Républicains",
+          "url": "https://republicains.fr/nos-propositions/"
+        },
+        {
+          "titre": "« Priorité travail » : 35 heures, salaires, retraites (mai 2026)",
+          "url": "https://republicains.fr/actualites/2026/05/02/priorite-travail-france-35h-salaires-retraites/"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "« Zéro cotisation » au-delà de 1 623 heures par an",
+              "explication": "Passé ce seuil, qui correspond à un temps plein à 35 heures, les heures travaillées en plus ne supporteraient plus de cotisations sociales. Le salarié toucherait presque tout son brut."
+            },
+            {
+              "titre": "Supprimer la taxe sur l'intéressement et la participation",
+              "explication": "Les primes que les entreprises partagent avec leurs salariés ne seraient plus taxées à 20 %."
+            },
+            {
+              "titre": "21 milliards d'euros rendus aux ménages",
+              "explication": "Par une baisse des cotisations et de la facture d'électricité."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Sortir des 35 heures",
+              "explication": "Le temps de travail serait négocié dans chaque entreprise ou chaque branche, sans référence à une durée légale par semaine."
+            },
+            {
+              "titre": "Un revenu d'incitation à l'activité",
+              "explication": "Il remplacerait le RSA, la prime d'activité et l'allocation de solidarité spécifique, avec un principe : chaque heure travaillée doit rapporter plus."
+            },
+            {
+              "titre": "Un compte social unique",
+              "explication": "Chaque adulte aurait un compte regroupant toutes les aides qu'il reçoit, de l'État, de la CAF ou de la mairie. Le total des aides serait plafonné, hors handicap et dépendance."
+            },
+            {
+              "titre": "Réformer l'assurance chômage",
+              "explication": "Indemnisation plus courte et plafonnée, notamment après une rupture conventionnelle. Économie annoncée : 12 à 16 milliards d'euros."
+            },
+            {
+              "titre": "Faciliter le travail des seniors",
+              "explication": "Ceux qui ont tous leurs trimestres pourraient continuer à travailler avec moins de prélèvements."
+            },
+            {
+              "titre": "Un Code du travail refondé sur 50 principes",
+              "explication": "Le reste serait renvoyé à la négociation entre employeurs et salariés."
+            },
+            {
+              "titre": "Une filière unique pour l'apprentissage et les lycées professionnels",
+              "explication": "Confiée aux régions et aux entreprises, avec un apprentissage possible dès 14 ans."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Partir un peu plus tard à la retraite",
+              "explication": "L'âge de départ serait lié à l'espérance de vie, en tenant compte de la pénibilité des métiers."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "197 milliards d'euros d'économies d'ici 2032",
+              "explication": "96 milliards sur l'État, 91 sur les dépenses sociales, 10 sur les collectivités locales."
+            },
+            {
+              "titre": "Ne pas remplacer 400 000 fonctionnaires partant à la retraite",
+              "explication": "D'ici 2032."
+            },
+            {
+              "titre": "Réduire franchement les impôts et cotisations",
+              "explication": "Dont 30 milliards d'euros pour les entreprises, avec la baisse des impôts de production."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Supprimer immédiatement les 50 règles les plus bloquantes pour les entreprises",
+              "explication": "Dès le lendemain de l'élection, par ordonnance."
+            },
+            {
+              "titre": "Arrêter la multiplication des normes",
+              "explication": "Et passer d'une administration qui contrôle d'abord à une administration qui fait d'abord confiance."
+            },
+            {
+              "titre": "Un fonds « France Production »",
+              "explication": "Pour investir dans les usines et les outils de production."
+            },
+            {
+              "titre": "Rétablir une concurrence équitable face aux importations",
+              "explication": "Fin de la « naïveté » commerciale : mêmes exigences pour les produits étrangers."
+            },
+            {
+              "titre": "Faciliter la transmission des entreprises",
+              "explication": "Moins d'impôt quand une entreprise passe d'une génération à l'autre."
+            },
+            {
+              "titre": "Orienter l'épargne vers les entreprises",
+              "explication": "Inciter les Français à placer leur argent dans l'économie productive."
+            },
+            {
+              "titre": "Reconquérir les données françaises et faire naître des champions de l'IA",
+              "explication": "Hébergement des données sensibles en Europe, achats publics réservés d'abord aux entreprises européennes, allègement des règles sur l'IA."
+            },
+            {
+              "titre": "Former les actifs à l'IA et simplifier l'État grâce à elle",
+              "explication": "Triplement de l'effort de formation et automatisation des tâches administratives."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Faire durer les centrales nucléaires jusqu'à 80 ans",
+              "explication": "Au lieu de les fermer plus tôt, sous réserve des contrôles de sûreté."
+            },
+            {
+              "titre": "Maîtriser le coût et les délais des nouveaux réacteurs EPR2",
+              "explication": "Pour éviter les dérives des chantiers précédents."
+            },
+            {
+              "titre": "Arrêter de subventionner les nouveaux parcs éoliens et solaires",
+              "explication": "L'argent public ne financerait plus de nouvelles installations."
+            },
+            {
+              "titre": "Développer les barrages et le stockage hydroélectrique",
+              "explication": "Pour produire et stocker davantage d'électricité."
+            },
+            {
+              "titre": "Une électricité stable et bon marché grâce au nucléaire",
+              "explication": "Industriels et particuliers profiteraient du coût de production du parc français."
+            },
+            {
+              "titre": "Relancer la recherche sur les réacteurs de 4e génération",
+              "explication": "Des réacteurs capables de réutiliser les déchets nucléaires comme combustible."
+            },
+            {
+              "titre": "Lever les freins à l'électrification",
+              "explication": "Faciliter le passage du gaz et du pétrole à l'électricité."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Ne plus ajouter de règles françaises aux règles européennes",
+              "explication": "Les agriculteurs français auraient les mêmes contraintes que leurs voisins, pas davantage."
+            },
+            {
+              "titre": "Faire de l'eau une ressource agricole stratégique",
+              "explication": "Faciliter le stockage de l'eau pour l'irrigation."
+            },
+            {
+              "titre": "Moderniser les fermes et faciliter les reprises",
+              "explication": "Aider les jeunes à s'installer et à investir."
+            },
+            {
+              "titre": "Réformer la PAC pour sécuriser le revenu des agriculteurs",
+              "explication": "La politique agricole commune européenne serait recentrée sur la production."
+            },
+            {
+              "titre": "Mêmes règles pour les produits importés",
+              "explication": "Et un meilleur partage des prix entre agriculteurs, industriels et supermarchés."
+            },
+            {
+              "titre": "Protéger les agriculteurs des attaques",
+              "explication": "Mettre fin au dénigrement de la profession et reprendre le contrôle des agences publiques qui l'encadrent."
+            }
+          ]
+        },
+        {
+          "id": "logement",
+          "propositions": [
+            {
+              "titre": "Simplifier l'urbanisme et faire confiance aux maires",
+              "explication": "Pour construire plus et plus vite."
+            },
+            {
+              "titre": "Encourager l'achat de son logement",
+              "explication": "Les familles pourraient déduire de leurs impôts les intérêts de leur emprunt : 50 % avec un enfant, 75 % avec deux, 100 % à partir de trois."
+            },
+            {
+              "titre": "Fin de l'interdiction de louer les logements mal isolés",
+              "explication": "Les logements mal classés au diagnostic énergétique (DPE) pourraient à nouveau être loués."
+            },
+            {
+              "titre": "Un statut du bailleur privé",
+              "explication": "Des règles fiscales plus favorables pour ceux qui mettent un logement en location."
+            },
+            {
+              "titre": "Tolérance zéro contre le squat et les loyers impayés",
+              "explication": "Expulsions plus rapides."
+            },
+            {
+              "titre": "Réserver en priorité le logement social à ceux qui travaillent",
+              "explication": "Et assouplir la loi SRU, qui impose un quota de logements sociaux aux communes."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "135 à 300 € nets de plus par mois pour les professeurs",
+              "explication": "135 € en début de carrière, jusqu'à 300 € en milieu de carrière."
+            },
+            {
+              "titre": "Une École normale du professorat par académie",
+              "explication": "Concours après la licence et formation devant les élèves."
+            },
+            {
+              "titre": "Priorité à lire, écrire, compter",
+              "explication": "Plus d'heures de français, de calcul et d'anglais au primaire."
+            },
+            {
+              "titre": "Un examen d'entrée en sixième et des groupes de niveau",
+              "explication": "Fin du collège unique."
+            },
+            {
+              "titre": "Retour des notes chiffrées",
+              "explication": "Avec une remise à niveau au lieu du passage automatique en classe supérieure."
+            },
+            {
+              "titre": "Des vacances ramenées à la moyenne européenne",
+              "explication": "Donc plus courtes, avec plus d'heures pour les matières de base."
+            },
+            {
+              "titre": "1 000 établissements publics autonomes d'ici 2032",
+              "explication": "Ils choisiraient leur organisation, et les familles choisiraient plus librement leur école."
+            },
+            {
+              "titre": "Zéro écran au primaire, pas d'IA avant le lycée",
+              "explication": "L'IA servirait à alléger le travail administratif des professeurs."
+            },
+            {
+              "titre": "Le harceleur change d'école, pas le harcelé",
+              "explication": "Avec des établissements disciplinaires pour les élèves multirécidivistes et l'interdiction du téléphone."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Un revenu familial de 240 € par enfant",
+              "explication": "Versé à toutes les familles, quels que soient leurs revenus, à la place de douze aides existantes."
+            },
+            {
+              "titre": "Revenu familial doublé pour le troisième enfant",
+              "explication": "Pour encourager les familles nombreuses."
+            },
+            {
+              "titre": "Un congé de naissance jusqu'aux six mois de l'enfant",
+              "explication": "Pour permettre aux parents de rester auprès du nourrisson."
+            },
+            {
+              "titre": "Une solution de garde pour chaque enfant de moins de trois ans",
+              "explication": "En s'appuyant sur des crèches et structures privées."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Cinq ans de travail avant de toucher des aides",
+              "explication": "Un étranger devrait justifier de cinq années d'activité et de résidence légale pour bénéficier de la solidarité nationale."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Utiliser l'IA pour renforcer la défense",
+              "explication": "Et protéger les réseaux du pays contre les cyberattaques."
+            },
+            {
+              "titre": "Garder la main sur les choix énergétiques face à l'Europe",
+              "explication": "La France déciderait seule de la part du nucléaire dans son électricité."
+            }
+          ]
+        }
+      ]
+    },
+    "ps": {
+      "photo": {
+        "fichier": "images/candidats/ps.jpg",
+        "auteur": "European Union 2024 - Source : EP",
+        "licence": "European Parliament",
+        "source": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"
+      },
+      "note": "Raphaël Glucksmann n'a pas encore publié de programme présidentiel détaillé. Les propositions viennent des 41 chantiers de l'« Acte I » de Place publique, son parti ; le texte commun avec le Parti socialiste est attendu.",
+      "sources": [
+        {
+          "titre": "« Acte I : notre vision pour la France », projet de Place publique (PDF)",
+          "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        },
+        {
+          "titre": "Le projet de Place publique",
+          "url": "https://place-publique.eu/pages/69jA2SKIG5udlNX7wI3dmc/le-projet"
+        },
+        {
+          "titre": "Site de campagne de Raphaël Glucksmann",
+          "url": "https://glucks2027.fr/"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "SMIC à 1 600 € net en deux ans",
+              "explication": "Hausse progressive du salaire minimum après l'élection."
+            },
+            {
+              "titre": "Des conférences salariales dans tout le pays",
+              "explication": "Syndicats et employeurs renégocieraient les salaires, en commençant par les métiers pénibles et mal payés."
+            },
+            {
+              "titre": "Baisser la CSG sur les salaires",
+              "explication": "La CSG est un prélèvement sur la fiche de paie. Sa baisse serait financée par une taxation plus forte des très gros héritages."
+            },
+            {
+              "titre": "Un tarif social de l'eau",
+              "explication": "Une aide automatique pour les foyers dont la facture d'eau dépasse 3 % des revenus."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Une garantie d'emploi",
+              "explication": "Généraliser « Territoires zéro chômeur de longue durée », qui embauche en CDI des personnes privées d'emploi pour des activités utiles localement."
+            },
+            {
+              "titre": "Un guichet unique pour l'emploi et l'insertion",
+              "explication": "Un seul lieu par territoire pour toutes les démarches."
+            },
+            {
+              "titre": "Soutenir la reprise d'entreprises par leurs salariés",
+              "explication": "Sous forme de coopératives."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Abroger la réforme des retraites de 2023",
+              "explication": "Celle qui a porté l'âge légal à 64 ans."
+            },
+            {
+              "titre": "Un âge de départ selon la pénibilité",
+              "explication": "Certains pourraient partir à 60 ans, d'autres travailleraient plus longtemps, selon la difficulté du métier et l'espérance de vie."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Rééquilibrer l'impôt entre travail, capital et héritage",
+              "explication": "Taxer moins le travail et davantage les revenus du capital et les grosses successions."
+            },
+            {
+              "titre": "Ni dette supplémentaire ni coupes dans le modèle social",
+              "explication": "Les dépenses nouvelles devraient être financées par des recettes nouvelles."
+            },
+            {
+              "titre": "Réserver le crédit d'impôt recherche à ceux qui cherchent vraiment",
+              "explication": "Cette aide serait plafonnée pour les grands groupes."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Défendre le « Fabriqué en France »",
+              "explication": "Les achats publics favoriseraient les produits locaux et durables."
+            },
+            {
+              "titre": "Une loi « Acheter européen »",
+              "explication": "Les marchés publics en Europe iraient en priorité aux entreprises européennes."
+            },
+            {
+              "titre": "Sortir de la dépendance aux géants américains du numérique en cinq ans",
+              "explication": "Un fonds européen financerait des alternatives, avec des sanctions contre les abus de position dominante."
+            },
+            {
+              "titre": "Une agence publique du numérique et de l'IA",
+              "explication": "Elle investirait dans des logiciels libres et une intelligence artificielle européenne."
+            },
+            {
+              "titre": "Encadrer les algorithmes des réseaux sociaux",
+              "explication": "Des règles strictes contre les mécanismes qui rendent dépendant."
+            },
+            {
+              "titre": "Mieux payer les chercheurs",
+              "explication": "Et financer les laboratoires dans la durée plutôt que projet par projet."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Une politique de sobriété et de rénovation",
+              "explication": "Aider les familles et les communes à isoler leurs bâtiments et à consommer moins d'énergie."
+            },
+            {
+              "titre": "Un plan Rail national",
+              "explication": "Moderniser les voies, relancer les petites lignes et les trains de nuit, développer le transport de marchandises par train."
+            },
+            {
+              "titre": "Une petite voiture électrique française abordable",
+              "explication": "Soutien à une filière de véhicules légers et réparables, accessibles aux classes moyennes."
+            },
+            {
+              "titre": "Un droit à la réparation",
+              "explication": "Les objets du quotidien devraient pouvoir être réparés, réutilisés et recyclés."
+            },
+            {
+              "titre": "Doubler les déplacements à vélo en dix ans",
+              "explication": "Grâce à des pistes cyclables sûres."
+            },
+            {
+              "titre": "Une Assemblée citoyenne du futur",
+              "explication": "Des citoyens tirés au sort vérifieraient que chaque loi tient compte de l'environnement et des générations futures."
+            },
+            {
+              "titre": "Un plan pour les forêts",
+              "explication": "Essences adaptées au climat futur, lutte contre les incendies, fin progressive des coupes rases."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Réformer la PAC en faveur des petites fermes",
+              "explication": "Les aides européennes ne seraient plus versées selon la surface, mais plafonnées et dirigées vers l'emploi, les jeunes et le bio."
+            },
+            {
+              "titre": "Un revenu de transition écologique",
+              "explication": "Pour les agriculteurs et pêcheurs qui passent au bio ou à des pratiques durables."
+            },
+            {
+              "titre": "Améliorer la condition animale",
+              "explication": "Meilleures conditions d'élevage, encadrement du commerce des animaux de compagnie, pause sur la chasse des espèces menacées."
+            }
+          ]
+        },
+        {
+          "id": "logement",
+          "propositions": [
+            {
+              "titre": "Un « plan Marshall » pour le logement",
+              "explication": "Un fonds national aiderait les communes à acheter des terrains pour construire des logements abordables et davantage de logements sociaux."
+            },
+            {
+              "titre": "Devenir propriétaire sans acheter le terrain",
+              "explication": "Développer le bail réel solidaire, qui réduit fortement le prix d'achat d'un logement."
+            }
+          ]
+        },
+        {
+          "id": "sante",
+          "propositions": [
+            {
+              "titre": "Une organisation de la santé décidée localement",
+              "explication": "Soignants, hôpitaux, élus et patients définiraient ensemble les priorités de leur territoire."
+            },
+            {
+              "titre": "Des solutions contre les déserts médicaux",
+              "explication": "Maisons de santé, dispensaires, permanences mobiles à la campagne."
+            },
+            {
+              "titre": "Un grand plan de prévention",
+              "explication": "Financé dans la durée, avec un fonds pour les actions locales."
+            },
+            {
+              "titre": "Vers une Sécurité sociale unique",
+              "explication": "Fusion progressive des régimes et accès automatique aux droits."
+            },
+            {
+              "titre": "Soutenir les proches aidants",
+              "explication": "Une indemnité pour ceux qui réduisent leur travail afin de s'occuper d'un parent âgé, et des solutions de répit."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "Moins d'élèves par enseignant au primaire",
+              "explication": "Avec du tutorat pendant le temps scolaire."
+            },
+            {
+              "titre": "Augmenter le salaire de tous les enseignants",
+              "explication": "De manière planifiée sur cinq ans."
+            },
+            {
+              "titre": "Intégrer les écoles privées sous contrat à la carte scolaire",
+              "explication": "Pour mieux mélanger les élèves de milieux différents."
+            },
+            {
+              "titre": "Apprendre à décrypter les médias et les algorithmes",
+              "explication": "Dès le primaire, puis dans un module obligatoire au lycée."
+            },
+            {
+              "titre": "Repenser Parcoursup",
+              "explication": "Après une concertation avec parents, étudiants et universités."
+            },
+            {
+              "titre": "Un départ en séjour pour chaque enfant",
+              "explication": "Classes découvertes, colonies ou séjours à l'étranger garantis pendant la scolarité."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "Renforcer la protection de l'enfance",
+              "explication": "Un pilotage commun entre l'État et les départements, avec un contrôle indépendant."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Une police de proximité",
+              "explication": "Centrée sur la prévention et la médiation, avec des équipes mobiles dans les quartiers prioritaires."
+            },
+            {
+              "titre": "Une justice de proximité plus rapide",
+              "explication": "Les petits délits seraient traités localement par la médiation et les travaux d'intérêt général."
+            },
+            {
+              "titre": "Doubler les Maisons du droit et de la justice",
+              "explication": "Des lieux d'information juridique et d'aide aux victimes."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Une force européenne de sauvetage en mer",
+              "explication": "Pour secourir les embarcations en détresse."
+            },
+            {
+              "titre": "Une procédure d'asile commune en Europe",
+              "explication": "Avec une répartition des demandeurs entre pays, et le refus de sous-traiter l'asile à des pays tiers."
+            },
+            {
+              "titre": "Des voies légales d'immigration de travail",
+              "explication": "Pour venir travailler en France en sécurité et en règle."
+            }
+          ]
+        },
+        {
+          "id": "institutions",
+          "propositions": [
+            {
+              "titre": "Un Premier ministre investi par l'Assemblée",
+              "explication": "Il devrait obtenir un vote de confiance des députés. Renverser un gouvernement obligerait à en proposer un autre, ce qui remplacerait le 49.3."
+            },
+            {
+              "titre": "Élections à la proportionnelle",
+              "explication": "Dès le début du mandat."
+            },
+            {
+              "titre": "Un droit d'initiative citoyenne",
+              "explication": "Les citoyens pourraient déclencher des référendums locaux et nationaux."
+            },
+            {
+              "titre": "Droit de vote à 16 ans",
+              "explication": "Et droit de vote des étrangers aux élections locales."
+            },
+            {
+              "titre": "Un « bon pour la démocratie »",
+              "explication": "Chaque citoyen choisirait, sur sa déclaration d'impôts, le parti qui reçoit une part du financement public."
+            },
+            {
+              "titre": "Renforcer les services publics",
+              "explication": "Meilleurs salaires pour les agents et recrutements là où les besoins sont les plus forts."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Un fonds européen de défense de 500 milliards d'euros",
+              "explication": "Financé par un emprunt commun, pour acheter du matériel fabriqué en Europe."
+            },
+            {
+              "titre": "Étendre la dissuasion nucléaire française aux pays européens",
+              "explication": "La France garderait seule la décision d'emploi."
+            },
+            {
+              "titre": "Produire plus d'armement, de drones et de moyens de cyberdéfense",
+              "explication": "Pour préparer l'armée à un conflit majeur en Europe."
+            },
+            {
+              "titre": "Un nouveau traité européen d'ici 2030",
+              "explication": "Plus de décisions prises à la majorité, plus de pouvoirs pour le Parlement européen et un budget européen plus important."
+            }
+          ]
+        },
+        {
+          "id": "societe",
+          "propositions": [
+            {
+              "titre": "Un milliard d'euros contre les violences faites aux femmes",
+              "explication": "Sur le modèle espagnol : unités spécialisées, protection immédiate, bracelets anti-rapprochement."
+            },
+            {
+              "titre": "Mêmes droits de filiation pour tous les couples",
+              "explication": "Les couples de même sexe auraient les mêmes droits que les autres pour établir leur lien avec leurs enfants."
+            },
+            {
+              "titre": "Un Défenseur des droits plus puissant",
+              "explication": "Il pourrait sanctionner les discriminations."
+            },
+            {
+              "titre": "Une politique culturelle de proximité",
+              "explication": "Des financements décidés localement et un enseignement artistique dès le primaire."
+            },
+            {
+              "titre": "Sport pour tous",
+              "explication": "Pass'Sport étendu à tous les âges, soutien au sport féminin et au handisport."
+            }
+          ]
+        },
+        {
+          "id": "outre_mer",
+          "propositions": [
+            {
+              "titre": "Lutter contre la vie chère outre-mer",
+              "explication": "Casser les monopoles, plafonner le prix des produits essentiels et soutenir l'agriculture locale."
+            }
+          ]
+        }
+      ]
+    },
+    "ecologistes": {
+      "photo": {
+        "fichier": "images/candidats/ecologistes.jpg",
+        "auteur": "Selbymay",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg"
+      },
+      "note": "Le programme compte 66 chapitres et plusieurs centaines de propositions. Sont reprises ici les premières propositions de chaque chapitre.",
+      "sources": [
+        {
+          "titre": "« Pour une prospérité écologique », programme des Écologistes (juillet 2026, PDF)",
+          "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
+        },
+        {
+          "titre": "Site des Écologistes",
+          "url": "https://lesecologistes.fr/"
+        }
+      ],
+      "themes": [
+        {
+          "id": "pouvoir_achat",
+          "propositions": [
+            {
+              "titre": "SMIC à 2 000 € brut par mois dès 2027",
+              "explication": "Avec une aide pour les petites entreprises et les associations qui auraient du mal à suivre."
+            },
+            {
+              "titre": "Indexer le salaire des fonctionnaires sur l'inflation",
+              "explication": "Leur rémunération suivrait automatiquement la hausse des prix."
+            },
+            {
+              "titre": "Encadrer les prix d'un panier de biens essentiels",
+              "explication": "Logement, énergie, eau, transports, alimentation : les prix de ces dépenses de base seraient surveillés et limités."
+            },
+            {
+              "titre": "Une garantie d'autonomie à la place du RSA",
+              "explication": "Un revenu minimum versé dès 18 ans aux personnes indépendantes de leurs parents."
+            },
+            {
+              "titre": "Augmenter les APL de 10 %",
+              "explication": "Avec un mécanisme pour que les propriétaires n'en profitent pas pour monter les loyers."
+            },
+            {
+              "titre": "Les premiers mètres cubes d'eau gratuits",
+              "explication": "Puis un tarif qui augmente avec la consommation."
+            }
+          ]
+        },
+        {
+          "id": "travail",
+          "propositions": [
+            {
+              "titre": "Réduire encore le temps de travail",
+              "explication": "Une nouvelle étape après les 35 heures."
+            },
+            {
+              "titre": "Un congé climatique de 5 jours par an",
+              "explication": "Pour les salariés exposés aux chaleurs extrêmes ou touchés par une catastrophe naturelle."
+            },
+            {
+              "titre": "Lier les baisses de cotisations aux hausses de salaires",
+              "explication": "Les entreprises ne garderaient leurs allègements que si elles augmentent leurs salariés les moins payés."
+            },
+            {
+              "titre": "Une sécurité sociale professionnelle",
+              "explication": "Les salariés dont le métier disparaît avec la transition écologique seraient formés et accompagnés vers un autre emploi."
+            },
+            {
+              "titre": "La loi au-dessus des accords d'entreprise",
+              "explication": "Un accord ne pourrait pas être moins favorable au salarié que la loi."
+            },
+            {
+              "titre": "Plus de place pour les salariés dans les décisions des grandes entreprises",
+              "explication": "Ils siégeraient davantage dans les conseils qui dirigent l'entreprise."
+            },
+            {
+              "titre": "Un plan contre le chômage des jeunes",
+              "explication": "Avec une banque nationale des stages et des alternances."
+            }
+          ]
+        },
+        {
+          "id": "retraites",
+          "propositions": [
+            {
+              "titre": "Retour immédiat à 62 ans, objectif 60 ans",
+              "explication": "Abrogation de la réforme de 2023, qui a porté l'âge légal à 64 ans."
+            },
+            {
+              "titre": "Mieux prendre en compte la pénibilité",
+              "explication": "Les métiers difficiles donneraient droit à des trimestres supplémentaires."
+            },
+            {
+              "titre": "Augmenter les petites retraites",
+              "explication": "Revalorisation des pensions les plus basses."
+            }
+          ]
+        },
+        {
+          "id": "finances",
+          "propositions": [
+            {
+              "titre": "Taxe de 2 % sur les patrimoines de plus de 100 millions d'euros",
+              "explication": "Dite « taxe Zucman », avec le retour de l'impôt sur la fortune, complété par un volet climatique."
+            },
+            {
+              "titre": "Un impôt sur l'héritage plus simple et plus progressif",
+              "explication": "Les gros héritages seraient davantage taxés."
+            },
+            {
+              "titre": "Augmenter les impôts des grandes entreprises",
+              "explication": "Dans le cadre d'un « pacte fiscal vert » fixé pour cinq ans."
+            },
+            {
+              "titre": "Obliger les banques à respecter l'Accord de Paris",
+              "explication": "Elles devraient cesser de financer les projets incompatibles avec les objectifs climatiques."
+            }
+          ]
+        },
+        {
+          "id": "economie",
+          "propositions": [
+            {
+              "titre": "Un prêt à taux zéro pour les PME qui réduisent leur pollution",
+              "explication": "Pour financer les investissements qui baissent leurs émissions de gaz à effet de serre."
+            },
+            {
+              "titre": "Un « livret industrie »",
+              "explication": "Un livret d'épargne rémunéré comme le livret A, dont l'argent financerait des usines françaises."
+            },
+            {
+              "titre": "Une loi de programmation industrielle",
+              "explication": "Après une grande concertation, pour réimplanter des filières en respectant l'environnement."
+            },
+            {
+              "titre": "Des produits conçus pour durer",
+              "explication": "Les fabricants devraient concevoir des objets réparables et réutilisables."
+            },
+            {
+              "titre": "Faciliter la reprise d'entreprises en coopérative",
+              "explication": "Les salariés pourraient plus facilement racheter leur entreprise."
+            },
+            {
+              "titre": "Une loi sur les libertés numériques",
+              "explication": "Protection des données personnelles et encadrement des technologies de surveillance et de propagande."
+            }
+          ]
+        },
+        {
+          "id": "energie_climat",
+          "propositions": [
+            {
+              "titre": "Planifier la neutralité carbone en 2050",
+              "explication": "Une loi fixerait les investissements nécessaires année après année."
+            },
+            {
+              "titre": "Sortir du nucléaire",
+              "explication": "Arrêt des projets de nouveaux réacteurs et fermeture progressive des centrales existantes."
+            },
+            {
+              "titre": "Accélérer le passage à l'électricité et aux renouvelables",
+              "explication": "Et ne plus faire dépendre le prix de l'électricité de celui du gaz."
+            },
+            {
+              "titre": "7 milliards d'euros par an pour s'adapter au réchauffement",
+              "explication": "Protection contre les inondations, les canicules et le recul des côtes."
+            },
+            {
+              "titre": "Une caisse nationale de sécurité climatique",
+              "explication": "Une assurance publique commune pour les logements touchés par les catastrophes climatiques."
+            },
+            {
+              "titre": "110 km/h sur autoroute pour les voitures à essence et diesel",
+              "explication": "Pour réduire la consommation et la pollution."
+            },
+            {
+              "titre": "Doubler les pistes cyclables en trois ans",
+              "explication": "Pour atteindre 120 000 km en 2032."
+            },
+            {
+              "titre": "Un parc social de voitures électriques",
+              "explication": "Des véhicules loués à bas prix aux ménages modestes."
+            },
+            {
+              "titre": "Arrêter les grands projets jugés inutiles",
+              "explication": "Autoroute A69, canal Seine-Nord, TGV Lyon-Turin, extensions d'aéroports."
+            },
+            {
+              "titre": "Gel de tous les projets de méga-bassines",
+              "explication": "Ces grandes réserves d'eau pour l'irrigation sont pompées dans les nappes."
+            },
+            {
+              "titre": "Interdire les polluants éternels et les perturbateurs endocriniens",
+              "explication": "Les pollueurs paieraient la dépollution."
+            },
+            {
+              "titre": "Protéger strictement 10 % des mers d'ici 2030",
+              "explication": "Aucune pêche ni extraction dans ces zones."
+            },
+            {
+              "titre": "Un jour par semaine sans chasse",
+              "explication": "Ainsi que les jours fériés et pendant les vacances scolaires."
+            },
+            {
+              "titre": "Interdire la corrida, les combats de coqs et le gavage",
+              "explication": "Et améliorer les conditions d'élevage."
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "propositions": [
+            {
+              "titre": "Sortir des pesticides de synthèse d'ici 2050",
+              "explication": "De façon progressive, en aidant les agriculteurs à changer de pratiques."
+            },
+            {
+              "titre": "25 % d'agriculture bio en 2032",
+              "explication": "En augmentant les aides aux exploitations biologiques."
+            },
+            {
+              "titre": "Le revenu des agriculteurs comme priorité",
+              "explication": "Et un encadrement strict des centrales d'achat de la grande distribution."
+            },
+            {
+              "titre": "Installer massivement de nouveaux agriculteurs",
+              "explication": "Une loi faciliterait la reprise des fermes et limiterait l'accaparement des terres."
+            },
+            {
+              "titre": "Tester une sécurité sociale de l'alimentation",
+              "explication": "Des caisses locales aideraient chacun à acheter une alimentation de qualité."
+            },
+            {
+              "titre": "Pas de produits ultra-transformés dans les cantines",
+              "explication": "Interdiction en restauration collective."
+            }
+          ]
+        },
+        {
+          "id": "logement",
+          "propositions": [
+            {
+              "titre": "Généraliser l'encadrement des loyers",
+              "explication": "Les loyers ne pourraient pas dépasser un plafond fixé par quartier."
+            },
+            {
+              "titre": "Relancer la construction et la rénovation de logements sociaux",
+              "explication": "Avec des sanctions renforcées pour les communes qui n'en ont pas assez."
+            },
+            {
+              "titre": "Aider les ménages modestes à devenir propriétaires",
+              "explication": "Par des dispositifs d'accession adaptés."
+            }
+          ]
+        },
+        {
+          "id": "sante",
+          "propositions": [
+            {
+              "titre": "2 000 nouveaux centres de santé d'ici 2030",
+              "explication": "En priorité dans les campagnes et les quartiers populaires."
+            },
+            {
+              "titre": "Former plus de soignants et améliorer le travail à l'hôpital",
+              "explication": "Médecins, infirmiers, aides-soignants."
+            },
+            {
+              "titre": "Soins essentiels remboursés à 100 %",
+              "explication": "Notamment ceux qui permettent de rester autonome."
+            },
+            {
+              "titre": "Priorité à la prévention",
+              "explication": "Cancers, obésité, santé mentale, et sport sur ordonnance remboursé."
+            },
+            {
+              "titre": "Un droit à mourir dans la dignité",
+              "explication": "Adoption des lois sur la fin de vie."
+            },
+            {
+              "titre": "250 € de plus pour l'allocation adulte handicapé",
+              "explication": "Et des logements et lieux publics réellement accessibles."
+            },
+            {
+              "titre": "Légaliser le cannabis",
+              "explication": "Production et vente seraient encadrées par l'État."
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "propositions": [
+            {
+              "titre": "19 élèves par classe au primaire en 2032",
+              "explication": "Et 12 en éducation prioritaire."
+            },
+            {
+              "titre": "Augmenter le salaire des enseignants de 15 % en cinq ans",
+              "explication": "Pour rendre le métier plus attractif."
+            },
+            {
+              "titre": "Remplacer Parcoursup et MonMaster",
+              "explication": "Par une plateforme d'orientation qui garantit une place à chacun."
+            },
+            {
+              "titre": "Un financement durable pour les universités publiques",
+              "explication": "Et un contrôle des écoles privées à but lucratif."
+            },
+            {
+              "titre": "Augmenter de 10 % le salaire des chercheurs",
+              "explication": "Dès la première année."
+            }
+          ]
+        },
+        {
+          "id": "famille",
+          "propositions": [
+            {
+              "titre": "La même allocation familiale dès le premier enfant",
+              "explication": "Aujourd'hui, les allocations ne commencent qu'au deuxième."
+            },
+            {
+              "titre": "Un statut de famille monoparentale",
+              "explication": "Ouvrant des droits spécifiques aux parents seuls."
+            },
+            {
+              "titre": "Des congés identiques pour les deux parents",
+              "explication": "À la naissance d'un enfant."
+            },
+            {
+              "titre": "Mieux protéger les enfants placés",
+              "explication": "Contrôles systématiques des foyers et un centre de santé dédié par département."
+            }
+          ]
+        },
+        {
+          "id": "securite",
+          "propositions": [
+            {
+              "titre": "Une police nationale de proximité",
+              "explication": "Des policiers en lien quotidien avec les habitants, et la fin de la « politique du chiffre »."
+            },
+            {
+              "titre": "Fin des contrôles d'identité sans motif",
+              "explication": "Pour lutter contre les contrôles au faciès."
+            },
+            {
+              "titre": "9 000 magistrats et 10 000 greffiers en plus sur dix ans",
+              "explication": "Pour une justice plus rapide."
+            },
+            {
+              "titre": "Limiter le nombre de détenus par prison",
+              "explication": "Pas plus de prisonniers que de places."
+            },
+            {
+              "titre": "Plus de moyens contre le narcotrafic et la corruption",
+              "explication": "Enquêtes financières renforcées, contrôles dans les ports et aéroports."
+            }
+          ]
+        },
+        {
+          "id": "immigration",
+          "propositions": [
+            {
+              "titre": "Garantir les droits des personnes exilées",
+              "explication": "Scolarisation des enfants, accès aux soins."
+            },
+            {
+              "titre": "Simplifier le droit au séjour",
+              "explication": "Pour que des personnes installées ne se retrouvent pas sans papiers à cause de la complexité des règles."
+            },
+            {
+              "titre": "Droit du sol pour tous les enfants nés en France",
+              "explication": "Quelle que soit la situation des parents."
+            },
+            {
+              "titre": "Fin des refoulements illégaux aux frontières",
+              "explication": "Notamment dans les Alpes et sur le littoral nord."
+            }
+          ]
+        },
+        {
+          "id": "institutions",
+          "propositions": [
+            {
+              "titre": "Une nouvelle Constitution",
+              "explication": "Une assemblée dédiée préparerait la fin de la « monarchie présidentielle » et le passage à une République écologique."
+            },
+            {
+              "titre": "Proportionnelle intégrale aux législatives",
+              "explication": "Chaque parti aurait un nombre de députés correspondant à son score."
+            },
+            {
+              "titre": "Un service public à moins de 15 minutes partout",
+              "explication": "Avec des guichets où l'on est reçu par une personne."
+            },
+            {
+              "titre": "Une loi contre la concentration des médias",
+              "explication": "Un même groupe ne pourrait pas posséder trop de journaux, de radios et de chaînes."
+            },
+            {
+              "titre": "Faciliter les pétitions citoyennes",
+              "explication": "Moins de signatures nécessaires pour obliger une assemblée à débattre."
+            }
+          ]
+        },
+        {
+          "id": "europe_monde",
+          "propositions": [
+            {
+              "titre": "Une Europe fédérale",
+              "explication": "Plus de pouvoirs pour le Parlement européen et révision des traités."
+            },
+            {
+              "titre": "Soutien politique, militaire et économique à l'Ukraine",
+              "explication": "Avec l'arrêt immédiat des importations de gaz, d'uranium et d'engrais russes."
+            },
+            {
+              "titre": "Préparer l'armée à un conflit majeur, avec les Européens",
+              "explication": "En complémentarité avec les autres armées du continent."
+            },
+            {
+              "titre": "Une cour pénale internationale de l'environnement",
+              "explication": "Pour juger les crimes contre la nature."
+            },
+            {
+              "titre": "Faire de la sortie des énergies fossiles une priorité diplomatique",
+              "explication": "La France la défendrait dans toutes les négociations internationales."
+            },
+            {
+              "titre": "Garantir la souveraineté palestinienne",
+              "explication": "Et soutenir les poursuites de la Cour pénale internationale."
+            }
+          ]
+        },
+        {
+          "id": "societe",
+          "propositions": [
+            {
+              "titre": "3 milliards d'euros contre les violences sexistes et sexuelles",
+              "explication": "Avec des centres d'accueil d'urgence ouverts 24 h sur 24."
+            },
+            {
+              "titre": "Égalité salariale réelle et accès gratuit à la contraception et à l'IVG",
+              "explication": "Deux priorités de la politique féministe."
+            },
+            {
+              "titre": "Un plan contre les violences envers les personnes LGBT",
+              "explication": "Et le changement de la mention de sexe à l'état civil sans passer devant un juge."
+            },
+            {
+              "titre": "Tolérance zéro contre le racisme et l'antisémitisme",
+              "explication": "Avec l'obligation pour les réseaux sociaux de modérer les contenus haineux."
+            },
+            {
+              "titre": "Soutenir les associations et le sport amateur",
+              "explication": "Hausse du Pass Sport et rénovation des équipements sportifs."
+            }
+          ]
+        },
+        {
+          "id": "outre_mer",
+          "propositions": [
+            {
+              "titre": "Lutter contre la vie chère outre-mer",
+              "explication": "Et viser l'autonomie énergétique grâce aux renouvelables."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -13,7 +13,7 @@
       3. Navigation    — barre latérale, adresse de la page (#section?…)
       4. Accueil       — le point du moment, les candidats
       5. Situation     — graphique de la dette
-      6. Programmes    — fiche d'un candidat, comparaison de deux candidats
+      6. Programmes    — galerie de portraits, domaines d'un candidat, propositions d'un domaine
       6 bis. Histoire  — le parti et le parcours de chaque candidat
       7. Classement    — curseurs de pondération, palmarès animé
       8. Profil        — assistant en quatre étapes, résultat, lien de partage
@@ -36,7 +36,7 @@ const ETAPES = 4;
 const etat = {
   themes: [], candidats: [], contexte: null, glossaire: [],
   poids: {}, alpha: 0.5, requeteClassement: 0,
-  candidatFiche: null, modeProgrammes: "fiche", compA: null, compB: null, candidatHistoire: null,
+  programmes: null, candidatFiche: null, themeProgramme: null, candidatHistoire: null,
   options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
 };
@@ -106,6 +106,12 @@ function pastille(c, taille = "") {
 }
 
 const candidat = (id) => etat.candidats.find((c) => c.id === id);
+
+// Petite photo ronde du candidat ; à défaut de photo, la pastille aux initiales.
+function vignette(c) {
+  const prog = etat.programmes && etat.programmes.candidats[c.id];
+  return prog ? `<img class="ini photo" src="${esc(prog.photo.fichier)}" alt="" loading="lazy">` : pastille(c);
+}
 
 /* ---------------------------------------------------------- 2. thème */
 
@@ -189,7 +195,7 @@ function rendreAccueil() {
     + `<p class="legende">Sources : ${esc(c.sources)}</p>`;
 
   $("#accueil-cands").innerHTML = etat.candidats.map((x) => `
-    <button type="button" class="cand" data-id="${esc(x.id)}">${pastille(x)}
+    <button type="button" class="cand" data-id="${esc(x.id)}">${vignette(x)}
       <div>${esc(x.nom)}<small>${esc(x.parti)}</small></div></button>`).join("");
   $("#accueil-cands").addEventListener("click", (e) => {
     const b = e.target.closest(".cand");
@@ -199,8 +205,7 @@ function rendreAccueil() {
   $(".choix").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-aller]");
     if (!b) return;
-    const params = b.dataset.mode ? new URLSearchParams({ mode: b.dataset.mode }) : null;
-    ouvrir(b.dataset.aller, { params });
+    ouvrir(b.dataset.aller);
   });
 }
 
@@ -235,22 +240,146 @@ function rendreSituation() {
 
 /* ---------------------------------------------------------- 6. programmes */
 
-function notesHtml(c) {
-  return etat.themes.map((t) => {
-    const [interet, faisab] = c.scores[t.id];
-    return `<div class="ligne-note"><span>${esc(t.nom)}</span><span class="val">${interet} · ${faisab}</span>
-      <div class="barres">
-        <div class="barre-note int"><i style="width:${interet * 5}%"></i></div>
-        <div class="barre-note fai"><i style="width:${faisab * 5}%"></i></div>
-      </div></div>`;
+// Trois niveaux dans le même onglet : la galerie de portraits, les domaines du
+// candidat choisi (une tuile illustrée par domaine), puis les propositions du
+// domaine choisi.
+
+const programmeDe = (id) => (etat.programmes && etat.programmes.candidats[id]) || null;
+const nbPropositions = (prog) => prog.themes.reduce((n, t) => n + t.propositions.length, 0);
+const nomTheme = (id) => (etat.programmes.themes.find((t) => t.id === id) || { nom: id }).nom;
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+
+// Un pictogramme au trait par domaine (grille 24 × 24, même style que la navigation).
+const ICONES_DOMAINE = {
+  pouvoir_achat: '<circle cx="12" cy="12" r="8.5"/><path d="M15 9.2a3.7 3.7 0 1 0 0 5.6M7.5 11h5M7.5 13h5"/>',
+  travail: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 13h17"/>',
+  retraites: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 4 5.5 4 8.5s-4 4-4 8.5M16 3.5c0 4.5-4 5.5-4 8.5s4 4 4 8.5"/>',
+  finances: '<path d="M3.5 9.5L12 4l8.5 5.5M5 9.5h14M6.5 12.5v5M10.2 12.5v5M13.8 12.5v5M17.5 12.5v5M4 20h16"/>',
+  economie: '<path d="M3.5 20V10l5 3.5V10l5 3.5v-8H18V20M3 20h18"/>',
+  energie_climat: '<path d="M5 19C5 11 10 6 19.5 5 19 14 14.5 19 8 19c-1 0-2-.2-3 0zM5 19c2.5-4.5 5.5-7.5 9.5-9.5"/>',
+  agriculture: '<path d="M12 21v-9M12 12c0-3.5-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5zM12 14.5c0-3.5 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z"/>',
+  logement: '<path d="M3.5 11.5L12 4.5l8.5 7M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',
+  sante: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10zM12 10.5v4M10 12.5h4"/>',
+  education: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.8V16c1.5 1.5 3.4 2.2 5.5 2.2s4-.7 5.5-2.2v-4.2M21.5 9.5v5"/>',
+  famille: '<circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="7" r="2.5"/><circle cx="12" cy="13.5" r="1.8"/><path d="M3 19c.3-3.2 2-5.2 4.5-5.2M21 19c-.3-3.2-2-5.2-4.5-5.2M8.8 20c.3-2 1.5-3.2 3.2-3.2s2.9 1.2 3.2 3.2"/>',
+  securite: '<path d="M12 3.5l7.5 2.8v5.2c0 4.5-3 7.7-7.5 9-4.5-1.3-7.5-4.5-7.5-9V6.3zM9 12l2.2 2.2 4-4.2"/>',
+  immigration: '<path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+  institutions: '<rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M9 11V4.5h6V11M9.5 15.5h5"/>',
+  europe_monde: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5z"/>',
+  societe: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',
+  outre_mer: '<path d="M3 17.5c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M12 14.5V7M12 7c-1.5-2-3.5-2.5-5.5-1.5M12 7c1.5-2 3.5-2.5 5.5-1.5M12 7c-.5-1.5 0-3 1-4M5 21h14"/>',
+};
+const iconeDomaine = (id) =>
+  `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONES_DOMAINE[id] || '<circle cx="12" cy="12" r="8.5"/>'}</svg>`;
+
+function rendreGalerie() {
+  $("#galerie").innerHTML = etat.candidats.map((c) => {
+    const prog = programmeDe(c.id);
+    if (!prog) return "";
+    return `<button type="button" class="portrait" data-id="${esc(c.id)}" style="--parti:${esc(c.couleur)}">
+      <img src="${esc(prog.photo.fichier)}" alt="" loading="lazy" width="500" height="625">
+      <span class="portrait-texte"><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small>
+        <span class="portrait-lien">${pluriel(nbPropositions(prog), "proposition")}</span></span>
+    </button>`;
   }).join("");
 }
 
-// L'essentiel d'un programme en trois lignes. À défaut, la ligne directrice.
-function enBrefHtml(c) {
-  const lignes = c.en_bref && c.en_bref.length ? c.en_bref : [c.ligne];
-  return `<div class="en-bref"><p>En bref</p><ul class="faits">${lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
+// Niveau 2 : une tuile par domaine, avec son pictogramme.
+function domainesHtml(prog) {
+  return `<p class="sous-titre">Choisissez un domaine</p>
+    <div class="domaines">${prog.themes.map((t) => `
+      <button type="button" class="domaine" data-theme="${esc(t.id)}">
+        <span class="domaine-ico">${iconeDomaine(t.id)}</span>
+        <span class="domaine-texte"><b>${esc(nomTheme(t.id))}</b><small>${pluriel(t.propositions.length, "proposition")}</small></span>
+      </button>`).join("")}</div>`;
 }
+
+// Niveau 3 : les propositions d'un domaine, titre puis explication simple.
+function propositionsHtml(bloc) {
+  return `<button type="button" class="btn petit" data-retour-domaines>← Tous les domaines</button>
+    <h2 class="domaine-titre"><span class="domaine-ico">${iconeDomaine(bloc.id)}</span>${esc(nomTheme(bloc.id))}
+      <small>${pluriel(bloc.propositions.length, "proposition")}</small></h2>
+    <ul class="props">${bloc.propositions.map((p) => `
+      <li><strong>${esc(p.titre)}</strong><p>${esc(p.explication)}</p></li>`).join("")}</ul>`;
+}
+
+function sourcesHtml(prog) {
+  const ph = prog.photo;
+  return `<div class="liens-off">
+    <p class="sous-titre">À la source</p>
+    <ul>${prog.sources.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="lien-titre">${esc(l.titre)}</span><span class="lien-fleche" aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+    <p class="lien-note">Propositions relevées le ${fmtDate(etat.programmes.date_collecte)}.
+      Photo : <a href="${esc(ph.source)}" target="_blank" rel="noopener noreferrer">${esc(ph.auteur)}, ${esc(ph.licence)}, via Wikimedia Commons</a>.</p>
+  </div>`;
+}
+
+function afficherGalerie(memoriser = true) {
+  etat.candidatFiche = null;
+  etat.themeProgramme = null;
+  $("#vue-galerie").hidden = false;
+  $("#vue-programme").hidden = true;
+  if (memoriser) ecrireAdresse("programmes", null);
+}
+
+// Sans domaine : les tuiles. Avec un domaine : ses propositions.
+function afficherProgramme(id, themeId = null, memoriser = true) {
+  const c = candidat(id), prog = programmeDe(id);
+  if (!c || !prog) return afficherGalerie(memoriser);
+  const bloc = prog.themes.find((t) => t.id === themeId) || null;
+  etat.candidatFiche = c.id;
+  etat.themeProgramme = bloc ? bloc.id : null;
+
+  $("#programme").innerHTML = `
+    <div class="prog-tete" style="--parti:${esc(c.couleur)}">
+      <img src="${esc(prog.photo.fichier)}" alt="Portrait de ${esc(c.nom)}" width="500" height="625">
+      <div>
+        <p class="fiche-nom">${esc(c.nom)}</p>
+        <p class="fiche-parti">${esc(c.parti)}</p>
+        <p class="prog-compte">${pluriel(nbPropositions(prog), "proposition")} dans ${pluriel(prog.themes.length, "domaine")}</p>
+      </div>
+      ${c.remarque && !bloc ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
+    </div>
+    <div class="fiche-corps">
+      ${bloc ? propositionsHtml(bloc) : domainesHtml(prog)}
+      ${!bloc && prog.note ? `<p class="prog-note">${esc(prog.note)}</p>` : ""}
+      ${sourcesHtml(prog)}
+    </div>`;
+  if (bloc) appliquerGlossaire($("#programme .props"));
+
+  $("#vue-galerie").hidden = true;
+  $("#vue-programme").hidden = false;
+  if (memoriser) {
+    const params = new URLSearchParams({ c: c.id });
+    if (bloc) params.set("t", bloc.id);
+    ecrireAdresse("programmes", params);
+  }
+  window.scrollTo({ top: 0 });
+}
+
+function brancherProgrammes() {
+  rendreGalerie();
+  $("#galerie").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id]");
+    if (b) afficherProgramme(b.dataset.id);
+  });
+  $("#retour-galerie").addEventListener("click", () => afficherGalerie());
+  $("#programme").addEventListener("click", (e) => {
+    const tuile = e.target.closest(".domaine");
+    if (tuile) return afficherProgramme(etat.candidatFiche, tuile.dataset.theme);
+    if (e.target.closest("[data-retour-domaines]")) afficherProgramme(etat.candidatFiche);
+  });
+}
+
+// #programmes : galerie. #programmes?c=rn : domaines. #programmes?c=rn&t=retraites : propositions.
+function appliquerParamsProgrammes(params) {
+  if (!etat.candidats.length || !etat.programmes) return;
+  const id = params && params.get("c");
+  if (id && programmeDe(id)) afficherProgramme(id, params.get("t"), false);
+  else afficherGalerie(false);
+}
+
+/* ---------------------------------------------------------- 6 bis. histoire */
 
 // Liens vers les sources officielles : programme et PDF d'abord, puis sites.
 const LIBELLE_LIEN = { programme: "Programme", pdf: "PDF", campagne: "Campagne", parti: "Parti" };
@@ -267,131 +396,6 @@ function liensHtml(c) {
     ${sansProgramme ? `<p class="lien-note">Pas de programme complet publié en ligne repéré à cette date.</p>` : ""}
   </div>`;
 }
-
-const LEGENDE_NOTES = `<div class="notes-legende"><span><i style="background:var(--interet)"></i>Intérêt pour les Français</span><span><i style="background:var(--faisab)"></i>Faisabilité</span></div>`;
-
-function rendreSelecteur() {
-  const zone = $("#selecteur");
-  zone.innerHTML = etat.candidats.map((c) => `
-    <button type="button" role="radio" aria-checked="false" data-id="${esc(c.id)}">${pastille(c, "petit")}${esc(c.nom)}</button>`).join("");
-  zone.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-id]");
-    if (b) choisirCandidat(b.dataset.id);
-  });
-}
-
-function choisirCandidat(id, memoriser = true) {
-  const c = candidat(id) || etat.candidats[0];
-  etat.candidatFiche = c.id;
-  $$("#selecteur button").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === c.id));
-
-  $("#fiche").innerHTML = `
-    <div class="fiche-tete">
-      ${pastille(c, "grand")}
-      <p class="fiche-nom">${esc(c.nom)}</p>
-      <p class="fiche-parti">${esc(c.parti)}</p>
-      ${c.remarque ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
-    </div>
-    <div class="fiche-corps">
-      ${enBrefHtml(c)}
-      <p class="sous-titre">Ses mesures, une par une</p>
-      ${c.mesures.map((m) => `
-        <details class="mesure-d"><summary>${esc(m.titre)}</summary>
-          <p>${esc(m.explication)}</p><p class="concret">${esc(m.pour_vous)}</p></details>`).join("")}
-      <details class="approfondir"><summary>Ce qui coince</summary><p>${esc(c.friction)}</p></details>
-      <details class="approfondir"><summary>Deux lectures : keynésienne et néoclassique</summary>
-        <p><strong>Lecture keynésienne.</strong> ${esc(c.lecture_keynes)}</p>
-        <p><strong>Lecture néoclassique.</strong> ${esc(c.lecture_neo)}</p>
-      </details>
-      <p class="sous-titre">Notes par sujet, sur 20</p>
-      ${LEGENDE_NOTES}
-      ${notesHtml(c)}
-      ${liensHtml(c)}
-    </div>`;
-  appliquerGlossaire($("#fiche"));
-  if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ c: c.id }));
-}
-
-function changerModeProgrammes(mode, memoriser = true) {
-  etat.modeProgrammes = mode;
-  $$("#t-programmes .segments button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-  $("#vue-fiche").hidden = mode !== "fiche";
-  $("#vue-comparer").hidden = mode !== "comparer";
-  if (mode === "comparer") rendreComparaison(memoriser);
-  else choisirCandidat(etat.candidatFiche || etat.candidats[0].id, memoriser);
-}
-
-function brancherProgrammes() {
-  rendreSelecteur();
-  const options = etat.candidats.map((c) => `<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join("");
-  $("#comp-a").innerHTML = options;
-  $("#comp-b").innerHTML = options;
-  etat.compA = etat.candidats[0].id;
-  etat.compB = etat.candidats[1].id;
-
-  $("#t-programmes .segments").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-mode]");
-    if (b) changerModeProgrammes(b.dataset.mode);
-  });
-  $("#comp-a").addEventListener("change", (e) => { etat.compA = e.target.value; rendreComparaison(); });
-  $("#comp-b").addEventListener("change", (e) => { etat.compB = e.target.value; rendreComparaison(); });
-}
-
-function appliquerParamsProgrammes(params) {
-  if (!etat.candidats.length) return;
-  const p = params || new URLSearchParams();
-  if (!p.has("mode") && !p.has("c")) {
-    changerModeProgrammes(etat.modeProgrammes, false);   // retour par la navigation : on garde l'affichage
-  } else if (p.get("mode") === "comparer") {
-    if (candidat(p.get("a"))) etat.compA = p.get("a");
-    if (candidat(p.get("b"))) etat.compB = p.get("b");
-    changerModeProgrammes("comparer", false);
-  } else {
-    if (candidat(p.get("c"))) etat.candidatFiche = p.get("c");
-    changerModeProgrammes("fiche", false);
-  }
-}
-
-function rendreComparaison(memoriser = true) {
-  // Un candidat face à lui-même n'a pas d'intérêt : on décale le second.
-  if (etat.compA === etat.compB) {
-    const i = etat.candidats.findIndex((c) => c.id === etat.compA);
-    etat.compB = etat.candidats[(i + 1) % etat.candidats.length].id;
-  }
-  $("#comp-a").value = etat.compA;
-  $("#comp-b").value = etat.compB;
-  const a = candidat(etat.compA), b = candidat(etat.compB);
-
-  const tete = (c) => `<div>${pastille(c, "grand")}<div><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small></div></div>`;
-  const nomMobile = (c) => `<div class="comp-nom-mobile">${pastille(c, "petit")}${esc(c.nom)}</div>`;
-  const note = (c, t) => {
-    const [i, f] = c.scores[t.id];
-    return `<div><div class="val">${i} · ${f}</div><div class="barres">
-      <div class="barre-note int"><i style="width:${i * 5}%"></i></div>
-      <div class="barre-note fai"><i style="width:${f * 5}%"></i></div></div></div>`;
-  };
-  const mesures = (c) => nomMobile(c) + c.mesures.map((m) => `
-    <details><summary>${esc(m.titre)}</summary><p>${esc(m.explication)}</p><p>${esc(m.pour_vous)}</p></details>`).join("");
-
-  $("#comparaison").innerHTML = `
-    <div class="comp-tete">${tete(a)}${tete(b)}</div>
-    <p class="sous-titre">Notes par sujet, sur 20</p>
-    ${LEGENDE_NOTES}
-    ${etat.themes.map((t) => `<div class="comp-ligne"><span>${esc(t.nom)}</span>${note(a, t)}${note(b, t)}</div>`).join("")}
-    <p class="sous-titre">En bref</p>
-    <div class="comp-cols"><div>${nomMobile(a)}${enBrefHtml(a)}</div><div>${nomMobile(b)}${enBrefHtml(b)}</div></div>
-    <p class="sous-titre">Leurs mesures</p>
-    <div class="comp-cols"><div>${mesures(a)}</div><div>${mesures(b)}</div></div>
-    <p class="sous-titre">Ce qui coince</p>
-    <div class="comp-cols">
-      <div>${nomMobile(a)}<p class="friction">${esc(a.friction)}</p></div>
-      <div>${nomMobile(b)}<p class="friction">${esc(b.friction)}</p></div>
-    </div>`;
-  appliquerGlossaire($("#comparaison"));
-  if (memoriser) ecrireAdresse("programmes", new URLSearchParams({ mode: "comparer", a: a.id, b: b.id }));
-}
-
-/* ---------------------------------------------------------- 6 bis. histoire */
 
 function brancherHistoire() {
   const zone = $("#selecteur-histoire");
@@ -1152,9 +1156,10 @@ async function demarrer() {
   brancherGlossaire();
 
   try {
-    const [contexte, themes, candidats] = await Promise.all([
-      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), chargerGlossaire(),
+    const [contexte, themes, candidats, programmes] = await Promise.all([
+      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), api("/api/programmes"), chargerGlossaire(),
     ]);
+    etat.programmes = programmes;
     etat.contexte = contexte;
     etat.themes = themes;
     etat.candidats = candidats;

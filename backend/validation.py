@@ -2,7 +2,7 @@
 
 Lancer à la main :  python -m backend.validation
 """
-from . import donnees
+from . import config, donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
 TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
@@ -78,6 +78,35 @@ def _verifier_textes(c: dict, nom: str) -> list[str]:
     return problemes
 
 
+def _verifier_programmes(prog: dict, ids_candidats: set) -> list[str]:
+    """programmes.json : une photo, des sources et des propositions classées par thématique."""
+    problemes = []
+    ids_themes = {t.get("id") for t in prog.get("themes", [])}
+    fiches = prog.get("candidats", {})
+    for nom in ids_candidats - set(fiches):
+        problemes.append(f"programmes.json : aucun programme pour le candidat « {nom} »")
+    for nom, fiche in fiches.items():
+        ou = f"programmes.json [{nom}]"
+        if nom not in ids_candidats:
+            problemes.append(f"{ou} : candidat absent de candidats.json")
+        photo = fiche.get("photo") or {}
+        if not photo.get("fichier") or not (config.FRONTEND / photo["fichier"]).is_file():
+            problemes.append(f"{ou} : photo introuvable dans frontend/ (« {photo.get('fichier')} »)")
+        for s in fiche.get("sources", []):
+            if not (s.get("titre") and str(s.get("url", "")).startswith("https://")):
+                problemes.append(f"{ou} : source invalide (titre, url en https://)")
+        if not fiche.get("themes"):
+            problemes.append(f"{ou} : aucune proposition")
+        for bloc in fiche.get("themes", []):
+            if bloc.get("id") not in ids_themes:
+                problemes.append(f"{ou} : thématique inconnue « {bloc.get('id')} »")
+            for i, p in enumerate(bloc.get("propositions", [])):
+                if not (isinstance(p.get("titre"), str) and p["titre"].strip()
+                        and isinstance(p.get("explication"), str) and p["explication"].strip()):
+                    problemes.append(f"{ou} {bloc.get('id')}, proposition {i + 1} : titre et explication obligatoires")
+    return problemes
+
+
 def valider() -> list[str]:
     problemes: list[str] = []
     try:
@@ -87,6 +116,7 @@ def valider() -> list[str]:
         donnees.contexte()
         profils = donnees.profils_types()
         conf_m = donnees.matieres()
+        prog = donnees.programmes()
     except donnees.ErreurDonnees as e:
         return [str(e)]
 
@@ -134,6 +164,7 @@ def valider() -> list[str]:
     for m in conf_m.get("yahoo", []):
         if m.get("devise") not in ("USD", "EUR", "aucune"):
             problemes.append(f"matieres.json [{m.get('id')}] : devise doit valoir USD, EUR ou aucune")
+    problemes += _verifier_programmes(prog, vus)
     return problemes
 
 

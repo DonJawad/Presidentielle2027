@@ -97,6 +97,13 @@ def test_api(base_temporaire, sources_fictives):
         assert client.get("/api/candidats/rn").json()["leviers"]
         assert client.get("/api/candidats/inconnu").status_code == 404
 
+        prog = client.get("/api/programmes").json()
+        ids_themes_prog = {t["id"] for t in prog["themes"]}
+        assert set(prog["candidats"]) == {c["id"] for c in candidats.json()}
+        for fiche in prog["candidats"].values():
+            assert client.get("/" + fiche["photo"]["fichier"]).status_code == 200
+            assert all(b["id"] in ids_themes_prog and b["propositions"] for b in fiche["themes"])
+
         themes = client.get("/api/themes").json()
         r = client.post("/api/classement", json={"poids": {t["id"]: 1 for t in themes}, "alpha": 0.5})
         assert r.status_code == 200 and len(r.json()["classement"]) == len(candidats.json())

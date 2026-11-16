@@ -39,6 +39,11 @@ def candidat(identifiant: str):
     return None
 
 
+def programmes():
+    """Propositions de chaque candidat classées par thématique, avec photo et sources."""
+    return charger("programmes.json")
+
+
 def parametres():
     return charger("parametres.json")
 

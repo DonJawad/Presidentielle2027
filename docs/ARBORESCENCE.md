@@ -43,6 +43,7 @@ presidentielle2027/
 │       ├── themes.json          # Les 6 sujets et leur poids par défaut
 │       ├── contexte.json        # Chiffres clés + trajectoire de dette
 │       ├── candidats.json       # Candidats, mesures, notes, leviers  (le plus gros)
+│       ├── programmes.json      # Propositions de chaque candidat par thématique, photo, sources
 │       ├── profils_types.json   # Les 4 profils préremplis
 │       └── matieres.json        # Tickers Yahoo, conversions, textes d'impact
 │
@@ -51,6 +52,7 @@ presidentielle2027/
 │   ├── style.css                # Identité visuelle, thèmes clair et sombre, mobile
 │   ├── app.js                   # Navigation, appels à l'API, profil en étapes, graphiques
 │   ├── glossaire.json           # Les mots expliqués au survol  (modifiable)
+│   ├── images/candidats/        # Un portrait par candidat (Wikimedia Commons, licences libres)
 │   └── polices/                 # Police Onest embarquée + sa licence
 │
 ├── tests/
@@ -211,6 +213,25 @@ s'additionnent**.
 
 Le type `montant` est volontairement signalé comme une affirmation du candidat :
 l'outil ne prétend pas l'avoir vérifié.
+
+### `programmes.json` — les propositions par thématique
+
+Alimente l'onglet « Les programmes ». Indépendant de `candidats.json`, qui
+continue de servir au classement et au profil.
+
+| Clé | Rôle |
+|---|---|
+| `date_collecte` | Date à laquelle les propositions ont été relevées sur les sources officielles |
+| `themes` | Les 17 thématiques (`id`, `nom`), dans l'ordre d'affichage |
+| `candidats.<id>.photo` | `fichier` (chemin dans `frontend/`), `auteur`, `licence`, `source` (page Wikimedia Commons, pour le crédit) |
+| `candidats.<id>.sources` | Liens officiels d'où viennent les propositions (`titre`, `url`) |
+| `candidats.<id>.note` | Précision affichée sous le programme : périmètre de la collecte, limites |
+| `candidats.<id>.themes` | Liste de blocs `{id, propositions}` ; chaque proposition a un `titre` et une `explication` simple, sans jugement ni comparaison |
+
+Les textes ont été relevés sur les sites et PDF officiels puis reformulés à la
+main : il n'y a pas de collecte automatique à relancer. Pour mettre à jour,
+modifier le JSON. Le site du RN bloque les robots ; ses propositions viennent
+d'un recensement tiers qui cite le site du parti.
 
 ### `profils_types.json`
 
@@ -378,6 +399,7 @@ renvoie le code de sortie 0 (succès) ou 1 (échec) pour que cron puisse alerter
 | `/api/themes` | GET | Les 6 sujets |
 | `/api/candidats` | GET | Tous les candidats **sans les leviers** (allège la réponse) |
 | `/api/candidats/{id}` | GET | Un candidat complet, leviers compris. 404 si inconnu |
+| `/api/programmes` | GET | Propositions par thématique, photo et sources de chaque candidat (`programmes.json`) |
 | `/api/classement` | POST | Classement selon `poids` et `alpha`. 422 si tous les poids sont nuls |
 | `/api/profil/options` | GET | `OPTIONS`, la liste des thèmes et `beta_defaut` : de quoi construire le formulaire |
 | `/api/profils-types` | GET | Les 4 profils préremplis |
@@ -526,8 +548,9 @@ Adresses reconnues :
 
 | Adresse | Effet |
 |---|---|
-| `#programmes?c=lfi` | Fiche d'un candidat |
-| `#programmes?mode=comparer&a=rn&b=horizons` | Comparaison de deux candidats |
+| `#programmes` | Galerie des portraits |
+| `#programmes?c=lfi` | Domaines d'un candidat |
+| `#programmes?c=lfi&t=retraites` | Propositions d'un domaine |
 | `#profil?age=52&statut=…&prio=…&beta=60` | Résultat d'un profil (lien partagé) |
 
 **4. Accueil**
@@ -547,15 +570,16 @@ Adresses reconnues :
 
 | Fonction | Rôle |
 |---|---|
-| `notesHtml(c)` | Les six lignes de notes d'un candidat (intérêt et faisabilité) |
-| `rendreSelecteur()` | La rangée de candidats en pastilles |
-| `liensHtml(c)` | Bloc « À la source » : programmes et PDF d'abord, puis sites de campagne et de parti, ouverts dans un nouvel onglet |
-| `enBrefHtml(c)` | L'encadré « En bref » à partir de `c.en_bref` (rien si absent) |
-| `choisirCandidat(id)` | Construit la fiche : remarque, en bref, mesures repliables une par une, « Ce qui coince » et « Deux lectures » repliés, notes. Applique le glossaire |
-| `changerModeProgrammes(mode)` | Bascule entre « Un candidat » et « Comparer deux candidats » |
-| `brancherProgrammes()` | Remplit les deux listes de la comparaison, branche les écouteurs |
-| `appliquerParamsProgrammes(params)` | Ouvre la fiche ou la comparaison demandée par l'adresse ; sans paramètre, garde l'affichage précédent |
-| `rendreComparaison()` | Les deux candidats côte à côte : en bref, notes par sujet, mesures dépliables, ce qui coince. Si les deux choix sont identiques, décale le second |
+| `rendreGalerie()` | Un portrait cliquable par candidat (photo, nom, parti, nombre de propositions) |
+| `afficherGalerie()` | Montre la galerie, masque le programme |
+| `afficherProgramme(id, themeId)` | Sans domaine : les tuiles des domaines du candidat. Avec un domaine : ses propositions. Met l'adresse à jour |
+| `domainesHtml(prog)` | Une tuile par domaine : pictogramme, nom, nombre de propositions |
+| `propositionsHtml(bloc)` | Les propositions d'un domaine (titre + explication) et le bouton « Tous les domaines » |
+| `ICONES_DOMAINE`, `iconeDomaine(id)` | Le pictogramme SVG de chaque domaine. Ajouter une entrée quand on ajoute une thématique dans `programmes.json` |
+| `sourcesHtml(prog)` | Bloc « À la source », date de collecte et crédit de la photo |
+| `vignette(c)` | Petite photo ronde utilisée sur l'accueil (section Outils) |
+| `brancherProgrammes()` | Remplit la galerie, branche les clics (portrait, retour, tuile de domaine) |
+| `appliquerParamsProgrammes(params)` | `?c=…` ouvre les domaines d'un candidat, `?c=…&t=…` un domaine ; sans paramètre, la galerie |
 
 **6 bis. Histoire**
 
@@ -697,7 +721,7 @@ le cache est écrit dans un dossier temporaire.
     glossaire.json
 5.  rendreAccueil()        → le point du moment, les candidats, les trois entrées
     rendreSituation()      → graphique de dette
-    brancherProgrammes()   → pastilles des candidats, listes de la comparaison
+    brancherProgrammes()   → galerie des portraits
     rendreCurseurs()       → un curseur par thème, puis premier classement
     rendreMethode()        → tableau des thèmes
     appliquerGlossaire()   → mots soulignés dans Situation et Méthode
@@ -925,6 +949,21 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 16 novembre 2026 — onglet Programmes par portraits et thématiques
+
+**Front.** L'onglet « Les programmes » devient une galerie de portraits ; un clic
+ouvre les domaines du candidat (une tuile illustrée par domaine), puis un clic
+sur un domaine affiche ses propositions, chacune avec une explication simple. La comparaison de deux candidats, les notes et les deux
+lectures économiques sont retirées de cet onglet (le classement et le profil
+sont inchangés).
+
+**Données.** Nouveau `programmes.json` : 563 propositions en 17 thématiques,
+relevées sur les sites et PDF officiels (L'Avenir en commun, programme
+d'Édouard Philippe, chantiers de Gabriel Attal, livrets LR, Acte I de Place
+publique, programme des Écologistes ; RN via un recensement tiers). Portraits
+dans `frontend/images/candidats/`, issus de Wikimedia Commons, crédités sous
+chaque programme. Nouvelle route `/api/programmes`, contrôlée au démarrage.
 
 ### 8 novembre 2026 (soir, fin) — liens officiels
 

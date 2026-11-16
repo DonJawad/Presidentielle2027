@@ -65,7 +65,7 @@
 
   <div class="choix">
     <button type="button" class="mis-en-avant" data-aller="profil"><strong>Voir ce qui change pour moi</strong><p>Âge, métier, logement, voiture : quatre étapes pour savoir quel programme vous serait le plus favorable.</p><span>Faire mon profil</span></button>
-    <button type="button" data-aller="programmes" data-mode="comparer"><strong>Comparer les candidats</strong><p>Leurs mesures côte à côte, ce qu'elles coûtent et ce qui les bloque.</p><span>Comparer deux programmes</span></button>
+    <button type="button" data-aller="programmes"><strong>Lire les programmes</strong><p>Toutes les propositions de chaque candidat, rangées par thématique et expliquées simplement.</p><span>Voir les candidats</span></button>
     <button type="button" data-aller="situation"><strong>Comprendre la situation</strong><p>Dette, inflation, taux : où en est l'économie avant le vote.</p><span>Lire le point complet</span></button>
   </div>
 
@@ -175,30 +175,19 @@
 <!-- ======================================================= PROGRAMMES -->
 <section id="t-programmes" class="contenu" role="region" aria-labelledby="titre-programmes" hidden>
   <h1 id="titre-programmes">Les programmes</h1>
-  <p class="intro">Les mesures économiques de chaque candidat expliquées simplement, ce qu'elles changent concrètement, et la lecture qu'en font deux écoles de pensée.</p>
-
-  <div class="segments" role="group" aria-label="Affichage">
-    <button type="button" data-mode="fiche" aria-pressed="true">Un candidat</button>
-    <button type="button" data-mode="comparer" aria-pressed="false">Comparer deux candidats</button>
+  <div id="vue-galerie">
+    <p class="intro">Choisissez un candidat pour lire son programme : toutes ses propositions, rangées par thématique et expliquées simplement.</p>
+    <div class="galerie" id="galerie" aria-label="Choisir un candidat"></div>
   </div>
 
-  <div id="vue-fiche">
-    <div class="selecteur" id="selecteur" role="radiogroup" aria-label="Choisir un candidat"></div>
-    <div class="bloc fiche" id="fiche" aria-live="polite"></div>
-  </div>
-
-  <div id="vue-comparer" hidden>
-    <div class="comparer-choix">
-      <div><label for="comp-a">Premier candidat</label><select id="comp-a"></select></div>
-      <span class="vs" aria-hidden="true">et</span>
-      <div><label for="comp-b">Second candidat</label><select id="comp-b"></select></div>
-    </div>
-    <div class="bloc" id="comparaison" aria-live="polite"></div>
+  <div id="vue-programme" hidden>
+    <button type="button" class="btn petit retour" id="retour-galerie">← Tous les candidats</button>
+    <div class="bloc fiche" id="programme" aria-live="polite"></div>
   </div>
 
   <details class="approfondir">
     <summary>Et les autres candidatures ?</summary>
-    <p>Les sept présentés ici sont ceux qui ont publié un projet économique complet. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
+    <p>Les sept présentés ici sont ceux qui ont publié un projet économique complet à la date de collecte. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
     <p>Éric Zemmour, François Ruffin, Fabien Roussel, Xavier Bertrand, David Lisnard, Delphine Batho, Nicolas Dupont-Aignan et Nathalie Arthaud n'ont pas encore publié de chiffrage détaillé. Pour en ajouter un, il suffit de compléter <code>backend/data/candidats.json</code>.</p>
   </details>
 </section>
