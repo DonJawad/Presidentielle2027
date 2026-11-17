@@ -54,6 +54,7 @@ presidentielle2027/
 │       ├── matieres.json        # Tickers Yahoo, conversions, textes d'impact
 │       ├── conso.json           # Séries Insee : inflation par poste, prix de détail, panier type
 │       ├── enseignes.json       # Enseignes suivies et produits comparés en magasin
+│       ├── parcours.json        # Onglet Histoire : parti, origines, études, métiers, parcours, actualité
 │       ├── indicateurs.json     # Indicateurs en direct : sources et explications
 │       ├── debats.json          # Affirmations soumises au débat + charte
 │       ├── journal.json         # « Ce qui a changé », affiché sur l'accueil
@@ -74,7 +75,8 @@ presidentielle2027/
 │   ├── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
 │   ├── test_mises_a_jour.py     # Planification, indicateurs, synchronisation
 │   ├── test_debats.py           # Placement, arguments, signalements, rencontres
-│   └── test_enseignes.py        # Prix par enseigne : conversion, filtres, moyenne, route
+│   ├── test_enseignes.py        # Prix par enseigne : conversion, filtres, moyenne, route
+│   └── test_parcours.py         # Onglet Histoire : contenu, validation, route
 │
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
@@ -266,6 +268,18 @@ Les séries sont téléchargées en même temps que les matières premières et 
 dans `cache/prix.sqlite` (table `insee`). Les prix de produits courants comme le
 lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas :
 ils viennent des relevés en magasin (`enseignes.json`, ci-dessous).
+
+### `parcours.json` — l'onglet Histoire
+
+Une entrée par candidat, avec le même identifiant que `programmes.json` (photo
+et identité viennent de là). Six rubriques : `parti` (`nom`, `positionnement`,
+`histoire` en paires `[date, texte]`, ou `null` pour un candidat sans parti),
+`origines` (`naissance`, `famille`, `milieu` en quelques mots, `milieu_detail`),
+`formation`, `emplois` et `politique` (paires `[date, texte]`), `presidentielles`,
+`actualite` (`date` AAAA-MM-JJ, `date_libelle` facultatif, `texte`, `source`)
+et `sources`. Un candidat de `programmes.json` absent d'ici apparaît dans la
+galerie avec « Parcours à venir ». Uniquement des faits sourcés ; l'actualité
+judiciaire rappelle qu'une enquête ne préjuge pas de la culpabilité.
 
 ### `enseignes.json` — le prix selon l'enseigne (Open Prices)
 
@@ -558,6 +572,7 @@ renvoie le code de sortie 0 (succès) ou 1 (échec) pour que cron puisse alerter
 | `/api/candidats` | GET | Tous les candidats **sans les leviers** (allège la réponse) |
 | `/api/candidats/{id}` | GET | Un candidat complet, leviers compris. 404 si inconnu |
 | `/api/conso` | GET | Inflation (ensemble et par poste) et prix de détail Insee, avec trois ans d'historique |
+| `/api/parcours` | GET | Onglet Histoire : parti, origines et milieu social, études, métiers, parcours politique et actualité de chaque candidat (`parcours.json`) |
 | `/api/enseignes` | GET | Prix en magasin par enseigne et moyenne, indice par enseigne. Lance la collecte du jour en arrière-plan si besoin (`en_cours`) |
 | `/api/panier` | POST | Coût mensuel d'un panier, il y a un an, et inflation personnelle comparée à l'officielle. 422 si produit inconnu ou panier vide |
 | `/api/programmes` | GET | Propositions par thématique, photo et sources de chaque candidat (`programmes.json`) |
@@ -1216,6 +1231,18 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 17 novembre 2026 (suite) — onglet Histoire refait
+
+**Front.** Comme l'onglet Programmes : galerie de portraits, puis six tuiles par
+candidat (son parti, d'où il vient, ses études, ses métiers, son parcours
+politique, l'actualité), puis le détail de chaque rubrique avec précédente et
+suivante. Adresse `#histoire?c=rn&r=origines`.
+
+**Données.** Nouveau `parcours.json` pour les sept principaux candidats, avec le
+milieu social d'origine et l'actualité de novembre 2026 sourcée. Route
+`/api/parcours`, contrôle au démarrage, `tests/test_parcours.py` (3 tests).
+Version des données : 3.
 
 ### 17 novembre 2026 — le prix selon l'enseigne, panier réparé
 

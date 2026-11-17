@@ -19,7 +19,7 @@ from . import config
 # Fichiers éditoriaux : ce que la synchronisation a le droit de remplacer.
 FICHIERS = ("version.json", "journal.json", "candidats.json", "themes.json", "contexte.json",
             "parametres.json", "profils_types.json", "matieres.json", "indicateurs.json", "debats.json",
-            "programmes.json", "conso.json", "enseignes.json")
+            "programmes.json", "conso.json", "enseignes.json", "parcours.json")
 
 _dossier_force: contextvars.ContextVar = contextvars.ContextVar("dossier_force", default=None)
 
@@ -88,6 +88,11 @@ def candidat(identifiant: str):
 def programmes():
     """Propositions de chaque candidat classées par thématique, avec photo et sources."""
     return charger("programmes.json")
+
+
+def parcours():
+    """Onglet Histoire : parti, origines, études, métiers, parcours politique et actualité."""
+    return charger("parcours.json")
 
 
 def parametres():

@@ -231,7 +231,7 @@
   </div>
 
   <div id="vue-programme" hidden>
-    <button type="button" class="btn petit retour" id="retour-galerie">← Tous les candidats</button>
+    <button type="button" class="btn petit retour" id="retour-galerie">Tous les candidats</button>
     <div class="bloc fiche" id="programme" aria-live="polite"></div>
   </div>
 
@@ -244,9 +244,17 @@
 <!-- ======================================================= HISTOIRE -->
 <section id="t-histoire" class="contenu" role="region" aria-labelledby="titre-histoire" hidden>
   <h1 id="titre-histoire">Les partis et les candidats</h1>
-  <p class="intro">D'où viennent les partis, qui sont les candidats. Uniquement des faits : des dates, des mandats, des résultats.</p>
-  <div class="selecteur" id="selecteur-histoire" role="radiogroup" aria-label="Choisir un candidat"></div>
-  <div class="bloc fiche" id="histoire" aria-live="polite"></div>
+  <div id="vue-histoire-galerie">
+    <p class="intro">D'où viennent les partis, qui sont les candidats : leurs origines, leurs études, leurs métiers, leur parcours politique et leur actualité. Uniquement des faits, avec leurs sources.</p>
+    <h2 class="titre-galerie">Les principaux candidats</h2>
+    <div class="galerie" id="galerie-histoire" aria-label="Choisir un candidat"></div>
+    <h2 class="titre-galerie" id="titre-histoire-autres" hidden>Les autres candidatures</h2>
+    <div class="galerie" id="galerie-histoire-autres" aria-label="Choisir un autre candidat"></div>
+  </div>
+  <div id="vue-histoire" hidden>
+    <button type="button" class="btn petit retour" id="retour-galerie-histoire">Tous les candidats</button>
+    <div class="bloc fiche" id="histoire" aria-live="polite"></div>
+  </div>
   <p class="legende">Le positionnement indiqué est la classification la plus courante dans la presse et chez les politologues ; quand un parti la conteste, c'est précisé.</p>
 </section>
 

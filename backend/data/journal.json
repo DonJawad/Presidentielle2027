@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-11-17",
+    "type": "candidat",
+    "titre": "Le parcours des sept principaux candidats",
+    "detail": "L'onglet Histoire présente pour chacun son parti, ses origines et son milieu social, ses études, ses métiers, son parcours politique et son actualité, avec les sources."
+  },
+  {
+    "date": "2026-11-17",
     "type": "outil",
     "titre": "Les prix selon l'enseigne et votre inflation personnelle",
     "detail": "L'onglet Les prix montre l'inflation de l'Insee, calcule l'inflation de votre propre panier et compare 26 produits chez E.Leclerc, Carrefour, Intermarché, Super U, Lidl et Auchan."

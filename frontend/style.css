@@ -479,6 +479,22 @@ select:focus, .champ input:focus { outline: 2px solid var(--accent); outline-off
 .bi-piste i.neg { background: var(--ok); border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .bi-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
+/* Histoire : milieu social, actualité. */
+.h-reperes { font-size: 15px; margin: 18px 0 10px; }
+.texte-histoire { font-size: 15.5px; line-height: 1.6; margin: 0; }
+.milieu { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--c); }
+.milieu span { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); }
+.milieu b { display: block; font-size: 18px; margin: 2px 0 4px; }
+.milieu p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--doux); }
+.detail-histoire ol.reperes { margin-top: 14px; }
+.detail-histoire ol.reperes li::before { border-color: var(--c); }
+.actus { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.actus li { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--trait); border-left: 4px solid var(--c); background: var(--surface); }
+.actus time { font-size: 13px; font-weight: 600; color: var(--doux); }
+.actus p { margin: 4px 0 6px; font-size: 15.5px; line-height: 1.55; }
+.actus a { font-size: 13px; color: var(--accent); }
+.voir-prog { margin: 16px 0 0; }
+
 /* Le prix selon l'enseigne. */
 .enseignes { margin-bottom: 26px; }
 .ens-nb { color: var(--pale); font-size: 12px; font-weight: 400; margin-left: 4px; }
@@ -570,6 +586,8 @@ select:focus, .champ input:focus { outline: 2px solid var(--accent); outline-off
 .lien-titre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .lien-fleche { flex: none; color: var(--doux); }
 .lien-note { font-size: 13.5px; color: var(--doux); margin: 8px 0 0; }
+.liens-off .lien-note a { display: inline; padding: 0; border: none; border-radius: 0; font-size: inherit; color: inherit; text-decoration: underline; }
+.liens-off .lien-note a:hover, .liens-off .lien-note a:focus-visible { background: none; color: var(--accent); }
 .histoire-grille { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; padding: 6px 22px 22px; }
 .histoire-grille h3 { font-size: 15px; color: var(--doux); margin: 14px 0 8px; font-weight: 600; }
 .naissance { font-size: 15px; margin: 0 0 10px; }

@@ -184,6 +184,35 @@ def _verifier_programmes(prog: dict, ids_candidats: set) -> list[str]:
     return problemes
 
 
+def _verifier_parcours(parc: dict, ids_connus: set) -> list[str]:
+    """parcours.json : six rubriques par candidat, des listes [date, texte] et des sources en https."""
+    problemes = []
+    est_liste = lambda l: isinstance(l, list) and all(
+        isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and y.strip() for y in x) for x in l)
+    for nom, p in parc.get("candidats", {}).items():
+        ou = f"parcours.json [{nom}]"
+        if nom not in ids_connus:
+            problemes.append(f"{ou} : candidat absent de candidats.json et de programmes.json")
+        parti = p.get("parti")
+        if parti is not None and not (parti.get("nom") and parti.get("positionnement") and est_liste(parti.get("histoire"))):
+            problemes.append(f"{ou} : parti incomplet (nom, positionnement, histoire en paires [date, texte])")
+        o = p.get("origines") or {}
+        for cle in ("naissance", "famille", "milieu", "milieu_detail"):
+            if not (isinstance(o.get(cle), str) and o[cle].strip()):
+                problemes.append(f"{ou} : origines.{cle} manquant")
+        for cle in ("formation", "emplois", "politique"):
+            if not est_liste(p.get(cle)):
+                problemes.append(f"{ou} : {cle} doit être une liste de paires [date, texte]")
+        for i, a in enumerate(p.get("actualite", [])):
+            src = a.get("source") or {}
+            if not (isinstance(a.get("date"), str) and len(a["date"]) == 10 and a.get("texte")
+                    and src.get("titre") and str(src.get("url", "")).startswith("https://")):
+                problemes.append(f"{ou} : actualité {i + 1} incomplète (date AAAA-MM-JJ, texte, source en https)")
+        if not p.get("sources") or any(not str(s.get("url", "")).startswith("https://") for s in p["sources"]):
+            problemes.append(f"{ou} : au moins une source, adresses en https://")
+    return problemes
+
+
 def valider() -> list[str]:
     problemes: list[str] = []
     try:
@@ -196,6 +225,7 @@ def valider() -> list[str]:
         conf_c = donnees.conso()
         conf_e = donnees.enseignes()
         prog = donnees.programmes()
+        parc = donnees.parcours()
     except donnees.ErreurDonnees as e:
         return [str(e)]
 
@@ -246,6 +276,7 @@ def valider() -> list[str]:
         if m.get("devise") not in ("USD", "EUR", "aucune"):
             problemes.append(f"matieres.json [{m.get('id')}] : devise doit valoir USD, EUR ou aucune")
     problemes += _verifier_programmes(prog, vus)
+    problemes += _verifier_parcours(parc, vus | set(prog.get("candidats", {})))
     vus_c = set()
     for groupe in ("inflation", "produits"):
         for s in conf_c.get(groupe, []):

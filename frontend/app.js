@@ -41,6 +41,7 @@ const etat = {
   themes: [], candidats: [], contexte: null, glossaire: [],
   poids: {}, alpha: 0.5, requeteClassement: 0,
   programmes: null, candidatFiche: null, themeProgramme: null, propositionProgramme: null, candidatHistoire: null,
+  parcours: null, rubriqueHistoire: null,
   options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
   ens: null, filtreEns: "Tous", ensSondage: null, ensEssais: 0,
@@ -568,6 +569,18 @@ function appliquerParamsProgrammes(params) {
 
 /* ---------------------------------------------------------- 6 bis. histoire */
 
+// Les six rubriques du parcours d'un candidat (parcours.json), dans l'ordre de lecture.
+const RUBRIQUES_HISTOIRE = [
+  ["parti", "Son parti", "drapeau", "#3157D5"],
+  ["origines", "D'où il vient", "maison", "#B7791F"],
+  ["formation", "Ses études", "diplome", "#7048E8"],
+  ["emplois", "Ses métiers", "mallette", "#0CA678"],
+  ["politique", "Son parcours politique", "megaphone", "#E8590C"],
+  ["actualite", "L'actualité", "journal", "#C2255C"],
+];
+const parcoursDe = (id) => (etat.parcours && etat.parcours.candidats[id]) || null;
+const rubriqueHistoire = (cle) => RUBRIQUES_HISTOIRE.find((r) => r[0] === cle);
+
 // Liens vers les sources officielles : programme et PDF d'abord, puis sites.
 const LIBELLE_LIEN = { programme: "Programme", pdf: "PDF", campagne: "Campagne", parti: "Parti" };
 function liensHtml(c) {
@@ -575,66 +588,160 @@ function liensHtml(c) {
   if (!liens.length) return "";
   const ordre = ["programme", "pdf", "campagne", "parti"];
   const tries = [...liens].sort((a, b) => ordre.indexOf(a.type) - ordre.indexOf(b.type));
-  const sansProgramme = !liens.some((l) => l.type === "programme" || l.type === "pdf");
   return `<div class="liens-off">
-    <p class="sous-titre">À la source</p>
+    <p class="sous-titre">Sites officiels</p>
     <ul>${tries.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
       <span class="lien-type t-${esc(l.type)}">${LIBELLE_LIEN[l.type] || ""}</span><span class="lien-titre">${esc(l.titre)}</span><span class="lien-fleche" aria-hidden="true">↗</span></a></li>`).join("")}</ul>
-    ${sansProgramme ? `<p class="lien-note">Pas de programme complet publié en ligne repéré à cette date.</p>` : ""}
   </div>`;
 }
 
+// Petit résumé sous chaque tuile, pour donner envie d'ouvrir la rubrique.
+function resumeRubrique(cle, p) {
+  if (cle === "parti") return p.parti ? p.parti.nom : "Sans parti";
+  if (cle === "origines") return p.origines.milieu;
+  if (cle === "actualite") return p.actualite.length ? `${nombreDe(p.actualite.length, "fait")} récent${p.actualite.length > 1 ? "s" : ""}` : "Rien de nouveau";
+  return nombreDe((p[cle] || []).length, "étape");
+}
+
+const reperesHtml = (liste) => `<ol class="reperes">${liste.map(([date, texte]) => `<li><b>${esc(date)}</b>${esc(texte)}</li>`).join("")}</ol>`;
+const dateActu = (a) => a.date_libelle || fmtDate(a.date);
+
+function contenuRubrique(cle, p) {
+  if (cle === "parti") {
+    if (!p.parti) return `<p class="detail-resume">Ce candidat ne se présente au nom d'aucun parti.</p>`;
+    return `<p class="detail-resume"><strong>${esc(p.parti.nom)}</strong></p>
+      <p class="position">${esc(p.parti.positionnement)}</p>
+      <h3 class="h-reperes">Les grandes dates</h3>${reperesHtml(p.parti.histoire)}`;
+  }
+  if (cle === "origines") {
+    const o = p.origines;
+    return `<p class="detail-resume">${esc(o.naissance)}</p>
+      <div class="milieu"><span>Milieu social</span><b>${esc(o.milieu)}</b><p>${esc(o.milieu_detail)}</p></div>
+      <h3 class="h-reperes">Sa famille</h3><p class="texte-histoire">${esc(o.famille)}</p>`;
+  }
+  if (cle === "actualite") {
+    if (!p.actualite.length) return `<p class="detail-resume">Pas d'actualité marquante relevée récemment.</p>`;
+    return `<ul class="actus">${p.actualite.map((a) => `
+      <li><time datetime="${esc(a.date)}">${esc(dateActu(a))}</time>
+        <p>${esc(a.texte)}</p>
+        <a href="${esc(a.source.url)}" target="_blank" rel="noopener noreferrer">${esc(a.source.titre)} ↗</a></li>`).join("")}</ul>
+      <p class="detail-avert">Actualité relevée le ${fmtDate(etat.parcours.date_collecte)}. Une enquête ou une mise en cause ne préjuge pas de la culpabilité.</p>`;
+  }
+  const intro = { formation: "", emplois: "", politique: "" }[cle];
+  return `${intro}${reperesHtml(p[cle])}${cle === "politique" && p.presidentielles ? `<p class="presidentielles">${esc(p.presidentielles)}</p>` : ""}`;
+}
+
+function carteHistoire(id) {
+  const c = identite(id), prog = programmeDe(id) || {};
+  return `<button type="button" class="portrait" data-id="${esc(id)}" style="--parti:${esc(c.couleur)}">
+      ${portraitImg(c, prog)}
+      <span class="portrait-texte"><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small>
+        <span class="portrait-lien">${parcoursDe(id) ? "Voir son parcours" : "Parcours à venir"}</span></span>
+    </button>`;
+}
+
+function rendreGalerieHistoire() {
+  const principaux = etat.candidats.map((c) => c.id);
+  const autres = Object.keys((etat.parcours && etat.parcours.candidats) || {}).filter((id) => !candidat(id) && programmeDe(id));
+  $("#galerie-histoire").innerHTML = principaux.map(carteHistoire).join("");
+  $("#galerie-histoire-autres").innerHTML = autres.map(carteHistoire).join("");
+  $("#titre-histoire-autres").hidden = !autres.length;
+}
+
+function afficherGalerieHistoire(memoriser = true) {
+  etat.candidatHistoire = null;
+  etat.rubriqueHistoire = null;
+  $("#vue-histoire-galerie").hidden = false;
+  $("#vue-histoire").hidden = true;
+  if (memoriser) ecrireAdresse("histoire", null);
+}
+
+// Sans rubrique : les six tuiles. Avec une rubrique : son contenu, et de quoi passer à la suivante.
+function afficherHistoire(id, cle = null, memoriser = true) {
+  const p = parcoursDe(id);
+  if (!p && !candidat(id)) return afficherGalerieHistoire(memoriser);
+  const c = identite(id), prog = programmeDe(id) || {};
+  const r = p && rubriqueHistoire(cle) ? cle : null;
+  etat.candidatHistoire = id;
+  etat.rubriqueHistoire = r;
+
+  let corps;
+  if (!p) {
+    corps = `<div class="sans-programme"><p><strong>Parcours en cours de rédaction.</strong></p><p>Le parti et le parcours de ce candidat seront ajoutés prochainement.</p></div>`;
+  } else if (!r) {
+    corps = `<p class="sous-titre">Choisissez une rubrique</p>
+      <div class="domaines">${RUBRIQUES_HISTOIRE.map(([k, libelle, ico, couleur]) => `
+        <button type="button" class="domaine" data-rub="${k}" style="--c:${couleur}">
+          <span class="tuile-ico">${svgIcone(ico)}</span>
+          <span class="domaine-texte"><b>${libelle}</b><small>${esc(resumeRubrique(k, p))}</small></span>
+        </button>`).join("")}</div>
+      <p class="voir-prog"><button type="button" class="btn petit" data-voir-programme="${esc(id)}">Voir son programme</button></p>`;
+  } else {
+    const i = RUBRIQUES_HISTOIRE.findIndex((x) => x[0] === r);
+    const [, libelle, ico, couleur] = RUBRIQUES_HISTOIRE[i];
+    const nav = (j, sens) => RUBRIQUES_HISTOIRE[j]
+      ? `<button type="button" class="btn petit" data-rub="${RUBRIQUES_HISTOIRE[j][0]}">${sens === "prec" ? `← ${RUBRIQUES_HISTOIRE[j][1]}` : `${RUBRIQUES_HISTOIRE[j][1]} →`}</button>` : "<span></span>";
+    corps = `<button type="button" class="btn petit" data-rub="">← Tout le parcours</button>
+      <article class="detail detail-histoire" style="--c:${couleur}">
+        <header class="detail-tete">
+          <span class="tuile-ico grande">${svgIcone(ico)}</span>
+          <div><p class="detail-domaine">${esc(c.nom)} · ${i + 1} sur ${RUBRIQUES_HISTOIRE.length}</p><h2>${libelle}</h2></div>
+        </header>
+        ${contenuRubrique(r, p)}
+      </article>
+      <div class="detail-nav">${nav(i - 1, "prec")}${nav(i + 1, "suiv")}</div>`;
+  }
+
+  const sources = p && !r ? `<div class="liens-off">
+      <p class="sous-titre">Sources</p>
+      <ul>${p.sources.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="lien-titre">${esc(l.titre)}</span><span class="lien-fleche" aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+      ${prog.photo ? `<p class="lien-note">Photo : <a href="${esc(prog.photo.source)}" target="_blank" rel="noopener noreferrer">${esc(prog.photo.auteur)}, ${esc(prog.photo.licence)}, via Wikimedia Commons</a>.</p>` : ""}
+    </div>${liensHtml(c)}` : "";
+
+  $("#histoire").innerHTML = `
+    <div class="prog-tete" style="--parti:${esc(c.couleur)}">
+      ${portraitImg(c, prog, "Portrait de " + c.nom)}
+      <div>
+        <p class="fiche-nom">${esc(c.nom)}</p>
+        <p class="fiche-parti">${esc(c.parti)}</p>
+        ${p ? `<p class="prog-compte">${esc(p.origines.naissance)}</p>` : ""}
+      </div>
+    </div>
+    <div class="fiche-corps">${corps}${sources}</div>`;
+  if (r) appliquerGlossaire($("#histoire .detail"));
+
+  $("#vue-histoire-galerie").hidden = true;
+  $("#vue-histoire").hidden = false;
+  if (memoriser) {
+    const params = new URLSearchParams({ c: id });
+    if (r) params.set("r", r);
+    ecrireAdresse("histoire", params);
+  }
+  window.scrollTo({ top: 0 });
+}
+
 function brancherHistoire() {
-  const zone = $("#selecteur-histoire");
-  zone.innerHTML = etat.candidats.map((c) => `
-    <button type="button" role="radio" aria-checked="false" data-id="${esc(c.id)}">${pastille(c, "petit")}${esc(c.nom)}</button>`).join("");
-  zone.addEventListener("click", (e) => {
+  rendreGalerieHistoire();
+  $$("#galerie-histoire, #galerie-histoire-autres").forEach((g) => g.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-id]");
-    if (b) choisirHistoire(b.dataset.id);
+    if (b) afficherHistoire(b.dataset.id);
+  }));
+  $("#retour-galerie-histoire").addEventListener("click", () => afficherGalerieHistoire());
+  $("#histoire").addEventListener("click", (e) => {
+    const prog = e.target.closest("[data-voir-programme]");
+    if (prog) return ouvrir("programmes", { params: new URLSearchParams({ c: prog.dataset.voirProgramme }) });
+    const rub = e.target.closest("[data-rub]");
+    if (rub) afficherHistoire(etat.candidatHistoire, rub.dataset.rub || null);
   });
 }
 
+// #histoire : galerie. ?c=rn : les six rubriques. &r=formation : une rubrique.
 function appliquerParamsHistoire(params) {
   if (!etat.candidats.length) return;
-  const id = params && candidat(params.get("c")) ? params.get("c") : etat.candidatHistoire;
-  choisirHistoire(id || etat.candidats[0].id, false);
-}
-
-function choisirHistoire(id, memoriser = true) {
-  const c = candidat(id) || etat.candidats[0];
-  etat.candidatHistoire = c.id;
-  $$("#selecteur-histoire button").forEach((b) => b.setAttribute("aria-checked", b.dataset.id === c.id));
-  const h = c.histoire;
-  if (!h) {
-    $("#histoire").innerHTML = `<div class="fiche-tete">${pastille(c, "grand")}<p class="fiche-nom">${esc(c.nom)}</p><p class="fiche-parti">${esc(c.parti)}</p></div>
-      <p class="vide" style="padding:18px 22px">Pas encore de fiche pour ce candidat. Elle se remplit dans <code>backend/data/candidats.json</code>, champ « histoire ».</p>`;
-    return;
-  }
-  $("#histoire").innerHTML = `
-    <div class="fiche-tete">
-      ${pastille(c, "grand")}
-      <p class="fiche-nom">${esc(c.nom)}</p>
-      <p class="fiche-parti">${esc(c.parti)}</p>
-      <p class="position">${esc(h.positionnement)}</p>
-    </div>
-    <div class="histoire-grille">
-      <div>
-        <h3>Le parti</h3>
-        <ul class="faits">${h.parti.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${liensHtml(c)}
-      </div>
-      <div>
-        <h3>Le candidat</h3>
-        <p class="naissance">${esc(h.naissance)}</p>
-        <ol class="reperes">${h.reperes.map(([date, texte]) => `<li><b>${esc(date)}</b>${esc(texte)}</li>`).join("")}</ol>
-        <p class="presidentielles">${esc(h.presidentielles)}</p>
-        <button type="button" class="btn petit" data-voir-programme="${esc(c.id)}">Voir son programme</button>
-      </div>
-    </div>`;
-  $("#histoire [data-voir-programme]").addEventListener("click", (e) =>
-    ouvrir("programmes", { params: new URLSearchParams({ c: e.currentTarget.dataset.voirProgramme }) }));
-  appliquerGlossaire($("#histoire"));
-  if (memoriser) ecrireAdresse("histoire", new URLSearchParams({ c: c.id }));
+  const id = params && params.get("c");
+  if (!id || (!parcoursDe(id) && !candidat(id))) return afficherGalerieHistoire(false);
+  afficherHistoire(id, params.get("r"), false);
 }
 
 /* ---------------------------------------------------------- 7. classement */
@@ -1711,10 +1818,11 @@ async function demarrer() {
   brancherDebats();
 
   try {
-    const [contexte, themes, candidats, programmes] = await Promise.all([
-      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), api("/api/programmes"), chargerGlossaire(),
+    const [contexte, themes, candidats, programmes, parcours] = await Promise.all([
+      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), api("/api/programmes"), api("/api/parcours"), chargerGlossaire(),
     ]);
     etat.programmes = programmes;
+    etat.parcours = parcours;
     etat.contexte = contexte;
     etat.themes = themes;
     etat.candidats = candidats;

@@ -51,7 +51,7 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 | **Accueil** | Les candidats, les chiffres de l'économie mis à jour deux fois par jour, ce qui a changé récemment |
 | **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
 | **Les programmes** | Un portrait par candidat ; un clic ouvre toutes ses propositions, rangées par thématique et expliquées simplement |
-| **Histoire** | En quelques lignes, d'où vient chaque candidat et son parti : positionnement, dates clés, présidentielles précédentes. Factuel, sans jugement |
+| **Histoire** | Un portrait par candidat, puis six rubriques : son parti, d'où il vient (milieu social), ses études, ses métiers, son parcours politique et son actualité, avec les sources. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
 | **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
 | **Débattre** | Se placer sur une affirmation, lire d'abord le camp d'en face, se replacer. Proposer ou rejoindre une rencontre, en vrai ou en ligne. Animer un débat autour d'une table |
@@ -140,7 +140,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-54 tests, aucun accès réseau : les sources externes sont simulées.
+57 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 

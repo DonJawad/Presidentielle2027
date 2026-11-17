@@ -1,0 +1,357 @@
+{
+  "_aide": "Onglet Histoire : le parti et le parcours de chaque candidat, en six rubriques. Une entrée par candidat, avec le même identifiant que dans programmes.json (photo et identité viennent de là). Les dates des listes sont libres (« 1992 », « 2004–2017 », « Années 1980 ») ; celles de l'actualité au format AAAA-MM-JJ, avec leur source. Uniquement des faits vérifiables, sans jugement. Pour ajouter un candidat, copier un bloc existant.",
+  "date_collecte": "2026-11-17",
+
+  "candidats": {
+    "rn": {
+      "parti": {
+        "nom": "Rassemblement national",
+        "positionnement": "Généralement classé à l'extrême droite par les politologues et les médias, ce que le parti conteste.",
+        "histoire": [
+          ["1972", "Fondation du Front national autour de Jean-Marie Le Pen, qui le préside jusqu'en 2011."],
+          ["1984", "Première percée nationale : 10,95 % aux élections européennes."],
+          ["1986", "Entre à l'Assemblée nationale avec 35 députés, grâce au scrutin proportionnel."],
+          ["2002", "Jean-Marie Le Pen accède au second tour de la présidentielle, battu par Jacques Chirac (17,79 %)."],
+          ["2011", "Marine Le Pen prend la présidence et engage une stratégie de « dédiabolisation »."],
+          ["2015", "Jean-Marie Le Pen est exclu du parti après de nouveaux propos sur les chambres à gaz."],
+          ["2018", "Le Front national devient le Rassemblement national."],
+          ["2022", "Jordan Bardella devient président du parti ; 89 députés élus, un record à l'époque."],
+          ["2024", "En tête des européennes (31,37 %) ; plus de 120 députés après les législatives anticipées, premier groupe de l'Assemblée."],
+          ["2025", "Mort de Jean-Marie Le Pen, le 7 janvier."]
+        ]
+      },
+      "origines": {
+        "naissance": "Née le 5 août 1968 à Neuilly-sur-Seine (Hauts-de-Seine).",
+        "famille": "Benjamine des trois filles de Jean-Marie Le Pen, fondateur du Front national, et de Pierrette Lalanne. Grandit à Saint-Cloud, dans le manoir de Montretout dont son père hérite en 1976. La même année, à 8 ans, elle réchappe d'un attentat à la bombe contre l'appartement familial à Paris. Ses parents divorcent en 1987.",
+        "milieu": "Milieu aisé",
+        "milieu_detail": "Son père, homme politique, hérite en 1976 de la fortune de l'industriel Hubert Lambert, ce qui fait entrer la famille dans l'aisance."
+      },
+      "formation": [
+        ["1986", "Baccalauréat au lycée Florent-Schmitt de Saint-Cloud."],
+        ["1990–1991", "Maîtrise de droit puis DEA de droit pénal à l'université Panthéon-Assas (Paris II)."],
+        ["1992", "Certificat d'aptitude à la profession d'avocat (CAPA)."]
+      ],
+      "emplois": [
+        ["1992–1998", "Avocate au barreau de Paris, souvent commise d'office pour des comparutions immédiates."],
+        ["1998–2003", "Rejoint puis dirige le service juridique du Front national."]
+      ],
+      "politique": [
+        ["1986", "Adhère au Front national à 18 ans."],
+        ["1998", "Première élection : conseillère régionale du Nord-Pas-de-Calais."],
+        ["2004–2017", "Députée européenne."],
+        ["2011", "Élue présidente du Front national, face à Bruno Gollnisch."],
+        ["2017", "Élue députée du Pas-de-Calais ; réélue en 2022 et 2024."],
+        ["2021", "Quitte la présidence du parti pour préparer la présidentielle ; Jordan Bardella lui succède."],
+        ["Depuis 2022", "Présidente du groupe RN à l'Assemblée nationale."],
+        ["Mars 2025", "Condamnée en première instance dans l'affaire des assistants parlementaires européens, avec cinq ans d'inéligibilité immédiate."],
+        ["Juillet 2026", "En appel, l'inéligibilité est ramenée à 45 mois dont 15 ferme, ce qui lui permet de se présenter ; pourvoi en cassation. Déclare sa candidature le même jour."]
+      ],
+      "presidentielles": "Candidate en 2012 (17,90 %, 3e), 2017 (2e tour, 33,90 %) et 2022 (2e tour, 41,45 %). 2027 serait sa quatrième candidature.",
+      "actualite": [
+        {"date": "2026-11-17", "texte": "Présente en détail sa réforme des retraites : elle promet un retour de l'âge de départ à 62 ans, voire 60 ans, et la création d'un pilier de capitalisation, sans hausse des cotisations ni baisse des pensions annoncées.", "source": {"titre": "AFP via Boursorama", "url": "https://www.boursorama.com/actualite-economique/actualites/travailler-plus-partir-plus-tot-le-pen-abat-sa-carte-retraite-f57f33aec1430fcd974629a4c2e3e4ce"}},
+        {"date": "2026-07-07", "texte": "La cour d'appel de Paris la condamne à trois ans de prison dont un ferme sous bracelet électronique, et à 45 mois d'inéligibilité dont 15 ferme : elle peut être candidate en 2027.", "source": {"titre": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/direct-suivez-le-delibere-du-proces-en-appel-de-marine-le-pen"}}
+      ],
+      "sources": [
+        {"titre": "Marine Le Pen, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Marine_Le_Pen"},
+        {"titre": "Rassemblement national, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Rassemblement_national"},
+        {"titre": "Décision en appel, RTS", "url": "https://www.rts.ch/info/monde/2026/article/condamnee-en-appel-marine-le-pen-pourra-se-presenter-en-2027-29296439.html"}
+      ]
+    },
+
+    "lfi": {
+      "parti": {
+        "nom": "La France insoumise",
+        "positionnement": "Généralement classée à la gauche radicale ; ses adversaires la placent souvent à l'extrême gauche, ce que le mouvement conteste.",
+        "histoire": [
+          ["2009", "Jean-Luc Mélenchon, sorti du PS, fonde le Parti de gauche."],
+          ["2012", "Candidat du Front de gauche, alliance avec le Parti communiste : 11,10 % à la présidentielle."],
+          ["2016", "Création de La France insoumise en février, pour porter sa candidature. On la rejoint en signant sa charte, sans cotisation."],
+          ["2017", "19,58 % à la présidentielle ; 17 députés insoumis élus."],
+          ["2022", "21,95 % à la présidentielle ; à la tête de l'alliance de gauche Nupes, LFI obtient 75 députés. Manuel Bompard devient coordinateur en décembre."],
+          ["2024", "Membre du Nouveau Front populaire, arrivé en tête en sièges aux législatives anticipées ; environ 70 députés LFI."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 19 août 1951 à Tanger, alors ville internationale, aujourd'hui au Maroc.",
+        "famille": "Fils de Georges Mélenchon, receveur des postes, et de Jeanine Bayona, institutrice, issus de familles d'origine espagnole et sicilienne installées en Afrique du Nord. Après le divorce de ses parents, il arrive en France en 1962 avec sa mère, en Normandie puis dans le Jura.",
+        "milieu": "Classe moyenne",
+        "milieu_detail": "Une famille de fonctionnaires aux revenus modestes : un père aux PTT, une mère institutrice."
+      },
+      "formation": [
+        ["1969", "Baccalauréat au lycée Rouget-de-Lisle de Lons-le-Saunier (Jura)."],
+        ["1972", "Licence de philosophie à l'université de Franche-Comté, à Besançon."]
+      ],
+      "emplois": [
+        ["Années 1970", "Petits emplois pendant et après ses études : correcteur dans une imprimerie, ouvrier, surveillant."],
+        ["1976–1978", "Professeur de français dans un lycée technique du Jura, puis journaliste dans la presse locale."],
+        ["1978", "Entre au cabinet du maire socialiste de Massy (Essonne), Claude Germon : la politique devient son métier."]
+      ],
+      "politique": [
+        ["1972–1976", "Militant trotskiste à l'Organisation communiste internationaliste (OCI)."],
+        ["1976", "Adhère au Parti socialiste."],
+        ["1983", "Élu conseiller municipal de Massy."],
+        ["1986", "Élu sénateur de l'Essonne à 35 ans ; il le reste jusqu'en 2010, avec une interruption."],
+        ["2000–2002", "Ministre délégué à l'Enseignement professionnel dans le gouvernement de Lionel Jospin."],
+        ["2008", "Quitte le PS après 32 ans de militantisme."],
+        ["2009–2017", "Député européen."],
+        ["2017–2022", "Député des Bouches-du-Rhône, à Marseille ; président du groupe LFI."],
+        ["Mai 2026", "Déclare sa candidature à la présidentielle de 2027."]
+      ],
+      "presidentielles": "Candidat en 2012 (11,10 %, 4e), 2017 (19,58 %, 4e) et 2022 (21,95 %, 3e, à 420 000 voix du second tour). 2027 serait sa quatrième candidature.",
+      "actualite": [
+        {"date": "2026-11-12", "texte": "Participe au « grand oral » de franceinfo consacré aux services publics.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/melenchon/"}},
+        {"date": "2026-11-07", "texte": "Présente son programme lors d'un meeting au Bourget : 1 069 propositions, dont la sortie de l'OTAN, un SMIC à 1 700 € net et le droit de vote à 16 ans.", "source": {"titre": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/11/7/radical-or-hero-france-debates-leftist-candidate-jean-luc-melenchon"}}
+      ],
+      "sources": [
+        {"titre": "Jean-Luc Mélenchon, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon"},
+        {"titre": "La France insoumise, Wikipédia", "url": "https://fr.wikipedia.org/wiki/La_France_insoumise"}
+      ]
+    },
+
+    "horizons": {
+      "parti": {
+        "nom": "Horizons",
+        "positionnement": "Centre droit. Membre de la coalition qui soutient le président Emmanuel Macron depuis 2021.",
+        "histoire": [
+          ["2021", "Fondé le 9 octobre au Havre par Édouard Philippe, qui le préside depuis."],
+          ["2022", "Membre de la coalition présidentielle Ensemble : une trentaine de députés élus."],
+          ["2024", "Garde une trentaine de députés après la dissolution ; fait partie du « socle commun » qui soutient les gouvernements suivants."],
+          ["Septembre 2024", "Édouard Philippe annonce sa candidature à la présidentielle de 2027."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 28 novembre 1970 à Rouen (Seine-Maritime).",
+        "famille": "Ses deux parents sont professeurs de français ; son père prend ensuite la direction du lycée français de Bonn, en Allemagne, où il passe une partie de son adolescence. Petit-fils d'un docker du Havre.",
+        "milieu": "Classe moyenne",
+        "milieu_detail": "Une famille d'enseignants, avec des racines ouvrières sur le port du Havre."
+      },
+      "formation": [
+        ["1988", "Baccalauréat au lycée français de Bonn."],
+        ["1992", "Diplômé de Sciences Po Paris."],
+        ["1995–1997", "École nationale d'administration (ENA), promotion Marc-Bloch."]
+      ],
+      "emplois": [
+        ["1997–2004", "Membre du Conseil d'État, la plus haute juridiction administrative."],
+        ["2004–2007", "Avocat d'affaires au cabinet Debevoise & Plimpton."],
+        ["2007–2010", "Directeur des affaires publiques du groupe nucléaire Areva."]
+      ],
+      "politique": [
+        ["Début des années 1990", "Proche de Michel Rocard, adhère brièvement au Parti socialiste."],
+        ["2001", "Adjoint au maire du Havre, Antoine Rufenacht."],
+        ["2002", "Directeur général de l'UMP, aux côtés d'Alain Juppé."],
+        ["2010–2017", "Maire du Havre ; député de la Seine-Maritime de 2012 à 2017."],
+        ["2017–2020", "Premier ministre d'Emmanuel Macron."],
+        ["Depuis 2020", "De nouveau maire du Havre ; réélu en mars 2026."],
+        ["2021", "Fonde Horizons."],
+        ["Septembre 2024", "Annonce sa candidature à la présidentielle."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {"date": "2026-11-07", "texte": "En réunion publique à La Ciotat, se tient à l'écart des projets de primaire et dit vouloir rassembler « la droite et le centre ».", "source": {"titre": "AFP via Boursorama", "url": "https://www.boursorama.com/actualite-economique/actualites-amp/presidentielle-hors-la-primaire-la-contre-programmation-d-edouard-philippe-e98a0a05c57ba41d5d82c42ef645aec4"}},
+        {"date": "2026-01-01", "date_libelle": "2026", "texte": "Une information judiciaire, confiée à un juge d'instruction, porte sur la gestion de la mairie du Havre (soupçons de détournement de fonds publics, de favoritisme et de conflit d'intérêts). Une enquête ne préjuge pas de la culpabilité.", "source": {"titre": "Wikipédia (en anglais)", "url": "https://en.wikipedia.org/wiki/%C3%89douard_Philippe"}}
+      ],
+      "sources": [
+        {"titre": "Édouard Philippe, Wikipédia", "url": "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe"},
+        {"titre": "Horizons, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Horizons_(parti_politique)"}
+      ]
+    },
+
+    "renaissance": {
+      "parti": {
+        "nom": "Renaissance",
+        "positionnement": "Centre. Parti du président Emmanuel Macron.",
+        "histoire": [
+          ["2016", "Emmanuel Macron, ministre de l'Économie, lance En Marche ! le 6 avril à Amiens."],
+          ["2017", "Macron est élu président (66,10 % au second tour) ; le mouvement, devenu La République en marche, obtient la majorité absolue à l'Assemblée."],
+          ["2022", "Réélection de Macron (58,55 %), mais seulement une majorité relative ; le parti prend le nom de Renaissance."],
+          ["2024", "Après la dissolution de juin, la coalition présidentielle perd sa place de premier bloc à l'Assemblée. Gabriel Attal devient secrétaire général du parti en décembre."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 16 mars 1989 à Clamart (Hauts-de-Seine).",
+        "famille": "Fils d'Yves Attal, avocat et producteur de cinéma issu d'une famille juive tunisienne, mort en 2015, et de Marie de Couriss, qui travaille dans la production de films, d'origine russe. Grandit à Paris.",
+        "milieu": "Milieu aisé",
+        "milieu_detail": "Une famille de la bourgeoisie parisienne, liée au droit et au cinéma."
+      },
+      "formation": [
+        ["2007", "Baccalauréat à l'École alsacienne, établissement privé parisien."],
+        ["2007–2012", "Licence de droit à l'université Panthéon-Assas, puis master d'affaires publiques à Sciences Po Paris."]
+      ],
+      "emplois": [
+        ["2012–2017", "Conseiller au cabinet de Marisol Touraine, ministre de la Santé."],
+        ["Depuis 2017", "Élu et ministre : son parcours professionnel s'est fait entièrement dans la vie publique."]
+      ],
+      "politique": [
+        ["2006", "Adhère au Parti socialiste à 17 ans."],
+        ["2014", "Élu conseiller municipal de Vanves (Hauts-de-Seine)."],
+        ["2016", "Quitte le PS et rejoint En Marche !"],
+        ["2017", "Élu député des Hauts-de-Seine ; réélu en 2022 et 2024."],
+        ["2018–2023", "Secrétaire d'État à la Jeunesse, porte-parole du gouvernement, puis ministre des Comptes publics."],
+        ["2023–2024", "Ministre de l'Éducation nationale, puis Premier ministre de janvier à septembre 2024, le plus jeune de la Ve République."],
+        ["Depuis 2024", "Président du groupe Renaissance à l'Assemblée et secrétaire général du parti."],
+        ["Mai 2026", "Déclare sa candidature à la présidentielle de 2027."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {"date": "2026-11-12", "texte": "Présente sur franceinfo ses propositions pour les services publics : école, justice et logement.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
+        {"date": "2026-11-08", "texte": "À Saint-Raphaël, défend l'idée d'une primaire de la droite et du centre, et juge que se retirer au profit d'un concurrent n'aurait « pas de sens ».", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
+        {"date": "2026-10-28", "texte": "Propose sur TF1 une « grande primaire des démocrates » ; Édouard Philippe décline.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
+        {"date": "2026-05-22", "texte": "Officialise sa candidature à Mur-de-Barrez, dans l'Aveyron.", "source": {"titre": "Site de campagne", "url": "https://attalpresident.fr/"}}
+      ],
+      "sources": [
+        {"titre": "Gabriel Attal, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Gabriel_Attal"},
+        {"titre": "Renaissance, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Renaissance_(parti)"}
+      ]
+    },
+
+    "lr": {
+      "parti": {
+        "nom": "Les Républicains",
+        "positionnement": "Droite. Héritier du mouvement gaulliste.",
+        "histoire": [
+          ["1976", "Jacques Chirac fonde le Rassemblement pour la République (RPR), héritier du gaullisme."],
+          ["1995–2007", "Jacques Chirac président de la République."],
+          ["2002", "Le RPR et une partie de l'UDF fusionnent dans l'UMP."],
+          ["2007–2012", "Nicolas Sarkozy président de la République."],
+          ["2015", "L'UMP devient Les Républicains."],
+          ["2017", "François Fillon est éliminé au premier tour de la présidentielle (20,01 %)."],
+          ["2022", "Valérie Pécresse obtient 4,78 %, le plus bas score de l'histoire de cette famille politique."],
+          ["2024", "Le président du parti, Éric Ciotti, s'allie au RN pour les législatives ; il part avec une partie des élus."],
+          ["Mai 2025", "Bruno Retailleau est élu président du parti."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 20 novembre 1960 à Cholet (Maine-et-Loire).",
+        "famille": "Aîné de quatre enfants, il grandit à Saint-Malô-du-Bois, village du bocage vendéen. Ses parents sont négociants en grains ; son père Michel, comme son grand-père, a été élu local. Cavalier passionné depuis l'enfance.",
+        "milieu": "Commerçants ruraux",
+        "milieu_detail": "Une famille de commerçants de la Vendée rurale et catholique, ancrée dans la vie locale."
+      },
+      "formation": [
+        ["Années 1970", "Scolarité secondaire chez les frères de Saint-Gabriel, à Saint-Laurent-sur-Sèvre (Vendée)."],
+        ["Années 1980", "Maîtrise de sciences économiques à l'université de Nantes."],
+        ["1985", "Diplômé de Sciences Po Paris (section service public)."]
+      ],
+      "emplois": [
+        ["Adolescence", "Cavalier au spectacle du Puy du Fou, créé par Philippe de Villiers."],
+        ["Années 1980–1990", "Travaille aux côtés de Philippe de Villiers en Vendée, dont il devient un proche collaborateur."]
+      ],
+      "politique": [
+        ["1988", "Élu au conseil général de la Vendée."],
+        ["1994–1997", "Député de la Vendée, sous l'étiquette du Mouvement pour la France de Philippe de Villiers."],
+        ["2004–2024", "Sénateur de la Vendée."],
+        ["2010", "Quitte le Mouvement pour la France pour l'UMP ; président du conseil général de la Vendée jusqu'en 2015."],
+        ["2014–2024", "Président du groupe LR au Sénat."],
+        ["2015–2017", "Président de la région Pays de la Loire."],
+        ["2024–2025", "Ministre de l'Intérieur dans les gouvernements Barnier, Bayrou et Lecornu I."],
+        ["Mai 2025", "Élu président des Républicains avec 74,3 % des voix face à Laurent Wauquiez."],
+        ["Avril 2026", "Désigné candidat à la présidentielle par les adhérents, avec 73,8 % des voix."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {"date": "2026-11-21", "texte": "Attendu à Nyoiseau (Maine-et-Loire) pour deux heures d'échanges avec les électeurs.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-bruno-retailleau-attendu-en-maine-et-loire-pour-ecouter-ce-que-les-electeurs-ont-a-lui-dire-277f99e0-e1d2-11f1-9a29-f4bab172af08"}},
+        {"date": "2026-11-13", "texte": "En Loire-Atlantique : réunion publique à Sautron, puis présentation de son livre « De combats et d'espoir » à La Baule.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/pays-de-la-loire/loire-atlantique/election-presidentielle-2027-bruno-retailleau-lr-sera-en-loire-atlantique-vendredi-13-novembre-2026-5c704816-ddf9-11f1-86b6-0a2fbb1d8ed9"}},
+        {"date": "2026-11-03", "texte": "Relance l'idée d'une primaire pour désigner un candidat unique de la droite et du centre.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/politique/bruno-retailleau/"}}
+      ],
+      "sources": [
+        {"titre": "Bruno Retailleau, ministère de l'Intérieur", "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"},
+        {"titre": "Bruno Retailleau, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Bruno_Retailleau"},
+        {"titre": "Désignation par les adhérents, Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-bruno-retailleau-designe-candidat-par-les-adherents-lr"}
+      ]
+    },
+
+    "ps": {
+      "parti": {
+        "nom": "Place publique, avec le Parti socialiste",
+        "positionnement": "Gauche sociale-démocrate.",
+        "histoire": [
+          ["1969–1971", "Refondation du Parti socialiste, aux congrès d'Alfortville puis d'Épinay, où François Mitterrand en prend la tête."],
+          ["1981–1995", "François Mitterrand président de la République."],
+          ["1997–2002", "Lionel Jospin Premier ministre."],
+          ["2012–2017", "François Hollande président de la République."],
+          ["2017", "Benoît Hamon obtient 6,36 % à la présidentielle."],
+          ["2018", "Raphaël Glucksmann cofonde Place publique, mouvement social-démocrate et écologiste."],
+          ["2022", "Anne Hidalgo obtient 1,75 % ; le PS rejoint l'alliance de gauche Nupes."],
+          ["2024", "La liste PS-Place publique menée par Glucksmann obtient 13,83 % aux européennes."],
+          ["Octobre 2026", "Primaire commune du PS, de Place publique et de la Gauche républicaine et socialiste : Glucksmann est désigné."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 15 octobre 1979 à Boulogne-Billancourt (Hauts-de-Seine).",
+        "famille": "Fils du philosophe André Glucksmann, figure des « nouveaux philosophes » et de l'antitotalitarisme. Grandit à Paris, dans un milieu d'intellectuels engagés.",
+        "milieu": "Milieu intellectuel",
+        "milieu_detail": "Une famille d'intellectuels parisiens, très présente dans le débat public."
+      },
+      "formation": [
+        ["Années 1990", "Lycée Henri-IV, à Paris."],
+        ["Années 2000", "Diplômé de Sciences Po Paris."]
+      ],
+      "emplois": [
+        ["2004", "Coréalise « Tuez-les tous ! », documentaire sur le génocide des Tutsi au Rwanda."],
+        ["2009–2012", "Conseiller du président géorgien Mikheïl Saakachvili."],
+        ["2015–2018", "Essayiste : « Génération gueule de bois » (2015), « Les enfants du vide » (2018)."],
+        ["2018–2019", "Dirige la rédaction du « Nouveau Magazine littéraire »."]
+      ],
+      "politique": [
+        ["2018", "Cofonde Place publique."],
+        ["Depuis 2019", "Député européen ; tête de la liste PS-Place publique en 2019 (6,19 %) et en 2024 (13,83 %)."],
+        ["Octobre 2026", "Remporte la primaire de la gauche sociale-démocrate dès le premier tour, avec 66 % des voix."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {"date": "2026-11-01", "date_libelle": "Début novembre 2026", "texte": "Dévoile les premières lignes de son programme, dont un plan pluriannuel de recrutement de soignants et le soutien aux services publics.", "source": {"titre": "MonVote2027", "url": "https://monvote2027.fr/candidat/glucksmann"}},
+        {"date": "2026-10-11", "texte": "Désigné candidat du PS, de Place publique et de la GRS avec 66,17 % des voix à la primaire ; il se pose en candidat de la « gauche démocratique » face à Jean-Luc Mélenchon.", "source": {"titre": "France 24", "url": "https://www.france24.com/fr/france/20261011-rapha%C3%ABl-glucksmann-officiellement-candidat-un-cap-clair-et-des-zones-d-ombre"}}
+      ],
+      "sources": [
+        {"titre": "Raphaël Glucksmann, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Rapha%C3%ABl_Glucksmann"},
+        {"titre": "Place publique, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Place_publique_(parti_politique)"},
+        {"titre": "Parti socialiste, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Parti_socialiste_(France)"}
+      ]
+    },
+
+    "ecologistes": {
+      "parti": {
+        "nom": "Les Écologistes",
+        "positionnement": "Gauche écologiste.",
+        "histoire": [
+          ["1984", "Fondation des Verts."],
+          ["1995", "Dominique Voynet, première candidate des Verts à la présidentielle : 3,32 %."],
+          ["1997–2002", "Participation au gouvernement de Lionel Jospin ; Dominique Voynet ministre de l'Environnement."],
+          ["2002", "Noël Mamère obtient 5,25 %, le meilleur score écologiste à une présidentielle."],
+          ["2010", "Union avec Europe Écologie : naissance d'Europe Écologie Les Verts (EELV)."],
+          ["2012–2014", "Ministres dans le gouvernement Ayrault, dont Cécile Duflot."],
+          ["2020", "Victoires aux municipales à Lyon, Bordeaux, Strasbourg et dans d'autres grandes villes."],
+          ["2022", "Yannick Jadot obtient 4,63 % ; Marine Tondelier élue secrétaire nationale en décembre."],
+          ["2023", "Le parti prend le nom de Les Écologistes."]
+        ]
+      },
+      "origines": {
+        "naissance": "Née le 23 août 1986 à Bois-Bernard (Pas-de-Calais).",
+        "famille": "Fille d'un médecin et d'une dentiste, petite-fille de pharmaciens d'Hénin-Liétard et d'agriculteurs de Beaumont-en-Artois, les deux communes qui forment Hénin-Beaumont, où elle grandit, dans l'ancien bassin minier.",
+        "milieu": "Professions de santé",
+        "milieu_detail": "Une famille de professions libérales de santé, dans une ville ouvrière de l'ancien bassin minier."
+      },
+      "formation": [
+        ["Années 2000", "Baccalauréat, puis classe préparatoire littéraire."],
+        ["2009", "Diplômée de Sciences Po Lille."]
+      ],
+      "emplois": [
+        ["2011–2017", "Assistante parlementaire, notamment de Cécile Duflot."],
+        ["2017", "Publie « Nouvelles du Front », chronique de son opposition au maire RN d'Hénin-Beaumont."]
+      ],
+      "politique": [
+        ["2014", "Élue conseillère municipale d'opposition à Hénin-Beaumont, ville conquise par le Front national."],
+        ["Depuis 2021", "Conseillère régionale des Hauts-de-France."],
+        ["2022", "Candidate aux législatives dans le Pas-de-Calais, battue au second tour par Marine Le Pen."],
+        ["Décembre 2022", "Élue secrétaire nationale du parti, avec 90,8 % des voix au second tour."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle, soumise au vote des adhérents en décembre 2026.",
+      "actualite": [
+        {"date": "2026-11-15", "texte": "Sandrine Rousseau refuse de la parrainer et appelle à soutenir Jean-Luc Mélenchon plutôt qu'une candidature écologiste ; Marine Tondelier dénonce une « provocation ». Les adhérents se prononcent en décembre.", "source": {"titre": "Planet", "url": "https://www.planet.fr/2027-sandrine-rousseau-contre-marine-tondelier-le-gros-clash-chez-les-ecologistes.3000386.817022.html"}}
+      ],
+      "sources": [
+        {"titre": "Marine Tondelier, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Marine_Tondelier"},
+        {"titre": "Les Écologistes, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Les_%C3%89cologistes"}
+      ]
+    }
+  }
+}

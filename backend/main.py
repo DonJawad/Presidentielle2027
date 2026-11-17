@@ -141,6 +141,11 @@ def lire_programmes():
 
 # ------------------------------------------------------------ notation
 
+@app.get("/api/parcours", tags=["Contenus"])
+def lire_parcours():
+    return donnees.parcours()
+
+
 @app.post("/api/classement", tags=["Notation"])
 def calculer_classement(demande: DemandeClassement):
     try:
