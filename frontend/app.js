@@ -40,6 +40,7 @@ const etat = {
   programmes: null, candidatFiche: null, themeProgramme: null, propositionProgramme: null, candidatHistoire: null,
   options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
+  ens: null, filtreEns: "Tous", ensSondage: null, ensEssais: 0,
   conso: null, dernierMatieres: null, panier: [], panierPret: false, panierRequete: 0, filtreQuotidien: "Tous", courbeInfla: null,
 };
 
@@ -991,6 +992,7 @@ function rendreResultatProfil(r, params) {
 
 function brancherMatieres() {
   brancherPanier();
+  brancherEnseignes();
   $(".periodes").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-p]");
     if (!b) return;
@@ -1027,7 +1029,10 @@ async function chargerMatieres(depuisSondage = false) {
   try {
     const d = await api(`/api/matieres?periode=${etat.periode}`);
     rendreMatieres(d);
-    if (!depuisSondage || !d.en_cours) chargerConso();   // l'Insee est collecté en même temps
+    if (!depuisSondage || !d.en_cours) {   // l'Insee et les enseignes sont collectés en même temps
+      chargerConso();
+      chargerEnseignes();
+    }
     if (d.en_cours && etat.sondagesRestants-- > 0) {
       planifierSondage();                       // collecte en cours : on repasse dans 4 s
     } else if (d.en_cours && !depuisSondage) {
@@ -1128,7 +1133,8 @@ function rendreMatieres(d) {
     <h2 class="famille">${esc(f.nom)}</h2>
     <div class="cartes">${f.series.map((s) => carteSerie(s, courbes)).join("")}</div>`).join("");
 
-  $$(".courbe").forEach((el) => brancherCourbe(el, courbes[Number(el.dataset.k)]));
+  // Uniquement les courbes de ces deux zones : les autres (inflation, panier) ont leurs propres données
+  $$("#pompe .courbe[data-k], #familles .courbe[data-k]").forEach((el) => brancherCourbe(el, courbes[Number(el.dataset.k)]));
 }
 
 function carteSerie(s, courbes) {
@@ -1185,16 +1191,18 @@ function courbeSvg(points, hausseDefavorable, titre, couleurForcee = null) {
 }
 
 /* Au survol ou au toucher, la ligne sous la courbe affiche date et valeur. */
+// La courbe est rangée sur l'élément : redessiner la même zone ne cumule pas les écouteurs.
 function brancherCourbe(el, courbe) {
-  const { points, dec, unite } = courbe;
-  const { xs, ys } = geometrie(points);
-  const svg = $("svg", el);
-  const ligne = $(".curseur", el);
-  const point = $(".pt-cur", el);
+  if (!el || !courbe || !courbe.points || !courbe.points.length) return;
   const lecture = el.nextElementSibling;
-  const texteDefaut = lecture ? lecture.textContent : "";
+  el._courbe = { ...courbe, ...geometrie(courbe.points), texteDefaut: lecture ? lecture.textContent : "" };
+  if (el._branchee) return;
+  el._branchee = true;
 
   const bouger = (e) => {
+    const { points, dec, unite, xs, ys } = el._courbe;
+    const svg = $("svg", el), ligne = $(".curseur", el), point = $(".pt-cur", el);
+    if (!svg || !ligne || !point) return;
     const r = svg.getBoundingClientRect();
     const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const i = Math.round(f * (points.length - 1));
@@ -1207,9 +1215,10 @@ function brancherCourbe(el, courbe) {
     if (lecture) lecture.textContent = `${fmtDateCourt(points[i][0])} : ${nf(points[i][1], dec)} ${unite}`;
   };
   const cacher = () => {
-    ligne.setAttribute("visibility", "hidden");
-    point.setAttribute("visibility", "hidden");
-    if (lecture) lecture.textContent = texteDefaut;
+    const ligne = $(".curseur", el), point = $(".pt-cur", el);
+    if (ligne) ligne.setAttribute("visibility", "hidden");
+    if (point) point.setAttribute("visibility", "hidden");
+    if (lecture) lecture.textContent = el._courbe.texteDefaut;
   };
   el.addEventListener("pointermove", bouger);
   el.addEventListener("pointerdown", bouger);
@@ -1467,6 +1476,96 @@ function brancherPanier() {
     if (!b) return;
     etat.filtreQuotidien = b.dataset.f;
     rendreQuotidien();
+  });
+}
+
+/* --- prix en magasin, enseigne par enseigne (Open Prices) */
+const UNITE_MESURE = { kg: "le kg", l: "le litre", piece: "la pièce" };
+const COULEUR_RAYON = { "Épicerie": "#B7791F", "Crèmerie et frais": "#1C7ED6", "Boissons": "#0CA678", "Fruits et légumes": "#2F9E44" };
+
+async function chargerEnseignes(depuisSondage = false) {
+  clearTimeout(etat.ensSondage);
+  try {
+    etat.ens = await api("/api/enseignes");
+    rendreEnseignes();
+    // Première collecte de la journée en cours : on repasse dans 6 s (au plus trois minutes)
+    if (etat.ens.en_cours && (etat.ensEssais = depuisSondage ? etat.ensEssais - 1 : 30) > 0) {
+      etat.ensSondage = setTimeout(() => chargerEnseignes(true), 6000);
+    }
+  } catch (e) {
+    $("#ens-contenu").innerHTML = erreurHtml(e.message);
+  }
+}
+
+function rendreEnseignes() {
+  const d = etat.ens;
+  const zone = $("#ens-contenu");
+  if (!d.disponible) {
+    zone.innerHTML = d.en_cours
+      ? `<p class="chargement">Relevé des prix en magasin en cours (une à deux minutes la première fois)…</p>`
+      : d.erreur
+        ? erreurHtml(`Prix en magasin indisponibles : ${court(d.erreur)}`)
+        : `<p class="chargement">Pas encore de prix relevés. Cliquez sur « Mettre à jour maintenant ».</p>`;
+    $("#ens-source").textContent = "";
+    return;
+  }
+
+  // 1. Qui est le moins cher, en moyenne sur les produits relevés
+  const indices = d.indices.filter((i) => i.ecart !== null).sort((a, b) => a.ecart - b.ecart);
+  const maxAbs = Math.max(1, ...indices.map((i) => Math.abs(i.ecart)));
+  const sansIndice = d.indices.filter((i) => i.ecart === null).map((i) => i.nom);
+  const resume = indices.length ? `
+    <h3 class="infla-h3">Plus ou moins cher que la moyenne <span>(sur les produits bien relevés)</span></h3>
+    <div class="barres-infla">${indices.map((i) => {
+      const l = Math.abs(i.ecart) / maxAbs * 50;
+      return `<div class="barre-infla" title="${esc(i.nom)} : ${signe(i.ecart, 1)} % en moyenne, sur ${i.produits} produits">
+        <span class="bi-nom">${esc(i.nom)} <small class="ens-nb">${i.produits} produits</small></span>
+        <span class="bi-piste"><i class="${i.ecart >= 0 ? "pos" : "neg"}" style="${i.ecart >= 0 ? "left:50%" : "right:50%"};width:${l}%"></i></span>
+        <span class="bi-val ${i.ecart > 0 ? "hausse" : i.ecart < 0 ? "baisse" : ""}">${signe(i.ecart, 1)} %</span></div>`;
+    }).join("")}</div>
+    ${sansIndice.length ? `<p class="legende">Pas assez de relevés pour classer : ${esc(sansIndice.join(", "))}.</p>` : ""}` : "";
+
+  // 2. Le tableau produit par produit
+  const rayons = ["Tous", ...new Set(d.produits.map((p) => p.famille))];
+  if (!rayons.includes(etat.filtreEns)) etat.filtreEns = "Tous";
+  const liste = d.produits.filter((p) => p.nb_enseignes && (etat.filtreEns === "Tous" || p.famille === etat.filtreEns));
+  const cellule = (p, e) => {
+    const v = p.enseignes[e.id];
+    if (!v) return `<td class="ens-vide" title="${esc(e.nom)} : aucun relevé récent">—</td>`;
+    const min = p.moins_cher === e.id;
+    const titre = `${e.nom} : ${v.releves} relevé${v.releves > 1 ? "s" : ""}${v.dernier ? `, le dernier le ${fmtDateCourt(v.dernier)}` : ""}${v.fiable ? "" : ". Peu de relevés : à prendre avec prudence"}`;
+    return `<td class="${min ? "ens-min" : ""} ${v.fiable ? "" : "ens-peu"}" title="${esc(titre)}">${euros(v.prix)}${min ? `<span class="sr"> (le moins cher)</span>` : ""}</td>`;
+  };
+  zone.innerHTML = `${resume}
+    <div class="titre-filtres ens-filtres">
+      <h3 class="infla-h3">Produit par produit</h3>
+      <div class="puces" id="filtres-ens" role="group" aria-label="Filtrer par rayon">${rayons.map((r) =>
+        `<button type="button" data-r="${esc(r)}" aria-pressed="${r === etat.filtreEns}">${esc(r)}</button>`).join("")}</div>
+    </div>
+    <div class="table-defile" tabindex="0" role="region" aria-label="Prix par enseigne">
+      <table class="table-ens">
+        <thead><tr><th scope="col">Produit</th>${d.enseignes.map((e) => `<th scope="col">${esc(e.nom)}</th>`).join("")}<th scope="col" class="ens-moy">Moyenne</th></tr></thead>
+        <tbody>${liste.map((p) => `
+          <tr style="--c:${COULEUR_RAYON[p.famille] || "#5B6577"}">
+            <th scope="row"><span class="tuile-ico">${svgIcone(p.icone)}</span><span>${esc(p.nom)}<small>${UNITE_MESURE[p.mesure] || ""}</small></span></th>
+            ${d.enseignes.map((e) => cellule(p, e)).join("")}
+            <td class="ens-moy" title="Moyenne de ${p.nb_enseignes} enseigne${p.nb_enseignes > 1 ? "s" : ""}">${euros(p.moyenne)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p class="legende ens-cle"><span class="ens-min-ex">En vert</span> : l'enseigne la moins chère pour ce produit. <span class="ens-peu-ex">En gris</span> : moins de trois relevés. Survolez un prix pour voir le nombre de relevés.</p>`;
+  $("#ens-source").textContent = `Source : ${d.source}. Relevés en France des ${d.fenetre_jours} derniers jours, hors bio et hors promotions ; prix médian de chaque enseigne. `
+    + `Les relevés mélangent marques nationales et marques de distributeur, et viennent surtout des magasins où vivent les contributeurs : c'est un ordre de grandeur, pas un prix officiel.`
+    + (d.jour ? ` Mis à jour le ${fmtDate(d.jour)}.` : "");
+}
+
+function brancherEnseignes() {
+  $("#ens-contenu").addEventListener("click", (e) => {
+    const b = e.target.closest("#filtres-ens button[data-r]");
+    if (!b) return;
+    etat.filtreEns = b.dataset.r;
+    rendreEnseignes();
   });
 }
 

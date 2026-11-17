@@ -35,6 +35,7 @@ presidentielle2027/
 │   ├── profil.py                # Moteur de recommandation personnalisée
 │   ├── matieres.py              # Collecte et lecture des prix (Yahoo + pompe + Insee)
 │   ├── conso.py                 # Inflation et prix de détail Insee, calcul du panier personnel
+│   ├── enseignes.py             # Prix en magasin par enseigne (Open Prices), collecte quotidienne
 │   ├── validation.py            # Contrôle de cohérence des JSON au démarrage
 │   ├── collecte.py              # Script de collecte quotidienne (cron)
 │   ├── main.py                  # Serveur FastAPI, définition des routes
@@ -47,7 +48,8 @@ presidentielle2027/
 │       ├── programmes.json      # Propositions de chaque candidat par thématique, photo, sources
 │       ├── profils_types.json   # Les 4 profils préremplis
 │       ├── matieres.json        # Tickers Yahoo, conversions, textes d'impact
-│       └── conso.json           # Séries Insee : inflation par poste, prix de détail, panier type
+│       ├── conso.json           # Séries Insee : inflation par poste, prix de détail, panier type
+│       └── enseignes.json       # Enseignes suivies et produits comparés en magasin
 │
 ├── frontend/                    # Tout l'affichage. Aucun calcul économique.
 │   ├── index.html               # Les 7 sections, la barre latérale, le texte éditorial
@@ -59,7 +61,8 @@ presidentielle2027/
 │
 ├── tests/
 │   ├── test_notation_profil.py  # Notation, conditions, chiffrages, profils, validation
-│   └── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
+│   ├── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
+│   └── test_enseignes.py        # Prix par enseigne : conversion, filtres, moyenne, route
 │
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
@@ -249,7 +252,33 @@ d'un recensement tiers qui cite le site du parti.
 
 Les séries sont téléchargées en même temps que les matières premières et rangées
 dans `cache/prix.sqlite` (table `insee`). Les prix de produits courants comme le
-lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas.
+lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas :
+ils viennent des relevés en magasin (`enseignes.json`, ci-dessous).
+
+### `enseignes.json` — le prix selon l'enseigne (Open Prices)
+
+Les sites des enseignes interdisent et bloquent l'aspiration de leurs prix. Les
+prix viennent donc d'[Open Prices](https://prices.openfoodfacts.org), la base
+ouverte d'Open Food Facts (licence ODbL) : des bénévoles y enregistrent leurs
+tickets de caisse et les étiquettes en rayon, avec le magasin.
+
+| Clé | Rôle |
+|---|---|
+| `fenetre_jours` | Âge maximal des relevés retenus (120 jours) |
+| `pages_max` | Pages de 100 relevés lues au plus par produit |
+| `releves_fiables` | En dessous de ce nombre de relevés, le prix est affiché en gris |
+| `enseignes[]` | `id`, `nom`, `motif` : expression régulière reconnue dans le nom du magasin OpenStreetMap |
+| `produits[]` | `id`, `nom`, `famille` (rayon), `icone`, `mesure` (`kg`, `l` ou `piece`) et soit `categorie` (catégorie Open Food Facts des produits à code-barres), soit `vrac` (fruits et légumes vendus au poids ou à la pièce) |
+
+Calcul : relevés en France seulement, hors bio, prix habituel quand le relevé
+est une promotion, ramenés au kilo ou au litre d'après le poids du paquet ;
+valeurs à plus de 2,5 fois la médiane nationale écartées (erreurs de saisie).
+Prix d'une enseigne = médiane de ses relevés ; moyenne = moyenne des enseignes
+qui ont au moins un relevé. L'indice « plus ou moins cher » compare chaque
+enseigne à la moyenne, sur les produits où elle a au moins trois relevés et où
+trois enseignes au moins sont présentes. Collecte une fois par jour en arrière-plan
+(table `enseignes` de `cache/prix.sqlite`, une ligne par jour, produit et enseigne).
+Lidl a très peu de relevés : ses produits sont rarement enregistrés dans Open Food Facts.
 
 ### `profils_types.json`
 
@@ -418,6 +447,7 @@ renvoie le code de sortie 0 (succès) ou 1 (échec) pour que cron puisse alerter
 | `/api/candidats` | GET | Tous les candidats **sans les leviers** (allège la réponse) |
 | `/api/candidats/{id}` | GET | Un candidat complet, leviers compris. 404 si inconnu |
 | `/api/conso` | GET | Inflation (ensemble et par poste) et prix de détail Insee, avec trois ans d'historique |
+| `/api/enseignes` | GET | Prix en magasin par enseigne et moyenne, indice par enseigne. Lance la collecte du jour en arrière-plan si besoin (`en_cours`) |
 | `/api/panier` | POST | Coût mensuel d'un panier, il y a un an, et inflation personnelle comparée à l'officielle. 422 si produit inconnu ou panier vide |
 | `/api/programmes` | GET | Propositions par thématique, photo et sources de chaque candidat (`programmes.json`) |
 | `/api/classement` | POST | Classement selon `poids` et `alpha`. 422 si tous les poids sont nuls |
@@ -973,6 +1003,21 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 17 novembre 2026 — le prix selon l'enseigne, panier réparé
+
+**Correctif.** L'inflation et « Mon panier » restaient sur « Chargement… » :
+le branchement des curseurs de lecture des marchés visait toutes les courbes de
+la page, y compris celle de l'inflation encore vide, et plantait avant de
+charger les données de l'Insee. Il ne vise plus que ses propres courbes, et
+`brancherCourbe` ignore une courbe sans données et ne cumule plus les écouteurs.
+
+**Nouveau.** Bloc « Le prix selon l'enseigne » : 26 produits (épicerie, crèmerie,
+boissons, fruits et légumes) chez E.Leclerc, Carrefour, Intermarché, Super U,
+Lidl et Auchan, au kilo ou au litre, avec la moyenne, l'enseigne la moins chère
+en vert et un classement « plus ou moins cher que la moyenne ». Source :
+Open Prices. Nouveaux `backend/enseignes.py`, `enseignes.json`, route
+`/api/enseignes`, `tests/test_enseignes.py` (6 tests).
 
 ### 16 novembre 2026 (soir) — onglet Les prix
 

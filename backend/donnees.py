@@ -61,5 +61,10 @@ def conso():
     return charger("conso.json")
 
 
+def enseignes():
+    """Prix relevés en magasin par enseigne (Open Prices) : enseignes suivies et produits."""
+    return charger("enseignes.json")
+
+
 def matieres():
     return charger("matieres.json")

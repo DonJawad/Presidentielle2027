@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, conso, donnees, matieres, notation
+from . import config, conso, donnees, enseignes, matieres, notation
 from . import profil as moteur_profil
 from .modeles import OPTIONS, DemandeClassement, DemandePanier, DemandeProfil
 from .validation import valider
@@ -151,8 +151,16 @@ def calculer_panier(demande: DemandePanier):
         raise HTTPException(422, str(e)) from e
 
 
+@app.get("/api/enseignes", tags=["Prix du quotidien"])
+def lire_enseignes():
+    """Prix en magasin par enseigne (Open Prices). Relancé une fois par jour, en arrière-plan."""
+    enseignes.rafraichir_en_fond()
+    return enseignes.lire()
+
+
 @app.post("/api/matieres/rafraichir", tags=["Matières premières"])
 def forcer_rafraichissement():
+    enseignes.rafraichir_en_fond(force=True)
     lance = matieres.rafraichir_en_fond(force=True)
     return {"lance": lance, "en_cours": matieres.en_cours()}
 

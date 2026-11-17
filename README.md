@@ -54,7 +54,7 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 | **Histoire** | En quelques lignes, d'où vient chaque candidat et son parti : positionnement, dates clés, présidentielles précédentes. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
 | **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
-| **Les prix** | Ce qui a le plus bougé en sept jours, les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
+| **Les prix** | L'inflation (Insee), votre panier et votre inflation personnelle, le prix de 26 produits selon l'enseigne (E.Leclerc, Carrefour, Intermarché, Super U, Lidl, Auchan, via Open Prices), les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
 | **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
 
 Les mots techniques (spread, OAT, flat tax…) sont soulignés : un survol ou un

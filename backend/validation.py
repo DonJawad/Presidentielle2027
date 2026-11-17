@@ -2,6 +2,8 @@
 
 Lancer à la main :  python -m backend.validation
 """
+import re
+
 from . import config, donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
@@ -128,6 +130,7 @@ def valider() -> list[str]:
         profils = donnees.profils_types()
         conf_m = donnees.matieres()
         conf_c = donnees.conso()
+        conf_e = donnees.enseignes()
         prog = donnees.programmes()
     except donnees.ErreurDonnees as e:
         return [str(e)]
@@ -192,6 +195,37 @@ def valider() -> list[str]:
                         problemes.append(f"{ou} : « {cle} » manquant")
                 if not isinstance(s.get("facteur"), (int, float)) or s["facteur"] <= 0:
                     problemes.append(f"{ou} : facteur doit être un nombre positif")
+    problemes += _verifier_enseignes(conf_e)
+    return problemes
+
+
+def _verifier_enseignes(conf: dict) -> list[str]:
+    problemes, vus = [], set()
+    for e in conf.get("enseignes", []):
+        ou = f"enseignes.json [{e.get('id', '?')}]"
+        if not e.get("id") or not e.get("nom") or e["id"] in vus:
+            problemes.append(f"{ou} : identifiant ou nom manquant, ou identifiant en double")
+        vus.add(e.get("id"))
+        try:
+            re.compile(e.get("motif") or "")
+        except re.error as err:
+            problemes.append(f"{ou} : motif invalide ({err})")
+        if not e.get("motif"):
+            problemes.append(f"{ou} : motif manquant")
+    vus = set()
+    for p in conf.get("produits", []):
+        ou = f"enseignes.json [{p.get('id', '?')}]"
+        if p.get("id") in vus:
+            problemes.append(f"{ou} : identifiant en double")
+        vus.add(p.get("id"))
+        for cle in ("nom", "famille", "icone"):
+            if not p.get(cle):
+                problemes.append(f"{ou} : « {cle} » manquant")
+        if bool(p.get("categorie")) == bool(p.get("vrac")):
+            problemes.append(f"{ou} : indiquez soit « categorie » (produit emballé), soit « vrac »")
+        mesures = ("kg", "piece") if p.get("vrac") else ("kg", "l")
+        if p.get("mesure") not in mesures:
+            problemes.append(f"{ou} : mesure doit valoir {' ou '.join(mesures)}")
     return problemes
 
 
