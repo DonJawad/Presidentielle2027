@@ -1289,16 +1289,26 @@ function rendreTicker() {
     m.series.filter((s) => s.disponible && ["brent", "gaz", "ble"].includes(s.id)).forEach((s) =>
       items.push({ nom: s.nom, val: `${nf(s.dernier, s.decimales)}`, v: s.var_1a, lib: "1 an" }));
   }
-  $("#ticker-zone").hidden = !items.length;
+  remplirTicker($("#ticker-zone"), items);
+}
+
+/* Remplit une bande défilante (onglet Les prix, accueil).
+   Chaque élément : { nom, val, v (variation), pts (variation en points), dec, lib,
+   defav (une hausse est-elle une mauvaise nouvelle ? true par défaut, null = neutre) }. */
+function remplirTicker(zone, items) {
+  zone.hidden = !items.length;
   if (!items.length) return;
   const html = items.map((x) => {
-    const cl = !x.v ? "" : x.v > 0 ? "hausse" : "baisse";
-    const varTxt = x.v === null || x.v === undefined ? "" : x.pts
-      ? `${fleche(x.v)} ${signe(x.v, 1)} pt`
-      : `${fleche(x.v)} ${signe(x.v, 1)} %`;
+    const defav = x.defav === undefined ? true : x.defav;
+    const mauvais = x.v > 0 ? defav : !defav;
+    const cl = !x.v || defav === null ? "" : mauvais ? "hausse" : "baisse";
+    const dec = x.dec ?? 1;
+    const varTxt = x.v === null || x.v === undefined ? "" : x.v === 0 ? "stable" : x.pts
+      ? `${fleche(x.v)} ${signe(x.v, dec)} pt`
+      : `${fleche(x.v)} ${signe(x.v, dec)} %`;
     return `<span class="tick"><b>${esc(x.nom)}</b> ${esc(x.val)} <span class="${cl}">${varTxt}</span><small>${esc(x.lib)}</small></span>`;
   }).join("");
-  const piste = $("#ticker");
+  const piste = $(".ticker-piste", zone);
   piste.innerHTML = `<div class="ticker-lot">${html}</div><div class="ticker-lot" aria-hidden="true">${html}</div>`;
   // Vitesse constante quelle que soit la longueur : environ 70 pixels par seconde
   requestAnimationFrame(() => {

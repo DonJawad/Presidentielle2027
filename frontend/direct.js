@@ -166,6 +166,62 @@ function rendreIndicateurs(d) {
 async function chargerIndicateurs() {
   try { rendreIndicateurs(await api("/api/indicateurs")); }
   catch (e) { $("#direct").innerHTML = erreurHtml(e.message); }
+  chargerTickerAccueil();
+}
+
+/* ---------------------------------------------------------- bande défilante de l'accueil */
+
+// L'essentiel, dans cet ordre : taux et inflation d'abord, puis les marchés, puis la pompe et le panier.
+const TICKER_INDICATEURS = ["inflation", "taux10", "ecart_allemagne", "taux_bce", "chomage", "pib", "dette", "cac40", "eurusd"];
+// Noms courts : la bande doit se lire d'un coup d'œil.
+const NOMS_COURTS = { inflation: "Inflation", taux10: "Taux à 10 ans", ecart_allemagne: "Écart avec l'Allemagne",
+  taux_bce: "Taux BCE", chomage: "Chômage", pib: "Croissance", dette: "Dette publique", cac40: "CAC 40",
+  eurusd: "Euro en dollars", brent: "Pétrole Brent", gaz: "Gaz (TTF)" };
+const TICKER_CARBURANTS = ["gazole", "e10"];
+const TICKER_MATIERES = ["brent", "gaz"];
+const TICKER_PRODUITS = ["baguette"];
+
+function sensPeriode(p) {
+  if (/^\d{4}-Q\d$/.test(p)) return "sur un trimestre";
+  if (/^\d{4}-\d{2}$/.test(p)) return "sur un mois";
+  return "dernière séance";
+}
+
+async function chargerTickerAccueil() {
+  const [matieres, conso] = await Promise.all([
+    api("/api/matieres?periode=1m").catch(() => null),
+    api("/api/conso").catch(() => null),
+  ]);
+  const items = [];
+
+  (direct.indicateurs || []).length && TICKER_INDICATEURS.forEach((id) => {
+    const i = direct.indicateurs.find((x) => x.id === id && x.disponible);
+    if (!i) return;
+    const dec = i.decimales ?? 1;
+    const unite = i.unite === "points" ? "" : i.unite === "%" ? " %" : ` ${i.unite}`;
+    items.push({
+      nom: NOMS_COURTS[id] || i.nom, val: `${nf(i.valeur, dec)}${unite}`,
+      v: i.ecart, pts: i.type_ecart !== "pourcentage",
+      dec: i.ecart !== null && Math.abs(i.ecart) < 0.1 ? 2 : 1,
+      defav: i.hausse_defavorable, lib: sensPeriode(i.periode),
+    });
+  });
+
+  if (matieres) {
+    matieres.carburants.filter((c) => TICKER_CARBURANTS.includes(c.id)).forEach((c) =>
+      items.push({ nom: `${c.nom} à la pompe`, val: `${nf(c.prix, 3)} €/L`, v: c.var_30j, lib: c.var_30j === null ? "" : "sur 30 jours" }));
+    TICKER_MATIERES.forEach((id) => {
+      const s = matieres.series.find((x) => x.id === id && x.disponible);
+      if (s) items.push({ nom: NOMS_COURTS[id] || s.nom, val: `${nf(s.dernier, s.decimales)} ${s.unite}`, v: s.var_1m, defav: s.hausse_defavorable, lib: "sur un mois" });
+    });
+  }
+  if (conso) {
+    TICKER_PRODUITS.forEach((id) => {
+      const p = conso.produits.find((x) => x.id === id && x.disponible);
+      if (p) items.push({ nom: p.nom, val: `${nf(p.prix, 2)} €`, v: p.var_1a, lib: "sur un an" });
+    });
+  }
+  remplirTicker($("#ticker-accueil"), items);
 }
 
 /* ---------------------------------------------------------- 3. journal */
