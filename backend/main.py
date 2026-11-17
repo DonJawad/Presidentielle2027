@@ -270,4 +270,17 @@ def quitter(identifiant: int, participant: str | None = Participant):
 
 # ------------------------------------------------------------ frontend (en dernier)
 
+@app.middleware("http")
+async def toujours_la_derniere_version(request: Request, appel_suivant):
+    """Le navigateur doit redemander les fichiers de l'interface à chaque visite.
+
+    Sans cela, Safari garde parfois l'ancien JavaScript après un « git pull » et la page
+    mélange deux versions. Le fichier n'est renvoyé en entier que s'il a changé (ETag).
+    """
+    reponse = await appel_suivant(request)
+    if not request.url.path.startswith("/api/"):
+        reponse.headers["Cache-Control"] = "no-cache"
+    return reponse
+
+
 app.mount("/", StaticFiles(directory=config.FRONTEND, html=True), name="frontend")
