@@ -113,13 +113,13 @@ function pastille(c, taille = "") {
 
 const candidat = (id) => etat.candidats.find((c) => c.id === id);
 
-// Petite photo ronde du candidat ; à défaut de photo, la pastille aux initiales.
 // Portrait en médaillon sur l'affiche de l'accueil (rien si le candidat n'a pas de photo).
 function portraitAffiche(c) {
   const prog = etat.programmes && etat.programmes.candidats[c.id];
   return prog && prog.photo ? `<img class="affiche-photo" src="${esc(prog.photo.fichier)}" alt="" loading="lazy">` : "";
 }
 
+// Petite photo ronde du candidat ; à défaut de photo, la pastille aux initiales.
 function vignette(c) {
   const prog = etat.programmes && etat.programmes.candidats[c.id];
   return prog ? `<img class="ini photo" src="${esc(prog.photo.fichier)}" alt="" loading="lazy">` : pastille(c);
@@ -272,8 +272,8 @@ function rendreSituation() {
 
 const programmeDe = (id) => (etat.programmes && etat.programmes.candidats[id]) || null;
 const nbPropositions = (prog) => prog.themes.reduce((n, t) => n + t.propositions.length, 0);
-const nomTheme = (id) => (etat.programmes.themes.find((t) => t.id === id) || { nom: id }).nom;
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+const nomDomaine = (id) => (etat.programmes.themes.find((t) => t.id === id) || { nom: id }).nom;
+const nombreDe = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
 // Bibliothèque de pictogrammes au trait (grille 24 × 24). Les propositions y
 // renvoient par leur champ « icone » dans programmes.json.
@@ -413,7 +413,7 @@ function carteCandidat(id) {
       ${portraitImg(c, prog)}
       <span class="portrait-texte"><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small>
         ${c.statut ? `<span class="portrait-statut">${esc(c.statut)}</span>` : ""}
-        <span class="portrait-lien">${n ? pluriel(n, "proposition") : "Programme pas encore publié"}</span></span>
+        <span class="portrait-lien">${n ? nombreDe(n, "proposition") : "Programme pas encore publié"}</span></span>
     </button>`;
 }
 
@@ -433,15 +433,15 @@ function domainesHtml(prog) {
     <div class="domaines">${prog.themes.map((t) => `
       <button type="button" class="domaine" data-theme="${esc(t.id)}" style="--c:${couleurDomaine(t.id)}">
         <span class="tuile-ico">${iconeDomaine(t.id)}</span>
-        <span class="domaine-texte"><b>${esc(nomTheme(t.id))}</b><small>${pluriel(t.propositions.length, "proposition")}</small></span>
+        <span class="domaine-texte"><b>${esc(nomDomaine(t.id))}</b><small>${nombreDe(t.propositions.length, "proposition")}</small></span>
       </button>`).join("")}</div>`;
 }
 
 // Niveau 3 : la liste des propositions du domaine, juste le titre et son pictogramme.
 function propositionsHtml(bloc) {
   return `<button type="button" class="btn petit" data-retour="domaines">← Tous les domaines</button>
-    <h2 class="domaine-titre" style="--c:${couleurDomaine(bloc.id)}"><span class="tuile-ico">${iconeDomaine(bloc.id)}</span>${esc(nomTheme(bloc.id))}
-      <small>${pluriel(bloc.propositions.length, "proposition")}</small></h2>
+    <h2 class="domaine-titre" style="--c:${couleurDomaine(bloc.id)}"><span class="tuile-ico">${iconeDomaine(bloc.id)}</span>${esc(nomDomaine(bloc.id))}
+      <small>${nombreDe(bloc.propositions.length, "proposition")}</small></h2>
     <p class="consigne">Touchez une proposition pour la comprendre en détail.</p>
     <div class="props" style="--c:${couleurDomaine(bloc.id)}">${bloc.propositions.map((p, i) => `
       <button type="button" class="prop" data-prop="${i}">
@@ -457,11 +457,11 @@ function detailHtml(bloc, i) {
   const rubriques = RUBRIQUES.filter(([cle]) => p[cle]);
   const nav = (j, sens) => (j >= 0 && j < n)
     ? `<button type="button" class="btn petit" data-prop="${j}">${sens === "prec" ? "← Précédente" : "Suivante →"}</button>` : "<span></span>";
-  return `<button type="button" class="btn petit" data-retour="propositions">← ${esc(nomTheme(bloc.id))}</button>
+  return `<button type="button" class="btn petit" data-retour="propositions">← ${esc(nomDomaine(bloc.id))}</button>
     <article class="detail" style="--c:${couleurDomaine(bloc.id)}">
       <header class="detail-tete">
         <span class="tuile-ico grande">${iconeProposition(p, bloc.id)}</span>
-        <div><p class="detail-domaine">${esc(nomTheme(bloc.id))} · ${i + 1} sur ${n}</p>
+        <div><p class="detail-domaine">${esc(nomDomaine(bloc.id))} · ${i + 1} sur ${n}</p>
           <h2>${esc(p.titre)}</h2></div>
       </header>
       <p class="detail-resume">${esc(p.explication)}</p>
@@ -518,7 +518,7 @@ function afficherProgramme(id, themeId = null, propIndex = null, memoriser = tru
       <div>
         <p class="fiche-nom">${esc(c.nom)}</p>
         <p class="fiche-parti">${esc(c.parti)}${c.statut ? ` · ${esc(c.statut)}` : ""}</p>
-        <p class="prog-compte">${prog.themes.length ? `${pluriel(nbPropositions(prog), "proposition")} dans ${pluriel(prog.themes.length, "domaine")}` : "Programme pas encore publié"}</p>
+        <p class="prog-compte">${prog.themes.length ? `${nombreDe(nbPropositions(prog), "proposition")} dans ${nombreDe(prog.themes.length, "domaine")}` : "Programme pas encore publié"}</p>
       </div>
       ${c.remarque && !bloc ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
     </div>
