@@ -1,11 +1,12 @@
 """Suivi quotidien des matières premières et des prix à la pompe.
 
-Deux sources :
+Trois sources :
   - Yahoo Finance (via yfinance) pour les contrats à terme : pétrole, gaz, blé…
     L'historique est téléchargé une fois (5 ans), puis complété par petits morceaux.
   - Le flux officiel « prix des carburants » du ministère de l'Économie
     (data.economie.gouv.fr), qui ne donne que le prix du moment. L'historique
     se construit donc au fil des jours, une photo par jour dans la base SQLite.
+  - L'Insee pour l'inflation et les prix de détail mensuels (voir conso.py).
 
 Tout est stocké dans cache/prix.sqlite. Supprimer ce fichier repart de zéro.
 """
@@ -19,7 +20,7 @@ from datetime import date, datetime, timedelta
 import pandas as pd
 import requests
 
-from . import config
+from . import config, conso
 from .donnees import matieres as conf_matieres
 
 log = logging.getLogger("matieres")
@@ -169,6 +170,13 @@ def rafraichir(force: bool = False) -> dict:
             except Exception as e:
                 erreurs["carburants"] = f"{type(e).__name__} : {e}"
                 log.warning("Échec prix à la pompe : %s", e)
+
+        try:
+            conso.collecter(con)            # prix de détail et inflation (Insee, mensuel)
+            reussites += 1
+        except Exception as e:
+            erreurs["insee"] = f"{type(e).__name__} : {e}"
+            log.warning("Échec Insee : %s", e)
 
         horodatage = maintenant.isoformat(timespec="seconds")
         _meta(con, "derniere_tentative", horodatage)

@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-11-17",
+    "type": "outil",
+    "titre": "Les prix selon l'enseigne et votre inflation personnelle",
+    "detail": "L'onglet Les prix montre l'inflation de l'Insee, calcule l'inflation de votre propre panier et compare 26 produits chez E.Leclerc, Carrefour, Intermarché, Super U, Lidl et Auchan."
+  },
+  {
+    "date": "2026-11-16",
+    "type": "programme",
+    "titre": "Tous les programmes, proposition par proposition",
+    "detail": "Un portrait par candidat, 28 candidatures et près de 1 800 propositions rangées en 17 thématiques, chacune expliquée simplement, avec ses sources officielles."
+  },
+  {
     "date": "2026-11-15",
     "type": "outil",
     "titre": "Indicateurs en direct, débats et mises à jour automatiques",

@@ -12,6 +12,7 @@
       "detail": "Première estimation de l'Insee"
     },
     {
+      "auto": "inflation",
       "valeur": "3,4 %",
       "libelle": "Inflation en octobre",
       "detail": "Plus haut depuis janvier 2024"

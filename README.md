@@ -50,12 +50,12 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 |---|---|
 | **Accueil** | Les candidats, les chiffres de l'économie mis à jour deux fois par jour, ce qui a changé récemment |
 | **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
-| **Les programmes** | La fiche de chaque candidat (l'essentiel en trois lignes, puis les mesures à déplier), ou **deux candidats côte à côte** |
+| **Les programmes** | Un portrait par candidat ; un clic ouvre toutes ses propositions, rangées par thématique et expliquées simplement |
 | **Histoire** | En quelques lignes, d'où vient chaque candidat et son parti : positionnement, dates clés, présidentielles précédentes. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
 | **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
 | **Débattre** | Se placer sur une affirmation, lire d'abord le camp d'en face, se replacer. Proposer ou rejoindre une rencontre, en vrai ou en ligne. Animer un débat autour d'une table |
-| **Les prix** | Ce qui a le plus bougé en sept jours, les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
+| **Les prix** | L'inflation (Insee), votre panier et votre inflation personnelle, le prix de 26 produits selon l'enseigne (E.Leclerc, Carrefour, Intermarché, Super U, Lidl, Auchan, via Open Prices), les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
 | **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
 
 Les mots techniques (spread, OAT, flat tax…) sont soulignés : un survol ou un
@@ -140,7 +140,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-47 tests, aucun accès réseau : les sources externes sont simulées.
+54 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 

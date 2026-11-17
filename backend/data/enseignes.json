@@ -1,0 +1,49 @@
+{
+  "_aide": "Prix relevés en magasin, par enseigne, depuis Open Prices (Open Food Facts) : des milliers de bénévoles y photographient tickets de caisse et étiquettes. Pour chaque produit, on garde les relevés en France des « fenetre_jours » derniers jours, hors bio et hors promotion, ramenés au kilo, au litre ou à la pièce. Prix d'une enseigne = médiane de ses relevés ; moyenne = moyenne des enseignes qui ont au moins un relevé. « categorie » : catégorie Open Food Facts des produits emballés (code-barres) ; « vrac » : catégorie des produits vendus au poids ou à la pièce (fruits et légumes). « motif » : expression régulière reconnue dans le nom du magasin.",
+
+  "source": "https://prices.openfoodfacts.org/api/v1/prices",
+  "fenetre_jours": 120,
+  "pages_max": 5,
+  "releves_fiables": 3,
+
+  "enseignes": [
+    {"id": "leclerc", "nom": "E.Leclerc", "motif": "leclerc"},
+    {"id": "carrefour", "nom": "Carrefour", "motif": "carrefour"},
+    {"id": "intermarche", "nom": "Intermarché", "motif": "intermarch"},
+    {"id": "u", "nom": "Super U", "motif": "\\b(super|hyper|marché|marche) u\\b|\\bu express\\b|\\bsyst[eè]me u\\b|^utile\\b"},
+    {"id": "lidl", "nom": "Lidl", "motif": "\\blidl\\b"},
+    {"id": "auchan", "nom": "Auchan", "motif": "\\bauchan\\b"}
+  ],
+
+  "produits": [
+    {"id": "pates", "nom": "Pâtes sèches", "categorie": "en:dry-pastas", "mesure": "kg", "famille": "Épicerie", "icone": "epi"},
+    {"id": "riz", "nom": "Riz", "categorie": "en:rices", "mesure": "kg", "famille": "Épicerie", "icone": "epi"},
+    {"id": "farine", "nom": "Farine de blé", "categorie": "en:wheat-flours", "mesure": "kg", "famille": "Épicerie", "icone": "epi"},
+    {"id": "sucre", "nom": "Sucre", "categorie": "en:sugars", "mesure": "kg", "famille": "Épicerie", "icone": "panier"},
+    {"id": "huile-tournesol", "nom": "Huile de tournesol", "categorie": "en:sunflower-oils", "mesure": "l", "famille": "Épicerie", "icone": "goutte"},
+    {"id": "huile-olive", "nom": "Huile d'olive", "categorie": "en:olive-oils", "mesure": "l", "famille": "Épicerie", "icone": "goutte"},
+    {"id": "sauce-tomate", "nom": "Sauce tomate", "categorie": "en:tomato-sauces", "mesure": "kg", "famille": "Épicerie", "icone": "panier"},
+    {"id": "tomates-pelees", "nom": "Tomates en conserve", "categorie": "en:canned-tomatoes", "mesure": "kg", "famille": "Épicerie", "icone": "panier"},
+    {"id": "cereales", "nom": "Céréales du petit-déjeuner", "categorie": "en:breakfast-cereals", "mesure": "kg", "famille": "Épicerie", "icone": "epi"},
+    {"id": "chocolat", "nom": "Chocolat noir", "categorie": "en:dark-chocolates", "mesure": "kg", "famille": "Épicerie", "icone": "panier"},
+    {"id": "cafe", "nom": "Café moulu", "categorie": "en:ground-coffees", "mesure": "kg", "famille": "Épicerie", "icone": "panier"},
+
+    {"id": "lait", "nom": "Lait demi-écrémé", "categorie": "en:semi-skimmed-milks", "mesure": "l", "famille": "Crèmerie et frais", "icone": "goutte"},
+    {"id": "beurre", "nom": "Beurre", "categorie": "en:butters", "mesure": "kg", "famille": "Crèmerie et frais", "icone": "panier"},
+    {"id": "yaourts", "nom": "Yaourts nature", "categorie": "en:plain-yogurts", "mesure": "kg", "famille": "Crèmerie et frais", "icone": "panier"},
+    {"id": "jambon", "nom": "Jambon blanc", "categorie": "en:white-hams", "mesure": "kg", "famille": "Crèmerie et frais", "icone": "patte"},
+
+    {"id": "eau", "nom": "Eau minérale", "categorie": "en:mineral-waters", "mesure": "l", "famille": "Boissons", "icone": "goutte"},
+    {"id": "jus-orange", "nom": "Jus d'orange", "categorie": "en:orange-juices", "mesure": "l", "famille": "Boissons", "icone": "goutte"},
+
+    {"id": "bananes", "nom": "Bananes", "vrac": "en:bananas", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "pommes", "nom": "Pommes", "vrac": "en:apples", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "tomates", "nom": "Tomates", "vrac": "en:tomatoes", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "carottes", "nom": "Carottes", "vrac": "en:carrots", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "pdt", "nom": "Pommes de terre", "vrac": "en:potatoes", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "courgettes", "nom": "Courgettes", "vrac": "en:zucchini", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "citrons", "nom": "Citrons", "vrac": "en:lemons", "mesure": "kg", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "avocats", "nom": "Avocat", "vrac": "en:avocados", "mesure": "piece", "famille": "Fruits et légumes", "icone": "pousse"},
+    {"id": "concombres", "nom": "Concombre", "vrac": "en:cucumbers", "mesure": "piece", "famille": "Fruits et légumes", "icone": "pousse"}
+  ]
+}

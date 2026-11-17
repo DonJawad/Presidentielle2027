@@ -33,7 +33,9 @@ presidentielle2027/
 │   ├── modeles.py               # Valeurs possibles du formulaire + validation des requêtes
 │   ├── notation.py              # Note nationale sur 20 et classement
 │   ├── profil.py                # Moteur de recommandation personnalisée
-│   ├── matieres.py              # Collecte et lecture des prix (Yahoo + pompe)
+│   ├── matieres.py              # Collecte et lecture des prix (Yahoo + pompe + Insee)
+│   ├── conso.py                 # Inflation et prix de détail Insee, calcul du panier personnel
+│   ├── enseignes.py             # Prix en magasin par enseigne (Open Prices), collecte quotidienne
 │   ├── planification.py         # Mises à jour deux fois par jour et à la connexion
 │   ├── indicateurs.py           # Indicateurs économiques en direct (BCE, Eurostat, Yahoo)
 │   ├── synchro.py               # Récupère la dernière version des programmes et candidats
@@ -47,8 +49,11 @@ presidentielle2027/
 │       ├── themes.json          # Les 6 sujets et leur poids par défaut
 │       ├── contexte.json        # Chiffres clés + trajectoire de dette
 │       ├── candidats.json       # Candidats, mesures, notes, leviers  (le plus gros)
+│       ├── programmes.json      # Propositions de chaque candidat par thématique, photo, sources
 │       ├── profils_types.json   # Les 4 profils préremplis
 │       ├── matieres.json        # Tickers Yahoo, conversions, textes d'impact
+│       ├── conso.json           # Séries Insee : inflation par poste, prix de détail, panier type
+│       ├── enseignes.json       # Enseignes suivies et produits comparés en magasin
 │       ├── indicateurs.json     # Indicateurs en direct : sources et explications
 │       ├── debats.json          # Affirmations soumises au débat + charte
 │       ├── journal.json         # « Ce qui a changé », affiché sur l'accueil
@@ -61,13 +66,15 @@ presidentielle2027/
 │   ├── direct.js                # Indicateurs en direct, journal, fraîcheur, recherche
 │   ├── debats.js                # Onglet Débattre : ligne, arguments, rencontres, animation
 │   ├── glossaire.json           # Les mots expliqués au survol  (modifiable)
+│   ├── images/candidats/        # Un portrait par candidat (Wikimedia Commons, licences libres)
 │   └── polices/                 # Polices Onest (texte) et Bricolage Grotesque (titres) + licences
 │
 ├── tests/
 │   ├── test_notation_profil.py  # Notation, conditions, chiffrages, profils, validation
 │   ├── test_matieres_api.py     # Collecte hors-ligne + routes de l'API
 │   ├── test_mises_a_jour.py     # Planification, indicateurs, synchronisation
-│   └── test_debats.py           # Placement, arguments, signalements, rencontres
+│   ├── test_debats.py           # Placement, arguments, signalements, rencontres
+│   └── test_enseignes.py        # Prix par enseigne : conversion, filtres, moyenne, route
 │
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
@@ -223,6 +230,67 @@ s'additionnent**.
 
 Le type `montant` est volontairement signalé comme une affirmation du candidat :
 l'outil ne prétend pas l'avoir vérifié.
+
+### `programmes.json` — les propositions par thématique
+
+Alimente l'onglet « Les programmes ». Indépendant de `candidats.json`, qui
+continue de servir au classement et au profil.
+
+| Clé | Rôle |
+|---|---|
+| `date_collecte` | Date à laquelle les propositions ont été relevées sur les sources officielles |
+| `candidats.<id>.nom`, `parti`, `couleur` | Seulement pour les candidats **hors classement** (absents de `candidats.json`) : ils apparaissent dans l'onglet Programmes, sous « Les autres candidatures », mais pas dans le classement ni le profil. `photo` peut valoir `null` (médaillon aux initiales) et `themes` être vide (« programme pas encore publié ») |
+| `themes` | Les 17 thématiques (`id`, `nom`), dans l'ordre d'affichage |
+| `candidats.<id>.photo` | `fichier` (chemin dans `frontend/`), `auteur`, `licence`, `source` (page Wikimedia Commons, pour le crédit) |
+| `candidats.<id>.sources` | Liens officiels d'où viennent les propositions (`titre`, `url`) |
+| `candidats.<id>.note` | Précision affichée sous le programme : périmètre de la collecte, limites |
+| `candidats.<id>.themes` | Liste de blocs `{id, propositions}` ; chaque proposition a un `titre` et une `explication` simple, sans jugement ni comparaison |
+| `…propositions[].icone` | Nom du pictogramme (clé de `ICONES` dans `app.js`) |
+| `…propositions[].probleme`, `pourquoi`, `comment`, `cout`, `juridique`, `but` | Les six rubriques de la fiche détaillée : à quoi elle répond, pourquoi le candidat la propose, comment la mettre en place, combien ça coûte, obstacles juridiques, but final. Facultatives : une rubrique absente n'est pas affichée |
+
+Les textes ont été relevés sur les sites et PDF officiels puis reformulés à la
+main : il n'y a pas de collecte automatique à relancer. Les rubriques « coût » et
+« juridique » sont une analyse indicative, signalée comme telle sous chaque fiche. Pour mettre à jour,
+modifier le JSON. Le site du RN bloque les robots ; ses propositions viennent
+d'un recensement tiers qui cite le site du parti.
+
+### `conso.json` — inflation et prix du quotidien (Insee)
+
+| Clé | Rôle |
+|---|---|
+| `source`, `debut` | Adresse de l'API de l'Insee (sans clé) et premier mois téléchargé |
+| `inflation` | Les postes de l'indice des prix (`id`, `nom`, `idbank`) ; `ensemble` est le chiffre affiché en grand |
+| `produits` | Prix moyens de vente au détail : `idbank`, `facteur` (conversion vers l'unité affichée), `unite`, `famille`, `icone`, `quantite_type` (quantité par mois dans le panier proposé par défaut) |
+
+Les séries sont téléchargées en même temps que les matières premières et rangées
+dans `cache/prix.sqlite` (table `insee`). Les prix de produits courants comme le
+lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas :
+ils viennent des relevés en magasin (`enseignes.json`, ci-dessous).
+
+### `enseignes.json` — le prix selon l'enseigne (Open Prices)
+
+Les sites des enseignes interdisent et bloquent l'aspiration de leurs prix. Les
+prix viennent donc d'[Open Prices](https://prices.openfoodfacts.org), la base
+ouverte d'Open Food Facts (licence ODbL) : des bénévoles y enregistrent leurs
+tickets de caisse et les étiquettes en rayon, avec le magasin.
+
+| Clé | Rôle |
+|---|---|
+| `fenetre_jours` | Âge maximal des relevés retenus (120 jours) |
+| `pages_max` | Pages de 100 relevés lues au plus par produit |
+| `releves_fiables` | En dessous de ce nombre de relevés, le prix est affiché en gris |
+| `enseignes[]` | `id`, `nom`, `motif` : expression régulière reconnue dans le nom du magasin OpenStreetMap |
+| `produits[]` | `id`, `nom`, `famille` (rayon), `icone`, `mesure` (`kg`, `l` ou `piece`) et soit `categorie` (catégorie Open Food Facts des produits à code-barres), soit `vrac` (fruits et légumes vendus au poids ou à la pièce) |
+
+Calcul : relevés en France seulement, hors bio, prix habituel quand le relevé
+est une promotion, ramenés au kilo ou au litre d'après le poids du paquet ;
+valeurs à plus de 2,5 fois la médiane nationale écartées (erreurs de saisie).
+Prix d'une enseigne = médiane de ses relevés ; moyenne = moyenne des enseignes
+qui ont au moins un relevé. L'indice « plus ou moins cher » compare chaque
+enseigne à la moyenne, sur les produits où elle a au moins trois relevés et où
+trois enseignes au moins sont présentes. Collecte une fois par jour en arrière-plan
+(table `enseignes` de `cache/prix.sqlite`, une ligne par jour, produit et enseigne).
+Lidl a très peu de relevés : ses produits sont rarement enregistrés dans Open Food Facts.
 
 ### `profils_types.json`
 
@@ -489,6 +557,10 @@ renvoie le code de sortie 0 (succès) ou 1 (échec) pour que cron puisse alerter
 | `/api/themes` | GET | Les 6 sujets |
 | `/api/candidats` | GET | Tous les candidats **sans les leviers** (allège la réponse) |
 | `/api/candidats/{id}` | GET | Un candidat complet, leviers compris. 404 si inconnu |
+| `/api/conso` | GET | Inflation (ensemble et par poste) et prix de détail Insee, avec trois ans d'historique |
+| `/api/enseignes` | GET | Prix en magasin par enseigne et moyenne, indice par enseigne. Lance la collecte du jour en arrière-plan si besoin (`en_cours`) |
+| `/api/panier` | POST | Coût mensuel d'un panier, il y a un an, et inflation personnelle comparée à l'officielle. 422 si produit inconnu ou panier vide |
+| `/api/programmes` | GET | Propositions par thématique, photo et sources de chaque candidat (`programmes.json`) |
 | `/api/classement` | POST | Classement selon `poids` et `alpha`. 422 si tous les poids sont nuls |
 | `/api/profil/options` | GET | `OPTIONS`, la liste des thèmes et `beta_defaut` : de quoi construire le formulaire |
 | `/api/profils-types` | GET | Les 4 profils préremplis |
@@ -666,8 +738,10 @@ Adresses reconnues :
 
 | Adresse | Effet |
 |---|---|
-| `#programmes?c=lfi` | Fiche d'un candidat |
-| `#programmes?mode=comparer&a=rn&b=horizons` | Comparaison de deux candidats |
+| `#programmes` | Galerie des portraits |
+| `#programmes?c=lfi` | Domaines d'un candidat |
+| `#programmes?c=lfi&t=retraites` | Propositions d'un domaine |
+| `#programmes?c=lfi&t=retraites&p=1` | Fiche détaillée de la 1re proposition du domaine |
 | `#profil?age=52&statut=…&prio=…&beta=60` | Résultat d'un profil (lien partagé) |
 
 **4. Accueil**
@@ -687,15 +761,19 @@ Adresses reconnues :
 
 | Fonction | Rôle |
 |---|---|
-| `notesHtml(c)` | Les six lignes de notes d'un candidat (intérêt et faisabilité) |
-| `rendreSelecteur()` | La rangée de candidats en pastilles |
-| `liensHtml(c)` | Bloc « À la source » : programmes et PDF d'abord, puis sites de campagne et de parti, ouverts dans un nouvel onglet |
-| `enBrefHtml(c)` | L'encadré « En bref » à partir de `c.en_bref` (rien si absent) |
-| `choisirCandidat(id)` | Construit la fiche : remarque, en bref, mesures repliables une par une, « Ce qui coince » et « Deux lectures » repliés, notes. Applique le glossaire |
-| `changerModeProgrammes(mode)` | Bascule entre « Un candidat » et « Comparer deux candidats » |
-| `brancherProgrammes()` | Remplit les deux listes de la comparaison, branche les écouteurs |
-| `appliquerParamsProgrammes(params)` | Ouvre la fiche ou la comparaison demandée par l'adresse ; sans paramètre, garde l'affichage précédent |
-| `rendreComparaison()` | Les deux candidats côte à côte : en bref, notes par sujet, mesures dépliables, ce qui coince. Si les deux choix sont identiques, décale le second |
+| `rendreGalerie()` | Deux galeries : les sept candidats du classement, puis « Les autres candidatures » (triées par nombre de propositions) |
+| `identite(id)`, `carteCandidat(id)`, `portraitImg()` | Nom, parti et couleur depuis `candidats.json` ou, à défaut, depuis `programmes.json` ; carte de la galerie ; photo ou médaillon aux initiales |
+| `afficherGalerie()` | Montre la galerie, masque le programme |
+| `afficherProgramme(id, themeId, propIndex)` | Trois vues : les domaines du candidat ; les propositions d'un domaine ; la fiche détaillée d'une proposition. Met l'adresse à jour |
+| `domainesHtml(prog)` | Une tuile colorée par domaine : pictogramme, nom, nombre de propositions |
+| `propositionsHtml(bloc)` | La liste des propositions d'un domaine : pictogramme et titre seulement |
+| `detailHtml(bloc, i)` | La fiche d'une proposition : résumé, six rubriques (`RUBRIQUES`), boutons précédente / suivante |
+| `ICONES` | La bibliothèque de pictogrammes SVG. Ajouter une entrée pour un nouveau pictogramme |
+| `DOMAINES` | Pour chaque domaine : pictogramme et couleur. Ajouter une entrée quand on ajoute une thématique dans `programmes.json` |
+| `sourcesHtml(prog)` | Bloc « À la source », date de collecte et crédit de la photo |
+| `vignette(c)` | Petite photo ronde utilisée sur l'accueil (section Outils) |
+| `brancherProgrammes()` | Remplit la galerie, branche les clics (portrait, retour, domaine, proposition) |
+| `appliquerParamsProgrammes(params)` | `?c=…` : domaines ; `&t=…` : propositions du domaine ; `&p=…` : fiche de la proposition (numéro à partir de 1) |
 
 **6 bis. Histoire**
 
@@ -795,7 +873,7 @@ Lancer : `python3 -m pytest`. **47 tests**, aucun ne touche au réseau.
 | `test_validation_controle_les_liens` | Chaque candidat a des liens ; un lien en http ou d'un type inconnu est bloqué |
 | `test_validation_controle_l_histoire` | Tous les candidats ont `en_bref` et `histoire` ; une frise mal formée ou un « en bref » vide est bloqué |
 
-### `test_matieres_api.py` (6 tests)
+### `test_matieres_api.py` (7 tests)
 
 Les sources externes sont remplacées par des données fictives (`monkeypatch`), et
 le cache est écrit dans un dossier temporaire.
@@ -826,6 +904,14 @@ mesure de ceux qui ont bougé ; arguments (longueur, liens, limite horaire) ;
 réactions ; trois signalements masquent ; suppression par l'auteur ou
 l'administrateur ; rencontres (lieu réservé aux inscrits, places, dates) ; routes.
 
+### `test_enseignes.py` (6 tests)
+
+Prix ramené au kilo et au litre ; bio écarté, prix habituel retenu pour une
+promotion, fruits et légumes au kilo seulement ; reconnaissance des enseignes
+(« Super Unic » n'est pas Super U) ; médiane par enseigne, valeur aberrante et
+relevé étranger écartés ; collecte, lecture et route `/api/enseignes`, avec et
+sans données.
+
 ## 7. Les parcours, étape par étape
 
 ### A. Démarrage du serveur
@@ -852,7 +938,7 @@ l'administrateur ; rencontres (lieu réservé aux inscrits, places, dates) ; rou
     glossaire.json
 5.  rendreAccueil()        → le point du moment, les candidats, les trois entrées
     rendreSituation()      → graphique de dette
-    brancherProgrammes()   → pastilles des candidats, listes de la comparaison
+    brancherProgrammes()   → galerie des portraits
     rendreCurseurs()       → un curseur par thème, puis premier classement
     rendreMethode()        → tableau des thèmes
     appliquerGlossaire()   → mots soulignés dans Situation et Méthode
@@ -1130,6 +1216,69 @@ il rattrape les exécutions manquées au réveil.
 Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé dans
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
+
+### 17 novembre 2026 — le prix selon l'enseigne, panier réparé
+
+**Correctif.** L'inflation et « Mon panier » restaient sur « Chargement… » :
+le branchement des curseurs de lecture des marchés visait toutes les courbes de
+la page, y compris celle de l'inflation encore vide, et plantait avant de
+charger les données de l'Insee. Il ne vise plus que ses propres courbes, et
+`brancherCourbe` ignore une courbe sans données et ne cumule plus les écouteurs.
+
+**Nouveau.** Bloc « Le prix selon l'enseigne » : 26 produits (épicerie, crèmerie,
+boissons, fruits et légumes) chez E.Leclerc, Carrefour, Intermarché, Super U,
+Lidl et Auchan, au kilo ou au litre, avec la moyenne, l'enseigne la moins chère
+en vert et un classement « plus ou moins cher que la moyenne ». Source :
+Open Prices. Nouveaux `backend/enseignes.py`, `enseignes.json`, route
+`/api/enseignes`, `tests/test_enseignes.py` (6 tests).
+
+### 16 novembre 2026 (soir) — onglet Les prix
+
+**Front.** Bande défilante façon bourse (prix du quotidien sur un an, pompe sur
+30 jours, pétrole, gaz et blé), bloc inflation (chiffre du mois, courbe sur trois
+ans, barres par poste), « Mon panier » (l'utilisateur compose ses achats du mois,
+enregistrés dans le navigateur ; le calcul est fait par `/api/panier`), cartes
+des prix du quotidien filtrables par famille. Les matières premières passent en
+fin de page, sous « Les marchés mondiaux ».
+
+**Données.** Nouveau `conso.json` : 11 postes d'inflation et 43 produits suivis
+par l'Insee, mis à jour automatiquement (octobre 2026 : inflation 3,4 %).
+
+### 16 novembre 2026 (fin) — jusqu'à 100 propositions par candidat
+
+**Données.** `programmes.json` passe à environ 1 750 propositions : jusqu'à 100 par
+candidat, ou toutes celles publiées quand il y en a moins. Les propositions
+ajoutées ont un titre, une explication et un pictogramme ; seules les premières
+de chaque candidat ont la fiche détaillée en six rubriques. Une proposition sans
+fiche ouvre une page avec son explication seule.
+
+### 16 novembre 2026 (suite) — toutes les candidatures
+
+**Données.** 21 candidatures ajoutées à l'onglet Programmes, hors classement :
+Zemmour, Dupont-Aignan, Roussel, Ruffin, Bertrand, Lisnard, Villepin, Asselineau,
+Philippot, Branco, Mikolajczak, Kazib, Arthaud, Labib, Batho, Polony, Cazeneuve,
+Bouamrane, Dubuisson, et sans programme publié Riner et Becht. 170 propositions
+(les principales de chaque candidat, au plus douze), relevées à partir du
+recensement de Votons 2027 qui cite les sources officielles, avec les mêmes
+fiches détaillées. Pour Zemmour (programme européen 2024) et Roussel (programme
+2022), le texte de référence est ancien : c'est indiqué sous leur programme.
+
+### 16 novembre 2026 — onglet Programmes par portraits et thématiques
+
+**Front.** L'onglet « Les programmes » devient une galerie de portraits ; un clic
+ouvre les domaines du candidat (une tuile colorée et illustrée par domaine), un
+clic sur un domaine affiche ses propositions (pictogramme et titre), et un clic
+sur une proposition ouvre sa fiche détaillée : à quoi elle répond, pourquoi le
+candidat la propose, comment la mettre en place, coût, obstacles juridiques, but. La comparaison de deux candidats, les notes et les deux
+lectures économiques sont retirées de cet onglet (le classement et le profil
+sont inchangés).
+
+**Données.** Nouveau `programmes.json` : 563 propositions en 17 thématiques,
+relevées sur les sites et PDF officiels (L'Avenir en commun, programme
+d'Édouard Philippe, chantiers de Gabriel Attal, livrets LR, Acte I de Place
+publique, programme des Écologistes ; RN via un recensement tiers). Portraits
+dans `frontend/images/candidats/`, issus de Wikimedia Commons, crédités sous
+chaque programme. Nouvelle route `/api/programmes`, contrôlée au démarrage.
 
 ### 15 novembre 2026 — version 3
 

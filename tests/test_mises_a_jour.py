@@ -144,6 +144,10 @@ def test_synchro_installe_une_nouvelle_version(depot):
         candidats = json.loads((data / "candidats.json").read_text(encoding="utf-8"))
         candidats.append({**candidats[0], "id": "nouveau", "nom": "Camille Exemple"})
         (data / "candidats.json").write_text(json.dumps(candidats, ensure_ascii=False), encoding="utf-8")
+        # Tout candidat du classement a aussi son programme
+        prog = json.loads((data / "programmes.json").read_text(encoding="utf-8"))
+        prog["candidats"]["nouveau"] = prog["candidats"][candidats[0]["id"]]
+        (data / "programmes.json").write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
 
     _publier(depot, depart + 1, ajouter_candidat)
     resume = synchro.synchroniser(force=True)

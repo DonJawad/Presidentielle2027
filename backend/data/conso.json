@@ -1,0 +1,68 @@
+{
+  "_aide": "Prix de détail et inflation publiés chaque mois par l'Insee (banque de données macroéconomiques). Pour ajouter un produit : trouvez son identifiant (idbank, 9 chiffres) sur insee.fr, copiez un bloc de « produits ». « facteur » convertit le prix publié dans l'unité affichée (ex. 0,25 pour passer du kilo de baguette à la baguette de 250 g). « quantite_type » sert au panier proposé par défaut (quantité achetée par mois).",
+
+  "source": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM",
+  "debut": "2019-01",
+
+  "inflation": [
+    {"id": "ensemble", "nom": "Tous les prix", "idbank": "011814632"},
+    {"id": "alimentation", "nom": "Alimentation", "idbank": "011813719"},
+    {"id": "frais", "nom": "Produits frais", "idbank": "011813740"},
+    {"id": "energie", "nom": "Énergie", "idbank": "011813866"},
+    {"id": "petrole", "nom": "Carburants et fioul", "idbank": "011813887"},
+    {"id": "services", "nom": "Services", "idbank": "011813908"},
+    {"id": "loyers", "nom": "Loyers, eau, ordures", "idbank": "011813929"},
+    {"id": "transports", "nom": "Transports et communications", "idbank": "011813971"},
+    {"id": "manufactures", "nom": "Produits manufacturés", "idbank": "011813782"},
+    {"id": "sante", "nom": "Produits de santé", "idbank": "011813824"},
+    {"id": "tabac", "nom": "Tabac", "idbank": "011814112"}
+  ],
+
+  "produits": [
+    {"id": "baguette", "nom": "Baguette", "idbank": "000442423", "facteur": 0.25, "unite": "la baguette de 250 g", "famille": "Alimentation", "icone": "epi", "quantite_type": 20},
+    {"id": "pommes", "nom": "Pommes", "idbank": "000641367", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 3},
+    {"id": "bananes", "nom": "Bananes", "idbank": "000641432", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 2},
+    {"id": "oranges", "nom": "Oranges", "idbank": "000641365", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 2},
+    {"id": "clementines", "nom": "Clémentines", "idbank": "000641435", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "poires", "nom": "Poires", "idbank": "000641369", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "citrons", "nom": "Citrons", "idbank": "000641434", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "kiwi", "nom": "Kiwi", "idbank": "001791257", "facteur": 1, "unite": "la pièce", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "tomates", "nom": "Tomates", "idbank": "000641429", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 2},
+    {"id": "carottes", "nom": "Carottes", "idbank": "000641422", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 2},
+    {"id": "pdt", "nom": "Pommes de terre", "idbank": "000641360", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 4},
+    {"id": "oignons", "nom": "Oignons", "idbank": "000641427", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 1},
+    {"id": "poireaux", "nom": "Poireaux", "idbank": "000641428", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "courgettes", "nom": "Courgettes", "idbank": "000641425", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 1},
+    {"id": "endives", "nom": "Endives", "idbank": "000641426", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "champignons", "nom": "Champignons de Paris", "idbank": "000641423", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "haricots", "nom": "Haricots verts", "idbank": "000641359", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "poivrons", "nom": "Poivrons", "idbank": "010596274", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "choufleur", "nom": "Chou-fleur", "idbank": "001791254", "facteur": 1, "unite": "la pièce", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "avocat", "nom": "Avocat", "idbank": "001791255", "facteur": 1, "unite": "la pièce", "famille": "Alimentation", "icone": "pousse", "quantite_type": 0},
+    {"id": "bifteck", "nom": "Bœuf : bifteck", "idbank": "000442436", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 1},
+    {"id": "entrecote", "nom": "Bœuf : entrecôte", "idbank": "000442435", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 0},
+    {"id": "porc", "nom": "Porc : rôti", "idbank": "000442448", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 1},
+    {"id": "veau", "nom": "Veau : escalope", "idbank": "000442441", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 0},
+    {"id": "jambon", "nom": "Jambon supérieur", "idbank": "000849397", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 1},
+    {"id": "lapin", "nom": "Lapin", "idbank": "000442453", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "patte", "quantite_type": 0},
+    {"id": "merlan", "nom": "Filet de merlan", "idbank": "000641408", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "poisson", "quantite_type": 0},
+    {"id": "moules", "nom": "Moules", "idbank": "000641418", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "poisson", "quantite_type": 0},
+    {"id": "crevettes", "nom": "Crevettes roses", "idbank": "000641354", "facteur": 1, "unite": "le kg", "famille": "Alimentation", "icone": "poisson", "quantite_type": 0},
+
+    {"id": "gazole", "nom": "Gazole", "idbank": "000442588", "facteur": 1, "unite": "le litre", "famille": "Énergie", "icone": "carburant", "quantite_type": 60},
+    {"id": "e10", "nom": "Sans plomb 95-E10", "idbank": "010596132", "facteur": 1, "unite": "le litre", "famille": "Énergie", "icone": "carburant", "quantite_type": 0},
+    {"id": "sp95", "nom": "Sans plomb 95", "idbank": "000849411", "facteur": 1, "unite": "le litre", "famille": "Énergie", "icone": "carburant", "quantite_type": 0},
+    {"id": "sp98", "nom": "Sans plomb 98", "idbank": "000442589", "facteur": 1, "unite": "le litre", "famille": "Énergie", "icone": "carburant", "quantite_type": 0},
+    {"id": "fioul", "nom": "Fioul domestique", "idbank": "000442573", "facteur": 0.001, "unite": "le litre (livré par 1 000 L)", "famille": "Énergie", "icone": "flamme", "quantite_type": 0},
+    {"id": "butane", "nom": "Bouteille de butane", "idbank": "000442572", "facteur": 1, "unite": "la bouteille de 13 kg", "famille": "Énergie", "icone": "flamme", "quantite_type": 0},
+
+    {"id": "eau", "nom": "Eau du robinet", "idbank": "001634676", "facteur": 0.008333, "unite": "le m³ (abonnement compris)", "famille": "Logement et services", "icone": "goutte", "quantite_type": 10},
+    {"id": "plombier", "nom": "Plombier", "idbank": "000442580", "facteur": 1, "unite": "l'heure", "famille": "Logement et services", "icone": "outil", "quantite_type": 0},
+    {"id": "electricien", "nom": "Électricien", "idbank": "000496225", "facteur": 1, "unite": "l'heure", "famille": "Logement et services", "icone": "eclair", "quantite_type": 0},
+    {"id": "garagiste", "nom": "Garagiste (mécanique)", "idbank": "000849400", "facteur": 1, "unite": "l'heure", "famille": "Logement et services", "icone": "voiture", "quantite_type": 0},
+    {"id": "carrossier", "nom": "Carrossier", "idbank": "000849401", "facteur": 1, "unite": "l'heure", "famille": "Logement et services", "icone": "voiture", "quantite_type": 0},
+    {"id": "coiffeur", "nom": "Coiffeur (couleur et brushing)", "idbank": "000442603", "facteur": 1, "unite": "la prestation", "famille": "Logement et services", "icone": "personne", "quantite_type": 0},
+    {"id": "biere", "nom": "Demi de bière au café", "idbank": "000806957", "facteur": 1, "unite": "le demi", "famille": "Logement et services", "icone": "panier", "quantite_type": 0},
+    {"id": "cola", "nom": "Soda au café", "idbank": "000670983", "facteur": 1, "unite": "le verre", "famille": "Logement et services", "icone": "panier", "quantite_type": 0}
+  ]
+}

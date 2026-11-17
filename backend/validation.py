@@ -2,11 +2,16 @@
 
 Lancer à la main :  python -m backend.validation
 """
-from . import donnees
+import re
+
+from . import config, donnees
 from .profil import CHAMPS, TYPES_CALCUL
 
 TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
 TYPES_JOURNAL = ("programme", "candidat", "contexte", "outil")
+
+# Champs facultatifs de la fiche détaillée d'une proposition (programmes.json).
+CHAMPS_DETAIL = ("icone", "probleme", "pourquoi", "comment", "cout", "juridique", "but")
 
 
 def _verifier_condition(condition: dict, ou: str) -> list[str]:
@@ -141,6 +146,44 @@ def _verifier_mises_a_jour(ids_themes: set, ids_candidats: set) -> list[str]:
     return problemes
 
 
+def _verifier_programmes(prog: dict, ids_candidats: set) -> list[str]:
+    """programmes.json : une photo, des sources et des propositions classées par thématique."""
+    problemes = []
+    ids_themes = {t.get("id") for t in prog.get("themes", [])}
+    fiches = prog.get("candidats", {})
+    for nom in ids_candidats - set(fiches):
+        problemes.append(f"programmes.json : aucun programme pour le candidat « {nom} »")
+    for nom, fiche in fiches.items():
+        ou = f"programmes.json [{nom}]"
+        hors_classement = nom not in ids_candidats
+        if hors_classement:
+            # Candidat présent seulement dans l'onglet Programmes : son identité est ici.
+            for cle in ("nom", "parti", "couleur"):
+                if not fiche.get(cle):
+                    problemes.append(f"{ou} : « {cle} » obligatoire pour un candidat absent de candidats.json")
+        photo = fiche.get("photo")
+        if photo is None and not hors_classement:
+            problemes.append(f"{ou} : photo obligatoire pour les candidats du classement")
+        if photo is not None and (not photo.get("fichier") or not (config.FRONTEND / photo["fichier"]).is_file()):
+            problemes.append(f"{ou} : photo introuvable dans frontend/ (« {photo.get('fichier')} »)")
+        for s in fiche.get("sources", []):
+            if not (s.get("titre") and str(s.get("url", "")).startswith("https://")):
+                problemes.append(f"{ou} : source invalide (titre, url en https://)")
+        if not fiche.get("themes") and not hors_classement:
+            problemes.append(f"{ou} : aucune proposition")
+        for bloc in fiche.get("themes", []):
+            if bloc.get("id") not in ids_themes:
+                problemes.append(f"{ou} : thématique inconnue « {bloc.get('id')} »")
+            for i, p in enumerate(bloc.get("propositions", [])):
+                if not (isinstance(p.get("titre"), str) and p["titre"].strip()
+                        and isinstance(p.get("explication"), str) and p["explication"].strip()):
+                    problemes.append(f"{ou} {bloc.get('id')}, proposition {i + 1} : titre et explication obligatoires")
+                for cle in CHAMPS_DETAIL:
+                    if cle in p and not (isinstance(p[cle], str) and p[cle].strip()):
+                        problemes.append(f"{ou} {bloc.get('id')}, proposition {i + 1} : « {cle} » doit être un texte non vide")
+    return problemes
+
+
 def valider() -> list[str]:
     problemes: list[str] = []
     try:
@@ -150,6 +193,9 @@ def valider() -> list[str]:
         donnees.contexte()
         profils = donnees.profils_types()
         conf_m = donnees.matieres()
+        conf_c = donnees.conso()
+        conf_e = donnees.enseignes()
+        prog = donnees.programmes()
     except donnees.ErreurDonnees as e:
         return [str(e)]
 
@@ -199,6 +245,53 @@ def valider() -> list[str]:
     for m in conf_m.get("yahoo", []):
         if m.get("devise") not in ("USD", "EUR", "aucune"):
             problemes.append(f"matieres.json [{m.get('id')}] : devise doit valoir USD, EUR ou aucune")
+    problemes += _verifier_programmes(prog, vus)
+    vus_c = set()
+    for groupe in ("inflation", "produits"):
+        for s in conf_c.get(groupe, []):
+            ou = f"conso.json [{s.get('id', '?')}]"
+            if s.get("id") in vus_c:
+                problemes.append(f"{ou} : identifiant en double")
+            vus_c.add(s.get("id"))
+            if not (isinstance(s.get("idbank"), str) and s["idbank"].isdigit() and len(s["idbank"]) == 9):
+                problemes.append(f"{ou} : idbank doit faire 9 chiffres, entre guillemets")
+            if groupe == "produits":
+                for cle in ("nom", "unite", "famille", "icone"):
+                    if not s.get(cle):
+                        problemes.append(f"{ou} : « {cle} » manquant")
+                if not isinstance(s.get("facteur"), (int, float)) or s["facteur"] <= 0:
+                    problemes.append(f"{ou} : facteur doit être un nombre positif")
+    problemes += _verifier_enseignes(conf_e)
+    return problemes
+
+
+def _verifier_enseignes(conf: dict) -> list[str]:
+    problemes, vus = [], set()
+    for e in conf.get("enseignes", []):
+        ou = f"enseignes.json [{e.get('id', '?')}]"
+        if not e.get("id") or not e.get("nom") or e["id"] in vus:
+            problemes.append(f"{ou} : identifiant ou nom manquant, ou identifiant en double")
+        vus.add(e.get("id"))
+        try:
+            re.compile(e.get("motif") or "")
+        except re.error as err:
+            problemes.append(f"{ou} : motif invalide ({err})")
+        if not e.get("motif"):
+            problemes.append(f"{ou} : motif manquant")
+    vus = set()
+    for p in conf.get("produits", []):
+        ou = f"enseignes.json [{p.get('id', '?')}]"
+        if p.get("id") in vus:
+            problemes.append(f"{ou} : identifiant en double")
+        vus.add(p.get("id"))
+        for cle in ("nom", "famille", "icone"):
+            if not p.get(cle):
+                problemes.append(f"{ou} : « {cle} » manquant")
+        if bool(p.get("categorie")) == bool(p.get("vrac")):
+            problemes.append(f"{ou} : indiquez soit « categorie » (produit emballé), soit « vrac »")
+        mesures = ("kg", "piece") if p.get("vrac") else ("kg", "l")
+        if p.get("mesure") not in mesures:
+            problemes.append(f"{ou} : mesure doit valoir {' ou '.join(mesures)}")
     return problemes
 
 
