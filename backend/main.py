@@ -10,7 +10,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, conso, debats, donnees, enseignes, indicateurs, matieres, notation, planification, synchro
+from . import chiffrage, config, conso, debats, donnees, enseignes, indicateurs, matieres, notation, planification, sondages, synchro
 from . import profil as moteur_profil
 from .modeles import (OPTIONS, DemandeArgument, DemandeClassement, DemandeInscription, DemandePanier,
                       DemandePosition, DemandeProfil, DemandeRencontre)
@@ -141,6 +141,28 @@ def lire_programmes():
 
 # ------------------------------------------------------------ notation
 
+@app.get("/api/chiffrage", tags=["Contenus"])
+def lire_chiffrage():
+    """Recettes et dépenses approximatives de chaque programme, et projection du déficit et de la dette."""
+    return chiffrage.calculer()
+
+
+@app.get("/api/sondages", tags=["Sondages"])
+def lire_sondages():
+    """Les trois instituts suivis. Relit la page des sondages une fois par jour, en arrière-plan."""
+    sondages.rafraichir_en_fond()
+    return {"instituts": sondages.resume(), "releve": sondages.releve().get("releve")}
+
+
+@app.get("/api/sondages/{institut}", tags=["Sondages"])
+def lire_sondages_institut(institut: str, periode: str = Query("6m", pattern="^(1m|6m|12m)$")):
+    """Classement, évolutions, courbes et projection pour un institut et une période."""
+    try:
+        return sondages.calculer(institut, periode)
+    except ValueError as e:
+        raise HTTPException(404, str(e)) from e
+
+
 @app.get("/api/parcours", tags=["Contenus"])
 def lire_parcours():
     return donnees.parcours()
@@ -158,7 +180,10 @@ def calculer_classement(demande: DemandeClassement):
 
 @app.get("/api/profil/options", tags=["Profil"])
 def options_profil():
+    s = donnees.sujets()
     return {"options": OPTIONS, "themes": [{"id": t["id"], "nom": t["nom"]} for t in donnees.themes()],
+            "sujets": [{k: v for k, v in x.items() if k != "positions"} for x in s["sujets"]],
+            "importances": s["importances"], "sources_sujets": s["sources"],
             "beta_defaut": donnees.parametres()["beta_defaut"]}
 
 

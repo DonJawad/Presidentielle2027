@@ -1,0 +1,5334 @@
+{
+ "premier_tour": [
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.5,
+    "Édouard Philippe": 15.0,
+    "Dominique de Villepin": 2.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 10.0,
+    "Dominique de Villepin": 3.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 5.5,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 1.5,
+    "François Ruffin": 3.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 8.5,
+    "David Lisnard": 10.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.5,
+    "Fabien Roussel": 2.5,
+    "Raphaël Glucksmann": 13.5,
+    "Édouard Philippe": 13.0,
+    "David Lisnard": 9.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 32.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+   "date": "2026-11-13",
+   "echantillon": 1391,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 1.5,
+    "Natacha Polony": 1.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.5,
+    "Gabriel Attal": 4.0,
+    "Teddy Riner": 4.5,
+    "Édouard Philippe": 9.5,
+    "David Lisnard": 8.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.cnews.fr/france/2026-11-12/presidentielle-2027-marine-le-pen-reste-en-tete-des-intentions-de-vote-teddy",
+   "date": "2026-11-12",
+   "echantillon": 964,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Karim Bouamrane": 0.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 3.0,
+    "Teddy Riner": 4.0,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 9.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.cnews.fr/france/2026-11-12/presidentielle-2027-marine-le-pen-reste-en-tete-des-intentions-de-vote-teddy",
+   "date": "2026-11-12",
+   "echantillon": 964,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Karim Bouamrane": 1.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 4.0,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 10.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 2.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+   "date": "2026-11-10",
+   "echantillon": 982,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 4.0,
+    "Édouard Philippe": 11.0,
+    "David Lisnard": 10.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+   "date": "2026-11-10",
+   "echantillon": 982,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 11.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+   "date": "2026-11-10",
+   "echantillon": 982,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 10.0,
+    "David Lisnard": 12.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.politico.eu/article/sondage-exclusif-2027-christine-lagarde-bien-accueillie-par-les-electeurs-du-centre/",
+   "date": "2026-11-10",
+   "echantillon": 1242,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 1.5,
+    "Natacha Polony": 3.0,
+    "François Ruffin": 2.0,
+    "Marine Tondelier": 1.0,
+    "Raphaël Glucksmann": 8.0,
+    "Gabriel Attal": 2.0,
+    "Teddy Riner": 2.0,
+    "Christine Lagarde": 8.0,
+    "Édouard Philippe": 8.0,
+    "Dominique de Villepin": 1.0,
+    "David Lisnard": 8.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 27.0,
+    "François Asselineau": 1.0,
+    "Éric Zemmour": 2.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.politico.eu/article/sondage-exclusif-2027-christine-lagarde-bien-accueillie-par-les-electeurs-du-centre/",
+   "date": "2026-11-10",
+   "echantillon": 1242,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 1.5,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 13.5,
+    "David Lisnard": 10.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 30.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.politico.eu/article/sondage-exclusif-2027-christine-lagarde-bien-accueillie-par-les-electeurs-du-centre/",
+   "date": "2026-11-10",
+   "echantillon": 1242,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 21.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 1.5,
+    "Raphaël Glucksmann": 10.0,
+    "Christine Lagarde": 14.0,
+    "David Lisnard": 10.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 30.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 12.0,
+    "Dominique de Villepin": 2.0,
+    "David Lisnard": 9.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 9.0,
+    "Dominique de Villepin": 2.0,
+    "David Lisnard": 9.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 11.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 10.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-a-six-mois-de-la-presidentielle-2027-marine-le-pen-et-jean-luc-melenchon-sans-adversaires-au-premier-tour-philippe-attal-retailleau-lisnard-2473663.html",
+   "date": "2026-10-29",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 9.5,
+    "David Lisnard": 7.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-a-six-mois-de-la-presidentielle-2027-marine-le-pen-et-jean-luc-melenchon-sans-adversaires-au-premier-tour-philippe-attal-retailleau-lisnard-2473663.html",
+   "date": "2026-10-29",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 9.0,
+    "David Lisnard": 7.5,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-a-six-mois-de-la-presidentielle-2027-marine-le-pen-et-jean-luc-melenchon-sans-adversaires-au-premier-tour-philippe-attal-retailleau-lisnard-2473663.html",
+   "date": "2026-10-29",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 11.5,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-a-six-mois-de-la-presidentielle-2027-marine-le-pen-et-jean-luc-melenchon-sans-adversaires-au-premier-tour-philippe-attal-retailleau-lisnard-2473663.html",
+   "date": "2026-10-29",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 15.0,
+    "David Lisnard": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+   "date": "2026-10-22",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 4.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+   "date": "2026-10-22",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 14.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+   "date": "2026-10-22",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 15.5,
+    "Gabriel Attal": 9.5,
+    "Bruno Retailleau": 11.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+   "date": "2026-10-22",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 14.0,
+    "David Lisnard": 6.5,
+    "Bruno Retailleau": 5.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+   "date": "2026-10-22",
+   "echantillon": 973,
+   "resultats": {
+    "Nathalie Arthaud": 0.25,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 1.0,
+    "Karim Bouamrane": 0.25,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 4.0,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 6.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/wp-content/uploads/2026/10/ITV-Politico-Octobre-C17.pdf",
+   "date": "2026-10-22",
+   "echantillon": 3000,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/wp-content/uploads/2026/10/ITV-Politico-Octobre-C17.pdf",
+   "date": "2026-10-22",
+   "echantillon": 3000,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 19.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 12.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Marine Le Pen": 32.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/wp-content/uploads/2026/10/ITV-Politico-Octobre-C17.pdf",
+   "date": "2026-10-22",
+   "echantillon": 3000,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 19.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.5,
+    "François Hollande": 6.5,
+    "Édouard Philippe": 17.0,
+    "David Lisnard": 8.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 30.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 15.0,
+    "Dominique de Villepin": 1.0,
+    "David Lisnard": 7.0,
+    "Bruno Retailleau": 4.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 10.0,
+    "Dominique de Villepin": 2.0,
+    "David Lisnard": 8.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 11.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.5,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.5,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.5,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 14.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 16.0,
+    "Gabriel Attal": 13.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.0,
+    "Raphaël Glucksmann": 16.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "François Hollande": 10.0,
+    "Gabriel Attal": 6.5,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 1.5,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 4.0,
+    "Édouard Philippe": 12.0,
+    "Dominique de Villepin": 1.5,
+    "David Lisnard": 5.5,
+    "Bruno Retailleau": 5.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 13.0,
+    "David Lisnard": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 2.0,
+    "Marine Tondelier": 3.0,
+    "Natacha Polony": 1.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 15.5,
+    "Édouard Philippe": 16.5,
+    "Dominique de Villepin": 2.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 32.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 16.5,
+    "Gabriel Attal": 10.5,
+    "Dominique de Villepin": 3.0,
+    "Bruno Retailleau": 9.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 15.0,
+    "Édouard Philippe": 15.5,
+    "David Lisnard": 5.5,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 1.5,
+    "François Ruffin": 3.0,
+    "Raphaël Glucksmann": 16.5,
+    "Gabriel Attal": 9.5,
+    "David Lisnard": 6.5,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 15.5,
+    "Gabriel Attal": 4.5,
+    "Édouard Philippe": 13.5,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 32.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 2.5,
+    "Natacha Polony": 1.5,
+    "Raphaël Glucksmann": 16.0,
+    "Édouard Philippe": 16.5,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-en-tete-dans-tous-les-scenarios-lisnard-a-egalite-avec-retailleau/",
+   "date": "2026-10-15",
+   "echantillon": 1263,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 17.0,
+    "David Lisnard": 7.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-en-tete-dans-tous-les-scenarios-lisnard-a-egalite-avec-retailleau/",
+   "date": "2026-10-15",
+   "echantillon": 1263,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 20.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.5,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-en-tete-dans-tous-les-scenarios-lisnard-a-egalite-avec-retailleau/",
+   "date": "2026-10-15",
+   "echantillon": 1263,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 16.0,
+    "Bruno Retailleau": 17.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-en-tete-dans-tous-les-scenarios-lisnard-a-egalite-avec-retailleau/",
+   "date": "2026-10-15",
+   "echantillon": 1263,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 20.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 16.0,
+    "David Lisnard": 17.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-en-tete-dans-tous-les-scenarios-lisnard-a-egalite-avec-retailleau/",
+   "date": "2026-10-15",
+   "echantillon": 1263,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 13.5,
+    "Gabriel Attal": 17.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Marine Le Pen": 35.5,
+    "Éric Zemmour": 5.5
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 6.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 10.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 6.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 10.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 6.0,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 6.0,
+    "François Hollande": 9.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 2.0,
+    "Marine Tondelier": 5.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 8.0,
+    "Dominique de Villepin": 1.0,
+    "David Lisnard": 4.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.europe1.fr/politique/sondage-presidentielle-2027-marine-le-pen-largement-en-tete-au-1er-tour-et-gagnante-dans-tous-les-scenarios-de-2nd-tour-1152020",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 2.0,
+    "Karim Bouamrane": 0.25,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 4.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 7.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 16.0,
+    "Gabriel Attal": 11.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 15.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+   "date": "2026-10-14",
+   "echantillon": 1525,
+   "resultats": {
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 11.5,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 13.0,
+    "Dominique de Villepin": 1.5,
+    "David Lisnard": 6.0,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+   "date": "2026-10-14",
+   "echantillon": 1525,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 16.0,
+    "Gabriel Attal": 13.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+   "date": "2026-10-14",
+   "echantillon": 1525,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 13.5,
+    "Édouard Philippe": 18.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+   "date": "2026-10-14",
+   "echantillon": 1525,
+   "resultats": {
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 12.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "François Hollande": 7.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 5.0,
+    "François Hollande": 7.0,
+    "Gabriel Attal": 12.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/",
+   "date": "2026-10-07",
+   "echantillon": 12005,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.5,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/",
+   "date": "2026-10-07",
+   "echantillon": 12005,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 10.5,
+    "Gabriel Attal": 11.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 5.5,
+    "Olivier Faure": 4.0,
+    "Gabriel Attal": 17.0,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.0,
+    "Olivier Faure": 3.0,
+    "Édouard Philippe": 23.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 6.0,
+    "Ségolène Royal": 3.0,
+    "Édouard Philippe": 24.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.5,
+    "Jérôme Guedj": 3.0,
+    "Édouard Philippe": 23.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 6.0,
+    "Emmanuel Maurel": 1.0,
+    "Édouard Philippe": 23.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 5.0,
+    "François Hollande": 8.0,
+    "Édouard Philippe": 22.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+   "date": "2026-09-29",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 3.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.0,
+    "Gabriel Attal": 7.0,
+    "Édouard Philippe": 15.0,
+    "Dominique de Villepin": 2.0,
+    "David Lisnard": 3.5,
+    "Bruno Retailleau": 5.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 5.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 12.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "François Hollande": 7.0,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 5.0,
+    "François Hollande": 8.0,
+    "Gabriel Attal": 13.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 8.0,
+    "Gabriel Attal": 9.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.0,
+    "Bruno Le Maire": 3.0,
+    "Édouard Philippe": 13.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 7.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 4.0,
+    "Olivier Faure": 5.0,
+    "Gabriel Attal": 9.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+   "date": "2026-09-21",
+   "echantillon": 1103,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 1.0,
+    "François Ruffin": 2.0,
+    "Marine Tondelier": 2.0,
+    "François Hollande": 4.0,
+    "Raphaël Glucksmann": 5.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 10.0,
+    "Dominique de Villepin": 2.0,
+    "Xavier Bertrand": 1.0,
+    "David Lisnard": 2.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-largement-en-tete-melenchon-et-philippe-au-coude-a-coude/",
+   "date": "2026-09-16",
+   "echantillon": 1943,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 19.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-largement-en-tete-melenchon-et-philippe-au-coude-a-coude/",
+   "date": "2026-09-16",
+   "echantillon": 1943,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 13.5,
+    "Bruno Retailleau": 9.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/presidentielle-2027-le-pen-largement-en-tete-melenchon-et-philippe-au-coude-a-coude/",
+   "date": "2026-09-16",
+   "echantillon": 1943,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 19.5,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "François Hollande": 7.5,
+    "Édouard Philippe": 19.5,
+    "David Lisnard": 5.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 4.0,
+    "Marine Le Pen": 30.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+   "date": "2026-09-10",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "Karim Bouamrane": 1.0,
+    "François Hollande": 7.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 16.0,
+    "David Lisnard": 2.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 2.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+   "date": "2026-09-10",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 4.0,
+    "Marine Tondelier": 3.0,
+    "Ségolène Royal": 3.0,
+    "Karim Bouamrane": 1.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 16.0,
+    "David Lisnard": 2.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 2.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+   "date": "2026-09-10",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Karim Bouamrane": 0.5,
+    "Raphaël Glucksmann": 9.0,
+    "Gabriel Attal": 7.0,
+    "Édouard Philippe": 15.0,
+    "David Lisnard": 2.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 2.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-en-leger-recul-pour-la-premiere-fois-jean-luc-melenchon-se-stabilise-aux-portes-du-second-tour-7900671878",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-en-leger-recul-pour-la-premiere-fois-jean-luc-melenchon-se-stabilise-aux-portes-du-second-tour-7900671878",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-en-leger-recul-pour-la-premiere-fois-jean-luc-melenchon-se-stabilise-aux-portes-du-second-tour-7900671878",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-en-leger-recul-pour-la-premiere-fois-jean-luc-melenchon-se-stabilise-aux-portes-du-second-tour-7900671878",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "François Hollande": 7.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-en-leger-recul-pour-la-premiere-fois-jean-luc-melenchon-se-stabilise-aux-portes-du-second-tour-7900671878",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "François Hollande": 7.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+   "date": "2026-09-09",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 9.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+   "date": "2026-09-09",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 12.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 12.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+   "date": "2026-09-09",
+   "echantillon": 1001,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 1.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 11.5,
+    "Gabriel Attal": 6.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 12.5,
+    "Édouard Philippe": 17.5,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.5,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.5,
+    "Raphaël Glucksmann": 13.5,
+    "Gabriel Attal": 13.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.5,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 5.0,
+    "Olivier Faure": 4.5,
+    "Gabriel Attal": 7.5,
+    "Édouard Philippe": 16.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 16.5,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.5,
+    "Olivier Faure": 5.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-le-point-7-mois-du-scrutin",
+   "date": "2026-09-09",
+   "echantillon": 13060,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.5,
+    "Olivier Faure": 5.5,
+    "Gabriel Attal": 15.5,
+    "Bruno Retailleau": 10.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lejdd.fr/politique/sondage-presidentielle-marine-le-pen-le-poids-detre-favorite-182718",
+   "date": "2026-09-03",
+   "echantillon": 1003,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 13.0,
+    "Bruno Retailleau": 11.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lejdd.fr/politique/sondage-presidentielle-marine-le-pen-le-poids-detre-favorite-182718",
+   "date": "2026-09-03",
+   "echantillon": 1003,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 20.0,
+    "Bruno Retailleau": 8.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lejdd.fr/politique/sondage-presidentielle-marine-le-pen-le-poids-detre-favorite-182718",
+   "date": "2026-09-03",
+   "echantillon": 1003,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 3.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 7.0,
+    "Édouard Philippe": 15.0,
+    "Bruno Retailleau": 7.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 3.5,
+    "Raphaël Glucksmann": 11.5,
+    "Gabriel Attal": 7.5,
+    "Édouard Philippe": 14.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 4.0,
+    "Raphaël Glucksmann": 14.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 9.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Fabien Roussel": 3.0,
+    "Marine Tondelier": 5.0,
+    "Olivier Faure": 4.5,
+    "Gabriel Attal": 8.5,
+    "Édouard Philippe": 16.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 16.5,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.0,
+    "Olivier Faure": 4.5,
+    "Édouard Philippe": 22.5,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+   "date": "2026-09-02",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 3.5,
+    "Marine Tondelier": 5.5,
+    "Olivier Faure": 5.5,
+    "Gabriel Attal": 15.5,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.lepoint.fr/politique/jean-luc-melenchon-aux-portes-du-second-tour-selon-un-sondage-cluster-17-pour-le-point-37HISKBJDRBZZFYP2EYB7PDIXA/",
+   "date": "2026-09-01",
+   "echantillon": 1711,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.0,
+    "Raphaël Glucksmann": 11.5,
+    "Édouard Philippe": 18.0,
+    "Dominique de Villepin": 3.5,
+    "Bruno Retailleau": 7.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 30.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.lepoint.fr/politique/jean-luc-melenchon-aux-portes-du-second-tour-selon-un-sondage-cluster-17-pour-le-point-37HISKBJDRBZZFYP2EYB7PDIXA/",
+   "date": "2026-09-01",
+   "echantillon": 1711,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.5,
+    "Raphaël Glucksmann": 11.5,
+    "Gabriel Attal": 13.5,
+    "Dominique de Villepin": 4.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.lepoint.fr/politique/jean-luc-melenchon-aux-portes-du-second-tour-selon-un-sondage-cluster-17-pour-le-point-37HISKBJDRBZZFYP2EYB7PDIXA/",
+   "date": "2026-09-01",
+   "echantillon": 1711,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Fabien Roussel": 2.0,
+    "François Ruffin": 4.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 17.0,
+    "Dominique de Villepin": 3.5,
+    "David Lisnard": 4.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 29.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Raphaël Glucksmann": 11.5,
+    "Marine Tondelier": 3.5,
+    "Édouard Philippe": 17.0,
+    "Dominique de Villepin": 2.0,
+    "Bruno Retailleau": 6.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Raphaël Glucksmann": 14.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 12.0,
+    "Dominique de Villepin": 2.5,
+    "Bruno Retailleau": 9.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 2.0,
+    "Fabien Roussel": 3.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "François Hollande": 7.5,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 19.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "François Ruffin": 6.0,
+    "François Hollande": 8.0,
+    "Gabriel Attal": 12.5,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 4.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 4.5,
+    "Jean-Luc Mélenchon": 14.5,
+    "Olivier Faure": 3.5,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 20.5,
+    "Dominique de Villepin": 2.5,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 35.5,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+   "date": "2026-08-28",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 14.5,
+    "Raphaël Glucksmann": 12.5,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 6.5,
+    "Édouard Philippe": 14.5,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 14.5,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 15.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 12.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 18.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 18.0,
+    "Marine Tondelier": 3.0,
+    "Bruno Retailleau": 12.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Raphaël Glucksmann": 15.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Jean-Luc Mélenchon": 18.5,
+    "Raphaël Glucksmann": 17.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
+   "date": "2026-08-25",
+   "echantillon": 1,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Jean-Luc Mélenchon": 19.0,
+    "François Hollande": 12.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 2.5
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-un-duel-le-pen-melenchon-la-candidate-rn-largement-en-tete-le-leader-insoumis-mieux-place-que-jamais-pour-le-second-tour-7900664150",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-un-duel-le-pen-melenchon-la-candidate-rn-largement-en-tete-le-leader-insoumis-mieux-place-que-jamais-pour-le-second-tour-7900664150",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 14.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-un-duel-le-pen-melenchon-la-candidate-rn-largement-en-tete-le-leader-insoumis-mieux-place-que-jamais-pour-le-second-tour-7900664150",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-un-duel-le-pen-melenchon-la-candidate-rn-largement-en-tete-le-leader-insoumis-mieux-place-que-jamais-pour-le-second-tour-7900664150",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-un-duel-le-pen-melenchon-la-candidate-rn-largement-en-tete-le-leader-insoumis-mieux-place-que-jamais-pour-le-second-tour-7900664150",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://legrandcontinent.eu/fr/2026/08/31/marine-le-pen-peut-elle-encore-perdre-lelection-presidentielle/",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 18.0,
+    "Dominique de Villepin": 3.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 30.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://legrandcontinent.eu/fr/2026/08/31/marine-le-pen-peut-elle-encore-perdre-lelection-presidentielle/",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 14.0,
+    "Dominique de Villepin": 4.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 4.0,
+    "Marine Le Pen": 30.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 10.5,
+    "Marine Tondelier": 3.5,
+    "Édouard Philippe": 16.5,
+    "Dominique de Villepin": 2.5,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 14.5,
+    "Raphaël Glucksmann": 11.5,
+    "Marine Tondelier": 3.5,
+    "Gabriel Attal": 13.5,
+    "Dominique de Villepin": 3.5,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 14.5,
+    "François Ruffin": 6.0,
+    "François Hollande": 9.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 2.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 15.0,
+    "François Ruffin": 6.0,
+    "François Hollande": 8.0,
+    "Gabriel Attal": 15.5,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 14.5,
+    "Raphaël Glucksmann": 8.5,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 7.5,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 8.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/45944749344411/sondage-presidentielle-le-pen-en-tete-melenchon-progresse",
+   "date": "2026-07-10",
+   "echantillon": 1503,
+   "resultats": {
+    "Nathalie Arthaud": 2.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 18.0,
+    "Dominique de Villepin": 3.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 34.5,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Verian",
+   "url": "https://lhemicycle.com/2026/07/10/jordan-bardella-toujours-le-favori-pour-representer-le-rn/",
+   "date": "2026-07-10",
+   "echantillon": 1047,
+   "resultats": {
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 17.0,
+    "Bruno Retailleau": 7.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/presidentielle/sondage-exclusif-presidentielle-2027-marine-le-pen-largement-en-tete-avantage-edouard-philippe-a-droite-et-au-centre-2241680",
+   "date": "2026-07-09",
+   "echantillon": 963,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Raphaël Glucksmann": 9.0,
+    "Marine Tondelier": 5.0,
+    "Gabriel Attal": 7.0,
+    "Édouard Philippe": 18.0,
+    "Bruno Retailleau": 8.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/presidentielle/sondage-exclusif-presidentielle-2027-marine-le-pen-largement-en-tete-avantage-edouard-philippe-a-droite-et-au-centre-2241680",
+   "date": "2026-07-09",
+   "echantillon": 963,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 9.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 22.0,
+    "Bruno Retailleau": 9.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.lesechos.fr/elections/presidentielle/sondage-exclusif-presidentielle-2027-marine-le-pen-largement-en-tete-avantage-edouard-philippe-a-droite-et-au-centre-2241680",
+   "date": "2026-07-09",
+   "echantillon": 963,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 5.0,
+    "Gabriel Attal": 16.0,
+    "Bruno Retailleau": 12.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 10.0,
+    "Marine Tondelier": 2.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 7.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 5.0,
+    "Gabriel Attal": 16.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 16.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 20.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 20.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2026/07/122649-resultats.pdf",
+   "date": "2026-07-08",
+   "echantillon": 984,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 12.0,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2026/07/122649-resultats.pdf",
+   "date": "2026-07-08",
+   "echantillon": 984,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 9.0,
+    "Marine Tondelier": 3.5,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+   "date": "2026-05-28",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 13.5,
+    "François Hollande": 7.0,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 9.5,
+    "Édouard Philippe": 14.5,
+    "Bruno Retailleau": 8.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 32.0,
+    "Sarah Knafo": 4.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+   "date": "2026-05-28",
+   "echantillon": 1500,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 8.5,
+    "Édouard Philippe": 14.0,
+    "Bruno Retailleau": 8.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 31.0,
+    "Sarah Knafo": 4.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/wp-content/uploads/2026/05/Resultats-Intention-de-Vote-Presidentielle-au-29-mai-2026.pdf",
+   "date": "2026-05-28",
+   "echantillon": 1368,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Raphaël Glucksmann": 11.5,
+    "Marine Tondelier": 3.5,
+    "Gabriel Attal": 16.0,
+    "Bruno Retailleau": 11.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Sarah Knafo": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.sudradio.fr/wp-content/uploads/2026/05/Resultats-Intention-de-Vote-Presidentielle-au-29-mai-2026.pdf",
+   "date": "2026-05-28",
+   "echantillon": 1368,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Le Pen": 33.0,
+    "Sarah Knafo": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 15.0,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Sarah Knafo": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 19.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Sarah Knafo": 6.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.5,
+    "Jean-Luc Mélenchon": 12.0,
+    "Raphaël Glucksmann": 12.5,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 11.5,
+    "Dominique de Villepin": 6.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 34.0,
+    "Sarah Knafo": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 3.5,
+    "Jean-Luc Mélenchon": 11.5,
+    "François Hollande": 8.5,
+    "Marine Tondelier": 5.0,
+    "Édouard Philippe": 22.0,
+    "Dominique de Villepin": 2.5,
+    "Bruno Retailleau": 8.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://docs.google.com/viewerng/viewer?url=https://www.sudradio.fr/wp-content/uploads/2026/03/122319-Resultats-Intention-de-Vote-Presidentielle.pdf",
+   "date": "2026-02-27",
+   "echantillon": 1393,
+   "resultats": {
+    "Nathalie Arthaud": 2.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 11.0,
+    "Raphaël Glucksmann": 12.0,
+    "Marine Tondelier": 4.5,
+    "Gabriel Attal": 10.0,
+    "Dominique de Villepin": 4.5,
+    "Bruno Retailleau": 12.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.0,
+    "Sarah Knafo": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://docs.google.com/viewerng/viewer?url=https://www.sudradio.fr/wp-content/uploads/2026/03/122319-Resultats-Intention-de-Vote-Presidentielle.pdf",
+   "date": "2026-02-27",
+   "echantillon": 1393,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 16.0,
+    "Dominique de Villepin": 5.0,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Sarah Knafo": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/wp-content/uploads/2025/11/01112025_elabe_bfmtv_la-tribune-dimanche_election-presidentielle.pdf",
+   "date": "2025-10-31",
+   "echantillon": 1501,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 11.5,
+    "Raphaël Glucksmann": 12.0,
+    "Marine Tondelier": 4.5,
+    "Gabriel Attal": 12.5,
+    "Dominique de Villepin": 5.0,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 34.0,
+    "Sarah Knafo": 6.5
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://cluster17.com/wp-content/uploads/2025/10/ITV-Presidentielle-Le-Point-Cluster17.pdf",
+   "date": "2025-10-01",
+   "echantillon": 1534,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 15.0,
+    "Gabriel Attal": 12.0,
+    "Bruno Retailleau": 14.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Marine Le Pen": 30.5,
+    "Éric Zemmour": 5.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/09/121308_39-resultats-intention-de-vote-presidentielle.pdf",
+   "date": "2025-09-25",
+   "echantillon": 1210,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Raphaël Glucksmann": 15.0,
+    "Édouard Philippe": 16.0,
+    "Dominique de Villepin": 5.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/05/121647-Resultats-Intention-de-Vote-Presidentielle.pdf",
+   "date": "2025-05-20",
+   "echantillon": 1114,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 13.5,
+    "Olivier Faure": 4.5,
+    "Marine Tondelier": 5.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 16.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/presidentielle-le-pen-ou-bardella-seraient-en-tete-au-premier-tour-mais-battus-par-philippe-au-second/",
+   "date": "2025-04-24",
+   "echantillon": 1005,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Raphaël Glucksmann": 11.5,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 20.5,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "François Ruffin": 5.5,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/wp-content/uploads/2025/04/05042025_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle.pdf",
+   "date": "2025-04-04",
+   "echantillon": 1413,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Olivier Faure": 5.5,
+    "Marine Tondelier": 5.5,
+    "Édouard Philippe": 23.5,
+    "Bruno Retailleau": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/wp-content/uploads/2025/04/05042025_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle.pdf",
+   "date": "2025-04-04",
+   "echantillon": 1413,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 9.5,
+    "Raphaël Glucksmann": 10.5,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 24.0,
+    "Laurent Wauquiez": 4.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.5,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/wp-content/uploads/2025/04/05042025_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle.pdf",
+   "date": "2025-04-04",
+   "echantillon": 1413,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.5,
+    "Jean-Luc Mélenchon": 11.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 6.0,
+    "Gabriel Attal": 18.0,
+    "Bruno Retailleau": 10.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/03/121520-Resultats-Intention-de-Vote-Presidentielle-1.pdf",
+   "date": "2025-03-27",
+   "echantillon": 1119,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 25.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 4.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/03/121520-Resultats-Intention-de-Vote-Presidentielle-1.pdf",
+   "date": "2025-03-27",
+   "echantillon": 1119,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 5.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 21.0,
+    "Bruno Retailleau": 11.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/03/121520-Resultats-Intention-de-Vote-Presidentielle-1.pdf",
+   "date": "2025-03-27",
+   "echantillon": 1119,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 5.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 20.0,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 37.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2025/03/121520-Resultats-Intention-de-Vote-Presidentielle-1.pdf",
+   "date": "2025-03-27",
+   "echantillon": 1119,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 2.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Raphaël Glucksmann": 11.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 20.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/12/121270-Resultats.pdf",
+   "date": "2024-12-09",
+   "echantillon": 1101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Olivier Faure": 5.0,
+    "Marine Tondelier": 4.5,
+    "Gabriel Attal": 20.0,
+    "Jean Lassalle": 1.0,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/12/121270-Resultats.pdf",
+   "date": "2024-12-09",
+   "echantillon": 1101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 11.0,
+    "François Hollande": 7.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 24.0,
+    "Jean Lassalle": 1.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/12/121270-Resultats.pdf",
+   "date": "2024-12-09",
+   "echantillon": 1101,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 4.5,
+    "Édouard Philippe": 25.0,
+    "Jean Lassalle": 1.0,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/12/121270-Resultats.pdf",
+   "date": "2024-12-09",
+   "echantillon": 1101,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 0.5,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 12.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 5.0,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 1.5,
+    "Laurent Wauquiez": 6.5,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Jordan Bardella": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Raphaël Glucksmann": 14.0,
+    "Sandrine Rousseau": 1.0,
+    "Édouard Philippe": 26.0,
+    "Laurent Wauquiez": 5.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Édouard Philippe": 31.0,
+    "Xavier Bertrand": 7.0,
+    "Marine Le Pen": 40.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Raphaël Glucksmann": 12.0,
+    "Sandrine Rousseau": 1.0,
+    "Gabriel Attal": 8.0,
+    "Édouard Philippe": 23.0,
+    "Laurent Wauquiez": 5.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Gabriel Attal": 10.0,
+    "Édouard Philippe": 25.0,
+    "Laurent Wauquiez": 6.0,
+    "Marine Le Pen": 38.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Jean-Luc Mélenchon": 4.0,
+    "François Ruffin": 10.0,
+    "Raphaël Glucksmann": 14.0,
+    "Sandrine Rousseau": 1.0,
+    "Édouard Philippe": 28.0,
+    "Laurent Wauquiez": 4.0,
+    "Jordan Bardella": 35.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.challenges.fr/politique/presidentielle-2027-le-sondage-confidentiel-qui-a-de-quoi-inquieter-attal-et-melenchon_905503",
+   "date": "2024-09-12",
+   "echantillon": 1009,
+   "resultats": {
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Raphaël Glucksmann": 14.0,
+    "Sandrine Rousseau": 1.0,
+    "Édouard Philippe": 27.0,
+    "Michel Barnier": 4.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/09/121066-Resultats.pdf",
+   "date": "2024-09-09",
+   "echantillon": 1107,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 6.0,
+    "Gabriel Attal": 24.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/09/121066-Resultats.pdf",
+   "date": "2024-09-09",
+   "echantillon": 1107,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 10.0,
+    "François Hollande": 8.0,
+    "Marine Tondelier": 5.0,
+    "Gabriel Attal": 22.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/09/121066-Resultats.pdf",
+   "date": "2024-09-09",
+   "echantillon": 1107,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 9.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 5.0,
+    "Édouard Philippe": 27.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 4.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/09/121066-Resultats.pdf",
+   "date": "2024-09-09",
+   "echantillon": 1107,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 9.5,
+    "François Hollande": 7.0,
+    "Marine Tondelier": 5.0,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 4.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://harris-interactive.fr/wp-content/uploads/sites/6/2024/07/Rapport-Harris-IV-Presidentielle-2027-Challenges-Juillet-2024.pdf",
+   "date": "2024-07-08",
+   "echantillon": 2496,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 14.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 20.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://harris-interactive.fr/wp-content/uploads/sites/6/2024/07/Rapport-Harris-IV-Presidentielle-2027-Challenges-Juillet-2024.pdf",
+   "date": "2024-07-08",
+   "echantillon": 2496,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 3.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Raphaël Glucksmann": 14.0,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 22.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://harris-interactive.fr/wp-content/uploads/sites/6/2024/07/Rapport-Harris-IV-Presidentielle-2027-Challenges-Juillet-2024.pdf",
+   "date": "2024-07-08",
+   "echantillon": 2496,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Olivier Faure": 6.0,
+    "Marine Tondelier": 4.0,
+    "Gabriel Attal": 23.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://harris-interactive.fr/wp-content/uploads/sites/6/2024/07/Rapport-Harris-IV-Presidentielle-2027-Challenges-Juillet-2024.pdf",
+   "date": "2024-07-08",
+   "echantillon": 2496,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Olivier Faure": 5.0,
+    "Marine Tondelier": 4.0,
+    "Édouard Philippe": 24.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 4.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 3.0,
+    "Marine Tondelier": 2.0,
+    "Gabriel Attal": 22.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Jordan Bardella": 30.0,
+    "Éric Zemmour": 9.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 0.5,
+    "Fabien Roussel": 4.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 3.0,
+    "Marine Tondelier": 2.0,
+    "Édouard Philippe": 26.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Jordan Bardella": 33.0,
+    "Éric Zemmour": 7.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 2.0,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Olivier Faure": 5.5,
+    "Marine Tondelier": 3.0,
+    "Gérald Darmanin": 12.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 8.5,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Olivier Faure": 4.5,
+    "Marine Tondelier": 2.5,
+    "Bruno Le Maire": 14.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 7.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 3.0,
+    "Gabriel Attal": 20.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 4.5,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 4.5,
+    "Marine Tondelier": 2.0,
+    "Édouard Philippe": 24.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 34.0,
+    "Éric Zemmour": 5.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 2.5,
+    "Édouard Philippe": 24.0,
+    "Jean Lassalle": 2.0,
+    "Xavier Bertrand": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.5,
+    "Jean-Luc Mélenchon": 12.0,
+    "François Hollande": 8.0,
+    "Édouard Philippe": 24.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-04-18",
+   "echantillon": 1090,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "François Ruffin": 7.0,
+    "Olivier Faure": 3.5,
+    "Marine Tondelier": 3.0,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-02-01",
+   "echantillon": 1081,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 4.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 2.0,
+    "Marine Tondelier": 2.0,
+    "Gabriel Attal": 22.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 5.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-02-01",
+   "echantillon": 1081,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 4.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 2.0,
+    "Marine Tondelier": 2.5,
+    "Édouard Philippe": 22.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 4.5,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/01/120560-Resultats.pdf",
+   "date": "2024-01-10",
+   "echantillon": 1144,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 14.5,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 1.0,
+    "Gabriel Attal": 24.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Jordan Bardella": 28.0,
+    "Éric Zemmour": 9.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/01/120560-Resultats.pdf",
+   "date": "2024-01-10",
+   "echantillon": 1144,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Olivier Faure": 3.5,
+    "Marine Tondelier": 1.5,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Jordan Bardella": 27.0,
+    "Éric Zemmour": 8.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/01/120560-Resultats.pdf",
+   "date": "2024-01-10",
+   "echantillon": 1144,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.5,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 3.5,
+    "Marine Tondelier": 1.5,
+    "Gabriel Attal": 23.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/01/120560-Resultats.pdf",
+   "date": "2024-01-10",
+   "echantillon": 1144,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 13.0,
+    "Olivier Faure": 3.0,
+    "Marine Tondelier": 2.0,
+    "Édouard Philippe": 25.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2023/10/119940-Rapport.pdf",
+   "date": "2023-10-25",
+   "echantillon": 1179,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 5.0,
+    "Marine Tondelier": 2.0,
+    "Gabriel Attal": 19.0,
+    "Jean Lassalle": 4.0,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2023/10/119940-Rapport.pdf",
+   "date": "2023-10-25",
+   "echantillon": 1179,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Olivier Faure": 6.0,
+    "Marine Tondelier": 2.0,
+    "Gérald Darmanin": 16.0,
+    "Jean Lassalle": 3.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 7.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2023/10/119940-Rapport.pdf",
+   "date": "2023-10-25",
+   "echantillon": 1179,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 1.0,
+    "Fabien Roussel": 7.0,
+    "Jean-Luc Mélenchon": 15.0,
+    "Olivier Faure": 5.5,
+    "Marine Tondelier": 2.0,
+    "Bruno Le Maire": 18.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2023/10/119940-Rapport.pdf",
+   "date": "2023-10-25",
+   "echantillon": 1179,
+   "resultats": {
+    "Nathalie Arthaud": 1.5,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 7.5,
+    "François Ruffin": 7.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 2.0,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2023/10/119940-Rapport.pdf",
+   "date": "2023-10-25",
+   "echantillon": 1179,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 14.0,
+    "Olivier Faure": 4.0,
+    "Marine Tondelier": 1.0,
+    "Édouard Philippe": 25.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 6.5
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 7.0,
+    "Yannick Jadot": 5.0,
+    "Bruno Le Maire": 16.0,
+    "Laurent Wauquiez": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 8.0,
+    "Yannick Jadot": 6.0,
+    "Gérald Darmanin": 14.0,
+    "Laurent Wauquiez": 7.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 9.0,
+    "Yannick Jadot": 5.0,
+    "Élisabeth Borne": 11.0,
+    "Laurent Wauquiez": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Bernard Cazeneuve": 10.0,
+    "Yannick Jadot": 7.0,
+    "Yaël Braun-Pivet": 5.0,
+    "Laurent Wauquiez": 10.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 8.0,
+    "Yannick Jadot": 7.0,
+    "Gabriel Attal": 12.0,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 7.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Bernard Cazeneuve": 9.0,
+    "Yannick Jadot": 6.0,
+    "Jean Castex": 9.0,
+    "Laurent Wauquiez": 9.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 10.0,
+    "Yannick Jadot": 6.0,
+    "François Bayrou": 8.0,
+    "Laurent Wauquiez": 9.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 33.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "http://harris-interactive.fr/wp-content/uploads/sites/6/2023/09/Rapport-Toluna-Harris-IV-Presidentielle-2027-Challenges-septembre-2023.pdf",
+   "date": "2023-09-04",
+   "echantillon": 2525,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.0,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 16.0,
+    "Bernard Cazeneuve": 5.0,
+    "Yannick Jadot": 5.0,
+    "Édouard Philippe": 22.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 30.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "http://www.commission-des-sondages.fr/notices/files/notices/2023/avril/9689-pres-ow-le-figaro-magazine.pdf",
+   "date": "2023-04-13",
+   "echantillon": 1038,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 3.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Olivier Faure": 6.0,
+    "Sandrine Rousseau": 2.0,
+    "Édouard Philippe": 32.0,
+    "Laurent Wauquiez": 7.0,
+    "Jordan Bardella": 23.0,
+    "Éric Zemmour": 9.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.lefigaro.fr/politique/presidentielle-le-sondage-qui-bouleverse-le-jeu-20230405",
+   "date": "2023-03-31",
+   "echantillon": 1105,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.5,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Olivier Faure": 3.0,
+    "Marine Tondelier": 1.0,
+    "Édouard Philippe": 26.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 5.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Marine Le Pen": 29.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.lefigaro.fr/politique/presidentielle-le-sondage-qui-bouleverse-le-jeu-20230405",
+   "date": "2023-03-31",
+   "echantillon": 1105,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.5,
+    "Jean-Luc Mélenchon": 22.0,
+    "Édouard Philippe": 28.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 4.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.lefigaro.fr/politique/presidentielle-le-sondage-qui-bouleverse-le-jeu-20230405",
+   "date": "2023-03-31",
+   "echantillon": 1105,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 2.5,
+    "Fabien Roussel": 6.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Olivier Faure": 2.0,
+    "Marine Tondelier": 1.0,
+    "Bruno Le Maire": 18.0,
+    "Jean Lassalle": 2.5,
+    "Laurent Wauquiez": 6.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 32.0,
+    "Éric Zemmour": 6.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.lefigaro.fr/politique/presidentielle-le-sondage-qui-bouleverse-le-jeu-20230405",
+   "date": "2023-03-31",
+   "echantillon": 1105,
+   "resultats": {
+    "Nathalie Arthaud": 0.5,
+    "Philippe Poutou": 2.5,
+    "Fabien Roussel": 5.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Olivier Faure": 3.0,
+    "Marine Tondelier": 2.0,
+    "Gérald Darmanin": 11.0,
+    "Jean Lassalle": 2.0,
+    "Laurent Wauquiez": 8.0,
+    "Nicolas Dupont-Aignan": 4.0,
+    "Marine Le Pen": 35.0,
+    "Éric Zemmour": 7.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.lefigaro.fr/politique/presidentielle-le-sondage-qui-bouleverse-le-jeu-20230405",
+   "date": "2023-03-31",
+   "echantillon": 1105,
+   "resultats": {
+    "Nathalie Arthaud": 1.0,
+    "Philippe Poutou": 1.5,
+    "Fabien Roussel": 6.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "Olivier Faure": 2.0,
+    "Marine Tondelier": 1.0,
+    "François Bayrou": 9.0,
+    "Jean Lassalle": 3.0,
+    "Laurent Wauquiez": 10.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Marine Le Pen": 36.0,
+    "Éric Zemmour": 7.0
+   }
+  }
+ ],
+ "second_tour": [
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Édouard Philippe": 42.0,
+    "Marine Le Pen": 58.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+   "date": "2026-10-22",
+   "echantillon": 973,
+   "resultats": {
+    "Édouard Philippe": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Édouard Philippe": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Édouard Philippe": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Édouard Philippe": 47.5,
+    "Marine Le Pen": 52.5
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Édouard Philippe": 48.0,
+    "Marine Le Pen": 52.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Édouard Philippe": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Édouard Philippe": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/",
+   "date": "2026-10-07",
+   "echantillon": 12005,
+   "resultats": {
+    "Édouard Philippe": 47.0,
+    "Marine Le Pen": 53.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Édouard Philippe": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Édouard Philippe": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "Édouard Philippe": 48.0,
+    "Marine Le Pen": 52.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-4-M6-RTL-Aout-2026.pdf",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Édouard Philippe": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Édouard Philippe": 48.0,
+    "Marine Le Pen": 52.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Édouard Philippe": 49.0,
+    "Marine Le Pen": 51.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2026/07/122649-resultats.pdf",
+   "date": "2026-07-08",
+   "echantillon": 984,
+   "resultats": {
+    "Édouard Philippe": 46.0,
+    "Marine Le Pen": 54.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Édouard Philippe": 48.0,
+    "Marine Le Pen": 52.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Édouard Philippe": 53.0,
+    "Marine Le Pen": 47.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/presidentielle-le-pen-ou-bardella-seraient-en-tete-au-premier-tour-mais-battus-par-philippe-au-second/",
+   "date": "2025-04-24",
+   "echantillon": 1005,
+   "resultats": {
+    "Édouard Philippe": 54.0,
+    "Marine Le Pen": 46.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Édouard Philippe": 52.0,
+    "Marine Le Pen": 48.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/04/120799-Resultats-ensemble.pdf",
+   "date": "2024-04-24",
+   "echantillon": 1081,
+   "resultats": {
+    "Édouard Philippe": 49.0,
+    "Marine Le Pen": 51.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-02-01",
+   "echantillon": 1081,
+   "resultats": {
+    "Édouard Philippe": 50.0,
+    "Marine Le Pen": 50.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Gabriel Attal": 42.0,
+    "Marine Le Pen": 58.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Gabriel Attal": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Gabriel Attal": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "Gabriel Attal": 46.0,
+    "Marine Le Pen": 54.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-4-M6-RTL-Aout-2026.pdf",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Gabriel Attal": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Gabriel Attal": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Gabriel Attal": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2026/07/122649-resultats.pdf",
+   "date": "2026-07-08",
+   "echantillon": 984,
+   "resultats": {
+    "Gabriel Attal": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Gabriel Attal": 46.0,
+    "Marine Le Pen": 54.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Gabriel Attal": 49.0,
+    "Marine Le Pen": 51.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/04/120799-Resultats-ensemble.pdf",
+   "date": "2024-04-24",
+   "echantillon": null,
+   "resultats": {
+    "Gabriel Attal": 47.0,
+    "Marine Le Pen": 53.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-02-01",
+   "echantillon": null,
+   "resultats": {
+    "Gabriel Attal": 49.0,
+    "Marine Le Pen": 51.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Raphaël Glucksmann": 40.0,
+    "Marine Le Pen": 60.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+   "date": "2026-10-22",
+   "echantillon": 973,
+   "resultats": {
+    "Raphaël Glucksmann": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Raphaël Glucksmann": 41.0,
+    "Marine Le Pen": 59.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Raphaël Glucksmann": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Raphaël Glucksmann": 46.5,
+    "Marine Le Pen": 53.5
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Raphaël Glucksmann": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Raphaël Glucksmann": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "Raphaël Glucksmann": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Raphaël Glucksmann": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+   "date": "2026-11-05",
+   "echantillon": 2101,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+   "date": "2026-10-22",
+   "echantillon": 973,
+   "resultats": {
+    "Jean-Luc Mélenchon": 31.0,
+    "Marine Le Pen": 69.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+   "date": "2026-10-21",
+   "echantillon": 2094,
+   "resultats": {
+    "Jean-Luc Mélenchon": 30.0,
+    "Marine Le Pen": 70.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+   "date": "2026-10-16",
+   "echantillon": 1701,
+   "resultats": {
+    "Jean-Luc Mélenchon": 31.0,
+    "Marine Le Pen": 69.0
+   }
+  },
+  {
+   "institut": "YouGov",
+   "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+   "date": "2026-10-15",
+   "echantillon": 1094,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "OpinionWay",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+   "date": "2026-10-14",
+   "echantillon": 1043,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf",
+   "date": "2026-10-08",
+   "echantillon": 2004,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/",
+   "date": "2026-10-07",
+   "echantillon": 12005,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-6-M6-RTL-28-septembre-2026.pdf",
+   "date": "2026-09-24",
+   "echantillon": 1974,
+   "resultats": {
+    "Jean-Luc Mélenchon": 31.0,
+    "Marine Le Pen": 69.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf",
+   "date": "2026-09-10",
+   "echantillon": 2052,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-4-M6-RTL-Aout-2026.pdf",
+   "date": "2026-08-19",
+   "echantillon": 1764,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Jean-Luc Mélenchon": 39.0,
+    "Marine Le Pen": 61.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-marine-le-pen-progresse-dans-les-intentions-de-vote-apres-l-annonce-de-sa-candidature-7900653723",
+   "date": "2026-07-08",
+   "echantillon": 1582,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2026/07/122649-resultats.pdf",
+   "date": "2026-07-08",
+   "echantillon": 984,
+   "resultats": {
+    "Jean-Luc Mélenchon": 30.0,
+    "Marine Le Pen": 70.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifop.com/wp-content/uploads/2024/02/120604-Resultats.pdf",
+   "date": "2024-02-01",
+   "echantillon": 1081,
+   "resultats": {
+    "Jean-Luc Mélenchon": 36.0,
+    "Marine Le Pen": 64.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+   "date": "2026-10-19",
+   "echantillon": 1928,
+   "resultats": {
+    "François Hollande": 41.0,
+    "Marine Le Pen": 59.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "François Hollande": 46.0,
+    "Marine Le Pen": 54.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+   "date": "2026-08-25",
+   "echantillon": 1598,
+   "resultats": {
+    "Bruno Retailleau": 42.0,
+    "Marine Le Pen": 58.0
+   }
+  },
+  {
+   "institut": "Cluster17",
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+   "date": "2026-07-24",
+   "echantillon": 1506,
+   "resultats": {
+    "Bruno Retailleau": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Édouard Philippe": 46.0,
+    "Jordan Bardella": 54.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/",
+   "date": "2026-05-21",
+   "echantillon": 1005,
+   "resultats": {
+    "Édouard Philippe": 48.0,
+    "Jordan Bardella": 52.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/",
+   "date": "2026-03-26",
+   "echantillon": 1005,
+   "resultats": {
+    "Édouard Philippe": 52.0,
+    "Jordan Bardella": 48.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Édouard Philippe": 51.5,
+    "Jordan Bardella": 48.5
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/jordan-bardella-est-la-personnalite-politique-preferee-des-francais-et-remporterait-la-presidentielle-si-elle-avait-lieu-dimanche-prochain/",
+   "date": "2025-11-20",
+   "echantillon": 1300,
+   "resultats": {
+    "Édouard Philippe": 47.0,
+    "Jordan Bardella": 53.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/presidentielle-le-pen-ou-bardella-seraient-en-tete-au-premier-tour-mais-battus-par-philippe-au-second/",
+   "date": "2025-04-24",
+   "echantillon": 1005,
+   "resultats": {
+    "Édouard Philippe": 54.0,
+    "Jordan Bardella": 46.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Édouard Philippe": 50.0,
+    "Jordan Bardella": 50.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Gabriel Attal": 43.0,
+    "Jordan Bardella": 57.0
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/presidentielle-le-pen-ou-bardella-seraient-en-tete-au-premier-tour-mais-battus-par-philippe-au-second/",
+   "date": "2025-11-20",
+   "echantillon": 1300,
+   "resultats": {
+    "Gabriel Attal": 44.0,
+    "Jordan Bardella": 56.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Gabriel Attal": 48.0,
+    "Jordan Bardella": 52.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Raphaël Glucksmann": 41.5,
+    "Jordan Bardella": 58.5
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/presidentielle-le-pen-ou-bardella-seraient-en-tete-au-premier-tour-mais-battus-par-philippe-au-second/",
+   "date": "2025-11-20",
+   "echantillon": 1300,
+   "resultats": {
+    "Raphaël Glucksmann": 42.0,
+    "Jordan Bardella": 58.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
+   "date": "2026-05-27",
+   "echantillon": 1744,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Jordan Bardella": 68.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Jean-Luc Mélenchon": 28.5,
+    "Jordan Bardella": 71.5
+   }
+  },
+  {
+   "institut": "Odoxa",
+   "url": "https://www.odoxa.fr/sondage/jordan-bardella-est-la-personnalite-politique-preferee-des-francais-et-remporterait-la-presidentielle-si-elle-avait-lieu-dimanche-prochain/",
+   "date": "2025-11-20",
+   "echantillon": 1300,
+   "resultats": {
+    "Jean-Luc Mélenchon": 26.0,
+    "Jordan Bardella": 74.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Jordan Bardella": 67.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/fichier-pdf/12955-20260328_elabe_bfmtv_la-tribune-dimanche_election-presidentielle-2027/",
+   "date": "2026-03-27",
+   "echantillon": 1504,
+   "resultats": {
+    "Bruno Retailleau": 42.0,
+    "Jordan Bardella": 58.0
+   }
+  },
+  {
+   "institut": "Ifop/Hexagone",
+   "url": "https://observatoire-hexagone.org/wp-content/uploads/2025/05/20250502_Hexagone_Grande-Enquete-Electorale-2025.pdf",
+   "date": "2025-04-18",
+   "echantillon": 9128,
+   "resultats": {
+    "Bruno Retailleau": 47.0,
+    "Jordan Bardella": 53.0
+   }
+  }
+ ],
+ "releve": "2026-11-17T12:00:00"
+}

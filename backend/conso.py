@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 
-from . import config
+from . import config, enseignes
 from .donnees import conso as conf_conso
 
 log = logging.getLogger("conso")
@@ -127,34 +127,47 @@ def lire() -> dict:
         "ensemble": ensemble,
         "produits": produits,
         "panier_type": [{"id": p["id"], "quantite": p["quantite_type"]} for p in conf["produits"] if p.get("quantite_type")],
+        "magasin": catalogue_magasin(),
         "disponible": bool(ensemble or any(p["disponible"] for p in produits)),
     }
 
 
 # ---------------------------------------------------------------- panier
 
-def panier(lignes: list[dict]) -> dict:
-    """Coût mensuel d'un panier aujourd'hui, il y a un an, et son « inflation personnelle ».
+UNITE_MESURE = {"kg": "le kg", "l": "le litre", "piece": "la pièce"}
+RELEVES_MIN = 10   # en dessous, le prix moyen des enseignes est jugé trop fragile
 
-    Chaque produit est valorisé au dernier mois publié, et au même mois un an
-    plus tôt. Les produits sans prix sur l'une des deux dates sont écartés et
-    signalés, pour comparer des paniers identiques.
-    """
-    conf = conf_conso()
-    catalogue = {p["id"]: p for p in conf["produits"]}
-    series = _series()
-    inconnus = [l["id"] for l in lignes if l["id"] not in catalogue]
-    if inconnus:
-        raise ValueError(f"Produit inconnu : {', '.join(inconnus)}")
-    lignes = [l for l in lignes if l["quantite"] > 0]
-    if not lignes:
-        raise ValueError("Le panier est vide : ajoutez au moins un produit avec une quantité.")
 
-    # Mois de référence : le plus récent publié pour tous les produits du panier
+def catalogue_magasin() -> list[dict]:
+    """Produits relevés en magasin (enseignes.py), utilisables dans le panier : « m:<id> »."""
+    try:
+        produits = enseignes.lire()["produits"]
+    except Exception as e:   # base illisible : le panier fonctionne sans
+        log.warning("Prix en magasin indisponibles pour le panier : %s", e)
+        return []
+    sortie = []
+    for p in produits:
+        releves = sum(v["releves"] for v in p["enseignes"].values())
+        france = p.get("france")
+        # Peu de relevés dans les grandes enseignes (viande halal, par exemple) : prix médian de toute la France
+        if france and france["releves"] >= RELEVES_MIN and releves < RELEVES_MIN:
+            prix, base, n = round(france["prix"], 2), "france", france["releves"]
+        elif p["moyenne"]:
+            prix, base, n = p["moyenne"], "enseignes", releves
+        else:
+            continue
+        sortie.append({"id": f"m:{p['id']}", "nom": p["nom"], "unite": p["unite"], "famille": p["famille"],
+                       "icone": p["icone"], "prix": prix, "base": base, "releves": n,
+                       "nb_enseignes": p["nb_enseignes"], "enseignes": p["enseignes"]})
+    return sortie
+
+
+def _partie_insee(lignes: list[dict], catalogue: dict, series: dict, conf: dict) -> dict | None:
+    """Coût des produits suivis par l'Insee aujourd'hui et un an plus tôt, et « inflation personnelle »."""
     derniers = [max(series[catalogue[l["id"]]["idbank"]]) for l in lignes if series.get(catalogue[l["id"]]["idbank"])]
     if not derniers:
-        raise ValueError("Pas encore de prix collectés : lancez une mise à jour des prix.")
-    periode = min(derniers)
+        return None
+    periode = min(derniers)   # le mois le plus récent publié pour tous les produits
     reference = _mois_avant(periode, 12)
 
     def prix(pid: str, per: str):
@@ -175,9 +188,8 @@ def panier(lignes: list[dict]) -> dict:
                        "unite": catalogue[l["id"]]["unite"], "prix": round(p, 2), "cout": round(c, 2),
                        "cout_ref": round(c_ref, 2), "ecart": round(c - c_ref, 2), "var": _var(p, p_ref)})
     if not detail:
-        raise ValueError("Aucun produit du panier n'a de prix sur les douze derniers mois.")
+        return {"periode": periode, "reference": reference, "detail": [], "ecartes": ecartes}
 
-    # Évolution du coût du même panier, mois par mois, sur trois ans
     historique = []
     for k in range(MOIS_HISTORIQUE - 1, -1, -1):
         per = _mois_avant(periode, k)
@@ -185,19 +197,83 @@ def panier(lignes: list[dict]) -> dict:
         if all(v is not None for v in valeurs):
             historique.append([per, round(sum(v * d["quantite"] for v, d in zip(valeurs, detail)), 2)])
 
-    officielle = None
     ens = next((s for s in conf["inflation"] if s["id"] == "ensemble"), None)
-    if ens:
-        officielle = series.get(ens["idbank"], {}).get(periode)
-
+    officielle = series.get(ens["idbank"], {}).get(periode) if ens else None
     for d in detail:
         d["part_hausse"] = round(d["ecart"] / (cout - cout_ref) * 100, 1) if abs(cout - cout_ref) > 0.005 else None
     detail.sort(key=lambda d: -abs(d["ecart"]))
+    return {"periode": periode, "reference": reference, "cout": round(cout, 2), "cout_ref": round(cout_ref, 2),
+            "ecart_mois": round(cout - cout_ref, 2), "ecart_an": round((cout - cout_ref) * 12, 2),
+            "inflation_perso": _var(cout, cout_ref), "inflation_officielle": officielle,
+            "detail": detail, "ecartes": ecartes, "historique": historique}
+
+
+def _par_enseigne(lignes: list[dict], magasin: dict) -> list[dict]:
+    """Coût des produits en magasin chez chaque enseigne ; prix manquant remplacé par la moyenne (signalé)."""
+    try:
+        noms = {e["id"]: e["nom"] for e in enseignes.lire()["enseignes"]}
+    except Exception:
+        return []
+    sortie = []
+    for eid, nom in noms.items():
+        cout, manquants = 0.0, []
+        for l in lignes:
+            p = magasin[l["id"]]
+            v = p["enseignes"].get(eid)
+            if v:
+                cout += v["prix"] * l["quantite"]
+            else:
+                cout += p["prix"] * l["quantite"]
+                manquants.append(p["nom"])
+        sortie.append({"id": eid, "nom": nom, "cout": round(cout, 2), "manquants": manquants,
+                       "complet": not manquants})
+    sortie.sort(key=lambda e: e["cout"])
+    return sortie
+
+
+def panier(lignes: list[dict]) -> dict:
+    """Coût mensuel d'un panier composé librement, et son « inflation personnelle ».
+
+    Trois sortes de produits :
+      - suivis par l'Insee (identifiants de conso.json) : prix du dernier mois publié
+        et d'un an plus tôt, d'où l'inflation du panier ;
+      - relevés en magasin (« m:pates ») : prix moyen des enseignes aujourd'hui, et
+        coût du panier chez chaque enseigne ; pas encore d'historique sur un an ;
+      - personnels (« perso », avec nom et prix saisis) : comptés dans le coût seulement.
+    """
+    conf = conf_conso()
+    catalogue = {p["id"]: p for p in conf["produits"]}
+    magasin = {p["id"]: p for p in catalogue_magasin()} if any(l["id"].startswith("m:") for l in lignes) else {}
+    inconnus = [l["id"] for l in lignes
+                if not (l["id"] in catalogue or l["id"] in magasin or l["id"] == "perso")]
+    if inconnus:
+        raise ValueError(f"Produit inconnu : {', '.join(inconnus)}")
+    for l in lignes:
+        if l["id"] == "perso" and (not (l.get("nom") or "").strip() or l.get("prix") is None):
+            raise ValueError("Un produit personnel a besoin d'un nom et d'un prix.")
+    lignes = [l for l in lignes if l["quantite"] > 0]
+    if not lignes:
+        raise ValueError("Le panier est vide : ajoutez au moins un produit avec une quantité.")
+
+    l_insee = [l for l in lignes if l["id"] in catalogue]
+    l_mag = [l for l in lignes if l["id"] in magasin]
+    l_perso = [l for l in lignes if l["id"] == "perso"]
+
+    insee = _partie_insee(l_insee, catalogue, _series(), conf) if l_insee else None
+    if l_insee and insee is None:
+        insee = {"detail": [], "ecartes": [catalogue[l["id"]]["nom"] for l in l_insee]}
+
+    mag_detail = [{"id": l["id"], "nom": magasin[l["id"]]["nom"], "quantite": l["quantite"], "unite": magasin[l["id"]]["unite"],
+                   "prix": magasin[l["id"]]["prix"], "cout": round(magasin[l["id"]]["prix"] * l["quantite"], 2)} for l in l_mag]
+    perso_detail = [{"nom": l["nom"].strip(), "quantite": l["quantite"], "prix": l["prix"],
+                     "cout": round(l["prix"] * l["quantite"], 2)} for l in l_perso]
+
+    cout_insee = insee.get("cout", 0.0) if insee else 0.0
+    cout_mag = round(sum(d["cout"] for d in mag_detail), 2)
+    cout_perso = round(sum(d["cout"] for d in perso_detail), 2)
     return {
-        "periode": periode, "reference": reference,
-        "cout": round(cout, 2), "cout_ref": round(cout_ref, 2),
-        "ecart_mois": round(cout - cout_ref, 2), "ecart_an": round((cout - cout_ref) * 12, 2),
-        "inflation_perso": _var(cout, cout_ref),
-        "inflation_officielle": officielle,
-        "detail": detail, "ecartes": ecartes, "historique": historique,
+        "cout_total": round(cout_insee + cout_mag + cout_perso, 2),
+        "insee": insee,
+        "magasin": {"detail": mag_detail, "cout": cout_mag, "par_enseigne": _par_enseigne(l_mag, magasin) if l_mag else []},
+        "perso": {"detail": perso_detail, "cout": cout_perso},
     }

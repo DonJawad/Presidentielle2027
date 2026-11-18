@@ -520,8 +520,9 @@ function clicScene(e) {
 function changerVueDebats(vue) {
   debatsEtat.vue = vue;
   $$("#debat-vues button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vue === vue));
-  ["sujets", "rencontres", "animer"].forEach((v) => { $("#vue-" + v).hidden = v !== vue; });
+  ["tele", "sujets", "rencontres", "animer"].forEach((v) => { $("#vue-" + v).hidden = v !== vue; });
   if (vue === "rencontres") chargerRencontres();
+  if (vue === "tele") rendreVueTele();
 }
 
 async function ouvrirDebats(params) {
@@ -536,7 +537,8 @@ async function ouvrirDebats(params) {
   }
   const vue = params && params.get("vue");
   const d = params && params.get("d");
-  changerVueDebats(["rencontres", "animer"].includes(vue) ? vue : "sujets");
+  changerVueDebats(["tele", "rencontres", "animer"].includes(vue) ? vue : "sujets");
+  if (vue === "tele") appliquerParamsTele(params);
   if (d && debatsEtat.sujets.some((s) => s.id === d)) ouvrirDebat(d, false);
   else { $("#debat").hidden = true; $("#liste-debats").hidden = false; }
 }

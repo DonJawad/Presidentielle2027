@@ -36,6 +36,8 @@ presidentielle2027/
 │   ├── matieres.py              # Collecte et lecture des prix (Yahoo + pompe + Insee)
 │   ├── conso.py                 # Inflation et prix de détail Insee, calcul du panier personnel
 │   ├── enseignes.py             # Prix en magasin par enseigne (Open Prices), collecte quotidienne
+│   ├── sondages.py              # Sondages : lecture de Wikipédia, classement, évolutions, projection
+│   ├── chiffrage.py             # Comptes des programmes : soldes, projection du déficit et de la dette
 │   ├── planification.py         # Mises à jour deux fois par jour et à la connexion
 │   ├── indicateurs.py           # Indicateurs économiques en direct (BCE, Eurostat, Yahoo)
 │   ├── synchro.py               # Récupère la dernière version des programmes et candidats
@@ -55,6 +57,10 @@ presidentielle2027/
 │       ├── conso.json           # Séries Insee : inflation par poste, prix de détail, panier type
 │       ├── enseignes.json       # Enseignes suivies et produits comparés en magasin
 │       ├── parcours.json        # Onglet Histoire : parti, origines, études, métiers, parcours, actualité
+│       ├── sujets.json          # Profil : dix sujets, avis possibles et position de chaque candidat
+│       ├── instituts.json       # Sondages : les trois instituts suivis, logos, dates du scrutin
+│       ├── chiffrage.json       # Comptes des programmes : postes en Md€ (bas, central, haut), référence
+│       ├── sondages_releve.json # Relevé des sondages livré avec l'application (hors ligne)
 │       ├── indicateurs.json     # Indicateurs en direct : sources et explications
 │       ├── debats.json          # Affirmations soumises au débat + charte
 │       ├── journal.json         # « Ce qui a changé », affiché sur l'accueil
@@ -66,6 +72,9 @@ presidentielle2027/
 │   ├── app.js                   # Navigation, appels à l'API, profil en étapes, graphiques
 │   ├── direct.js                # Indicateurs en direct, journal, fraîcheur, recherche
 │   ├── debats.js                # Onglet Débattre : ligne, arguments, rencontres, animation
+│   ├── engagement.js            # Quiz, progression de visite, « Et maintenant ? », nouveautés, animations
+│   ├── tele.js                  # Débats télévisés : liste, bandeau d'accueil, fil vertical des moments forts
+│   ├── debats_tele.json         # Débats télé, dates, moments forts sourcés, vidéos officielles  (modifiable)
 │   ├── glossaire.json           # Les mots expliqués au survol  (modifiable)
 │   ├── images/candidats/        # Un portrait par candidat (Wikimedia Commons, licences libres)
 │   └── polices/                 # Polices Onest (texte) et Bricolage Grotesque (titres) + licences
@@ -76,7 +85,10 @@ presidentielle2027/
 │   ├── test_mises_a_jour.py     # Planification, indicateurs, synchronisation
 │   ├── test_debats.py           # Placement, arguments, signalements, rencontres
 │   ├── test_enseignes.py        # Prix par enseigne : conversion, filtres, moyenne, route
-│   └── test_parcours.py         # Onglet Histoire : contenu, validation, route
+│   ├── test_parcours.py         # Onglet Histoire : contenu, validation, route
+│   ├── test_profil_avis.py      # Profil : statuts, précisions, avis et accord
+│   ├── test_sondages.py         # Sondages : lecture, moyennes, évolutions, projection, routes
+│   └── test_chiffrage.py        # Comptes des programmes : soldes, trajectoires, validation
 │
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
@@ -269,6 +281,61 @@ dans `cache/prix.sqlite` (table `insee`). Les prix de produits courants comme le
 lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas :
 ils viennent des relevés en magasin (`enseignes.json`, ci-dessous).
 
+### `chiffrage.json` et `chiffrage.py` — les comptes des programmes
+
+Pour chaque candidat du classement : `resume`, `sources`, et `postes`, chacun
+avec un `libelle`, un `type` (`depense`, `baisse_impots`, `recette`,
+`economie`) et trois montants en Md€ par an une fois appliqués (`bas`, `moyen`,
+`haut`, avec bas ≤ moyen ≤ haut). La fourchette va en général de l'estimation
+indépendante la plus prudente au montant annoncé par le candidat.
+
+Solde = recettes + économies − dépenses − baisses d'impôts, en trois scénarios :
+prudent (recettes et économies basses, dépenses hautes), central, favorable.
+`reference` décrit la trajectoire sans programme (projet de budget 2027, puis
+déficit de 5 % du PIB), le PIB de départ, la croissance nominale (2,7 %), le
+taux d'intérêt de la dette supplémentaire (3,5 %) et la montée en charge
+(40 % en 2028, 70 % en 2029, 100 % ensuite). Dette(n) = dette(n−1) ÷ (1 + g) +
+déficit(n). Route : `/api/chiffrage`. Approximation, pas un chiffrage officiel.
+
+### `instituts.json` et `sondages.py` — l'onglet Sondages
+
+Les sondages viennent de la page Wikipédia qui recense toutes les intentions de
+vote publiées pour 2027 (chaque ligne renvoie à la publication de l'institut).
+Elle est relue une fois par jour (`cache/sondages.json`) ; `sondages_releve.json`
+sert tant qu'aucune collecte n'a réussi. Ifop, Harris Interactive et Elabe sont
+les trois instituts qui en publient le plus ; `alias` liste leurs noms dans les
+tableaux. Ajouter un institut : un bloc dans `instituts.json` et son logo dans
+`frontend/images/instituts/`.
+
+Calculs, par institut et période (1, 6 ou 12 mois) : un sondage testant
+plusieurs hypothèses, le score d'un candidat est la moyenne des hypothèses où il
+figure ; l'évolution compare au dernier sondage antérieur au début de la
+période ; la projection prolonge la droite de tendance de la période jusqu'au
+premier tour (au moins 3 sondages sur 45 jours, et pas plus de mouvement que
+celui déjà observé), puis celle des sondages de second tour du duel des deux
+premiers (même institut si possible). Routes : `/api/sondages` et
+`/api/sondages/{institut}?periode=6m`.
+
+### `sujets.json` — vos avis dans le profil
+
+Les dix préoccupations des Français d'après les sondages de 2026 (Ipsos
+« Fractures françaises », baromètre Ipsos, CSA, Ipsos pour le CESE) : pouvoir
+d'achat, insécurité, dette, immigration, santé, climat, impôts, retraites,
+éducation, emploi. Chaque sujet a une `question`, des `options` rangées d'un
+pôle à l'autre, et `positions` : l'option retenue pour chaque candidat du
+classement, avec une phrase `pourquoi`. `importances` donne le poids de
+« Beaucoup » (3), « Moyennement » (2) et « Un peu » (1).
+
+Calcul : sur un sujet à n options, l'accord vaut 1 − écart / (n − 1). La note
+« vos idées » est la moyenne des accords pondérée par l'importance, sur 20. Elle
+remplace la note « pays » dès qu'au moins un avis est donné ; sans avis, la note
+générale du classement est utilisée. Note finale = β × personnel + (1 − β) × idées.
+
+Le profil accepte aussi `taille_entreprise` (obligatoire pour un chef
+d'entreprise : tpe, pme, eti, grande) et `etudes` (obligatoire pour un étudiant
+ou un alternant : bts_but, universite, ecole_commerce, ecole_ingenieur,
+autre_etudes) ; ces champs sont utilisables dans les conditions des leviers.
+
 ### `parcours.json` — l'onglet Histoire
 
 Une entrée par candidat, avec le même identifiant que `programmes.json` (photo
@@ -305,6 +372,19 @@ enseigne à la moyenne, sur les produits où elle a au moins trois relevés et o
 trois enseignes au moins sont présentes. Collecte une fois par jour en arrière-plan
 (table `enseignes` de `cache/prix.sqlite`, une ligne par jour, produit et enseigne).
 Lidl a très peu de relevés : ses produits sont rarement enregistrés dans Open Food Facts.
+
+Halal : un produit avec `"halal": true` ne garde que les relevés portant le label
+halal (ou « halal » dans le nom du produit), `"halal": false` les exclut. Les
+produits halal lisent un an de relevés (`"jours": 365`, `"pages": 15`), car ils
+sont peu relevés dans les grandes enseignes.
+
+Panier : `/api/panier` accepte trois sortes de lignes. Les produits Insee
+(identifiant de `conso.json`) donnent l'inflation personnelle sur un an ; les
+produits en magasin (`m:<id>` de `enseignes.json`) ont le prix moyen des
+enseignes, ou le prix médian de toute la France s'il y a moins de dix relevés
+dans les enseignes, et donnent le coût du panier chez chaque enseigne ; les
+produits personnels (`perso`, avec `nom` et `prix`) comptent dans le coût
+seulement. La réponse contient `cout_total`, `insee`, `magasin` et `perso`.
 
 ### `profils_types.json`
 
@@ -1232,6 +1312,50 @@ Chaque mise à jour d'actualité ajoute une entrée ici, avec ce qui a changé d
 les **notes** (le reste — textes, chiffres de contexte — n'a pas besoin d'être
 tracé ligne à ligne).
 
+### 17 novembre 2026 (nuit, suite) — un panier ouvert
+
+Le panier accepte les produits relevés en magasin (35 produits, dont pâtes, riz,
+lentilles, semoule, thon, volaille, bœuf et saucisses, halal ou non) et des
+produits personnels ; il indique son coût total et son coût selon l'enseigne.
+L'inflation personnelle reste calculée sur les produits suivis par l'Insee.
+Version des données : 8.
+
+### 17 novembre 2026 (nuit) — les comptes des programmes
+
+Dans l'onglet Programmes : sur la fiche de chacun des sept principaux candidats,
+recettes et dépenses approximatives (fourchette basse, centrale, haute), solde en
+trois scénarios, et projection du déficit et de la dette jusqu'en 2032 ; sur la
+galerie, la comparaison des sept programmes. Nouveaux `backend/chiffrage.py`,
+`chiffrage.json`, `frontend/comptes.js`, `tests/test_chiffrage.py`. Version des
+données : 7.
+
+### 17 novembre 2026 (soir) — onglet Les sondages
+
+Nouvel onglet : un sous-onglet par institut (Ifop, Harris Interactive, Elabe,
+avec leur logo issu de Wikimedia Commons), périodes 1, 6 et 12 mois, classement,
+plus fortes hausses et baisses, courbes, et projection jusqu'au premier puis au
+second tour. Nouveaux `backend/sondages.py`, `instituts.json`,
+`sondages_releve.json`, `frontend/sondages.js`, `tests/test_sondages.py`.
+Version des données : 6.
+
+### 17 novembre 2026 (fin) — Mon profil : statuts et avis
+
+**Profil.** Nouveaux statuts « Alternant ou apprenti » et « Auto-entrepreneur » ;
+taille de l'entreprise pour les chefs d'entreprise, type d'études pour les
+étudiants et alternants. Les priorités sont remplacées par vos avis sur dix
+sujets (`sujets.json`), comparés à la position de chaque candidat. Deux profils
+types ajoutés (Léa, alternante ; Karim, auto-entrepreneur).
+
+**Leviers.** Effets différenciés selon la taille de l'entreprise (impôts de
+production, SMIC, aides) ; nouvelles mesures : chèque-formation des apprentis,
+pas d'impôt avant 30 ans (RN), gratuité de l'université (LFI), « Auto-TPE » et
+« test PME » (Renaissance), capital formation (PS), impôts des grandes
+entreprises et universités (Écologistes), apprentissage et épargne retraite
+(Horizons). Version des données : 5.
+
+**Correctif.** La classe `.ligne` de l'onglet Débattre barrait le titre des
+mesures dans le résultat du profil ; renommée `.raison` côté profil.
+
 ### 17 novembre 2026 (suite) — onglet Histoire refait
 
 **Front.** Comme l'onglet Programmes : galerie de portraits, puis six tuiles par
@@ -1242,7 +1366,9 @@ suivante. Adresse `#histoire?c=rn&r=origines`.
 **Données.** Nouveau `parcours.json` pour les sept principaux candidats, avec le
 milieu social d'origine et l'actualité de novembre 2026 sourcée. Route
 `/api/parcours`, contrôle au démarrage, `tests/test_parcours.py` (3 tests).
-Version des données : 3.
+Version des données : 3. Puis les 21 autres candidatures (version 4) : quand
+aucune source fiable n'existe, la rubrique affiche « Pas d'information vérifiée »
+au lieu d'être complétée au hasard.
 
 ### 17 novembre 2026 — le prix selon l'enseigne, panier réparé
 

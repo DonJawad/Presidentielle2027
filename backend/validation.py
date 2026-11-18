@@ -5,6 +5,7 @@ Lancer à la main :  python -m backend.validation
 import re
 
 from . import config, donnees
+from .modeles import Profil
 from .profil import CHAMPS, TYPES_CALCUL
 
 TYPES_LIEN = ("programme", "pdf", "campagne", "parti")
@@ -269,6 +270,14 @@ def valider() -> list[str]:
         for prio in p["profil"].get("priorites", []):
             if prio not in ids_themes:
                 problemes.append(f"profils_types.json [{p['id']}] : priorité inconnue « {prio} »")
+        try:
+            Profil(**p["profil"])
+        except Exception as err:   # le profil type doit passer la même validation qu'un formulaire
+            detail = err.errors()[0]["msg"] if hasattr(err, "errors") else str(err)
+            problemes.append(f"profils_types.json [{p['id']}] : profil invalide ({detail})")
+    problemes += _verifier_sujets(vus)
+    problemes += _verifier_instituts()
+    problemes += _verifier_chiffrage(vus)
 
     problemes += _verifier_mises_a_jour(ids_themes, vus)
 
@@ -296,6 +305,100 @@ def valider() -> list[str]:
     return problemes
 
 
+def _verifier_sujets(ids_candidats: set) -> list[str]:
+    """sujets.json : options d'avis, importances, et une position valable pour chaque candidat du classement."""
+    try:
+        conf = donnees.sujets()
+    except donnees.ErreurDonnees as e:
+        return [str(e)]
+    problemes = []
+    imp = conf.get("importances", {})
+    if set(imp) != {"beaucoup", "moyen", "peu"} or any(not isinstance(v.get("poids"), (int, float)) or v["poids"] <= 0 for v in imp.values()):
+        problemes.append("sujets.json : importances beaucoup, moyen et peu, chacune avec un poids positif")
+    vus = set()
+    for s in conf.get("sujets", []):
+        ou = f"sujets.json [{s.get('id', '?')}]"
+        if not s.get("id") or s["id"] in vus:
+            problemes.append(f"{ou} : identifiant manquant ou en double")
+        vus.add(s.get("id"))
+        for cle in ("nom", "question", "icone"):
+            if not s.get(cle):
+                problemes.append(f"{ou} : « {cle} » manquant")
+        options = [o.get("id") for o in s.get("options", [])]
+        if len(options) < 2 or len(set(options)) != len(options) or not all(o.get("libelle") for o in s.get("options", [])):
+            problemes.append(f"{ou} : au moins deux options, chacune avec un identifiant unique et un libellé")
+        positions = s.get("positions", {})
+        for c in ids_candidats - set(positions):
+            problemes.append(f"{ou} : pas de position pour le candidat « {c} »")
+        for c, pos in positions.items():
+            if c not in ids_candidats:
+                problemes.append(f"{ou} : candidat inconnu « {c} »")
+            if pos.get("option") not in options or not pos.get("pourquoi"):
+                problemes.append(f"{ou} [{c}] : option inconnue ou « pourquoi » manquant")
+    return problemes
+
+
+def _verifier_chiffrage(ids_candidats: set) -> list[str]:
+    """chiffrage.json : un chiffrage par candidat du classement, postes typés, bas ≤ moyen ≤ haut, sources en https."""
+    try:
+        conf = donnees.charger("chiffrage.json")
+    except donnees.ErreurDonnees as e:
+        return [str(e)]
+    problemes = []
+    ref = conf.get("reference", {})
+    for cle in ("annee_depart", "pib_depart", "croissance_nominale", "deficit", "deficit_ensuite", "dette_depart",
+                "taux_interet_marginal", "montee_en_charge", "horizon"):
+        if cle not in ref:
+            problemes.append(f"chiffrage.json : référence, clé manquante « {cle} »")
+    if str(ref.get("annee_depart")) not in ref.get("deficit", {}):
+        problemes.append("chiffrage.json : le déficit de l'année de départ est obligatoire")
+    cands = conf.get("candidats", {})
+    for c in ids_candidats - set(cands):
+        problemes.append(f"chiffrage.json : pas de chiffrage pour le candidat « {c} »")
+    for cid, prog in cands.items():
+        ou = f"chiffrage.json [{cid}]"
+        if cid not in ids_candidats:
+            problemes.append(f"{ou} : candidat inconnu")
+        if not prog.get("resume") or not prog.get("sources"):
+            problemes.append(f"{ou} : résumé et sources obligatoires")
+        for s in prog.get("sources", []):
+            if not str(s.get("url", "")).startswith("https://"):
+                problemes.append(f"{ou} : source sans adresse https")
+        for i, p in enumerate(prog.get("postes", [])):
+            valeurs = [p.get(n) for n in ("bas", "moyen", "haut")]
+            if p.get("type") not in ("depense", "baisse_impots", "recette", "economie") or not p.get("libelle"):
+                problemes.append(f"{ou}, poste {i + 1} : type inconnu ou libellé manquant")
+            elif not all(isinstance(v, (int, float)) and v >= 0 for v in valeurs) or not valeurs[0] <= valeurs[1] <= valeurs[2]:
+                problemes.append(f"{ou}, poste {i + 1} : il faut 0 ≤ bas ≤ moyen ≤ haut")
+    return problemes
+
+
+def _verifier_instituts() -> list[str]:
+    """instituts.json : trois instituts au plus, avec alias, logo présent dans frontend/ et dates du scrutin."""
+    try:
+        conf = donnees.instituts()
+    except donnees.ErreurDonnees as e:
+        return [str(e)]
+    problemes = []
+    for cle in ("date_premier_tour", "date_second_tour"):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(conf.get(cle, ""))):
+            problemes.append(f"instituts.json : « {cle} » au format AAAA-MM-JJ")
+    if not str(conf.get("source", "")).startswith("https://"):
+        problemes.append("instituts.json : « source » doit être une adresse https")
+    vus = set()
+    for i in conf.get("instituts", []):
+        ou = f"instituts.json [{i.get('id', '?')}]"
+        if not i.get("id") or i["id"] in vus:
+            problemes.append(f"{ou} : identifiant manquant ou en double")
+        vus.add(i.get("id"))
+        if not i.get("nom") or not i.get("alias"):
+            problemes.append(f"{ou} : nom et alias obligatoires")
+        logo = i.get("logo") or {}
+        if not logo.get("fichier") or not (config.FRONTEND / logo["fichier"]).is_file():
+            problemes.append(f"{ou} : logo introuvable dans frontend/ (« {logo.get('fichier')} »)")
+    return problemes
+
+
 def _verifier_enseignes(conf: dict) -> list[str]:
     problemes, vus = [], set()
     for e in conf.get("enseignes", []):
@@ -320,7 +423,11 @@ def _verifier_enseignes(conf: dict) -> list[str]:
                 problemes.append(f"{ou} : « {cle} » manquant")
         if bool(p.get("categorie")) == bool(p.get("vrac")):
             problemes.append(f"{ou} : indiquez soit « categorie » (produit emballé), soit « vrac »")
-        mesures = ("kg", "piece") if p.get("vrac") else ("kg", "l")
+        mesures = ("kg", "piece") if p.get("vrac") else ("kg", "l", "unite", "article")
+        if "facteur" in p and not (isinstance(p["facteur"], (int, float)) and p["facteur"] > 0):
+            problemes.append(f"{ou} : facteur doit être un nombre positif")
+        if "halal" in p and not isinstance(p["halal"], bool):
+            problemes.append(f"{ou} : halal vaut true ou false")
         if p.get("mesure") not in mesures:
             problemes.append(f"{ou} : mesure doit valoir {' ou '.join(mesures)}")
     return problemes

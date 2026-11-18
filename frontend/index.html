@@ -22,6 +22,7 @@
   <symbol id="i-histoire" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zm0 0v13"/></symbol>
   <symbol id="i-classement" viewBox="0 0 24 24"><path d="M5 20V12m7 8V4m7 16v-6"/></symbol>
   <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></symbol>
+  <symbol id="i-sondages" viewBox="0 0 24 24"><path d="M4 20h16M6.5 16.5v-5m4 5V8m4 8.5v-3.5m4 3.5V5.5"/></symbol>
   <symbol id="i-prix" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/></symbol>
   <symbol id="i-methode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.2v.2"/></symbol>
   <symbol id="i-debattre" viewBox="0 0 24 24"><path d="M4 5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9l-3.5 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M18 9.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-1.5v2.5L15.5 17H12"/></symbol>
@@ -50,6 +51,7 @@
       <li class="hors-mobile"><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Histoire</span><span class="court">Histoire</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="classement"><svg class="ico"><use href="#i-classement"/></svg><span class="long">Le classement</span><span class="court">Notes</span></button></li>
       <li><button type="button" data-tab="profil"><svg class="ico"><use href="#i-profil"/></svg><span class="long">Mon profil</span><span class="court">Profil</span></button></li>
+      <li><button type="button" data-tab="sondages"><svg class="ico"><use href="#i-sondages"/></svg><span class="long">Les sondages</span><span class="court">Sondages</span></button></li>
       <li><button type="button" data-tab="debattre"><svg class="ico"><use href="#i-debattre"/></svg><span class="long">Débattre</span><span class="court">Débattre</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="matieres"><svg class="ico"><use href="#i-prix"/></svg><span class="long">Les prix</span><span class="court">Prix</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">La méthode</span><span class="court">Méthode</span></button></li>
@@ -75,13 +77,24 @@
   </div>
 
   <div class="hero">
-    <h1 id="titre-accueil">Le 18 avril 2027, vous votez. Voici ce que chaque programme changerait pour vous.</h1>
-    <p class="intro">Sept programmes économiques expliqués simplement, confrontés aux comptes publics et à votre situation. Aucune consigne de vote : des faits, des chiffres et leurs sources.</p>
-    <div class="hero-actions">
-      <button type="button" class="btn principal" data-aller="profil">Voir ce qui change pour moi</button>
-      <button type="button" class="btn" data-aller="programmes">Lire les programmes</button>
+    <div class="hero-texte">
+      <p class="hero-surtitre"><span class="pouls" aria-hidden="true"></span>Présidentielle 2027 · comparateur économique</p>
+      <h1 id="titre-accueil">Le 18 avril 2027, vous votez. Voici ce que chaque programme changerait <mark>pour vous</mark>.</h1>
+      <p class="intro">Sept programmes économiques expliqués simplement, confrontés aux comptes publics et à votre situation. Aucune consigne de vote : des faits, des chiffres et leurs sources.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn principal grand" data-aller="profil">Voir ce qui change pour moi <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn hero-second" data-aller="programmes">Lire les programmes</button>
+      </div>
+      <p class="hero-aide">4 étapes, environ 3 minutes. Vos réponses restent sur votre ordinateur.</p>
+    </div>
+    <div class="hero-carte" aria-label="Compte à rebours">
+      <p class="hero-jours"><b id="hero-jours">150</b><span>jours avant le premier tour</span></p>
+      <div class="hero-visages" id="hero-visages" aria-hidden="true"></div>
+      <p class="hero-carte-pied">7 candidats comparés sur les mêmes critères</p>
     </div>
   </div>
+
+  <div id="tele-accueil" hidden></div>
 
   <section aria-labelledby="titre-cands">
     <div class="rang-titre">
@@ -99,6 +112,11 @@
     <div class="tuiles" id="direct"></div>
     <p><button type="button" class="lien" data-aller="situation">Voir tous les indicateurs et le point complet</button></p>
   </section>
+
+  <div class="engage">
+    <section class="bloc quiz" id="quiz" aria-label="Testez vos connaissances"></section>
+    <section class="bloc exploration" id="exploration" aria-label="Votre visite"></section>
+  </div>
 
   <div class="deux-col">
     <section class="bloc" aria-labelledby="titre-journal">
@@ -225,6 +243,7 @@
     <p class="intro">Choisissez un candidat pour lire son programme : toutes ses propositions, rangées par thématique et expliquées simplement.</p>
     <h2 class="titre-galerie">Les principaux candidats</h2>
     <div class="galerie" id="galerie" aria-label="Choisir un candidat"></div>
+    <div id="comparaison-comptes"></div>
     <h2 class="titre-galerie" id="titre-autres">Les autres candidatures</h2>
     <p class="intro" id="intro-autres">Candidats déclarés ou en réflexion, du plus au moins fourni en propositions. Pour les programmes très longs, seules les mesures principales sont reprises.</p>
     <div class="galerie" id="galerie-autres" aria-label="Choisir un autre candidat"></div>
@@ -249,6 +268,7 @@
     <h2 class="titre-galerie">Les principaux candidats</h2>
     <div class="galerie" id="galerie-histoire" aria-label="Choisir un candidat"></div>
     <h2 class="titre-galerie" id="titre-histoire-autres" hidden>Les autres candidatures</h2>
+    <p class="intro">Pour les candidats les moins connus, peu de sources fiables existent : la fiche le signale plutôt que de compléter au hasard.</p>
     <div class="galerie" id="galerie-histoire-autres" aria-label="Choisir un autre candidat"></div>
   </div>
   <div id="vue-histoire" hidden>
@@ -300,7 +320,7 @@
 
     <form id="form-profil" class="bloc" novalidate>
       <ol class="etapes" id="etapes">
-        <li>Vous</li><li>Revenus et famille</li><li>Logement et trajets</li><li>Vos priorités</li>
+        <li>Vous</li><li>Revenus et famille</li><li>Logement et trajets</li><li>Vos avis</li>
       </ol>
 
       <fieldset class="etape" data-etape="0">
@@ -309,6 +329,8 @@
         <div class="grille-champs">
           <div class="champ"><label for="f-age">Âge</label><input id="f-age" name="age" type="number" min="16" max="110" inputmode="numeric"></div>
           <div class="champ"><label for="f-statut">Situation</label><select id="f-statut" name="statut"></select></div>
+          <div class="champ" id="champ-taille" hidden><label for="f-taille_entreprise">Taille de votre entreprise</label><select id="f-taille_entreprise" name="taille_entreprise"></select><span class="aide">Une même mesure ne touche pas une TPE et une multinationale de la même façon.</span></div>
+          <div class="champ" id="champ-etudes" hidden><label for="f-etudes">Vos études</label><select id="f-etudes" name="etudes"></select><span class="aide">Certaines mesures ne concernent que l'université, ou que les alternants.</span></div>
           <div class="champ"><label for="f-csp">Métier, actuel ou dernier</label><select id="f-csp" name="csp"></select></div>
           <div class="champ"><label for="f-debut_carriere">Âge de votre premier emploi</label><input id="f-debut_carriere" name="debut_carriere" type="number" min="14" max="45" inputmode="numeric"><span class="aide">Facultatif. Avant 20 ans, vous avez une carrière longue.</span></div>
         </div>
@@ -336,11 +358,12 @@
       </fieldset>
 
       <fieldset class="etape" data-etape="3" hidden>
-        <h2>Vos priorités pour le pays</h2>
-        <p>Choisissez jusqu'à trois sujets. Ils comptent pour la partie « pays » de votre note.</p>
-        <div class="priorites" id="f-priorites"></div>
+        <h2>Vos avis sur les dix sujets qui inquiètent le plus les Français</h2>
+        <p>Pour chaque sujet, choisissez ce qui se rapproche le plus de votre avis, puis dites s'il compte beaucoup pour vous. Vous pouvez aussi répondre « Pas d'avis ». Vos réponses sont comparées à la position de chaque candidat.</p>
+        <div class="avis-liste" id="f-avis"></div>
+        <p class="legende" id="avis-sources"></p>
         <div class="ctl">
-          <label for="beta">Votre intérêt personnel face au pays<span id="beta-label"></span></label>
+          <label for="beta">Votre intérêt personnel face à vos idées pour le pays<span id="beta-label"></span></label>
           <input type="range" id="beta" min="0" max="100" step="5" value="60">
         </div>
       </fieldset>
@@ -356,7 +379,7 @@
   <div id="profil-resultat" aria-live="polite" hidden></div>
 
   <div class="note">
-    <p>Ce calcul mesure un intérêt économique direct estimé, pas ce pour quoi il faudrait voter. Un vote engage aussi l'intérêt général, les institutions, la sécurité, l'immigration, l'Europe, des valeurs : rien de cela n'entre ici. Quand un montant en euros vient du candidat lui-même, c'est indiqué : il n'a pas été vérifié de façon indépendante. Vos réponses ne quittent pas votre ordinateur, elles sont envoyées au seul serveur que vous avez lancé.</p>
+    <p>Ce calcul combine un intérêt économique direct estimé et la proximité entre vos avis et les positions des candidats. Ce n'est pas une consigne de vote : les positions retenues sont une lecture simplifiée des programmes, et bien des sujets (institutions, Europe, valeurs) n'y figurent pas. Quand un montant en euros vient du candidat lui-même, c'est indiqué : il n'a pas été vérifié de façon indépendante. Vos réponses ne quittent pas votre ordinateur, elles sont envoyées au seul serveur que vous avez lancé.</p>
   </div>
 </section>
 
@@ -394,7 +417,7 @@
 
   <section class="bloc panier" id="bloc-panier" aria-labelledby="titre-panier">
     <h2 class="bloc-titre" id="titre-panier">Mon panier</h2>
-    <p class="panier-intro">Composez ce que vous achetez dans un mois. Le calcul compare son coût au dernier mois publié et un an plus tôt : c'est <strong>votre</strong> inflation. Votre panier reste enregistré dans ce navigateur.</p>
+    <p class="panier-intro">Composez ce que vous achetez dans un mois : produits suivis par l'Insee, produits relevés en magasin (pâtes, riz, viande halal ou non…) ou vos propres produits. Les produits Insee donnent <strong>votre</strong> inflation sur un an ; les produits en magasin, le coût de votre panier selon l'enseigne. Votre panier reste enregistré dans ce navigateur.</p>
     <div class="panier-grille">
       <div class="panier-edition">
         <ul class="panier-lignes" id="panier-lignes"></ul>
@@ -403,6 +426,18 @@
           <select id="panier-choix"></select>
           <button type="button" class="btn petit principal" id="panier-ajouter">Ajouter</button>
         </div>
+        <details class="panier-perso">
+          <summary>Ajouter un produit à moi</summary>
+          <div class="perso-form">
+            <label class="sr" for="perso-nom">Nom du produit</label>
+            <input id="perso-nom" type="text" maxlength="80" placeholder="Nom : couches, croquettes, savon…">
+            <label class="sr" for="perso-prix">Prix pour une unité, en euros</label>
+            <input id="perso-prix" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Prix (€)">
+            <button type="button" class="btn petit" id="perso-ajouter">Ajouter</button>
+          </div>
+          <p class="erreur-form" id="perso-err" role="alert" hidden></p>
+          <p class="aide">Compté dans le coût de votre panier, sans inflation : vous seul connaissez son prix.</p>
+        </details>
         <div class="panier-actions">
           <button type="button" class="btn petit" id="panier-type">Panier type</button>
           <button type="button" class="btn petit" id="panier-vider">Vider</button>
@@ -447,11 +482,29 @@
 </section>
 
 <!-- ======================================================= DÉBATTRE -->
+<section id="t-sondages" class="contenu" role="region" aria-labelledby="titre-sondages" hidden>
+  <h1 id="titre-sondages">Les sondages</h1>
+  <p class="intro">Les intentions de vote mesurées par les trois instituts qui publient le plus de sondages sur la présidentielle. Choisissez un institut et une période : classement, plus fortes évolutions, et ce que donnerait la tendance si elle continuait jusqu'au vote.</p>
+  <div class="instituts" id="sond-instituts" role="tablist" aria-label="Choisir un institut"></div>
+  <div class="segments" id="sond-periodes" role="group" aria-label="Période">
+    <button type="button" data-p="1m" aria-pressed="false">1 mois</button>
+    <button type="button" data-p="6m" aria-pressed="true">6 mois</button>
+    <button type="button" data-p="12m" aria-pressed="false">12 mois</button>
+  </div>
+  <div id="sond-contenu" aria-live="polite"><p class="chargement">Chargement des sondages…</p></div>
+  <details class="approfondir">
+    <summary>Pourquoi ces trois instituts ?</summary>
+    <p>Ce sont ceux qui ont publié le plus d'intentions de vote pour 2027 : Ifop, Harris Interactive (groupe Toluna) et Elabe. D'autres instituts (OpinionWay, Ipsos, Cluster17, Odoxa…) publient aussi ; on peut les ajouter dans <code>backend/data/instituts.json</code>.</p>
+    <p>Un sondage n'est pas une prédiction : c'est une photographie, avec une marge d'erreur d'environ 2 à 3 points pour un échantillon de 1 000 personnes.</p>
+  </details>
+</section>
+
 <section id="t-debattre" class="contenu" role="region" aria-labelledby="titre-debattre" hidden>
   <h1 id="titre-debattre">Débattre sans se fâcher</h1>
   <p class="intro">Une affirmation, une ligne, deux camps. Vous vous placez, vous lisez d'abord les arguments d'en face, puis vous vous replacez. Personne ne désigne de vainqueur : on regarde seulement qui a bougé.</p>
 
   <div class="segments" role="group" aria-label="Affichage" id="debat-vues">
+    <button type="button" data-vue="tele" aria-pressed="false">À la télé</button>
     <button type="button" data-vue="sujets" aria-pressed="true">Les débats</button>
     <button type="button" data-vue="rencontres" aria-pressed="false">Se rencontrer</button>
     <button type="button" data-vue="animer" aria-pressed="false">Animer un débat</button>
@@ -460,6 +513,8 @@
   <div class="note" id="debat-local" hidden>
     <p><strong>Vous êtes seul pour l'instant.</strong> L'application tourne sur votre ordinateur : les positions et les rencontres ne sont visibles que par vous. Pour débattre à plusieurs, il faut la mettre en ligne (voir « Mettre en ligne » dans le README). « Animer un débat » fonctionne dès maintenant, autour d'une table.</p>
   </div>
+
+  <div id="vue-tele" hidden></div>
 
   <div id="vue-sujets">
     <div class="debats" id="liste-debats"></div>
@@ -547,6 +602,8 @@
 
 </main>
 
+<button type="button" class="cta-flottant" id="cta-flottant" data-aller="profil" hidden>Ce qui change pour moi <span aria-hidden="true">→</span></button>
+
 <div class="bulle" id="bulle" role="tooltip" hidden></div>
 
 <dialog id="recherche" aria-label="Rechercher">
@@ -585,9 +642,14 @@
 </dialog>
 
 <div class="scene" id="scene" role="dialog" aria-modal="true" aria-label="Écran d'animation" hidden></div>
+<div class="fil-tele" id="fil-tele" role="dialog" aria-modal="true" aria-label="Moments forts du débat" hidden></div>
 
 <script src="app.js"></script>
 <script src="direct.js"></script>
 <script src="debats.js"></script>
+<script src="sondages.js"></script>
+<script src="comptes.js"></script>
+<script src="tele.js"></script>
+<script src="engagement.js"></script>
 </body>
 </html>

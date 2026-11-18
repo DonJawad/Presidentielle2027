@@ -155,7 +155,9 @@ def test_inflation_et_panier(base_temporaire, sources_fictives):
     assert not next(p for p in d["produits"] if p["id"] == "tomates")["disponible"]
 
     # 20 baguettes (22 € contre 20 €) et 50 L de gazole (120 € contre 100 €)
-    r = conso.panier([{"id": "baguette", "quantite": 20}, {"id": "gazole", "quantite": 50}, {"id": "tomates", "quantite": 2}])
+    p = conso.panier([{"id": "baguette", "quantite": 20}, {"id": "gazole", "quantite": 50}, {"id": "tomates", "quantite": 2}])
+    r = p["insee"]
+    assert p["cout_total"] == pytest.approx(142.0)
     assert r["cout"] == pytest.approx(142.0) and r["cout_ref"] == pytest.approx(120.0)
     assert r["inflation_perso"] == pytest.approx(18.3, abs=0.05)
     assert r["inflation_officielle"] == 3.0

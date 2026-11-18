@@ -1,9 +1,33 @@
 [
   {
     "date": "2026-11-17",
+    "type": "outil",
+    "titre": "Un panier vraiment à vous",
+    "detail": "Le panier accepte maintenant les produits relevés en magasin (pâtes, riz, lentilles, viande halal ou non…), vos propres produits, et indique son coût selon l'enseigne."
+  },
+  {
+    "date": "2026-11-17",
+    "type": "programme",
+    "titre": "Les comptes de chaque programme",
+    "detail": "Dans l'onglet Programmes : recettes et dépenses approximatives de chaque programme (fourchette basse, centrale et haute), et projection du déficit et de la dette jusqu'en 2032."
+  },
+  {
+    "date": "2026-11-17",
+    "type": "outil",
+    "titre": "Nouvel onglet Les sondages",
+    "detail": "Les intentions de vote d'Ifop, Harris Interactive et Elabe : classement, plus fortes évolutions sur 1, 6 ou 12 mois, et projection si la tendance se poursuivait jusqu'au vote."
+  },
+  {
+    "date": "2026-11-17",
+    "type": "outil",
+    "titre": "Mon profil : vos avis sur les dix sujets qui inquiètent le plus les Français",
+    "detail": "Nouveaux profils (alternant, auto-entrepreneur, taille de l'entreprise, type d'études) et, à la place des priorités, votre avis sur dix sujets, comparé à la position de chaque candidat."
+  },
+  {
+    "date": "2026-11-17",
     "type": "candidat",
-    "titre": "Le parcours des sept principaux candidats",
-    "detail": "L'onglet Histoire présente pour chacun son parti, ses origines et son milieu social, ses études, ses métiers, son parcours politique et son actualité, avec les sources."
+    "titre": "Le parcours de tous les candidats",
+    "detail": "L'onglet Histoire présente pour les 28 candidatures leur parti, leurs origines et leur milieu social, leurs études, leurs métiers, leur parcours politique et leur actualité, avec les sources."
   },
   {
     "date": "2026-11-17",

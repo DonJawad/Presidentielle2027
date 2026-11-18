@@ -28,6 +28,7 @@ from .donnees import enseignes as conf_enseignes
 log = logging.getLogger("enseignes")
 
 LABELS_BIO = {"en:organic", "en:eu-organic", "fr:ab-agriculture-biologique"}
+LABELS_HALAL = {"en:halal", "fr:halal"}
 UNITES = {"kg": {"g": 0.001, "kg": 1.0}, "l": {"ml": 0.001, "cl": 0.01, "l": 1.0}}
 PRIX_PAR = {"kg": "KILOGRAM", "piece": "UNIT"}
 ECART_ABERRANT = 2.5            # au-delà de 2,5 fois (ou en deçà) la médiane nationale
@@ -50,6 +51,20 @@ def enseigne_de(lieu: dict, motifs: list[tuple[str, re.Pattern]]) -> str | None:
     return None
 
 
+UNITES_COMPTEES = r"(?:x\b|pcs?\b|pi[eè]ces?\b|eggs?\b|(?:oeufs?|œufs?)\b|rouleaux\b|rolls?\b|couches\b|lingettes\b|wipes\b|stuks\b|unit[eé]s?\b)"
+UNITE_DEFAUT = {"kg": "le kg", "l": "le litre", "piece": "la pièce", "unite": "l'unité", "article": "l'article"}
+
+
+def compter(article: dict) -> int | None:
+    """Nombre d'unités d'un paquet (« 12 pcs », « 6 œufs frais », « x12 »…), d'après sa description."""
+    for texte in (str(article.get("quantity") or ""), article.get("product_name") or ""):
+        m = re.search(r"(\d{1,3})\s*" + UNITES_COMPTEES, texte, re.I) or re.search(r"\bx\s*(\d{1,3})\b", texte, re.I)
+        if m and int(m.group(1)) > 0:
+            return int(m.group(1))
+    q = str(article.get("quantity") or "").strip()
+    return int(q) if q.isdigit() and 0 < int(q) < 500 else None
+
+
 def prix_unitaire(releve: dict, produit: dict) -> float | None:
     """Prix au kilo, au litre ou à la pièce d'un relevé ; None s'il ne convient pas."""
     prix = releve.get("price")
@@ -61,9 +76,18 @@ def prix_unitaire(releve: dict, produit: dict) -> float | None:
     labels = set(releve.get("labels_tags") or []) | set(article.get("labels_tags") or [])
     if labels & LABELS_BIO:
         return None
+    if "halal" in produit:   # true : halal seulement ; false : sans halal
+        halal = bool(labels & LABELS_HALAL) or "halal" in (article.get("product_name") or "").lower()
+        if halal != produit["halal"]:
+            return None
     mesure = produit["mesure"]
     if produit.get("vrac"):
         return float(prix) if releve.get("price_per") == PRIX_PAR.get(mesure) else None
+    if mesure == "article":          # prix du produit tel que vendu (un savon, un déodorant…)
+        return float(prix)
+    if mesure == "unite":            # prix d'une unité : un œuf, un rouleau, une couche…
+        n = compter(article)
+        return prix / n if n else None
     quantite, unite = article.get("product_quantity"), (article.get("product_quantity_unit") or "").lower()
     facteur = UNITES.get(mesure, {}).get(unite)
     if not facteur or not isinstance(quantite, (int, float)) or quantite <= 0:
@@ -74,14 +98,14 @@ def prix_unitaire(releve: dict, produit: dict) -> float | None:
 # ---------------------------------------------------------------- collecte
 
 def _releves(conf: dict, produit: dict) -> list[dict]:
-    debut = (date.today() - timedelta(days=conf.get("fenetre_jours", 120))).isoformat()
+    debut = (date.today() - timedelta(days=produit.get("jours", conf.get("fenetre_jours", 120)))).isoformat()
     params = {"currency": "EUR", "size": 100, "order_by": "-date", "date__gte": debut}
     if produit.get("vrac"):
         params["category_tag"] = produit["vrac"]
     else:
         params["product__categories_tags__contains"] = produit["categorie"]
     tous = []
-    for page in range(1, conf.get("pages_max", 5) + 1):
+    for page in range(1, produit.get("pages", conf.get("pages_max", 5)) + 1):
         reponse = requests.get(conf["source"], params={**params, "page": page}, timeout=config.TIMEOUT_HTTP * 3,
                                headers={"User-Agent": "comparateur-presidentielle-2027 (projet etudiant)"})
         reponse.raise_for_status()
@@ -89,7 +113,7 @@ def _releves(conf: dict, produit: dict) -> list[dict]:
         tous += corps.get("items", [])
         if page >= corps.get("pages", 1):
             break
-        time.sleep(0.4)                       # service bénévole : on reste discret
+        time.sleep(0.3)                       # service bénévole : on reste discret
     return tous
 
 
@@ -122,9 +146,13 @@ def collecter(con: sqlite3.Connection) -> int:
     conf = conf_enseignes()
     jour = date.today().isoformat()
     lignes, echecs = [], []
+    deja_lus: dict[tuple, list] = {}   # une même catégorie sert à plusieurs produits (halal ou non)
     for produit in conf["produits"]:
+        cle = (produit.get("vrac") or produit.get("categorie"), produit.get("jours"), produit.get("pages"))
         try:
-            resultat = agreger(_releves(conf, produit), produit, conf)
+            if cle not in deja_lus:
+                deja_lus[cle] = _releves(conf, produit)
+            resultat = agreger(deja_lus[cle], produit, conf)
         except Exception as e:  # un produit en échec ne bloque pas les autres
             echecs.append(produit["id"])
             log.warning("Open Prices, %s : %s", produit["id"], e)
@@ -196,7 +224,8 @@ def lire() -> dict:
     ids_ens = [e["id"] for e in conf["enseignes"]]
     produits = []
     for p in conf["produits"]:
-        brut = par_produit.get(p["id"], {})
+        f = p.get("facteur", 1)       # « le tube de 75 ml » : prix au litre × 0,075
+        brut = {e: {**v, "prix": round(v["prix"] * f, 3)} for e, v in par_produit.get(p["id"], {}).items()}
         prix = {e: brut[e] for e in ids_ens if e in brut}
         for v in prix.values():
             v["fiable"] = v["releves"] >= fiables
@@ -204,6 +233,7 @@ def lire() -> dict:
         moins_cher = min(prix, key=lambda e: prix[e]["prix"]) if len(prix) > 1 else None
         produits.append({
             "id": p["id"], "nom": p["nom"], "famille": p["famille"], "icone": p["icone"], "mesure": p["mesure"],
+            "unite": p.get("unite") or UNITE_DEFAUT.get(p["mesure"], ""),
             "enseignes": prix,
             "moyenne": round(statistics.fmean(valeurs), 2) if valeurs else None,
             "nb_enseignes": len(valeurs),

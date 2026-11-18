@@ -1,0 +1,21 @@
+{
+  "_aide": "Onglet Sondages. Les trois instituts qui publient le plus d'intentions de vote pour la présidentielle de 2027 (d'après le recensement de Wikipédia). « alias » : les noms sous lesquels l'institut apparaît dans les tableaux. Les logos viennent de Wikimedia Commons.",
+  "source": "https://en.wikipedia.org/w/api.php?action=parse&page=Opinion_polling_for_the_2027_French_presidential_election&prop=wikitext&format=json&formatversion=2",
+  "page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election",
+  "date_premier_tour": "2027-04-18",
+  "date_second_tour": "2027-05-02",
+  "instituts": [
+    {"id": "ifop", "nom": "Ifop", "alias": ["Ifop", "Ifop-Fiducial"], "couleur": "#E3001B",
+     "description": "Institut français d'opinion publique, fondé en 1938 : le plus ancien institut de sondage français.",
+     "site": "https://www.ifop.com",
+     "logo": {"fichier": "images/instituts/ifop.svg", "licence": "domaine public", "source": "https://commons.wikimedia.org/wiki/File:Logo_de_l%27Institut_fran%C3%A7ais_d%27opinion_publique_(IFOP).svg"}},
+    {"id": "harris", "nom": "Harris Interactive", "alias": ["Harris Interactive", "Toluna Harris Interactive", "Toluna-Harris Interactive"], "couleur": "#0B6E4F",
+     "description": "Institut d'études d'origine américaine, rattaché au groupe Toluna ; baromètre présidentiel pour M6 et RTL.",
+     "site": "https://tolunacorporate.com",
+     "logo": {"fichier": "images/instituts/harris.png", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Harris_Toluna_Company_logo.png"}},
+    {"id": "elabe", "nom": "Elabe", "alias": ["Elabe"], "couleur": "#1B3A6B",
+     "description": "Institut d'études et de conseil fondé en 2015 ; sondages pour BFMTV.",
+     "site": "https://elabe.fr",
+     "logo": {"fichier": "images/instituts/elabe.png", "licence": "CC0", "source": "https://commons.wikimedia.org/wiki/File:ELABE.png"}}
+  ]
+}

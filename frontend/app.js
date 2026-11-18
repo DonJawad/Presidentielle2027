@@ -32,8 +32,7 @@
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
-const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "debattre", "matieres", "methode"];
-const PRIORITES_MAX = 3;
+const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "sondages", "debattre", "matieres", "methode"];
 const SEUIL_ECART_SIGNIFICATIF = 0.5;   // en dessous, on refuse de désigner un vainqueur
 const ETAPES = 4;
 
@@ -41,7 +40,7 @@ const etat = {
   themes: [], candidats: [], contexte: null, glossaire: [],
   poids: {}, alpha: 0.5, requeteClassement: 0,
   programmes: null, candidatFiche: null, themeProgramme: null, propositionProgramme: null, candidatHistoire: null,
-  parcours: null, rubriqueHistoire: null,
+  parcours: null, rubriqueHistoire: null, chiffrage: null,
   options: null, profilsTypes: [], dernierProfil: null, etape: 0,
   periode: "1a", matieresEnCours: false, sondage: null, sondagesRestants: 0,
   ens: null, filtreEns: "Tous", ensSondage: null, ensEssais: 0,
@@ -190,6 +189,8 @@ function ouvrir(nom, { params = null, memoriser = true } = {}) {
   if (nom === "profil") initialiserProfil(params);
   if (nom === "matieres") chargerMatieres();
   if (nom === "debattre") ouvrirDebats(params);
+  if (nom === "sondages") ouvrirSondages(params);
+  document.dispatchEvent(new CustomEvent("onglet", { detail: nom }));   // écouté par engagement.js
 }
 
 function brancherNavigation() {
@@ -230,6 +231,14 @@ function rendreAccueil() {
       <span class="affiche-parti">${esc(x.parti)}</span>
       <span class="affiche-bref">${esc((x.en_bref && x.en_bref[0]) || x.ligne)}</span>
     </button>`).join("");
+  // Les visages dans le héros, dans le même ordre tiré au sort.
+  const visages = $("#hero-visages");
+  if (visages) visages.innerHTML = ordre.map((x, i) => {
+    const prog = etat.programmes && etat.programmes.candidats[x.id];
+    return prog && prog.photo
+      ? `<img src="${esc(prog.photo.fichier)}" alt="" style="--parti:${esc(x.couleur)};--rang:${i}">`
+      : `<span style="--parti:${esc(x.couleur)};--rang:${i};color:${texteSur(x.couleur)}">${esc(initiales(x.nom))}</span>`;
+  }).join("");
   $("#accueil-cands").addEventListener("click", (e) => {
     const b = e.target.closest(".affiche");
     if (b) ouvrir("programmes", { params: new URLSearchParams({ c: b.dataset.id }) });
@@ -426,6 +435,7 @@ function rendreGalerie() {
   $("#galerie").innerHTML = principaux.map(carteCandidat).join("");
   $("#galerie-autres").innerHTML = autres.map(carteCandidat).join("");
   $("#titre-autres").hidden = !autres.length;
+  $("#comparaison-comptes").innerHTML = comparaisonComptesHtml();
 }
 
 // Niveau 2 : une tuile colorée par domaine.
@@ -524,6 +534,7 @@ function afficherProgramme(id, themeId = null, propIndex = null, memoriser = tru
       ${c.remarque && !bloc ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
     </div>
     <div class="fiche-corps">
+      ${!bloc ? comptesHtml(c.id) : ""}
       ${corps}
       ${!bloc && prog.note ? `<p class="prog-note">${esc(prog.note)}</p>` : ""}
       ${i === null ? sourcesHtml(prog) : ""}
@@ -543,7 +554,7 @@ function afficherProgramme(id, themeId = null, propIndex = null, memoriser = tru
 
 function brancherProgrammes() {
   rendreGalerie();
-  $$("#galerie, #galerie-autres").forEach((g) => g.addEventListener("click", (e) => {
+  $$("#galerie, #galerie-autres, #comparaison-comptes").forEach((g) => g.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-id]");
     if (b) afficherProgramme(b.dataset.id);
   }));
@@ -599,8 +610,9 @@ function liensHtml(c) {
 function resumeRubrique(cle, p) {
   if (cle === "parti") return p.parti ? p.parti.nom : "Sans parti";
   if (cle === "origines") return p.origines.milieu;
-  if (cle === "actualite") return p.actualite.length ? `${nombreDe(p.actualite.length, "fait")} récent${p.actualite.length > 1 ? "s" : ""}` : "Rien de nouveau";
-  return nombreDe((p[cle] || []).length, "étape");
+  if (cle === "actualite") return p.actualite.length ? `${nombreDe(p.actualite.length, "fait")} récent${p.actualite.length > 1 ? "s" : ""}` : "Rien de marquant";
+  const n = (p[cle] || []).length;
+  return n ? nombreDe(n, "étape") : "Peu documenté";
 }
 
 const reperesHtml = (liste) => `<ol class="reperes">${liste.map(([date, texte]) => `<li><b>${esc(date)}</b>${esc(texte)}</li>`).join("")}</ol>`;
@@ -621,14 +633,17 @@ function contenuRubrique(cle, p) {
   }
   if (cle === "actualite") {
     if (!p.actualite.length) return `<p class="detail-resume">Pas d'actualité marquante relevée récemment.</p>`;
-    return `<ul class="actus">${p.actualite.map((a) => `
+    const actus = [...p.actualite].sort((a, b) => b.date.localeCompare(a.date));
+    return `<ul class="actus">${actus.map((a) => `
       <li><time datetime="${esc(a.date)}">${esc(dateActu(a))}</time>
         <p>${esc(a.texte)}</p>
         <a href="${esc(a.source.url)}" target="_blank" rel="noopener noreferrer">${esc(a.source.titre)} ↗</a></li>`).join("")}</ul>
       <p class="detail-avert">Actualité relevée le ${fmtDate(etat.parcours.date_collecte)}. Une enquête ou une mise en cause ne préjuge pas de la culpabilité.</p>`;
   }
-  const intro = { formation: "", emplois: "", politique: "" }[cle];
-  return `${intro}${reperesHtml(p[cle])}${cle === "politique" && p.presidentielles ? `<p class="presidentielles">${esc(p.presidentielles)}</p>` : ""}`;
+  const liste = p[cle] || [];
+  const corps = liste.length ? reperesHtml(liste)
+    : `<p class="detail-resume">Pas d'information vérifiée publiée à ce jour.</p>`;
+  return `${corps}${cle === "politique" && p.presidentielles ? `<p class="presidentielles">${esc(p.presidentielles)}</p>` : ""}`;
 }
 
 function carteHistoire(id) {
@@ -642,7 +657,10 @@ function carteHistoire(id) {
 
 function rendreGalerieHistoire() {
   const principaux = etat.candidats.map((c) => c.id);
-  const autres = Object.keys((etat.parcours && etat.parcours.candidats) || {}).filter((id) => !candidat(id) && programmeDe(id));
+  // Les autres candidatures : dans le même ordre que l'onglet Programmes
+  const autres = Object.keys(etat.programmes.candidats).filter((id) => !candidat(id))
+    .sort((a, b) => nbPropositions(programmeDe(b)) - nbPropositions(programmeDe(a))
+      || identite(a).nom.split(" ").pop().localeCompare(identite(b).nom.split(" ").pop(), "fr"));
   $("#galerie-histoire").innerHTML = principaux.map(carteHistoire).join("");
   $("#galerie-histoire-autres").innerHTML = autres.map(carteHistoire).join("");
   $("#titre-histoire-autres").hidden = !autres.length;
@@ -832,8 +850,10 @@ function rendreClassement(liste) {
 const CLES_PARTAGE = {
   age: "age", statut: "statut", csp: "csp", revenu_net: "revenu", debut_carriere: "debut",
   km_an: "km", chauffage: "chauffage", logement: "logement", enfants: "enfants",
-  patrimoine: "patrimoine", zone: "zone",
+  patrimoine: "patrimoine", zone: "zone", taille_entreprise: "taille", etudes: "etudes",
 };
+// Statuts qui demandent une précision, et le champ correspondant.
+const PRECISIONS = { taille_entreprise: ["chef_entreprise"], etudes: ["etudiant", "alternant"] };
 
 async function initialiserProfil(params) {
   if (!etat.options) {
@@ -864,8 +884,11 @@ function construireFormulaire(options, types) {
     select.innerHTML = Object.entries(valeurs)
       .map(([v, libelle]) => `<option value="${esc(v)}">${esc(libelle)}</option>`).join("");
   }
-  $("#f-priorites").innerHTML = options.themes.map((t) => `
-    <label><input type="checkbox" name="priorites" value="${esc(t.id)}"><span>${esc(t.nom)}</span></label>`).join("");
+  etat.avis = etat.avis || {};
+  rendreAvis();
+  $("#avis-sources").innerHTML = `Sujets choisis d'après : ${options.sources_sujets.map((s) =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}</a>`).join(" ; ")}.`;
+  majPrecisions();
   $("#beta").value = Math.round(options.beta_defaut * 100);
   majBeta();
 
@@ -880,7 +903,18 @@ function construireFormulaire(options, types) {
     if (e.target.id !== "beta") $$("#presets button").forEach((b) => b.setAttribute("aria-pressed", "false"));
   });
   $("#form-profil").addEventListener("submit", (e) => { e.preventDefault(); suivant(); });
-  $("#f-priorites").addEventListener("change", limiterPriorites);
+  $("#f-statut").addEventListener("change", majPrecisions);
+  $("#f-avis").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-sujet]");
+    if (!b) return;
+    const sid = b.dataset.sujet;
+    const a = etat.avis[sid] || { position: null, importance: "moyen" };
+    if (b.dataset.pos !== undefined) a.position = b.dataset.pos || null;
+    if (b.dataset.imp) a.importance = b.dataset.imp;
+    etat.avis[sid] = a;
+    $$("#presets button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    rendreAvis();
+  });
   $("#beta").addEventListener("input", majBeta);
   $("#btn-suivant").addEventListener("click", suivant);
   $("#btn-precedent").addEventListener("click", () => afficherEtape(etat.etape - 1));
@@ -927,32 +961,55 @@ function suivant() {
   }
 }
 
-function limiterPriorites() {
-  const cases = $$("#f-priorites input");
-  const cochees = cases.filter((c) => c.checked).length;
-  cases.forEach((c) => { c.disabled = !c.checked && cochees >= PRIORITES_MAX; });
+// Taille d'entreprise et études : visibles seulement pour les statuts concernés.
+function majPrecisions() {
+  const statut = $("#f-statut").value;
+  $("#champ-taille").hidden = !PRECISIONS.taille_entreprise.includes(statut);
+  $("#champ-etudes").hidden = !PRECISIONS.etudes.includes(statut);
+}
+
+// Une carte par sujet : les avis possibles, « Pas d'avis », puis l'importance.
+function rendreAvis() {
+  const o = etat.options;
+  if (!o) return;
+  const nb = Object.values(etat.avis).filter((a) => a.position).length;
+  $("#f-avis").innerHTML = `<p class="avis-compte">${nb ? `${nb} avis donné${nb > 1 ? "s" : ""} sur ${o.sujets.length}` : "Aucun avis donné pour l'instant : sans avis, la partie « pays » utilise la note générale du classement."}</p>`
+    + o.sujets.map((s) => {
+      const a = etat.avis[s.id] || { position: null, importance: "moyen" };
+      return `<fieldset class="avis${a.position ? " repondu" : ""}">
+        <legend><span class="tuile-ico">${svgIcone(s.icone)}</span><span><b>${esc(s.nom)}</b><small>${esc(s.rang)}</small></span></legend>
+        <p class="avis-q">${esc(s.question)}</p>
+        <div class="avis-choix" role="group" aria-label="${esc(s.question)}">
+          ${s.options.map((op) => `<button type="button" data-sujet="${esc(s.id)}" data-pos="${esc(op.id)}" aria-pressed="${a.position === op.id}">${esc(op.libelle)}</button>`).join("")}
+          <button type="button" class="sans-avis" data-sujet="${esc(s.id)}" data-pos="" aria-pressed="${!a.position}">Pas d'avis</button>
+        </div>
+        ${a.position ? `<div class="avis-imp" role="group" aria-label="Importance de ce sujet pour vous"><span>Ce sujet compte pour moi :</span>
+          ${Object.entries(o.importances).map(([k, v]) => `<button type="button" data-sujet="${esc(s.id)}" data-imp="${k}" aria-pressed="${a.importance === k}">${esc(v.libelle)}</button>`).join("")}</div>` : ""}
+      </fieldset>`;
+    }).join("");
 }
 
 function majBeta() {
   const b = Number($("#beta").value);
-  $("#beta-label").textContent = `personnel ${b} % · pays ${100 - b} %`;
+  $("#beta-label").textContent = `personnel ${b} % · vos idées ${100 - b} %`;
 }
 
-function remplirFormulaire(profil, priorites) {
+function remplirFormulaire(profil, avis = null) {
   const form = $("#form-profil");
   for (const [champ, valeur] of Object.entries(profil)) {
     const el = form.elements.namedItem(champ);
-    if (el && !(el instanceof RadioNodeList)) el.value = valeur ?? "";
+    if (el && !(el instanceof RadioNodeList) && valeur !== null && valeur !== undefined) el.value = valeur;
   }
-  $$("#f-priorites input").forEach((c) => { c.disabled = false; c.checked = priorites.includes(c.value); });
-  limiterPriorites();
+  majPrecisions();
+  if (avis) etat.avis = avis;   // un profil type garde les avis déjà donnés
+  rendreAvis();
 }
 
 function choisirProfilType(id) {
   const type = etat.profilsTypes.find((p) => p.id === id);
   if (!type) return;
-  const { priorites = [], ...profil } = type.profil;
-  remplirFormulaire(profil, priorites);
+  const { priorites, ...profil } = type.profil;
+  remplirFormulaire(profil);
   $$("#presets button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === id));
   calculerProfil();
 }
@@ -962,8 +1019,12 @@ function remplirDepuisLien(params) {
   for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
     if (params.has(cle)) profil[champ] = params.get(cle);
   }
-  const priorites = (params.get("prio") || "").split(",").filter(Boolean);
-  remplirFormulaire(profil, priorites);
+  const avis = {};
+  (params.get("avis") || "").split(",").filter(Boolean).forEach((x) => {
+    const [sid, position, importance] = x.split(":");
+    if (sid && position) avis[sid] = { position, importance: importance || "moyen" };
+  });
+  remplirFormulaire(profil, avis);
   if (params.has("beta")) { $("#beta").value = params.get("beta"); majBeta(); }
 }
 
@@ -983,7 +1044,9 @@ function lireFormulaire() {
     enfants: nombre("enfants") ?? 0,
     patrimoine: val("patrimoine"),
     zone: val("zone"),
-    priorites: $$("#f-priorites input:checked").map((c) => c.value),
+    taille_entreprise: $("#champ-taille").hidden ? null : val("taille_entreprise"),
+    etudes: $("#champ-etudes").hidden ? null : val("etudes"),
+    avis: Object.fromEntries(Object.entries(etat.avis || {}).filter(([, a]) => a.position)),
   };
 }
 
@@ -992,7 +1055,8 @@ function paramsPartage(profil, beta) {
   for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
     if (profil[champ] !== null && profil[champ] !== undefined && profil[champ] !== "") p.set(cle, profil[champ]);
   }
-  if (profil.priorites.length) p.set("prio", profil.priorites.join(","));
+  const avis = Object.entries(profil.avis || {}).map(([sid, a]) => `${sid}:${a.position}:${a.importance}`);
+  if (avis.length) p.set("avis", avis.join(","));
   p.set("beta", beta);
   return p;
 }
@@ -1065,10 +1129,16 @@ function rendreResultatProfil(r, params) {
   const pc = r.profil_calcule;
   const beta = Number(params.get("beta"));
 
+  const idees = r.mode_pays === "idees";
+  const libPays = idees ? "vos idées" : "pays";
   const moteurs = p1.detail.filter((l) => l.attendu > 0).slice(0, 2).map((l) => l.mesure.toLowerCase());
   const pourquoi = moteurs.length
     ? `<p>Ce qui pèse le plus en sa faveur dans votre cas : ${esc(moteurs.join(", et "))}.</p>`
-    : `<p>Aucune mesure de ce programme ne vous touche directement : il arrive en tête grâce à vos priorités pour le pays.</p>`;
+    : `<p>Aucune mesure de ce programme ne vous touche directement : il arrive en tête grâce à ${idees ? "sa proximité avec vos idées" : "la note générale du classement"}.</p>`;
+  const plusProche = idees ? [...r.resultats].sort((a, b) => b.note_idees - a.note_idees)[0] : null;
+  const proximite = plusProche
+    ? `<p class="proche">Le plus proche de vos ${r.nb_avis} avis : <strong>${esc(plusProche.nom)}</strong>, ${Math.round(plusProche.note_idees * 5)} % d'accord.</p>`
+    : `<p class="legende">Vous n'avez donné aucun avis : la partie « pays » reprend la note générale du classement.</p>`;
 
   const verdict = serre
     ? `<p class="gros">Pas de vainqueur net</p>
@@ -1077,12 +1147,23 @@ function rendreResultatProfil(r, params) {
        <p>${nf(p1.note_finale, 1)} sur 20, devant ${esc(p2.nom)} (${nf(p2.note_finale, 1)}).</p>${pourquoi}`;
 
   const lignes = r.resultats.map((c, i) => {
+    const accords = c.accords && c.accords.length ? `
+        <div class="accords">
+          <p class="accords-titre">Vos avis et les siens <span>${Math.round(c.note_idees * 5)} % d'accord</span></p>
+          ${c.accords.map((a) => `
+            <div class="accord">
+              <span class="ac-sujet">${esc(a.sujet)}</span>
+              <span class="ac-barre" aria-hidden="true"><i style="width:${a.accord}%"></i></span>
+              <span class="ac-pct">${a.accord} %</span>
+              <span class="ac-detail">Vous : ${esc(a.vous)}<br>${esc(c.nom)} : ${esc(a.candidat)}. <em>${esc(a.pourquoi)}</em></span>
+            </div>`).join("")}
+        </div>` : "";
     const detail = c.detail.length
       ? c.detail.map((l) => `
           <div class="levier ${l.attendu > 0 ? "plus" : "moins"}">
             <b>${esc(l.mesure)}</b>
             <span class="calc">${signe(l.points, 0)} point${Math.abs(l.points) > 1 ? "s" : ""} × ${Math.round(l.probabilite * 100)} % de chances d'être appliquée = ${signe(l.attendu, 2)}</span>
-            <span class="ligne">${esc(l.raisons.join(" "))}</span>
+            <span class="raison">${esc(l.raisons.join(" "))}</span>
             ${l.chiffrage ? `<span class="euros">${esc(l.chiffrage.libelle)}</span>` : ""}
             ${l.note ? `<span class="nt">${esc(l.note)}</span>` : ""}
           </div>`).join("")
@@ -1093,18 +1174,19 @@ function rendreResultatProfil(r, params) {
           <span class="pos">${i + 1}</span>${pastille(candidat(c.id) || c, "petit")}
           <span class="qui">${esc(c.nom)}</span>
           <span class="sc">${nf(c.note_finale)}</span>
-          <span class="sous">personnel ${nf(c.note_perso)} · pays ${nf(c.note_priorites)} · impact attendu ${signe(c.impact_attendu, 2)}</span>
+          <span class="sous">personnel ${nf(c.note_perso)} · ${libPays} ${nf(c.note_priorites)} · impact attendu ${signe(c.impact_attendu, 2)}</span>
         </summary>
-        ${detail}
+        ${detail}${accords}
       </details>`;
   }).join("");
 
   return `
     <div class="verdict">
       ${verdict}
+      ${proximite}
       <p class="legende">Votre revenu représente ${nf(pc.revenu_en_smic, 2)} SMIC net. Prix du gazole utilisé pour les chiffrages : ${nf(pc.prix_carburant_utilise, 2)} €/L (${esc(pc.prix_carburant_source)}).</p>
       <div class="ctl sep">
-        <label for="beta-res">Votre intérêt personnel face au pays<span id="beta-res-label">personnel ${beta} % · pays ${100 - beta} %</span></label>
+        <label for="beta-res">Votre intérêt personnel face à vos idées pour le pays<span id="beta-res-label">personnel ${beta} % · ${libPays} ${100 - beta} %</span></label>
         <input type="range" id="beta-res" min="0" max="100" step="5" value="${beta}">
       </div>
       <div class="verdict-actions">
@@ -1360,8 +1442,8 @@ function brancherCourbe(el, courbe) {
 // Les montants du panier sont calculés par Python (/api/panier).
 
 const CLE_PANIER = "p2027-panier";
-const COULEUR_FAMILLE = { "Alimentation": "#2F9E44", "Énergie": "#E67700", "Logement et services": "#1C7ED6" };
-const styleFamille = (f) => `--c:${COULEUR_FAMILLE[f] || "#5B6577"}`;
+const COULEUR_FAMILLE = { "Alimentation": "#2F9E44", "Énergie": "#E67700", "Logement et services": "#1C7ED6", "Mes produits": "#7048E8" };
+const styleFamille = (f) => `--c:${COULEUR_FAMILLE[f] || COULEUR_RAYON[f] || "#5B6577"}`;
 const fmtMois = (per) => new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date(per + "-15T12:00:00"));
 const fmtMoisCourt = (per) => new Intl.DateTimeFormat("fr-FR", { month: "short", year: "numeric" }).format(new Date(per + "-15T12:00:00"));
 const euros = (v, d = 2) => `${nf(v, d)} €`;
@@ -1495,33 +1577,64 @@ function ecrirePanierLocal() {
   try { localStorage.setItem(CLE_PANIER, JSON.stringify(etat.panier)); } catch { /* navigation privée : tant pis */ }
 }
 
+// Une ligne du panier peut être un produit suivi par l'Insee, un produit relevé en magasin
+// (« m:pates », prix moyen des enseignes) ou un produit personnel (« perso », nom et prix saisis).
+function infoLigne(l) {
+  if (l.id === "perso") {
+    return { nom: l.nom, unite: "l'unité", famille: "Mes produits", icone: "panier", prix: l.prix, source: "perso" };
+  }
+  if (l.id.startsWith("m:")) {
+    const p = (etat.conso.magasin || []).find((x) => x.id === l.id);
+    return p ? { ...p, source: "magasin" } : null;
+  }
+  const p = produitConso(l.id);
+  return p ? { ...p, prix: p.disponible ? p.prix : null, source: "insee" } : null;
+}
+
 function preparerPanier() {
   if (!etat.panierPret) {
     const local = lirePanierLocal();
-    etat.panier = Array.isArray(local) ? local.filter((l) => produitConso(l.id)) : etat.conso.panier_type.map((l) => ({ ...l }));
+    etat.panier = Array.isArray(local) ? local.filter((l) => l && l.id && infoLigne(l)) : etat.conso.panier_type.map((l) => ({ ...l }));
     etat.panierPret = true;
   }
   rendrePanier();
   calculerPanier();
 }
 
+function sousTitreLigne(p) {
+  if (p.prix === null || p.prix === undefined) return "prix indisponible";
+  const prix = `${euros(p.prix)} ${esc(p.unite)}`;
+  if (p.source === "magasin") return p.base === "france"
+    ? `${prix} · médiane de ${p.releves} relevés en France`
+    : `${prix} · moyenne de ${nombreDe(p.nb_enseignes, "enseigne")}`;
+  if (p.source === "perso") return `${prix} · mon produit`;
+  return `${prix} · Insee`;
+}
+
 function rendrePanier() {
   const lignes = etat.panier;
   $("#panier-lignes").innerHTML = lignes.length ? lignes.map((l, i) => {
-    const p = produitConso(l.id);
+    const p = infoLigne(l);
     return `<li style="${styleFamille(p.famille)}">
       <span class="tuile-ico">${svgIcone(p.icone)}</span>
-      <span class="pl-nom">${esc(p.nom)}<small>${p.disponible ? `${euros(p.prix)} ${esc(p.unite)}` : "prix indisponible"}</small></span>
+      <span class="pl-nom">${esc(p.nom)}<small>${sousTitreLigne(p)}</small></span>
       <label class="pl-qte"><span class="sr">Quantité de ${esc(p.nom)} par mois</span>
         <input type="number" min="0" step="any" inputmode="decimal" value="${l.quantite}" data-i="${i}"></label>
       <span class="pl-unite">par mois</span>
       <button type="button" class="pl-suppr" data-suppr="${i}" aria-label="Retirer ${esc(p.nom)}">×</button>
     </li>`;
   }).join("") : `<li class="pl-vide">Votre panier est vide. Ajoutez un produit ou partez du panier type.</li>`;
+
+  // Menu d'ajout : produits Insee, puis produits en magasin rangés par rayon
   const deja = new Set(lignes.map((l) => l.id));
-  const libres = etat.conso.produits.filter((p) => p.disponible && !deja.has(p.id));
-  $("#panier-choix").innerHTML = libres.map((p) => `<option value="${esc(p.id)}">${esc(p.nom)} (${esc(p.unite)})</option>`).join("");
-  $("#panier-ajouter").disabled = !libres.length;
+  const insee = etat.conso.produits.filter((p) => p.disponible && !deja.has(p.id));
+  const magasin = (etat.conso.magasin || []).filter((p) => !deja.has(p.id));
+  const rayons = [...new Set(magasin.map((p) => p.famille))];
+  const option = (p) => `<option value="${esc(p.id)}">${esc(p.nom)} (${esc(p.unite)})</option>`;
+  $("#panier-choix").innerHTML =
+    rayons.map((r) => `<optgroup label="En magasin · ${esc(r)}">${magasin.filter((p) => p.famille === r).map(option).join("")}</optgroup>`).join("")
+    + (insee.length ? `<optgroup label="Suivis par l'Insee (inflation sur un an)">${insee.map(option).join("")}</optgroup>` : "");
+  $("#panier-ajouter").disabled = !insee.length && !magasin.length;
 }
 
 const calculerPanierBientot = debounce(() => calculerPanier(), 350);
@@ -1529,9 +1642,11 @@ const calculerPanierBientot = debounce(() => calculerPanier(), 350);
 async function calculerPanier() {
   ecrirePanierLocal();
   const zone = $("#panier-resultat");
-  const lignes = etat.panier.filter((l) => Number(l.quantite) > 0).map((l) => ({ id: l.id, quantite: Number(l.quantite) }));
+  const lignes = etat.panier.filter((l) => Number(l.quantite) > 0).map((l) => l.id === "perso"
+    ? { id: "perso", quantite: Number(l.quantite), nom: l.nom, prix: Number(l.prix) }
+    : { id: l.id, quantite: Number(l.quantite) });
   if (!lignes.length) {
-    zone.innerHTML = `<p class="chargement">Indiquez au moins une quantité pour voir votre inflation.</p>`;
+    zone.innerHTML = `<p class="chargement">Indiquez au moins une quantité pour voir le coût de votre panier.</p>`;
     return;
   }
   const n = ++etat.panierRequete;
@@ -1543,7 +1658,10 @@ async function calculerPanier() {
   }
 }
 
-function rendreResultatPanier(r) {
+function inflationPanierHtml(r) {
+  if (!r || !r.detail || !r.detail.length) {
+    return `<p class="legende">Ajoutez des produits suivis par l'Insee (pain, fruits, viande, carburants…) pour mesurer votre inflation sur un an : les prix en magasin n'ont pas encore un an d'historique.</p>`;
+  }
   const perso = r.inflation_perso, off = r.inflation_officielle;
   let verdict = "";
   if (perso !== null && off !== null && off !== undefined) {
@@ -1554,27 +1672,53 @@ function rendreResultatPanier(r) {
         ? `Votre panier augmente <strong>plus vite</strong> que la moyenne : vous subissez davantage l'inflation.`
         : `Votre panier augmente <strong>moins vite</strong> que la moyenne.`;
   }
-  const courbe = { points: r.historique.map(([p, v]) => [p + "-15", v]), dec: 2, unite: "€ par mois" };
   const maxEcart = Math.max(0.01, ...r.detail.map((d) => Math.abs(d.ecart)));
-  $("#panier-resultat").innerHTML = `
+  return `
     <div class="duel">
       <div class="duel-moi"><small>Mon inflation</small><b class="${perso > 0 ? "hausse" : perso < 0 ? "baisse" : ""}">${perso === null ? "—" : `${signe(perso, 1)} %`}</b></div>
       <div class="duel-off"><small>Inflation moyenne</small><b>${off === null || off === undefined ? "—" : `${nf(off, 1)} %`}</b></div>
     </div>
     <p class="verdict">${verdict}</p>
-    <p class="panier-cout">Ce panier coûte <strong>${euros(r.cout)}</strong> par mois en ${fmtMois(r.periode)},
-      contre ${euros(r.cout_ref)} en ${fmtMois(r.reference)} :
+    <p class="panier-cout">Sur les ${nombreDe(r.detail.length, "produit")} suivis par l'Insee : <strong>${euros(r.cout)}</strong> par mois en ${fmtMois(r.periode)},
+      contre ${euros(r.cout_ref)} en ${fmtMois(r.reference)},
       <span class="${r.ecart_mois > 0 ? "hausse" : r.ecart_mois < 0 ? "baisse" : ""}">${signe(r.ecart_mois, 2)} € par mois, soit ${signe(r.ecart_an, 0)} € par an</span>.</p>
-    ${courbe.points.length > 1 ? `<div class="courbe" id="panier-courbe">${courbeSvg(courbe.points, true, "Coût mensuel de mon panier sur trois ans")}</div>
-      <p class="lecture-courbe">Coût mensuel du même panier depuis ${fmtMoisCourt(r.historique[0][0])}</p>` : ""}
+    ${r.historique.length > 1 ? `<div class="courbe" id="panier-courbe">${courbeSvg(r.historique.map(([p, v]) => [p + "-15", v]), true, "Coût mensuel de mon panier sur trois ans")}</div>
+      <p class="lecture-courbe">Coût mensuel des mêmes produits depuis ${fmtMoisCourt(r.historique[0][0])}</p>` : ""}
     <h4 class="panier-h4">D'où vient l'écart</h4>
     <ul class="contrib">${r.detail.slice(0, 6).map((d) => `
       <li><span>${esc(d.nom)}<small>${d.var === null ? "" : `${signe(d.var, 1)} % sur un an`}</small></span>
         <span class="contrib-barre"><i class="${d.ecart >= 0 ? "pos" : "neg"}" style="width:${Math.abs(d.ecart) / maxEcart * 100}%"></i></span>
         <b class="${d.ecart > 0 ? "hausse" : d.ecart < 0 ? "baisse" : ""}">${signe(d.ecart, 2)} €</b></li>`).join("")}</ul>
     ${r.ecartes.length ? `<p class="legende">Sans prix sur les deux dates, donc non comptés : ${esc(r.ecartes.join(", "))}.</p>` : ""}`;
+}
+
+function enseignesPanierHtml(m) {
+  if (!m || !m.detail.length || !m.par_enseigne.length) return "";
+  const max = Math.max(...m.par_enseigne.map((e) => e.cout));
+  return `<h4 class="panier-h4">Vos produits en magasin, selon l'enseigne</h4>
+    <ul class="panier-enseignes">${m.par_enseigne.map((e, i) => `
+      <li class="${i === 0 ? "moins-cher" : ""}">
+        <span>${esc(e.nom)}${i === 0 ? `<small>le moins cher</small>` : ""}</span>
+        <span class="contrib-barre"><i class="${i === 0 ? "neg" : "pos"}" style="width:${e.cout / max * 100}%"></i></span>
+        <b>${euros(e.cout)}</b>
+        ${e.complet ? "" : `<em title="Prix manquant chez cette enseigne : ${esc(e.manquants.join(", "))}">estimé</em>`}
+      </li>`).join("")}</ul>
+    <p class="legende">Prix médian relevé dans chaque enseigne (Open Prices). « Estimé » : un produit n'y a pas été relevé, son prix moyen est utilisé à la place.</p>`;
+}
+
+function rendreResultatPanier(r) {
+  const parts = [
+    r.insee && r.insee.cout ? `Insee ${euros(r.insee.cout)}` : "",
+    r.magasin.cout ? `magasin ${euros(r.magasin.cout)}` : "",
+    r.perso.cout ? `mes produits ${euros(r.perso.cout)}` : "",
+  ].filter(Boolean);
+  $("#panier-resultat").innerHTML = `
+    <div class="panier-total"><small>Mon panier par mois</small><b>${euros(r.cout_total)}</b>
+      ${parts.length > 1 ? `<span>${parts.join(" · ")}</span>` : ""}</div>
+    ${inflationPanierHtml(r.insee)}
+    ${enseignesPanierHtml(r.magasin)}`;
   const el = $("#panier-courbe");
-  if (el) brancherCourbe(el, courbe);
+  if (el) brancherCourbe(el, { points: r.insee.historique.map(([p, v]) => [p + "-15", v]), dec: 2, unite: "€ par mois" });
 }
 
 function brancherPanier() {
@@ -1591,14 +1735,30 @@ function brancherPanier() {
     rendrePanier();
     calculerPanier();
   });
-  $("#panier-ajouter").addEventListener("click", () => {
-    const id = $("#panier-choix").value;
-    if (!id) return;
-    etat.panier.push({ id, quantite: 1 });
+  const ajouter = (ligne) => {
+    etat.panier.push(ligne);
     rendrePanier();
     calculerPanier();
     const champs = $$("#panier-lignes input");
     if (champs.length) champs.at(-1).focus();
+  };
+  $("#panier-ajouter").addEventListener("click", () => {
+    const id = $("#panier-choix").value;
+    if (id) ajouter({ id, quantite: 1 });
+  });
+  $("#perso-ajouter").addEventListener("click", () => {
+    const nom = $("#perso-nom").value.trim();
+    const prix = Number(String($("#perso-prix").value).replace(",", "."));
+    const err = $("#perso-err");
+    if (!nom || !(prix > 0)) {
+      err.textContent = "Indiquez un nom et un prix (en euros, pour une unité).";
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    $("#perso-nom").value = "";
+    $("#perso-prix").value = "";
+    ajouter({ id: "perso", nom: nom.slice(0, 80), prix: Math.round(prix * 100) / 100, quantite: 1 });
   });
   $("#panier-type").addEventListener("click", () => {
     etat.panier = etat.conso.panier_type.map((l) => ({ ...l }));
@@ -1620,7 +1780,13 @@ function brancherPanier() {
 
 /* --- prix en magasin, enseigne par enseigne (Open Prices) */
 const UNITE_MESURE = { kg: "le kg", l: "le litre", piece: "la pièce" };
-const COULEUR_RAYON = { "Épicerie": "#B7791F", "Crèmerie et frais": "#1C7ED6", "Boissons": "#0CA678", "Fruits et légumes": "#2F9E44" };
+const COULEUR_RAYON = {
+  "Volailles": "#E8590C", "Viandes": "#C2255C", "Charcuterie": "#D6336C", "Poissons et fruits de mer": "#1971C2",
+  "Crèmerie, œufs et fromages": "#1C7ED6", "Épicerie salée": "#B7791F", "Petit-déjeuner et épicerie sucrée": "#AE3EC9",
+  "Surgelés": "#3BC9DB", "Fruits et légumes": "#2F9E44", "Boissons": "#0CA678", "Bébé": "#F59F00",
+  "Hygiène et beauté": "#7048E8", "Entretien de la maison": "#5C7CFA", "Animaux": "#868E96",
+  "Épicerie": "#B7791F", "Crèmerie et frais": "#1C7ED6",
+};
 
 async function chargerEnseignes(depuisSondage = false) {
   clearTimeout(etat.ensSondage);
@@ -1686,7 +1852,7 @@ function rendreEnseignes() {
         <thead><tr><th scope="col">Produit</th>${d.enseignes.map((e) => `<th scope="col">${esc(e.nom)}</th>`).join("")}<th scope="col" class="ens-moy">Moyenne</th></tr></thead>
         <tbody>${liste.map((p) => `
           <tr style="--c:${COULEUR_RAYON[p.famille] || "#5B6577"}">
-            <th scope="row"><span class="tuile-ico">${svgIcone(p.icone)}</span><span>${esc(p.nom)}<small>${UNITE_MESURE[p.mesure] || ""}</small></span></th>
+            <th scope="row"><span class="tuile-ico">${svgIcone(p.icone)}</span><span>${esc(p.nom)}<small>${esc(p.unite || UNITE_MESURE[p.mesure] || "")}</small></span></th>
             ${d.enseignes.map((e) => cellule(p, e)).join("")}
             <td class="ens-moy" title="Moyenne de ${p.nb_enseignes} enseigne${p.nb_enseignes > 1 ? "s" : ""}">${euros(p.moyenne)}</td>
           </tr>`).join("")}
@@ -1818,9 +1984,12 @@ async function demarrer() {
   brancherDebats();
 
   try {
-    const [contexte, themes, candidats, programmes, parcours] = await Promise.all([
-      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), api("/api/programmes"), api("/api/parcours"), chargerGlossaire(),
+    const [contexte, themes, candidats, programmes, parcours, chiffrage] = await Promise.all([
+      api("/api/contexte"), api("/api/themes"), api("/api/candidats"), api("/api/programmes"), api("/api/parcours"),
+      api("/api/chiffrage").catch(() => null),   // la page Programmes fonctionne sans les comptes
+      chargerGlossaire(),
     ]);
+    etat.chiffrage = chiffrage;
     etat.programmes = programmes;
     etat.parcours = parcours;
     etat.contexte = contexte;

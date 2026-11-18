@@ -50,7 +50,7 @@ def est_due(derniere_maj: str | None, maintenant: datetime | None = None) -> boo
 
 def tout_rafraichir() -> dict:
     """Lance en arrière-plan chaque collecte qui est due. Ne bloque jamais."""
-    from . import indicateurs, matieres, synchro   # imports tardifs : évite une boucle d'imports
+    from . import indicateurs, matieres, sondages, synchro   # imports tardifs : évite une boucle d'imports
 
     if not config.COLLECTE_AU_DEMARRAGE:
         return {"indicateurs": False, "prix": False, "donnees": False}
@@ -58,6 +58,7 @@ def tout_rafraichir() -> dict:
         "indicateurs": indicateurs.rafraichir_en_fond(),
         "prix": matieres.rafraichir_en_fond(),
         "donnees": synchro.synchroniser_en_fond(),
+        "sondages": sondages.rafraichir_en_fond(),
     }
 
 

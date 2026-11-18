@@ -1,7 +1,6 @@
 {
   "_aide": "Onglet Histoire : le parti et le parcours de chaque candidat, en six rubriques. Une entrée par candidat, avec le même identifiant que dans programmes.json (photo et identité viennent de là). Les dates des listes sont libres (« 1992 », « 2004–2017 », « Années 1980 ») ; celles de l'actualité au format AAAA-MM-JJ, avec leur source. Uniquement des faits vérifiables, sans jugement. Pour ajouter un candidat, copier un bloc existant.",
   "date_collecte": "2026-11-17",
-
   "candidats": {
     "rn": {
       "parti": {
@@ -48,16 +47,38 @@
       ],
       "presidentielles": "Candidate en 2012 (17,90 %, 3e), 2017 (2e tour, 33,90 %) et 2022 (2e tour, 41,45 %). 2027 serait sa quatrième candidature.",
       "actualite": [
-        {"date": "2026-11-17", "texte": "Présente en détail sa réforme des retraites : elle promet un retour de l'âge de départ à 62 ans, voire 60 ans, et la création d'un pilier de capitalisation, sans hausse des cotisations ni baisse des pensions annoncées.", "source": {"titre": "AFP via Boursorama", "url": "https://www.boursorama.com/actualite-economique/actualites/travailler-plus-partir-plus-tot-le-pen-abat-sa-carte-retraite-f57f33aec1430fcd974629a4c2e3e4ce"}},
-        {"date": "2026-07-07", "texte": "La cour d'appel de Paris la condamne à trois ans de prison dont un ferme sous bracelet électronique, et à 45 mois d'inéligibilité dont 15 ferme : elle peut être candidate en 2027.", "source": {"titre": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/direct-suivez-le-delibere-du-proces-en-appel-de-marine-le-pen"}}
+        {
+          "date": "2026-11-17",
+          "texte": "Présente en détail sa réforme des retraites : elle promet un retour de l'âge de départ à 62 ans, voire 60 ans, et la création d'un pilier de capitalisation, sans hausse des cotisations ni baisse des pensions annoncées.",
+          "source": {
+            "titre": "AFP via Boursorama",
+            "url": "https://www.boursorama.com/actualite-economique/actualites/travailler-plus-partir-plus-tot-le-pen-abat-sa-carte-retraite-f57f33aec1430fcd974629a4c2e3e4ce"
+          }
+        },
+        {
+          "date": "2026-07-07",
+          "texte": "La cour d'appel de Paris la condamne à trois ans de prison dont un ferme sous bracelet électronique, et à 45 mois d'inéligibilité dont 15 ferme : elle peut être candidate en 2027.",
+          "source": {
+            "titre": "Public Sénat",
+            "url": "https://www.publicsenat.fr/actualites/politique/direct-suivez-le-delibere-du-proces-en-appel-de-marine-le-pen"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Marine Le Pen, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Marine_Le_Pen"},
-        {"titre": "Rassemblement national, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Rassemblement_national"},
-        {"titre": "Décision en appel, RTS", "url": "https://www.rts.ch/info/monde/2026/article/condamnee-en-appel-marine-le-pen-pourra-se-presenter-en-2027-29296439.html"}
+        {
+          "titre": "Marine Le Pen, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Marine_Le_Pen"
+        },
+        {
+          "titre": "Rassemblement national, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Rassemblement_national"
+        },
+        {
+          "titre": "Décision en appel, RTS",
+          "url": "https://www.rts.ch/info/monde/2026/article/condamnee-en-appel-marine-le-pen-pourra-se-presenter-en-2027-29296439.html"
+        }
       ]
     },
-
     "lfi": {
       "parti": {
         "nom": "La France insoumise",
@@ -99,15 +120,34 @@
       ],
       "presidentielles": "Candidat en 2012 (11,10 %, 4e), 2017 (19,58 %, 4e) et 2022 (21,95 %, 3e, à 420 000 voix du second tour). 2027 serait sa quatrième candidature.",
       "actualite": [
-        {"date": "2026-11-12", "texte": "Participe au « grand oral » de franceinfo consacré aux services publics.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/melenchon/"}},
-        {"date": "2026-11-07", "texte": "Présente son programme lors d'un meeting au Bourget : 1 069 propositions, dont la sortie de l'OTAN, un SMIC à 1 700 € net et le droit de vote à 16 ans.", "source": {"titre": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/11/7/radical-or-hero-france-debates-leftist-candidate-jean-luc-melenchon"}}
+        {
+          "date": "2026-11-12",
+          "texte": "Participe au « grand oral » de franceinfo consacré aux services publics.",
+          "source": {
+            "titre": "franceinfo",
+            "url": "https://www.franceinfo.fr/politique/melenchon/"
+          }
+        },
+        {
+          "date": "2026-11-07",
+          "texte": "Présente son programme lors d'un meeting au Bourget : 1 069 propositions, dont la sortie de l'OTAN, un SMIC à 1 700 € net et le droit de vote à 16 ans.",
+          "source": {
+            "titre": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/7/radical-or-hero-france-debates-leftist-candidate-jean-luc-melenchon"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Jean-Luc Mélenchon, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon"},
-        {"titre": "La France insoumise, Wikipédia", "url": "https://fr.wikipedia.org/wiki/La_France_insoumise"}
+        {
+          "titre": "Jean-Luc Mélenchon, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon"
+        },
+        {
+          "titre": "La France insoumise, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/La_France_insoumise"
+        }
       ]
     },
-
     "horizons": {
       "parti": {
         "nom": "Horizons",
@@ -147,15 +187,35 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
-        {"date": "2026-11-07", "texte": "En réunion publique à La Ciotat, se tient à l'écart des projets de primaire et dit vouloir rassembler « la droite et le centre ».", "source": {"titre": "AFP via Boursorama", "url": "https://www.boursorama.com/actualite-economique/actualites-amp/presidentielle-hors-la-primaire-la-contre-programmation-d-edouard-philippe-e98a0a05c57ba41d5d82c42ef645aec4"}},
-        {"date": "2026-01-01", "date_libelle": "2026", "texte": "Une information judiciaire, confiée à un juge d'instruction, porte sur la gestion de la mairie du Havre (soupçons de détournement de fonds publics, de favoritisme et de conflit d'intérêts). Une enquête ne préjuge pas de la culpabilité.", "source": {"titre": "Wikipédia (en anglais)", "url": "https://en.wikipedia.org/wiki/%C3%89douard_Philippe"}}
+        {
+          "date": "2026-11-07",
+          "texte": "En réunion publique à La Ciotat, se tient à l'écart des projets de primaire et dit vouloir rassembler « la droite et le centre ».",
+          "source": {
+            "titre": "AFP via Boursorama",
+            "url": "https://www.boursorama.com/actualite-economique/actualites-amp/presidentielle-hors-la-primaire-la-contre-programmation-d-edouard-philippe-e98a0a05c57ba41d5d82c42ef645aec4"
+          }
+        },
+        {
+          "date": "2026-01-01",
+          "date_libelle": "2026",
+          "texte": "Une information judiciaire, confiée à un juge d'instruction, porte sur la gestion de la mairie du Havre (soupçons de détournement de fonds publics, de favoritisme et de conflit d'intérêts). Une enquête ne préjuge pas de la culpabilité.",
+          "source": {
+            "titre": "Wikipédia (en anglais)",
+            "url": "https://en.wikipedia.org/wiki/%C3%89douard_Philippe"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Édouard Philippe, Wikipédia", "url": "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe"},
-        {"titre": "Horizons, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Horizons_(parti_politique)"}
+        {
+          "titre": "Édouard Philippe, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe"
+        },
+        {
+          "titre": "Horizons, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Horizons_(parti_politique)"
+        }
       ]
     },
-
     "renaissance": {
       "parti": {
         "nom": "Renaissance",
@@ -193,17 +253,50 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
-        {"date": "2026-11-12", "texte": "Présente sur franceinfo ses propositions pour les services publics : école, justice et logement.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
-        {"date": "2026-11-08", "texte": "À Saint-Raphaël, défend l'idée d'une primaire de la droite et du centre, et juge que se retirer au profit d'un concurrent n'aurait « pas de sens ».", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
-        {"date": "2026-10-28", "texte": "Propose sur TF1 une « grande primaire des démocrates » ; Édouard Philippe décline.", "source": {"titre": "franceinfo", "url": "https://www.franceinfo.fr/politique/gabriel-attal/"}},
-        {"date": "2026-05-22", "texte": "Officialise sa candidature à Mur-de-Barrez, dans l'Aveyron.", "source": {"titre": "Site de campagne", "url": "https://attalpresident.fr/"}}
+        {
+          "date": "2026-11-12",
+          "texte": "Présente sur franceinfo ses propositions pour les services publics : école, justice et logement.",
+          "source": {
+            "titre": "franceinfo",
+            "url": "https://www.franceinfo.fr/politique/gabriel-attal/"
+          }
+        },
+        {
+          "date": "2026-11-08",
+          "texte": "À Saint-Raphaël, défend l'idée d'une primaire de la droite et du centre, et juge que se retirer au profit d'un concurrent n'aurait « pas de sens ».",
+          "source": {
+            "titre": "franceinfo",
+            "url": "https://www.franceinfo.fr/politique/gabriel-attal/"
+          }
+        },
+        {
+          "date": "2026-10-28",
+          "texte": "Propose sur TF1 une « grande primaire des démocrates » ; Édouard Philippe décline.",
+          "source": {
+            "titre": "franceinfo",
+            "url": "https://www.franceinfo.fr/politique/gabriel-attal/"
+          }
+        },
+        {
+          "date": "2026-05-22",
+          "texte": "Officialise sa candidature à Mur-de-Barrez, dans l'Aveyron.",
+          "source": {
+            "titre": "Site de campagne",
+            "url": "https://attalpresident.fr/"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Gabriel Attal, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Gabriel_Attal"},
-        {"titre": "Renaissance, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Renaissance_(parti)"}
+        {
+          "titre": "Gabriel Attal, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Gabriel_Attal"
+        },
+        {
+          "titre": "Renaissance, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Renaissance_(parti)"
+        }
       ]
     },
-
     "lr": {
       "parti": {
         "nom": "Les Républicains",
@@ -248,17 +341,46 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
-        {"date": "2026-11-21", "texte": "Attendu à Nyoiseau (Maine-et-Loire) pour deux heures d'échanges avec les électeurs.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-bruno-retailleau-attendu-en-maine-et-loire-pour-ecouter-ce-que-les-electeurs-ont-a-lui-dire-277f99e0-e1d2-11f1-9a29-f4bab172af08"}},
-        {"date": "2026-11-13", "texte": "En Loire-Atlantique : réunion publique à Sautron, puis présentation de son livre « De combats et d'espoir » à La Baule.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/pays-de-la-loire/loire-atlantique/election-presidentielle-2027-bruno-retailleau-lr-sera-en-loire-atlantique-vendredi-13-novembre-2026-5c704816-ddf9-11f1-86b6-0a2fbb1d8ed9"}},
-        {"date": "2026-11-03", "texte": "Relance l'idée d'une primaire pour désigner un candidat unique de la droite et du centre.", "source": {"titre": "Ouest-France", "url": "https://www.ouest-france.fr/politique/bruno-retailleau/"}}
+        {
+          "date": "2026-11-21",
+          "texte": "Attendu à Nyoiseau (Maine-et-Loire) pour deux heures d'échanges avec les électeurs.",
+          "source": {
+            "titre": "Ouest-France",
+            "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-bruno-retailleau-attendu-en-maine-et-loire-pour-ecouter-ce-que-les-electeurs-ont-a-lui-dire-277f99e0-e1d2-11f1-9a29-f4bab172af08"
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "texte": "En Loire-Atlantique : réunion publique à Sautron, puis présentation de son livre « De combats et d'espoir » à La Baule.",
+          "source": {
+            "titre": "Ouest-France",
+            "url": "https://www.ouest-france.fr/pays-de-la-loire/loire-atlantique/election-presidentielle-2027-bruno-retailleau-lr-sera-en-loire-atlantique-vendredi-13-novembre-2026-5c704816-ddf9-11f1-86b6-0a2fbb1d8ed9"
+          }
+        },
+        {
+          "date": "2026-11-03",
+          "texte": "Relance l'idée d'une primaire pour désigner un candidat unique de la droite et du centre.",
+          "source": {
+            "titre": "Ouest-France",
+            "url": "https://www.ouest-france.fr/politique/bruno-retailleau/"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Bruno Retailleau, ministère de l'Intérieur", "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"},
-        {"titre": "Bruno Retailleau, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Bruno_Retailleau"},
-        {"titre": "Désignation par les adhérents, Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-bruno-retailleau-designe-candidat-par-les-adherents-lr"}
+        {
+          "titre": "Bruno Retailleau, ministère de l'Intérieur",
+          "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+        },
+        {
+          "titre": "Bruno Retailleau, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Bruno_Retailleau"
+        },
+        {
+          "titre": "Désignation par les adhérents, Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-bruno-retailleau-designe-candidat-par-les-adherents-lr"
+        }
       ]
     },
-
     "ps": {
       "parti": {
         "nom": "Place publique, avec le Parti socialiste",
@@ -298,16 +420,39 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
-        {"date": "2026-11-01", "date_libelle": "Début novembre 2026", "texte": "Dévoile les premières lignes de son programme, dont un plan pluriannuel de recrutement de soignants et le soutien aux services publics.", "source": {"titre": "MonVote2027", "url": "https://monvote2027.fr/candidat/glucksmann"}},
-        {"date": "2026-10-11", "texte": "Désigné candidat du PS, de Place publique et de la GRS avec 66,17 % des voix à la primaire ; il se pose en candidat de la « gauche démocratique » face à Jean-Luc Mélenchon.", "source": {"titre": "France 24", "url": "https://www.france24.com/fr/france/20261011-rapha%C3%ABl-glucksmann-officiellement-candidat-un-cap-clair-et-des-zones-d-ombre"}}
+        {
+          "date": "2026-11-01",
+          "date_libelle": "Début novembre 2026",
+          "texte": "Dévoile les premières lignes de son programme, dont un plan pluriannuel de recrutement de soignants et le soutien aux services publics.",
+          "source": {
+            "titre": "MonVote2027",
+            "url": "https://monvote2027.fr/candidat/glucksmann"
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "texte": "Désigné candidat du PS, de Place publique et de la GRS avec 66,17 % des voix à la primaire ; il se pose en candidat de la « gauche démocratique » face à Jean-Luc Mélenchon.",
+          "source": {
+            "titre": "France 24",
+            "url": "https://www.france24.com/fr/france/20261011-rapha%C3%ABl-glucksmann-officiellement-candidat-un-cap-clair-et-des-zones-d-ombre"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Raphaël Glucksmann, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Rapha%C3%ABl_Glucksmann"},
-        {"titre": "Place publique, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Place_publique_(parti_politique)"},
-        {"titre": "Parti socialiste, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Parti_socialiste_(France)"}
+        {
+          "titre": "Raphaël Glucksmann, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Rapha%C3%ABl_Glucksmann"
+        },
+        {
+          "titre": "Place publique, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Place_publique_(parti_politique)"
+        },
+        {
+          "titre": "Parti socialiste, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Parti_socialiste_(France)"
+        }
       ]
     },
-
     "ecologistes": {
       "parti": {
         "nom": "Les Écologistes",
@@ -346,11 +491,1045 @@
       ],
       "presidentielles": "Première candidature à la présidentielle, soumise au vote des adhérents en décembre 2026.",
       "actualite": [
-        {"date": "2026-11-15", "texte": "Sandrine Rousseau refuse de la parrainer et appelle à soutenir Jean-Luc Mélenchon plutôt qu'une candidature écologiste ; Marine Tondelier dénonce une « provocation ». Les adhérents se prononcent en décembre.", "source": {"titre": "Planet", "url": "https://www.planet.fr/2027-sandrine-rousseau-contre-marine-tondelier-le-gros-clash-chez-les-ecologistes.3000386.817022.html"}}
+        {
+          "date": "2026-11-15",
+          "texte": "Sandrine Rousseau refuse de la parrainer et appelle à soutenir Jean-Luc Mélenchon plutôt qu'une candidature écologiste ; Marine Tondelier dénonce une « provocation ». Les adhérents se prononcent en décembre.",
+          "source": {
+            "titre": "Planet",
+            "url": "https://www.planet.fr/2027-sandrine-rousseau-contre-marine-tondelier-le-gros-clash-chez-les-ecologistes.3000386.817022.html"
+          }
+        }
       ],
       "sources": [
-        {"titre": "Marine Tondelier, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Marine_Tondelier"},
-        {"titre": "Les Écologistes, Wikipédia", "url": "https://fr.wikipedia.org/wiki/Les_%C3%89cologistes"}
+        {
+          "titre": "Marine Tondelier, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Marine_Tondelier"
+        },
+        {
+          "titre": "Les Écologistes, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Les_%C3%89cologistes"
+        }
+      ]
+    },
+    "zemmour": {
+      "parti": {
+        "nom": "Reconquête",
+        "positionnement": "Généralement classé à l'extrême droite par les politologues et les médias.",
+        "histoire": [
+          ["2021", "Fondé le 5 décembre à Villepinte, lors du premier meeting de campagne d'Éric Zemmour."],
+          ["2022", "7,07 % à la présidentielle ; aucun député élu aux législatives."],
+          ["2024", "5,47 % et cinq élus aux européennes ; Marion Maréchal et plusieurs élus quittent ensuite le parti."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 31 août 1958 à Montreuil (Seine-Saint-Denis).",
+        "famille": "Fils d'un ambulancier et d'une mère au foyer, juifs d'Algérie installés en métropole pendant la guerre d'Algérie. Grandit en Seine-Saint-Denis, puis à Paris.",
+        "milieu": "Milieu modeste",
+        "milieu_detail": "Une famille de rapatriés d'Algérie : un père ambulancier, une mère au foyer."
+      },
+      "formation": [
+        ["1979", "Diplômé de Sciences Po Paris."],
+        ["Début des années 1980", "Échoue deux fois au concours de l'ENA."]
+      ],
+      "emplois": [
+        ["1986–1996", "Journaliste au Quotidien de Paris."],
+        ["1996–2009", "Journaliste politique au Figaro."],
+        ["2006–2011", "Chroniqueur de l'émission « On n'est pas couché » sur France 2."],
+        ["2014", "Publie « Le Suicide français », grand succès de librairie."],
+        ["2019–2021", "Chroniqueur quotidien sur CNews."]
+      ],
+      "politique": [
+        ["2011", "Condamné pour provocation à la discrimination raciale, pour des propos tenus à la télévision."],
+        ["2021", "Déclare sa candidature à la présidentielle et fonde Reconquête."],
+        ["2022", "4e de la présidentielle avec 7,07 % ; battu aux législatives dans le Var."],
+        ["Septembre 2026", "Confirme qu'il sera candidat en 2027."]
+      ],
+      "presidentielles": "Candidat en 2022 (7,07 %, 4e).",
+      "actualite": [
+        {
+          "date": "2026-09-17",
+          "texte": "Confirme sur BFMTV qu'il sera candidat à la présidentielle de 2027.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Éric Zemmour, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour"
+        },
+        {
+          "titre": "Reconquête, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Reconqu%C3%AAte_(parti_politique)"
+        }
+      ]
+    },
+    "dupont-aignan": {
+      "parti": {
+        "nom": "Debout la France",
+        "positionnement": "Droite souverainiste, opposée à l'Union européenne dans sa forme actuelle.",
+        "histoire": [
+          ["1999", "Création de Debout la République, courant gaulliste au sein du RPR puis de l'UMP."],
+          ["2008", "Devient un parti indépendant de l'UMP."],
+          ["2014", "Prend le nom de Debout la France."],
+          ["2017", "Entre les deux tours de la présidentielle, son président s'allie à Marine Le Pen."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 7 mars 1961 à Paris.",
+        "famille": "Grandit en région parisienne ; les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1980", "Diplômé de Sciences Po Paris."],
+        ["1987–1989", "École nationale d'administration (ENA)."]
+      ],
+      "emplois": [
+        ["1989–1995", "Haut fonctionnaire au ministère de l'Intérieur, puis membre de cabinets ministériels."]
+      ],
+      "politique": [
+        ["1995–2017", "Maire de Yerres (Essonne)."],
+        ["Depuis 1997", "Élu député de l'Essonne, plusieurs fois réélu."],
+        ["2007", "Quitte l'UMP pour se présenter sous ses propres couleurs."],
+        ["2017", "Rallie Marine Le Pen entre les deux tours de la présidentielle."],
+        ["2026", "Déclare sa candidature pour 2027."]
+      ],
+      "presidentielles": "Candidat en 2012 (1,79 %), 2017 (4,70 %) et 2022 (2,06 %).",
+      "actualite": [],
+      "sources": [
+        {
+          "titre": "Nicolas Dupont-Aignan, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Nicolas_Dupont-Aignan"
+        },
+        {
+          "titre": "Debout la France, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Debout_la_France"
+        }
+      ]
+    },
+    "roussel": {
+      "parti": {
+        "nom": "Parti communiste français",
+        "positionnement": "Gauche communiste.",
+        "histoire": [
+          ["1920", "Naissance au congrès de Tours, par scission du Parti socialiste (SFIO)."],
+          ["1945–1947", "Premier parti de France aux élections ; ministres dans les gouvernements de la Libération."],
+          ["1969", "Jacques Duclos obtient 21,27 % à la présidentielle."],
+          ["1981–1984", "Ministres dans le gouvernement de Pierre Mauroy."],
+          ["1997–2002", "Ministres dans le gouvernement de Lionel Jospin."],
+          ["2018", "Fabien Roussel devient secrétaire national."],
+          ["2022", "Roussel obtient 2,28 % à la présidentielle."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 16 avril 1969 à Béthune (Pas-de-Calais).",
+        "famille": "Fils d'un journaliste de L'Humanité, il grandit dans une famille communiste du Nord.",
+        "milieu": "Classe moyenne",
+        "milieu_detail": "Une famille de militants communistes ; un père journaliste."
+      },
+      "formation": [],
+      "emplois": [
+        ["Années 1990", "Journaliste reporter d'images, notamment pour France 3."],
+        ["1997–2002", "Collaborateur de Michelle Demessine, secrétaire d'État au Tourisme du gouvernement Jospin."]
+      ],
+      "politique": [
+        ["2017–2024", "Député du Nord."],
+        ["2018", "Élu secrétaire national du PCF ; reconduit depuis."],
+        ["2022", "Candidat à la présidentielle (2,28 %)."],
+        ["2024", "Battu aux législatives par le candidat du RN."],
+        ["Septembre 2026", "Officialise sa candidature pour 2027 sur TF1."]
+      ],
+      "presidentielles": "Candidat en 2022 (2,28 %).",
+      "actualite": [
+        {
+          "date": "2026-09-06",
+          "texte": "Officialise sa candidature sur TF1, après le vote des adhérents ; il écarte une candidature commune avec La France insoumise.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/fabien-roussel-officiellement-candidat-du-pcf-a-l-election-presidentielle-de-2027-441389"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Fabien Roussel, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Fabien_Roussel"
+        },
+        {
+          "titre": "Parti communiste français, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Parti_communiste_fran%C3%A7ais"
+        }
+      ]
+    },
+    "ruffin": {
+      "parti": {
+        "nom": "Debout !",
+        "positionnement": "Gauche.",
+        "histoire": [
+          ["2017", "Élu député sous l'étiquette « Picardie debout », avec le soutien de La France insoumise."],
+          ["2024", "Quitte La France insoumise après les législatives anticipées, en rupture avec Jean-Luc Mélenchon."],
+          ["2026", "Son mouvement « Debout ! » porte sa candidature présidentielle."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 18 octobre 1975 à Calais (Pas-de-Calais).",
+        "famille": "Grandit à Amiens, fils d'un cadre de l'agroalimentaire et d'une mère au foyer. Élève du lycée privé La Providence, comme Emmanuel Macron.",
+        "milieu": "Classe moyenne",
+        "milieu_detail": "Un père cadre dans une entreprise agroalimentaire, une mère au foyer."
+      },
+      "formation": [
+        ["1993", "Baccalauréat au lycée La Providence d'Amiens."],
+        ["Années 1990–2000", "Études de lettres, puis Centre de formation des journalistes (CFJ) à Paris."]
+      ],
+      "emplois": [
+        ["1999", "Fonde à Amiens le journal satirique « Fakir »."],
+        ["Années 2000", "Reporter pour l'émission « Là-bas si j'y suis » sur France Inter."],
+        ["2016", "Réalise « Merci patron ! », César du meilleur documentaire en 2017."]
+      ],
+      "politique": [
+        ["2016", "Figure du mouvement Nuit debout."],
+        ["Depuis 2017", "Député de la Somme, réélu en 2022 et 2024."],
+        ["2024", "Quitte La France insoumise."],
+        ["Avril 2026", "Lance sa campagne présidentielle à Lyon."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-04-25",
+          "texte": "Lance sa campagne présidentielle place Louis-Pradel, à Lyon.",
+          "source": {
+            "titre": "Lyon Mag",
+            "url": "https://www.lyonmag.com/article/151368/presidentielle-2027-francois-ruffin-candidat-son-premier-meeting-entretien-d-embauche-programme-a-lyon"
+          }
+        },
+        {
+          "date": "2026-01-26",
+          "texte": "Annonce qu'il sera candidat s'il n'y a pas de primaire à gauche.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-s-il-n-y-a-pas-de-primaire-moi-j-y-vais-annonce-francois-ruffin"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "François Ruffin, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin"
+        }
+      ]
+    },
+    "bertrand": {
+      "parti": {
+        "nom": "Nous France",
+        "positionnement": "Droite et centre droit ; se veut opposé à l'extrême droite.",
+        "histoire": [
+          ["Octobre 2022", "Lancé par Xavier Bertrand à Saint-Quentin (Aisne), comme mouvement associé aux Républicains."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 21 mars 1965 à Châlons-sur-Marne (aujourd'hui Châlons-en-Champagne).",
+        "famille": "Grandit en Champagne puis dans l'Aisne.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1980", "Maîtrise de droit public et DESS d'administration des collectivités locales, à l'université de Reims."]
+      ],
+      "emplois": [
+        ["Années 1990", "Agent général d'assurances à Saint-Quentin."]
+      ],
+      "politique": [
+        ["2002", "Élu député de l'Aisne."],
+        ["2004–2007", "Secrétaire d'État à l'Assurance maladie, puis ministre de la Santé."],
+        ["2007–2009", "Ministre du Travail."],
+        ["2009–2010", "Secrétaire général de l'UMP."],
+        ["2010–2012", "Ministre du Travail, de l'Emploi et de la Santé."],
+        ["2010–2016", "Maire de Saint-Quentin."],
+        ["Depuis 2016", "Président de la région Hauts-de-France, réélu en 2021."],
+        ["2021", "Battu par Valérie Pécresse au congrès des Républicains qui désigne le candidat à la présidentielle."],
+        ["2022", "Fonde Nous France."],
+        ["Août 2026", "Confirme qu'il sera candidat en 2027."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle ; candidat malheureux à l'investiture LR en 2021.",
+      "actualite": [
+        {
+          "date": "2026-08-27",
+          "texte": "Confirme qu'il sera candidat et annonce une déclaration officielle « à la fin de l'année ».",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/2027-figure-de-la-droite-xavier-bertrand-confirme-qu-il-sera-candidat-a-l-election"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Xavier Bertrand, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Xavier_Bertrand"
+        }
+      ]
+    },
+    "lisnard": {
+      "parti": {
+        "nom": "Nouvelle Énergie",
+        "positionnement": "Droite libérale.",
+        "histoire": [
+          ["2021", "Fondé par David Lisnard, d'abord comme mouvement associé aux Républicains."],
+          ["Mars 2026", "Lisnard quitte LR : Nouvelle Énergie devient le support de sa candidature."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 12 mai 1969 à Cannes (Alpes-Maritimes).",
+        "famille": "Grandit à Cannes.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1990", "Diplômé de Sciences Po Bordeaux."]
+      ],
+      "emplois": [],
+      "politique": [
+        ["2001", "Adjoint au maire de Cannes, Bernard Brochand."],
+        ["Depuis 2014", "Maire de Cannes, réélu en 2020."],
+        ["Depuis 2021", "Président de l'Association des maires de France (AMF)."],
+        ["Mars 2026", "Quitte Les Républicains et annonce sa candidature sur France 2."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-03-31",
+          "texte": "Annonce sur France 2 qu'il quitte Les Républicains et sera candidat ; il plaide pour une « grande primaire ouverte à droite ».",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/je-suis-candidat-david-lisnard-quitte-lr-et-relance-le-debat-sur-une-primaire-a-droite"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "David Lisnard, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/David_Lisnard"
+        },
+        {
+          "titre": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-david-lisnard-maire-de-cannes-annonce-sa-candidature-et-quitte-officiellement-les-lr"
+        }
+      ]
+    },
+    "villepin": {
+      "parti": {
+        "nom": "La France humaniste",
+        "positionnement": "Centre droit, d'inspiration gaulliste.",
+        "histoire": [
+          ["2010", "Dominique de Villepin fonde un premier mouvement, République solidaire ; sa candidature de 2012 échoue faute de parrainages."],
+          ["Juin 2025", "Lancement de La France humaniste, dont il est président d'honneur."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 14 novembre 1953 à Rabat (Maroc).",
+        "famille": "Fils de Xavier de Villepin, dirigeant d'entreprise puis sénateur des Français de l'étranger, il grandit au Venezuela, aux États-Unis et au Maroc, au gré des postes de son père.",
+        "milieu": "Milieu aisé",
+        "milieu_detail": "Une famille de la grande bourgeoisie, expatriée pour le travail du père."
+      },
+      "formation": [
+        ["Années 1970", "Sciences Po Paris, licences de lettres et de droit."],
+        ["1978–1980", "École nationale d'administration (ENA), promotion Voltaire."]
+      ],
+      "emplois": [
+        ["1980–1993", "Diplomate : postes à Washington, à New Delhi et au ministère des Affaires étrangères."],
+        ["1993–1995", "Directeur de cabinet d'Alain Juppé, ministre des Affaires étrangères."],
+        ["Depuis 2008", "Avocat et conseiller international."]
+      ],
+      "politique": [
+        ["1995–2002", "Secrétaire général de l'Élysée auprès de Jacques Chirac."],
+        ["2002–2004", "Ministre des Affaires étrangères ; en février 2003, son discours à l'ONU contre la guerre en Irak."],
+        ["2004–2005", "Ministre de l'Intérieur."],
+        ["2005–2007", "Premier ministre ; en 2006, le contrat première embauche (CPE) est retiré après de fortes manifestations."],
+        ["2010–2011", "Relaxé dans l'affaire Clearstream, en première instance puis en appel."],
+        ["2025", "Lance La France humaniste."]
+      ],
+      "presidentielles": "Candidature envisagée en 2012, abandonnée faute de parrainages.",
+      "actualite": [
+        {
+          "date": "2026-08-30",
+          "texte": "Se dit prêt à confirmer sa candidature « quand la campagne électorale aura commencé ».",
+          "source": {
+            "titre": "Euronews",
+            "url": "https://fr.euronews.com/2026/08/30/presidentielle-2027-dominique-de-villepin-presque-candidat-olivier-faure-a-la-primaire-soc"
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "texte": "Propose une « nouvelle abolition des privilèges » et un « big bang » fiscal, avec la suppression des niches fiscales et sociales.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Dominique de Villepin, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Dominique_de_Villepin"
+        }
+      ]
+    },
+    "asselineau": {
+      "parti": {
+        "nom": "Union populaire républicaine (UPR)",
+        "positionnement": "Souverainiste : prône la sortie de l'Union européenne (« Frexit »), de l'euro et de l'OTAN ; se dit ni de droite ni de gauche.",
+        "histoire": [
+          ["2007", "Fondée le 25 mars, jour des 50 ans du traité de Rome, par François Asselineau."],
+          ["2017", "Son président obtient 0,92 % à la présidentielle."],
+          ["2022", "Il ne réunit pas les 500 parrainages."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 14 septembre 1957 à Paris.",
+        "famille": "Les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["1980", "Diplômé de HEC."],
+        ["1983–1985", "École nationale d'administration (ENA)."]
+      ],
+      "emplois": [
+        ["Depuis 1985", "Haut fonctionnaire, inspecteur général des finances ; membre de plusieurs cabinets ministériels dans les années 1990."]
+      ],
+      "politique": [
+        ["2001–2008", "Conseiller de Paris."],
+        ["2007", "Fonde l'UPR."],
+        ["2017", "Candidat à la présidentielle (0,92 %)."]
+      ],
+      "presidentielles": "Candidat en 2017 (0,92 %) ; faute de parrainages en 2012 et 2022.",
+      "actualite": [],
+      "sources": [
+        {
+          "titre": "François Asselineau, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Asselineau"
+        },
+        {
+          "titre": "Union populaire républicaine, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Union_populaire_r%C3%A9publicaine_(2007)"
+        }
+      ]
+    },
+    "philippot": {
+      "parti": {
+        "nom": "Les Patriotes",
+        "positionnement": "Souverainiste, pour la sortie de l'Union européenne ; généralement classé à l'extrême droite.",
+        "histoire": [
+          ["2017", "Fondé en septembre par Florian Philippot, après son départ du Front national."],
+          ["2020–2022", "Organise de nombreuses manifestations contre le passe sanitaire."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 24 octobre 1981 à Croix (Nord).",
+        "famille": "Fils d'enseignants, il grandit dans le Nord.",
+        "milieu": "Classe moyenne",
+        "milieu_detail": "Une famille d'enseignants."
+      },
+      "formation": [
+        ["2003", "Diplômé d'HEC."],
+        ["2009", "École nationale d'administration (ENA)."]
+      ],
+      "emplois": [
+        ["2009–2012", "Inspecteur à l'Inspection générale de l'administration, au ministère de l'Intérieur."]
+      ],
+      "politique": [
+        ["2011", "Rejoint Marine Le Pen comme directeur stratégique de sa campagne de 2012."],
+        ["2012–2017", "Vice-président du Front national."],
+        ["2014–2019", "Député européen."],
+        ["2017", "Quitte le Front national et fonde Les Patriotes."],
+        ["2022", "Renonce à sa candidature faute de parrainages et soutient Nicolas Dupont-Aignan."],
+        ["Mai 2026", "Déclare sa candidature pour 2027, en promettant de se retirer si Philippe de Villiers se présente."]
+      ],
+      "presidentielles": "Candidature de 2022 abandonnée faute de parrainages.",
+      "actualite": [
+        {
+          "date": "2026-05-09",
+          "texte": "Se déclare candidat sur France 2 et dit qu'il se retirera si Philippe de Villiers entre dans la course.",
+          "source": {
+            "titre": "Sud Radio",
+            "url": "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Florian Philippot, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Florian_Philippot"
+        },
+        {
+          "titre": "Les Patriotes, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Les_Patriotes"
+        }
+      ]
+    },
+    "branco": {
+      "parti": {
+        "nom": "Les Ruches",
+        "positionnement": "Mouvement se réclamant de la démocratie directe, issu de l'engagement de Juan Branco auprès des Gilets jaunes.",
+        "histoire": [
+          ["2025–2026", "Juan Branco structure Les Ruches pour porter sa candidature et son projet."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 26 août 1989 à Estepona (Espagne).",
+        "famille": "Fils du producteur de cinéma portugais Paulo Branco et de la psychanalyste espagnole Dolores López ; grandit à Paris.",
+        "milieu": "Milieu aisé et culturel",
+        "milieu_detail": "Un père grand producteur de cinéma d'auteur, une mère psychanalyste."
+      },
+      "formation": [
+        ["Années 2000", "Sciences Po Paris."],
+        ["Années 2010", "École normale supérieure ; doctorat en droit."]
+      ],
+      "emplois": [
+        ["2013–2016", "Chercheur, à l'université Yale puis à l'Institut Max-Planck au Luxembourg."],
+        ["Depuis 2017", "Avocat : défend notamment WikiLeaks et Julian Assange en France, puis des Gilets jaunes."],
+        ["2019", "Publie « Crépuscule », pamphlet contre Emmanuel Macron."]
+      ],
+      "politique": [
+        ["2017", "Candidat de La France insoumise aux législatives en Seine-Saint-Denis, battu."],
+        ["2018–2019", "Figure médiatique du mouvement des Gilets jaunes."],
+        ["Décembre 2025", "Annonce sa candidature à la présidentielle sur Sud Radio."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2025-12-19",
+          "texte": "Annonce sa candidature et présente son projet politique sur Sud Radio.",
+          "source": {
+            "titre": "Sud Radio",
+            "url": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Juan Branco, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Juan_Branco"
+        }
+      ]
+    },
+    "mikolajczak": {
+      "parti": {
+        "nom": "Équinoxe",
+        "positionnement": "Parti écologiste favorable à l'énergie nucléaire, qui se dit ni de droite ni de gauche.",
+        "histoire": [
+          ["2021", "Création d'Équinoxe."],
+          ["2024", "Liste aux élections européennes."],
+          ["Juin 2026", "Les adhérents désignent leur candidat à la présidentielle au jugement majoritaire."]
+        ]
+      },
+      "origines": {
+        "naissance": "Âgé de 28 ans selon son parti ; date et lieu de naissance non publiés.",
+        "famille": "Élevé dans une famille ouvrière en Picardie, selon la présentation de son parti.",
+        "milieu": "Famille ouvrière",
+        "milieu_detail": "Selon son parti : une famille ouvrière de Picardie."
+      },
+      "formation": [
+        ["Années 2010", "Ingénieur diplômé de l'ICAM de Lille."]
+      ],
+      "emplois": [
+        ["Années 2020", "Pendant cinq ans, monte des projets locaux d'énergies renouvelables avec des élus, des agriculteurs et des habitants."]
+      ],
+      "politique": [
+        ["2024", "S'engage à Équinoxe lors des européennes, puis anime le groupe local du 5e arrondissement de Paris."],
+        ["2026", "Conduit une liste Équinoxe aux municipales dans le 5e arrondissement."],
+        ["Juin 2026", "Désigné candidat à la présidentielle par les adhérents."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-06-27",
+          "texte": "Désigné candidat par les adhérents d'Équinoxe ; sa candidature dépend encore des 500 parrainages.",
+          "source": {
+            "titre": "Parti Équinoxe",
+            "url": "https://parti-equinoxe.fr/presidentielle-2027/"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Parti Équinoxe, présidentielle 2027",
+          "url": "https://parti-equinoxe.fr/presidentielle-2027/"
+        }
+      ]
+    },
+    "kazib": {
+      "parti": {
+        "nom": "Révolution permanente",
+        "positionnement": "Extrême gauche trotskiste.",
+        "histoire": [
+          ["2015", "Naissance du site d'information Révolution permanente, animé par un courant du NPA."],
+          ["2021", "Ce courant quitte le NPA."],
+          ["2022", "Révolution permanente devient une organisation politique à part entière."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né en 1987 à Sarcelles (Val-d'Oise).",
+        "famille": "Issu d'une famille marocaine arrivée en France dans les années 1970 ; dit avoir grandi dans une famille aux sympathies de gauche.",
+        "milieu": "Classe populaire",
+        "milieu_detail": "Une famille immigrée de la banlieue nord de Paris."
+      },
+      "formation": [],
+      "emplois": [
+        ["Depuis les années 2010", "Cheminot à la SNCF, au Bourget (Seine-Saint-Denis)."],
+        ["2019–2021", "Chroniqueur dans « Les Grandes Gueules » sur RMC."]
+      ],
+      "politique": [
+        ["2018", "Délégué SUD-Rail, figure de la grève contre la réforme de la SNCF."],
+        ["2022", "Candidat à la présidentielle, sans réunir les 500 parrainages (environ 160)."],
+        ["Depuis 2022", "Porte-parole de Révolution permanente."],
+        ["Juin 2026", "Annonce sa candidature pour 2027."]
+      ],
+      "presidentielles": "Candidature de 2022 sans les parrainages nécessaires.",
+      "actualite": [
+        {
+          "date": "2026-11-21",
+          "texte": "Grand meeting de campagne prévu à Paris, à l'Espace Charenton.",
+          "source": {
+            "titre": "Site de campagne",
+            "url": "https://anasse2027.fr/"
+          }
+        },
+        {
+          "date": "2026-06-01",
+          "texte": "Annonce sa candidature à la présidentielle de 2027 pour Révolution permanente.",
+          "source": {
+            "titre": "Yahoo Actualités",
+            "url": "https://fr.news.yahoo.com/sport/presidentielle-2027--le-cheminot-anasse-kazib-annonce-sa-candidature-224439288.html"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Anasse Kazib, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Anasse_Kazib"
+        }
+      ]
+    },
+    "arthaud": {
+      "parti": {
+        "nom": "Lutte ouvrière",
+        "positionnement": "Extrême gauche trotskiste.",
+        "histoire": [
+          ["1968", "Naissance de Lutte ouvrière, après la dissolution de Voix ouvrière."],
+          ["1974", "Arlette Laguiller, première femme candidate à une présidentielle : 2,33 %."],
+          ["2002", "Arlette Laguiller obtient 5,72 %, le meilleur score du parti."],
+          ["2008", "Nathalie Arthaud devient porte-parole."]
+        ]
+      },
+      "origines": {
+        "naissance": "Née le 23 février 1970 à Peyrins (Drôme).",
+        "famille": "Grandit dans la Drôme ; les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1990", "Agrégée d'économie et de gestion."]
+      ],
+      "emplois": [
+        ["Depuis les années 1990", "Professeure d'économie et de gestion, notamment dans un lycée d'Aubervilliers (Seine-Saint-Denis)."]
+      ],
+      "politique": [
+        ["2008–2014", "Conseillère municipale de Vaulx-en-Velin (Rhône)."],
+        ["Depuis 2008", "Porte-parole de Lutte ouvrière."],
+        ["2012–2022", "Trois candidatures à la présidentielle."],
+        ["2026", "Lutte ouvrière la présente de nouveau, sans alliance."]
+      ],
+      "presidentielles": "Candidate en 2012 (0,56 %), 2017 (0,64 %) et 2022 (0,56 %).",
+      "actualite": [
+        {
+          "date": "2026-05-16",
+          "texte": "Lutte ouvrière confirme sa candidature et refuse une campagne commune avec le NPA-Révolutionnaires.",
+          "source": {
+            "titre": "Lutte ouvrière",
+            "url": "https://www.lutte-ouvriere.org/medias/breve/fichiers/2026/05/20260516-reponseLO-NPA-R.pdf"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Nathalie Arthaud, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Nathalie_Arthaud"
+        },
+        {
+          "titre": "Lutte ouvrière, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Lutte_ouvri%C3%A8re"
+        }
+      ]
+    },
+    "labib": {
+      "parti": {
+        "nom": "NPA – Révolutionnaires",
+        "positionnement": "Extrême gauche trotskiste.",
+        "histoire": [
+          ["2009", "Fondation du Nouveau Parti anticapitaliste (NPA), qui succède à la Ligue communiste révolutionnaire."],
+          ["2002–2022", "Olivier Besancenot puis Philippe Poutou portent les candidatures de ce courant."],
+          ["2022", "Scission du NPA : naissance du NPA – Révolutionnaires."],
+          ["2024", "Selma Labib tête de liste aux européennes (0,15 %)."]
+        ]
+      },
+      "origines": {
+        "naissance": "Âgée de 30 ans en 2026.",
+        "famille": "Pas d'information publique sur sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Elle se présente comme une « candidate ouvrière »."
+      },
+      "formation": [],
+      "emplois": [
+        ["Aujourd'hui", "Conductrice de bus en région parisienne."]
+      ],
+      "politique": [
+        ["Années 2010", "Militante d'extrême gauche depuis près de dix ans ; porte-parole du NPA – Révolutionnaires."],
+        ["2024", "Tête de liste aux élections européennes."],
+        ["Juin 2026", "Désignée candidate, en tandem avec le postier syndicaliste Gaël Quirante."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-06-17",
+          "texte": "Le NPA – Révolutionnaires annonce sa candidature, après l'échec d'une campagne commune avec Lutte ouvrière.",
+          "source": {
+            "titre": "NPA – Révolutionnaires",
+            "url": "https://npa-revolutionnaires.org/articles/presidentielle-selma-labib-une-candidate-ouvriere-et-revolutionnaire"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "NPA – Révolutionnaires",
+          "url": "https://npa-revolutionnaires.org/articles/presidentielle-selma-labib-une-candidate-ouvriere-et-revolutionnaire"
+        }
+      ]
+    },
+    "batho": {
+      "parti": {
+        "nom": "Génération écologie",
+        "positionnement": "Écologiste.",
+        "histoire": [
+          ["1990", "Fondé par Brice Lalonde."],
+          ["2019", "Delphine Batho en devient présidente."],
+          ["Juin 2026", "Investit Delphine Batho pour la présidentielle, à l'unanimité de sa convention nationale."]
+        ]
+      },
+      "origines": {
+        "naissance": "Née le 23 mars 1973 à Paris.",
+        "famille": "Les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [],
+      "emplois": [],
+      "politique": [
+        ["Années 1990", "Présidente du syndicat lycéen FIDL, puis vice-présidente de SOS Racisme."],
+        ["Depuis 2007", "Députée des Deux-Sèvres."],
+        ["2012–2013", "Ministre de l'Écologie, limogée après avoir critiqué la baisse de son budget."],
+        ["2018", "Quitte le Parti socialiste."],
+        ["Depuis 2019", "Présidente de Génération écologie."],
+        ["2021", "Candidate à la primaire écologiste pour la présidentielle de 2022, battue."],
+        ["Juin 2026", "Investie candidate à la présidentielle."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-06-07",
+          "texte": "Génération écologie l'investit pour la présidentielle ; elle refuse une primaire de la gauche.",
+          "source": {
+            "titre": "Info.fr",
+            "url": "https://info.fr/delphine-batho-franceinfo-8h30-investiture-presidentielle-melenchon-2026-06/"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Delphine Batho, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Delphine_Batho"
+        },
+        {
+          "titre": "Génération écologie, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9ration_%C3%A9cologie"
+        }
+      ]
+    },
+    "polony": {
+      "parti": {
+        "nom": "Nous sommes la France",
+        "positionnement": "Se réclame du « gaullisme social » et de la souveraineté.",
+        "histoire": [
+          ["Août 2026", "Lancement du mouvement par Natacha Polony, pour les électeurs qui ne se sentent plus représentés."],
+          ["Octobre 2026", "Elle annonce sa candidature."]
+        ]
+      },
+      "origines": {
+        "naissance": "Née le 15 avril 1975.",
+        "famille": "Les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1990", "Diplômée de Sciences Po Paris ; agrégée de lettres modernes."]
+      ],
+      "emplois": [
+        ["Années 2000", "Professeure de lettres, puis journaliste à Marianne et au Figaro."],
+        ["2011–2015", "Chroniqueuse de l'émission « On n'est pas couché » sur France 2."],
+        ["2018–2025", "Directrice de la rédaction de Marianne."]
+      ],
+      "politique": [
+        ["2002", "Candidate aux législatives à Paris pour le Pôle républicain de Jean-Pierre Chevènement."],
+        ["Octobre 2026", "Annonce sa candidature à la présidentielle sur France Inter."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-10-14",
+          "texte": "Annonce sa candidature sur France Inter ; elle revendique le soutien de Jean-Pierre Chevènement.",
+          "source": {
+            "titre": "Euronews",
+            "url": "https://fr.euronews.com/2026/10/14/france-natacha-polony-officialise-sa-candidature-a-la-presidentielle"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Natacha Polony, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Natacha_Polony"
+        },
+        {
+          "titre": "LCP",
+          "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
+        }
+      ]
+    },
+    "cazeneuve": {
+      "parti": {
+        "nom": "La Convention",
+        "positionnement": "Gauche sociale-démocrate, opposée à l'alliance avec La France insoumise.",
+        "histoire": [
+          ["2022", "Bernard Cazeneuve quitte le Parti socialiste, opposé à l'alliance Nupes."],
+          ["2022–2023", "Il fonde La Convention, mouvement social-démocrate."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 2 juin 1963 à Senlis (Oise).",
+        "famille": "Les biographies publiées parlent peu de sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1980", "Diplômé de Sciences Po Bordeaux."]
+      ],
+      "emplois": [
+        ["Depuis 2017", "Avocat au cabinet August Debouzy."]
+      ],
+      "politique": [
+        ["2001–2012", "Maire de Cherbourg-Octeville (Manche)."],
+        ["1997–2002 et 2007–2012", "Député de la Manche."],
+        ["2012–2014", "Ministre délégué aux Affaires européennes, puis au Budget."],
+        ["2014–2016", "Ministre de l'Intérieur, pendant les attentats de 2015."],
+        ["2016–2017", "Premier ministre de François Hollande."],
+        ["2022", "Quitte le Parti socialiste."],
+        ["2026", "Se déclare prêt à être candidat à la présidentielle."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-07-20",
+          "texte": "Affirme que son « objectif est de devenir président de la République » et refuse la primaire socialiste.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-l-objectif-de-bernard-cazeneuve-est-de-devenir-president-de-la"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Bernard Cazeneuve, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Bernard_Cazeneuve"
+        }
+      ]
+    },
+    "bouamrane": {
+      "parti": {
+        "nom": "Parti socialiste, hors primaire",
+        "positionnement": "Gauche sociale-démocrate ; candidat sans passer par la primaire de son parti.",
+        "histoire": [
+          ["1969–1971", "Refondation du Parti socialiste, aux congrès d'Alfortville puis d'Épinay."],
+          ["1981–1995", "François Mitterrand président de la République."],
+          ["2012–2017", "François Hollande président de la République."],
+          ["Octobre 2026", "Primaire commune remportée par Raphaël Glucksmann ; Karim Bouamrane refuse d'y participer et maintient sa candidature."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né en 1973 à Saint-Ouen (Seine-Saint-Denis).",
+        "famille": "Fils d'un maçon immigré du Maroc, il grandit dans une cité HLM de Saint-Ouen.",
+        "milieu": "Classe populaire",
+        "milieu_detail": "Un père ouvrier du bâtiment, immigré du Maroc."
+      },
+      "formation": [
+        ["Années 1990", "Master en économie et droit européen."]
+      ],
+      "emplois": [
+        ["Années 2000–2010", "Cadre dans la sécurité informatique."]
+      ],
+      "politique": [
+        ["1995", "Adhère au Parti communiste ; élu conseiller municipal de Saint-Ouen à 22 ans."],
+        ["2014", "Rejoint le Parti socialiste."],
+        ["Depuis 2020", "Maire de Saint-Ouen."],
+        ["Juin 2026", "Annonce sa candidature à la présidentielle sur France Inter."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-06-09",
+          "texte": "Annonce sa candidature sur France Inter ; il refusera ensuite la primaire socialiste et exclut toute alliance avec La France insoumise.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-qui-est-karim-bouamrane-le-maire-socialiste-de-saint-ouen-et-nouveau"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Karim Bouamrane, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Karim_Bouamrane"
+        }
+      ]
+    },
+    "dubuisson": {
+      "parti": null,
+      "origines": {
+        "naissance": "Date et lieu de naissance non confirmés par la presse.",
+        "famille": "Aucun média reconnu n'a publié sa biographie ; les éléments qui circulent en ligne ne sont pas vérifiés.",
+        "milieu": "Non vérifié",
+        "milieu_detail": "Aucune source fiable ne décrit son milieu d'origine."
+      },
+      "formation": [],
+      "emplois": [],
+      "politique": [
+        ["Avant 2026", "N'a jamais exercé de mandat électif ni dirigé de parti."],
+        ["Juin 2026", "Déclare sa candidature dans une vidéo ; son association de financement, « Les Gaulois », est enregistrée à Ferney-Voltaire (Ain)."]
+      ],
+      "presidentielles": "Première candidature à une élection.",
+      "actualite": [],
+      "sources": [
+        {
+          "titre": "Association Les Gaulois, annuaire des entreprises",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/les-gaulois-campagne-presidentielle-election-2027-de-m-emmanuel-dubuisson-106391956"
+        },
+        {
+          "titre": "Repère 2027",
+          "url": "https://repere2027.fr/candidats/emmanuel-dubuisson/"
+        }
+      ]
+    },
+    "riner": {
+      "parti": {
+        "nom": "La France qu'on veut",
+        "positionnement": "Se dit « ni de droite, ni de gauche ».",
+        "histoire": [
+          ["Novembre 2026", "Mouvement lancé avec la candidature de Teddy Riner, entouré de personnalités de la société civile, de fonctionnaires et d'anciens ministres."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 7 avril 1989 aux Abymes (Guadeloupe).",
+        "famille": "Arrive enfant en région parisienne avec sa famille.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Ses biographies insistent sur son parcours sportif plutôt que sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 2000", "Formé dans les filières du haut niveau, puis à l'Institut national du sport (INSEP)."]
+      ],
+      "emplois": [
+        ["2007–2023", "Judoka : onze titres de champion du monde."],
+        ["2012–2024", "Cinq titres olympiques : en individuel en 2012, 2016 et 2024, par équipes en 2021 et 2024."]
+      ],
+      "politique": [
+        ["Novembre 2026", "Annonce sa candidature, sans avoir exercé de mandat électif."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-11-09",
+          "texte": "Annonce sa candidature dans Le Parisien ; il met en avant la dette, les prix et la sécurité.",
+          "source": {
+            "titre": "Public Sénat",
+            "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats"
+          }
+        },
+        {
+          "date": "2026-11-15",
+          "date_libelle": "Novembre 2026",
+          "texte": "Perd l'un de ses premiers soutiens, l'ancien ministre de la Santé François Braun.",
+          "source": {
+            "titre": "Le JDD",
+            "url": "https://www.lejdd.fr/politique/teddy-rinner-annonce-sa-candidature-a-lelection-presidentielle-188208"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Teddy Riner, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Teddy_Riner"
+        }
+      ]
+    },
+    "becht": {
+      "parti": {
+        "nom": "Apparenté Ensemble pour la République",
+        "positionnement": "Se dit « à l'extrême centre » et n'appartenir à aucun camp.",
+        "histoire": [
+          ["2017", "Création d'Agir, parti de centre droit rallié à Emmanuel Macron, auquel adhère Olivier Becht."],
+          ["2020–2022", "Il préside le groupe Agir ensemble à l'Assemblée nationale."],
+          ["2022", "Agir rejoint Renaissance."]
+        ]
+      },
+      "origines": {
+        "naissance": "Né le 28 avril 1976 à Strasbourg (Bas-Rhin).",
+        "famille": "Grandit en Alsace.",
+        "milieu": "Peu documenté",
+        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
+      },
+      "formation": [
+        ["Années 1990", "Études de science politique à Strasbourg."],
+        ["2002", "École nationale d'administration (ENA), promotion Senghor."]
+      ],
+      "emplois": [
+        ["2002–2008", "Magistrat administratif, notamment au tribunal administratif de Nancy."],
+        ["2008–2017", "Professeur associé à l'université de Haute-Alsace."]
+      ],
+      "politique": [
+        ["2001", "Conseiller municipal de Rixheim (Haut-Rhin)."],
+        ["2008–2017", "Maire de Rixheim."],
+        ["Depuis 2017", "Député du Haut-Rhin."],
+        ["2022–2024", "Ministre délégué au Commerce extérieur, à l'Attractivité et aux Français de l'étranger."],
+        ["Septembre 2026", "Annonce sa candidature dans Paris Match."]
+      ],
+      "presidentielles": "Première candidature à la présidentielle.",
+      "actualite": [
+        {
+          "date": "2026-09-24",
+          "texte": "Officialise sa candidature : « Quand on n'a aucune chance, il faut la saisir ».",
+          "source": {
+            "titre": "Ouest-France",
+            "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-olivier-becht-ancien-ministre-du-commerce-exterieur-est-candidat-a-lelection-21252890-b800-11f1-b8f7-5b3ca074ea4b"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Olivier Becht, info.gouv.fr",
+          "url": "https://www.info.gouv.fr/personnalite/olivier-becht"
+        },
+        {
+          "titre": "Olivier Becht, Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/Olivier_Becht"
+        }
       ]
     }
   }

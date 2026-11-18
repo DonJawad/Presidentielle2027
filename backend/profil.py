@@ -10,8 +10,10 @@ mesure, avec :
 
 Impact attendu d'un levier = somme des points des effets qui correspondent × probabilité.
 Note personnelle /20       = 10 + échelle × somme des impacts attendus (bornée 0-20).
-Note finale                = beta × note personnelle + (1 − beta) × note nationale
-                             pondérée par les priorités choisies dans le profil.
+Note de vos idées /20     = accord moyen entre vos avis (sujets.json) et la position
+                             de chaque candidat, pondéré par l'importance de chaque sujet.
+                             Sans aucun avis : note nationale (poids par défaut des thèmes).
+Note finale                = beta × note personnelle + (1 − beta) × note de vos idées.
 
 Syntaxe des conditions (clé « si »)
 -----------------------------------
@@ -178,6 +180,47 @@ def evaluer(candidat: dict, e: dict, params: dict, prix_carburant: float) -> tup
     return impact, lignes
 
 
+def avis_valides(avis: dict, sujets: dict) -> dict[str, dict]:
+    """Garde les avis exprimés ; refuse un sujet ou une option inconnus."""
+    retenus = {}
+    for sid, a in (avis or {}).items():
+        if sid not in sujets:
+            raise ValueError(f"Sujet inconnu : {sid}")
+        if a.get("position") is None:
+            continue
+        if a["position"] not in [o["id"] for o in sujets[sid]["options"]]:
+            raise ValueError(f"Avis inconnu pour « {sujets[sid]['nom']} » : {a['position']}")
+        retenus[sid] = a
+    return retenus
+
+
+def accord(candidat_id: str, avis: dict, sujets: dict, importances: dict) -> tuple[float | None, list[dict]]:
+    """Note sur 20 de proximité entre vos avis et les positions du candidat, et le détail par sujet.
+
+    Sur un sujet à n options rangées d'un pôle à l'autre, l'accord vaut
+    1 − écart / (n − 1) : 100 % pour la même option, 0 % pour l'option opposée.
+    """
+    total, poids_total, lignes = 0.0, 0.0, []
+    for sid, a in avis.items():
+        s = sujets[sid]
+        pos = s["positions"].get(candidat_id)
+        if not pos:
+            continue
+        ids = [o["id"] for o in s["options"]]
+        libelles = {o["id"]: o["libelle"] for o in s["options"]}
+        part = 1 - abs(ids.index(a["position"]) - ids.index(pos["option"])) / (len(ids) - 1)
+        poids = importances[a.get("importance", "moyen")]["poids"]
+        total += poids * part
+        poids_total += poids
+        lignes.append({"sujet": s["nom"], "sujet_id": sid, "vous": libelles[a["position"]],
+                       "candidat": libelles[pos["option"]], "pourquoi": pos["pourquoi"],
+                       "accord": round(part * 100), "importance": a.get("importance", "moyen")})
+    if not poids_total:
+        return None, []
+    lignes.sort(key=lambda l: (-importances[l["importance"]]["poids"], -l["accord"]))
+    return round(20 * total / poids_total, 2), lignes
+
+
 def poids_depuis_priorites(priorites: list[str], themes: list[dict], params: dict) -> dict[str, float]:
     if not priorites:
         return {t["id"]: t["poids_defaut"] for t in themes}
@@ -198,6 +241,9 @@ def recommander(profil: dict, beta: float | None = None) -> dict:
     beta = params["beta_defaut"] if beta is None else beta
     e = enrichir(profil, params)
     poids = poids_depuis_priorites(profil.get("priorites", []), themes, params)
+    conf_sujets = donnees.sujets()
+    sujets = {s["id"]: s for s in conf_sujets["sujets"]}
+    avis = avis_valides(profil.get("avis") or {}, sujets)
 
     prix_mesure = matieres.prix_gazole_recent()
     prix = prix_mesure or params["prix_carburant_repli"]
@@ -207,13 +253,17 @@ def recommander(profil: dict, beta: float | None = None) -> dict:
         impact, lignes = evaluer(c, e, params, prix)
         perso = min(20.0, max(0.0, 10 + params["echelle_note_perso"] * impact))
         prio, _ = note_nationale(c, poids, params["alpha_profil"], themes)
+        note_idees, accords = accord(c["id"], avis, sujets, conf_sujets["importances"])
+        pays = note_idees if note_idees is not None else prio
         resultats.append({
             "id": c["id"], "nom": c["nom"], "parti": c["parti"], "couleur": c["couleur"],
-            "note_finale": round(beta * perso + (1 - beta) * prio, 2),
+            "note_finale": round(beta * perso + (1 - beta) * pays, 2),
             "note_perso": round(perso, 2),
-            "note_priorites": round(prio, 2),
+            "note_priorites": round(pays, 2),
+            "note_idees": note_idees,
             "impact_attendu": round(impact, 2),
             "detail": lignes,
+            "accords": accords,
         })
     resultats.sort(key=lambda r: r["note_finale"], reverse=True)
     ecart = resultats[0]["note_finale"] - resultats[1]["note_finale"] if len(resultats) > 1 else None
@@ -229,6 +279,8 @@ def recommander(profil: dict, beta: float | None = None) -> dict:
             "prix_carburant_source": "moyenne nationale collectée" if prix_mesure else "valeur de repli (parametres.json)",
         },
         "poids_priorites": poids,
+        "mode_pays": "idees" if avis else "national",
+        "nb_avis": len(avis),
         "resultats": resultats,
         "ecart_premier_second": round(ecart, 2) if ecart is not None else None,
     }

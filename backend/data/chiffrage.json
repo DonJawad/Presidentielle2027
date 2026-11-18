@@ -1,0 +1,146 @@
+{
+  "_aide": "Approximation des recettes et des dépenses de chaque programme, en milliards d'euros par an une fois les mesures pleinement appliquées (vers 2030). Chaque poste a trois valeurs : basse, centrale, haute. En général, la fourchette va de l'estimation indépendante la plus prudente au montant annoncé par le candidat ; la valeur centrale est notre estimation. Types : « depense » (dépense nouvelle), « baisse_impots » (recette en moins), « recette » (impôt nouveau ou plus élevé), « economie » (dépense en moins). Ce n'est pas un chiffrage officiel : l'Institut Montaigne et d'autres publieront le leur au premier trimestre 2027.",
+  "date": "2026-11-17",
+
+  "reference": {
+    "_aide": "Trajectoire de référence : projet de loi de finances pour 2027, puis déficit maintenu à 5,0 % du PIB (politique inchangée). PIB nominal 2026 approximatif, croissance nominale de 2,7 % par an (1 % en volume, 1,7 % de prix).",
+    "annee_depart": 2026,
+    "pib_depart": 3030,
+    "croissance_nominale": 2.7,
+    "deficit": {"2026": 5.4, "2027": 5.0},
+    "deficit_ensuite": 5.0,
+    "dette_depart": 119.3,
+    "taux_interet_marginal": 3.5,
+    "montee_en_charge": {"2027": 0.0, "2028": 0.4, "2029": 0.7, "2030": 1.0, "2031": 1.0, "2032": 1.0},
+    "horizon": 2032,
+    "sources": [
+      {"titre": "Projet de loi de finances pour 2027", "url": "https://www.budget.gouv.fr/documentation/file-download/33478"},
+      {"titre": "France Budget, PLF 2027 : déficit, dette, mesures", "url": "https://francebudget.fr/budget-2027"}
+    ]
+  },
+
+  "candidats": {
+    "rn": {
+      "resume": "Des baisses de TVA et d'impôts de production et un retour à 62 ans, financés selon le RN par 140 Md€ d'économies et de recettes ; l'Institut de l'Entreprise n'en juge crédibles qu'environ 7,5 Md€.",
+      "postes": [
+        {"libelle": "Retraite à 62 ans, 60 ans pour les carrières longues", "type": "depense", "bas": 9, "moyen": 20, "haut": 35, "note": "9 Md€ selon le RN, environ 35 Md€ selon l'Institut Montaigne."},
+        {"libelle": "Minimum vieillesse à 1 000 € et petites retraites", "type": "depense", "bas": 2, "moyen": 3.5, "haut": 5},
+        {"libelle": "Chèque-formation des apprentis, logements étudiants, autres", "type": "depense", "bas": 2, "moyen": 4, "haut": 6},
+        {"libelle": "TVA à 5,5 % sur l'énergie et les carburants", "type": "baisse_impots", "bas": 10, "moyen": 13, "haut": 17},
+        {"libelle": "Suppression de la TVA sur une centaine de produits de base", "type": "baisse_impots", "bas": 4, "moyen": 7, "haut": 10},
+        {"libelle": "Suppression des impôts de production (CFE, C3S, CVAE)", "type": "baisse_impots", "bas": 10, "moyen": 14, "haut": 18},
+        {"libelle": "Impôt sur le revenu : jeunes de moins de 30 ans et revenus de 1 500 à 3 000 €", "type": "baisse_impots", "bas": 5, "moyen": 8, "haut": 12},
+        {"libelle": "Économies annoncées : immigration, fraude, contribution à l'UE, agences", "type": "economie", "bas": 5, "moyen": 35, "haut": 110, "note": "Le contre-budget affiche environ 140 Md€ d'amélioration en 2031, dont la plus grande part en économies ; 80 % sont jugés non documentés ou juridiquement fragiles."},
+        {"libelle": "Recettes nouvelles du contre-budget (fortune financière, rachats d'actions…)", "type": "recette", "bas": 2, "moyen": 10, "haut": 30}
+      ],
+      "sources": [
+        {"titre": "Institut de l'Entreprise, analyse du contre-budget du RN (octobre 2026)", "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"},
+        {"titre": "Planète Grandes Écoles, les mesures du contre-budget du RN", "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"},
+        {"titre": "Arab News, les chiffrages à la loupe (Institut Montaigne)", "url": "https://www.arabnews.fr/france/programmes-presidentiels-leurs-chiffrages-a-la-loupe-223506"}
+      ]
+    },
+    "lfi": {
+      "resume": "Un contre-budget 2027 à 106 Md€ de recettes et 82 Md€ de dépenses ; le programme complet coûterait bien davantage à terme, notamment avec la retraite à 60 ans.",
+      "postes": [
+        {"libelle": "Retraite à 60 ans avec 40 annuités", "type": "depense", "bas": 9, "moyen": 40, "haut": 86, "note": "7 à 9 Md€ selon LFI ; 85,8 Md€ par an à terme selon l'Institut Montaigne (2022)."},
+        {"libelle": "Garantie d'autonomie, minima sociaux, garantie d'emploi", "type": "depense", "bas": 20, "moyen": 40, "haut": 60},
+        {"libelle": "Point d'indice +10 % et recrutements dans les services publics", "type": "depense", "bas": 15, "moyen": 25, "haut": 35},
+        {"libelle": "Planification écologique et investissement public", "type": "depense", "bas": 30, "moyen": 50, "haut": 80},
+        {"libelle": "Gratuités, santé, éducation et autres mesures", "type": "depense", "bas": 8, "moyen": 20, "haut": 40},
+        {"libelle": "ISF climatique", "type": "recette", "bas": 5, "moyen": 8, "haut": 10},
+        {"libelle": "Fin de la flat tax, impôt sur le revenu à 14 tranches", "type": "recette", "bas": 10, "moyen": 15, "haut": 20},
+        {"libelle": "Taxe Zucman et taxation des héritages", "type": "recette", "bas": 15, "moyen": 30, "haut": 40, "note": "Taxe Zucman : 10 à 20 Md€ selon les études, en tenant compte de l'exil fiscal."},
+        {"libelle": "Autres recettes (niches fiscales, superprofits, transactions financières)", "type": "recette", "bas": 30, "moyen": 45, "haut": 60}
+      ],
+      "sources": [
+        {"titre": "Public Sénat, 106 Md€ de recettes et 82 Md€ de dépenses pour 2027", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"},
+        {"titre": "LCP, le contre-budget de LFI", "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"},
+        {"titre": "Trajectoires France, chiffrage du programme de LFI", "url": "https://trajectoiresfrance.com/programmes/lfi/"}
+      ]
+    },
+    "horizons": {
+      "resume": "Un « deal fiscal » : 50 Md€ d'impôts de production supprimés contre 50 Md€ d'aides aux entreprises, et des économies (retraite à 65 ans, fonction publique) pour viser un déficit de 2 % en fin de mandat.",
+      "postes": [
+        {"libelle": "Défense, sécurité, justice de proximité, soutien scolaire", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Épargne retraite : 500 € versés au premier emploi", "type": "depense", "bas": 0.3, "moyen": 0.4, "haut": 0.5},
+        {"libelle": "Suppression de 50 Md€ d'impôts de production (« deal fiscal »)", "type": "baisse_impots", "bas": 40, "moyen": 50, "haut": 50},
+        {"libelle": "Réduction d'impôt d'environ 3 000 € pour les familles qui travaillent", "type": "baisse_impots", "bas": 3, "moyen": 6, "haut": 10},
+        {"libelle": "Suppression de 50 Md€ d'aides publiques aux entreprises", "type": "economie", "bas": 25, "moyen": 40, "haut": 50},
+        {"libelle": "Retraite à 65 ans et 45 annuités", "type": "economie", "bas": 8, "moyen": 15, "haut": 20},
+        {"libelle": "Fonction publique (un départ sur trois non remplacé) et dépenses sociales", "type": "economie", "bas": 10, "moyen": 20, "haut": 35},
+        {"libelle": "Indemnisation chômage limitée à 12 mois avant 50 ans", "type": "economie", "bas": 2, "moyen": 4, "haut": 6}
+      ],
+      "sources": [
+        {"titre": "Time France, Édouard Philippe, la rigueur avant tout", "url": "https://www.timefrance.fr/politique/presidentielle-2027-le-decryptage-edouard-philippe-la-rigueur-avant-tout/"},
+        {"titre": "CNews, les 10 Md€ d'économies d'Horizons pour 2027", "url": "https://www.cnews.fr/france/2026-10-13/budget-2027-comment-le-parti-dedouard-philippe-entend-realiser-10-milliards"}
+      ]
+    },
+    "renaissance": {
+      "resume": "Peu de mesures coûteuses et une stabilité fiscale promise ; l'investissement public dans l'IA n'a pas de financement indiqué. C'est le programme le moins documenté en chiffres.",
+      "postes": [
+        {"libelle": "Investissement public dans l'IA et le quantique (moitié publique de 200 Md€ d'ici 2040)", "type": "depense", "bas": 3, "moyen": 6, "haut": 8},
+        {"libelle": "Leasing social, soutien aux PME de défense, école", "type": "depense", "bas": 3, "moyen": 5, "haut": 8},
+        {"libelle": "Annulation des hausses du coût du travail depuis 2024", "type": "baisse_impots", "bas": 3, "moyen": 5, "haut": 8},
+        {"libelle": "Intéressement, statut « Auto-TPE », divers", "type": "baisse_impots", "bas": 0.5, "moyen": 1, "haut": 2},
+        {"libelle": "Agences de l'État et réorganisation territoriale", "type": "economie", "bas": 3, "moyen": 8, "haut": 15},
+        {"libelle": "Retraite universelle fondée sur la durée de cotisation", "type": "economie", "bas": 0, "moyen": 3, "haut": 8}
+      ],
+      "sources": [
+        {"titre": "Site de campagne de Gabriel Attal", "url": "https://attalpresident.fr/"}
+      ]
+    },
+    "lr": {
+      "resume": "197 Md€ d'économies annoncées d'ici la fin du mandat, dont 56 Md€ rendus en baisses d'impôts aux entreprises et aux ménages ; les modalités de nombreuses économies ne sont pas publiées.",
+      "postes": [
+        {"libelle": "Sécurité, prisons, défense", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Suppression des impôts de production", "type": "baisse_impots", "bas": 25, "moyen": 30, "haut": 30},
+        {"libelle": "21 Md€ rendus aux ménages : cotisations et facture d'électricité", "type": "baisse_impots", "bas": 18, "moyen": 21, "haut": 21},
+        {"libelle": "Autres baisses (impôt sur les sociétés…)", "type": "baisse_impots", "bas": 0, "moyen": 3, "haut": 5},
+        {"libelle": "400 000 fonctionnaires non remplacés d'ici 2032", "type": "economie", "bas": 10, "moyen": 16, "haut": 20},
+        {"libelle": "Retraites : âge indexé sur l'espérance de vie (42 Md€ annoncés)", "type": "economie", "bas": 15, "moyen": 30, "haut": 42},
+        {"libelle": "Budgets en base zéro, agences, aides sociales et autres économies", "type": "economie", "bas": 20, "moyen": 50, "haut": 135}
+      ],
+      "sources": [
+        {"titre": "Public Sénat, plan d'économies de près de 200 Md€", "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"}
+      ]
+    },
+    "ps": {
+      "resume": "Pas de programme chiffré du candidat à ce jour ; l'estimation part du contre-budget socialiste (39,5 Md€ de recettes, 22 Md€ de dépenses) et des mesures annoncées.",
+      "postes": [
+        {"libelle": "Santé : recrutement de soignants, hôpital public", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Abrogation de la réforme des retraites de 2023", "type": "depense", "bas": 10, "moyen": 15, "haut": 20},
+        {"libelle": "Éducation, rénovation des établissements, capital formation, transition", "type": "depense", "bas": 7, "moyen": 12, "haut": 20},
+        {"libelle": "Baisse de la CSG sur les salaires", "type": "baisse_impots", "bas": 8, "moyen": 12, "haut": 15},
+        {"libelle": "Taxe Zucman : 2 % au-delà de 100 M€ de patrimoine", "type": "recette", "bas": 5, "moyen": 12, "haut": 20},
+        {"libelle": "CSG sur les gros héritages", "type": "recette", "bas": 5, "moyen": 8, "haut": 10},
+        {"libelle": "Taxe sur les géants du numérique", "type": "recette", "bas": 3, "moyen": 6, "haut": 10},
+        {"libelle": "Autres recettes", "type": "recette", "bas": 2, "moyen": 5, "haut": 8},
+        {"libelle": "Économies diverses", "type": "economie", "bas": 0, "moyen": 1, "haut": 3}
+      ],
+      "sources": [
+        {"titre": "Selectra, le contre-budget 2027 des députés socialistes", "url": "https://selectra.info/finance/actualites/marche/csg-progressive-2027-salaire-net-smic"},
+        {"titre": "Trajectoires France, chiffrage du programme de Place publique", "url": "https://trajectoiresfrance.com/programmes/place-publique/"},
+        {"titre": "AdCF, la taxe Zucman rapporterait 10 à 20 Md€", "url": "https://www.adcf.org/taxe-zucman-etude-pertes-fiscales-presidentielle-2027/"}
+      ]
+    },
+    "ecologistes": {
+      "resume": "Un programme sans chiffrage global : de gros investissements de transition financés surtout par la fiscalité des héritages, des grandes entreprises et des plus riches.",
+      "postes": [
+        {"libelle": "Investissements de transition écologique", "type": "depense", "bas": 30, "moyen": 50, "haut": 100, "note": "Jusqu'à environ 100 Md€ par an d'après les présentations du programme."},
+        {"libelle": "SMIC à 2 000 € brut : part publique et aide aux petites entreprises", "type": "depense", "bas": 3, "moyen": 6, "haut": 10},
+        {"libelle": "Abrogation de la réforme de 2023 et petites retraites", "type": "depense", "bas": 10, "moyen": 15, "haut": 20},
+        {"libelle": "Logement, universités, santé", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Baisses ciblées", "type": "baisse_impots", "bas": 0, "moyen": 1, "haut": 3},
+        {"libelle": "Impôt sur l'héritage (« grande transmission »)", "type": "recette", "bas": 10, "moyen": 20, "haut": 30},
+        {"libelle": "Impôts des grandes entreprises (« pacte fiscal vert »)", "type": "recette", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Patrimoine des plus riches", "type": "recette", "bas": 5, "moyen": 10, "haut": 15},
+        {"libelle": "Fin des niches fiscales polluantes", "type": "recette", "bas": 3, "moyen": 6, "haut": 10},
+        {"libelle": "Renoncement aux nouveaux réacteurs nucléaires", "type": "economie", "bas": 0, "moyen": 3, "haut": 8}
+      ],
+      "sources": [
+        {"titre": "Les Écologistes, dossier de presse du budget 2027", "url": "https://lesecologistes.fr/document/3uFsOCRc1JbiqUtDqkoLVd/dossierpresse-budget2027.pdf"},
+        {"titre": "Candidats présidentielle 2027, programme des Écologistes", "url": "https://candidats-presidentielle-2027.fr/parti/ecologistes"}
+      ]
+    }
+  }
+}

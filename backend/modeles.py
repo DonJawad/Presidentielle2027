@@ -4,17 +4,36 @@ OPTIONS est la source unique des valeurs possibles : le formulaire du navigateur
 est construit à partir d'elle, et les conditions des leviers dans candidats.json
 sont vérifiées contre elle au démarrage.
 """
-from pydantic import BaseModel, Field, field_validator
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 OPTIONS: dict[str, dict[str, str]] = {
     "statut": {
         "salarie_prive": "Salarié du privé",
         "fonctionnaire": "Fonctionnaire ou agent public",
-        "independant": "Indépendant ou auto-entrepreneur",
+        "alternant": "Alternant ou apprenti",
+        "auto_entrepreneur": "Auto-entrepreneur (micro-entreprise)",
+        "independant": "Indépendant : artisan, commerçant, profession libérale",
         "chef_entreprise": "Chef d'entreprise",
         "demandeur_emploi": "Demandeur d'emploi",
         "retraite": "Retraité",
         "etudiant": "Étudiant",
+    },
+    # Seulement pour les chefs d'entreprise
+    "taille_entreprise": {
+        "tpe": "TPE : moins de 10 salariés",
+        "pme": "PME : de 10 à 249 salariés",
+        "eti": "ETI : de 250 à 4 999 salariés",
+        "grande": "Grande entreprise ou multinationale : 5 000 salariés ou plus",
+    },
+    # Seulement pour les étudiants et les alternants
+    "etudes": {
+        "bts_but": "BTS ou BUT",
+        "universite": "Université : licence, master, doctorat",
+        "ecole_commerce": "École de commerce",
+        "ecole_ingenieur": "École d'ingénieurs",
+        "autre_etudes": "Autre : classe prépa, école spécialisée…",
     },
     "csp": {
         "agriculteur": "Agriculteur",
@@ -51,8 +70,11 @@ OPTIONS: dict[str, dict[str, str]] = {
     },
 }
 
-STATUTS_ACTIFS = {"salarie_prive", "fonctionnaire", "independant", "chef_entreprise", "demandeur_emploi"}
-STATUTS_SALARIES = {"salarie_prive", "fonctionnaire"}
+STATUTS_ACTIFS = {"salarie_prive", "fonctionnaire", "alternant", "auto_entrepreneur", "independant",
+                  "chef_entreprise", "demandeur_emploi"}
+STATUTS_SALARIES = {"salarie_prive", "fonctionnaire", "alternant"}
+STATUTS_EN_ETUDES = {"etudiant", "alternant"}
+CHAMPS_FACULTATIFS = ("taille_entreprise", "etudes")   # demandés seulement pour certains statuts
 
 
 class DemandeClassement(BaseModel):
@@ -72,15 +94,43 @@ class Profil(BaseModel):
     enfants: int = Field(0, ge=0, le=15)
     patrimoine: str
     zone: str
-    priorites: list[str] = Field(default_factory=list, max_length=3)
+    taille_entreprise: str | None = Field(None, description="Pour un chef d'entreprise : tpe, pme, eti ou grande.")
+    etudes: str | None = Field(None, description="Pour un étudiant ou un alternant : type d'études.")
+    avis: dict[str, "Avis"] = Field(default_factory=dict, description="Avis sur chaque sujet de sujets.json.")
+    priorites: list[str] = Field(default_factory=list, max_length=3, description="Ancien format, encore accepté.")
 
-    @field_validator("statut", "csp", "chauffage", "logement", "patrimoine", "zone")
+    @field_validator("statut", "csp", "chauffage", "logement", "patrimoine", "zone", "taille_entreprise", "etudes")
     @classmethod
-    def _valeur_connue(cls, v: str, info):
+    def _valeur_connue(cls, v, info):
+        if v is None and info.field_name in CHAMPS_FACULTATIFS:
+            return v
         possibles = OPTIONS[info.field_name]
         if v not in possibles:
             raise ValueError(f"valeur inconnue « {v} » ; valeurs possibles : {', '.join(possibles)}")
         return v
+
+    @model_validator(mode="after")
+    def _precisions(self):
+        # Les précisions ne valent que pour le statut qui les demande.
+        if self.statut == "chef_entreprise":
+            if not self.taille_entreprise:
+                raise ValueError("Précisez la taille de votre entreprise.")
+        else:
+            self.taille_entreprise = None
+        if self.statut in STATUTS_EN_ETUDES:
+            if not self.etudes:
+                raise ValueError("Précisez le type d'études que vous suivez.")
+        else:
+            self.etudes = None
+        return self
+
+
+class Avis(BaseModel):
+    position: str | None = Field(None, description="Identifiant de l'option choisie ; null = pas d'avis.")
+    importance: Literal["beaucoup", "moyen", "peu"] = "moyen"
+
+
+Profil.model_rebuild()
 
 
 class DemandePosition(BaseModel):
@@ -113,8 +163,10 @@ class DemandeInscription(BaseModel):
 
 
 class LignePanier(BaseModel):
-    id: str = Field(max_length=40)
+    id: str = Field(max_length=60, description="Produit Insee, produit en magasin (« m:pates ») ou « perso ».")
     quantite: float = Field(ge=0, le=10_000, description="Quantité achetée par mois, dans l'unité du produit.")
+    nom: str | None = Field(None, max_length=80, description="Pour un produit « perso » : son nom.")
+    prix: float | None = Field(None, ge=0, le=10_000, description="Pour un produit « perso » : son prix unitaire en euros.")
 
 
 class DemandePanier(BaseModel):

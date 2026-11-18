@@ -4,10 +4,36 @@
     "nom": "Karine, ouvrière en périurbain",
     "description": "52 ans, ouvrière dans l'agroalimentaire, entrée au travail à 18 ans. 1 550 € nets par mois, 18 000 km par an pour aller travailler, maison chauffée au fioul, deux enfants.",
     "profil": {
-      "age": 52, "statut": "salarie_prive", "csp": "ouvrier", "revenu_net": 1550,
-      "debut_carriere": 18, "km_an": 18000, "chauffage": "fioul", "logement": "proprietaire",
-      "enfants": 2, "patrimoine": "faible", "zone": "periurbaine",
-      "priorites": ["pouvoir_achat", "retraites"]
+      "age": 52,
+      "statut": "salarie_prive",
+      "csp": "ouvrier",
+      "revenu_net": 1550,
+      "debut_carriere": 18,
+      "km_an": 18000,
+      "chauffage": "fioul",
+      "logement": "proprietaire",
+      "enfants": 2,
+      "patrimoine": "faible",
+      "zone": "periurbaine"
+    }
+  },
+  {
+    "id": "alternante",
+    "nom": "Léa, alternante en BUT",
+    "description": "20 ans, en BUT Gestion des entreprises en alternance dans une PME. 1 100 € nets par mois, locataire d'un studio en ville, sans voiture.",
+    "profil": {
+      "age": 20,
+      "statut": "alternant",
+      "etudes": "bts_but",
+      "csp": "employe",
+      "revenu_net": 1100,
+      "debut_carriere": 19,
+      "km_an": 0,
+      "chauffage": "electrique",
+      "logement": "locataire",
+      "enfants": 0,
+      "patrimoine": "faible",
+      "zone": "urbaine"
     }
   },
   {
@@ -15,10 +41,17 @@
     "nom": "Thomas, jeune cadre en ville",
     "description": "29 ans, cadre dans une entreprise de services après un bac+5. 3 400 € nets par mois, locataire sans voiture, espère acheter un appartement dans les prochaines années.",
     "profil": {
-      "age": 29, "statut": "salarie_prive", "csp": "cadre", "revenu_net": 3400,
-      "debut_carriere": 24, "km_an": 0, "chauffage": "collectif", "logement": "locataire",
-      "enfants": 0, "patrimoine": "faible", "zone": "urbaine",
-      "priorites": ["finances_publiques", "emploi"]
+      "age": 29,
+      "statut": "salarie_prive",
+      "csp": "cadre",
+      "revenu_net": 3400,
+      "debut_carriere": 24,
+      "km_an": 0,
+      "chauffage": "collectif",
+      "logement": "locataire",
+      "enfants": 0,
+      "patrimoine": "faible",
+      "zone": "urbaine"
     }
   },
   {
@@ -26,10 +59,17 @@
     "nom": "Michel, retraité en zone rurale",
     "description": "68 ans, ancien employé entré au travail à 17 ans. 1 350 € de pension, propriétaire de sa maison chauffée au gaz, roule environ 6 000 km par an.",
     "profil": {
-      "age": 68, "statut": "retraite", "csp": "employe", "revenu_net": 1350,
-      "debut_carriere": 17, "km_an": 6000, "chauffage": "gaz", "logement": "proprietaire",
-      "enfants": 0, "patrimoine": "moyen", "zone": "rurale",
-      "priorites": ["pouvoir_achat", "retraites"]
+      "age": 68,
+      "statut": "retraite",
+      "csp": "employe",
+      "revenu_net": 1350,
+      "debut_carriere": 17,
+      "km_an": 6000,
+      "chauffage": "gaz",
+      "logement": "proprietaire",
+      "enfants": 0,
+      "patrimoine": "moyen",
+      "zone": "rurale"
     }
   },
   {
@@ -37,10 +77,36 @@
     "nom": "Sophie, artisane à la tête d'une TPE",
     "description": "44 ans, boulangère avec quatre salariés. 2 900 € nets par mois, 22 000 km par an, rembourse le prêt de sa maison, deux enfants.",
     "profil": {
-      "age": 44, "statut": "chef_entreprise", "csp": "artisan_commercant_chef", "revenu_net": 2900,
-      "debut_carriere": 21, "km_an": 22000, "chauffage": "electrique", "logement": "accedant",
-      "enfants": 2, "patrimoine": "moyen", "zone": "periurbaine",
-      "priorites": ["emploi", "finances_publiques"]
+      "age": 44,
+      "statut": "chef_entreprise",
+      "csp": "artisan_commercant_chef",
+      "revenu_net": 2900,
+      "debut_carriere": 21,
+      "km_an": 22000,
+      "chauffage": "electrique",
+      "logement": "accedant",
+      "enfants": 2,
+      "patrimoine": "moyen",
+      "zone": "periurbaine",
+      "taille_entreprise": "tpe"
+    }
+  },
+  {
+    "id": "auto",
+    "nom": "Karim, auto-entrepreneur",
+    "description": "34 ans, graphiste en micro-entreprise. 1 900 € nets par mois en moyenne, locataire en petite ville, 8 000 km par an.",
+    "profil": {
+      "age": 34,
+      "statut": "auto_entrepreneur",
+      "csp": "cadre",
+      "revenu_net": 1900,
+      "debut_carriere": 23,
+      "km_an": 8000,
+      "chauffage": "gaz",
+      "logement": "locataire",
+      "enfants": 1,
+      "patrimoine": "faible",
+      "zone": "periurbaine"
     }
   }
 ]

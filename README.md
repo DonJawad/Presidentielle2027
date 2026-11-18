@@ -50,10 +50,11 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 |---|---|
 | **Accueil** | Les candidats, les chiffres de l'économie mis à jour deux fois par jour, ce qui a changé récemment |
 | **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
-| **Les programmes** | Un portrait par candidat ; un clic ouvre toutes ses propositions, rangées par thématique et expliquées simplement |
+| **Les programmes** | Un portrait par candidat ; un clic ouvre toutes ses propositions, rangées par thématique et expliquées simplement. Pour les sept principaux : les comptes du programme (fourchette basse, centrale, haute) et la projection du déficit et de la dette jusqu'en 2032 |
 | **Histoire** | Un portrait par candidat, puis six rubriques : son parti, d'où il vient (milieu social), ses études, ses métiers, son parcours politique et son actualité, avec les sources. Factuel, sans jugement |
 | **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
-| **Mon profil** | Quatre étapes, ou un profil type, pour savoir quel programme vous serait le plus favorable, mesure par mesure, chiffré en euros quand c'est calculable. Résultat partageable par lien |
+| **Mon profil** | Quatre étapes, ou un profil type (salarié, alternant, auto-entrepreneur, chef d'entreprise selon la taille…), puis votre avis sur les dix sujets qui inquiètent le plus les Français : le programme le plus favorable pour vous, mesure par mesure, et le plus proche de vos idées. Résultat partageable par lien |
+| **Les sondages** | Un sous-onglet par institut (Ifop, Harris Interactive, Elabe) : classement des intentions de vote, plus fortes évolutions sur 1, 6 ou 12 mois, courbes, et projection si la tendance se poursuivait jusqu'au vote |
 | **Débattre** | Se placer sur une affirmation, lire d'abord le camp d'en face, se replacer. Proposer ou rejoindre une rencontre, en vrai ou en ligne. Animer un débat autour d'une table |
 | **Les prix** | L'inflation (Insee), votre panier et votre inflation personnelle, le prix de 26 produits selon l'enseigne (E.Leclerc, Carrefour, Intermarché, Super U, Lidl, Auchan, via Open Prices), les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
 | **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
@@ -140,7 +141,7 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-57 tests, aucun accès réseau : les sources externes sont simulées.
+74 tests, aucun accès réseau : les sources externes sont simulées.
 
 ## Documentation complète
 

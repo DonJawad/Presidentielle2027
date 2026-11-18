@@ -47,6 +47,16 @@ def test_bio_promotion_et_vrac():
     assert enseignes.prix_unitaire({"price": 0.3, "price_per": "UNIT"}, BANANES) is None
 
 
+def test_prix_a_l_unite_et_par_article():
+    oeufs = {"id": "oeufs", "categorie": "x", "mesure": "unite"}
+    for quantite, nom in [("12 pcs", ""), ("", "10 œufs frais"), ("6", "Oeufs")]:
+        r = {"price": 3.0, "product": {"quantity": quantite, "product_name": nom, "labels_tags": []}}
+        n = 12 if "12" in quantite else 10 if "10" in nom else 6
+        assert enseignes.prix_unitaire(r, oeufs) == pytest.approx(3.0 / n)
+    deo = {"id": "deo", "categorie": "x", "mesure": "article"}
+    assert enseignes.prix_unitaire({"price": 3.2, "product": {}}, deo) == 3.2
+
+
 def test_reconnaissance_des_enseignes():
     conf = enseignes.conf_enseignes()
     motifs = [(e["id"], __import__("re").compile(e["motif"], 2)) for e in conf["enseignes"]]
@@ -90,7 +100,34 @@ def test_collecte_lecture_et_api(base_temporaire, monkeypatch):
     with TestClient(app) as client:
         r = client.get("/api/enseignes")
         assert r.status_code == 200
-        assert r.json()["produits"][0]["id"] == "pates"
+        assert any(p["id"] == "pates" and p["moyenne"] == 2.5 for p in r.json()["produits"])
+
+
+def test_panier_magasin_halal_et_perso(base_temporaire, monkeypatch):
+    from backend import conso
+
+    def faux_releves(conf, produit):
+        if produit["id"] == "pates":
+            return [_releve(1.0, "E.Leclerc")] * 3 + [_releve(1.5, "Carrefour")] * 3
+        if produit["id"].startswith("volaille"):
+            halal = _releve(4.0, "Carrefour", 500, "g")
+            halal["product"]["labels_tags"] = ["en:halal"]
+            return [halal] * 3 + [_releve(3.0, "Carrefour", 500, "g")] * 3
+        return []
+    monkeypatch.setattr(enseignes, "_releves", faux_releves)
+    con = sqlite3.connect(config.BASE_PRIX)
+    enseignes.collecter(con)
+    con.close()
+
+    cat = {p["id"]: p for p in conso.catalogue_magasin()}
+    assert cat["m:volaille-halal"]["prix"] == 8.0 and cat["m:volaille"]["prix"] == 6.0   # halal séparé du reste
+    r = conso.panier([{"id": "m:pates", "quantite": 2}, {"id": "perso", "quantite": 3, "nom": "Couches", "prix": 12.5}])
+    assert r["insee"] is None
+    assert r["magasin"]["cout"] == 5.0 and r["perso"]["cout"] == 37.5 and r["cout_total"] == 42.5
+    leclerc = next(e for e in r["magasin"]["par_enseigne"] if e["id"] == "leclerc")
+    assert leclerc["cout"] == 4.0 and leclerc["complet"]
+    with pytest.raises(ValueError):
+        conso.panier([{"id": "perso", "quantite": 1, "nom": "", "prix": 2}])
 
 
 def test_api_sans_donnees(base_temporaire):

@@ -1,0 +1,381 @@
+{
+  "_lisez_moi": "Débats télévisés et leurs moments forts. Chaque moment cite sa source. Pour ajouter une vidéo à un moment, coller l'adresse d'un extrait publié par la chaîne ou par le candidat lui-même : \"video\": {\"url\": \"https://www.tiktok.com/@compte/video/123…\", \"auteur\": \"LCI\"}. Adresses acceptées : YouTube (vidéo, Short, youtu.be), TikTok, X / Twitter. Pour YouTube, \"debut\": 95 démarre à 1 min 35. Ne jamais héberger soi-même une vidéo de chaîne de télévision (droits d'auteur). Neutralité : préférer les extraits de la chaîne ; si l'on prend ceux des candidats, en mettre un pour chaque candidat présent dans le moment.",
+  "prochains": [],
+  "debats": [
+    {
+      "id": "tf1-lci-2026-11-16",
+      "titre": "Quelle société pour demain ?",
+      "sous_titre": "Pouvoir d'achat, précarité, solidarité",
+      "date": "2026-11-16",
+      "heure": "20 h 20",
+      "chaines": [
+        "TF1",
+        "LCI"
+      ],
+      "couleur": "#0A3D91",
+      "lieu": "Un entrepôt des Restos du cœur, à Rungis",
+      "partenaire": "Les Restos du cœur, la veille de leur 42e campagne d'hiver",
+      "animateurs": "Gilles Bouleau et Amélie Carrouër",
+      "duree": "Près de 3 heures",
+      "format": "Cinq bénévoles et bénéficiaires des Restos du cœur interpellent les candidats, installés en arc de cercle.",
+      "participants": [
+        "rn",
+        "lfi",
+        "renaissance",
+        "lr",
+        "ps"
+      ],
+      "replay": {
+        "libelle": "Revoir le débat en entier sur TF1+ (rubrique LCI)",
+        "url": "https://www.tf1.fr/lci"
+      },
+      "sources": [
+        {
+          "titre": "TV-Direct, résumé et moments forts (17 novembre 2026)",
+          "url": "https://www.tv-direct.fr/actualites/debat-presidentielle-2027-16-novembre-2026-propositions-moments-forts-replay/"
+        },
+        {
+          "titre": "Touteleurope.eu, ce qu'il faut savoir sur le débat",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-candidats-horaires-themes-ce-qu-il-faut-savoir-sur-le-debat-du-16-novembre-sur-tf1-et-lci/"
+        },
+        {
+          "titre": "LCP, pourquoi Édouard Philippe était absent",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-pourquoi-edouard-philippe-sera-absent-du-debat-face-a-marine-le-pen"
+        },
+        {
+          "titre": "Franceinfo, les subventions aux « associations politisées »",
+          "url": "https://www.franceinfo.fr/elections/marine-le-pen-critiquee-en-plein-debat-de-la-presidentielle-pour-sa-volonte-de-couper-les-subventions-des-associations-politisees_8285558.html"
+        }
+      ],
+      "moments": [
+        {
+          "theme": "Pouvoir d'achat",
+          "titre": "La TVA à zéro sur l'essentiel ?",
+          "candidats": [
+            "rn",
+            "renaissance"
+          ],
+          "texte": "Marine Le Pen propose de baisser la TVA sur l'énergie et les produits essentiels, jusqu'à 0 % pour certains produits de première nécessité. Gabriel Attal conteste : selon lui, une baisse de TVA ne se retrouve pas forcément dans les prix en magasin.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Pouvoir d'achat",
+          "titre": "Bloquer les marges de l'agroalimentaire",
+          "candidats": [
+            "lfi",
+            "lr"
+          ],
+          "texte": "Jean-Luc Mélenchon veut contrôler les marges des grandes entreprises de l'agroalimentaire. Bruno Retailleau répond que bloquer les prix ou les marges crée des pénuries et des déséquilibres.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Logement",
+          "titre": "« Priorité nationale » au logement social",
+          "candidats": [
+            "rn",
+            "ps",
+            "lfi"
+          ],
+          "texte": "Marine Le Pen veut réserver en priorité les logements sociaux aux Français et transformer des bureaux vides en logements. Raphaël Glucksmann et Jean-Luc Mélenchon dénoncent un tri selon la nationalité. C'est l'un des passages les plus tendus de la soirée.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Logement",
+          "titre": "Quatre façons de loger plus de monde",
+          "candidats": [
+            "renaissance",
+            "lr",
+            "lfi",
+            "ps"
+          ],
+          "texte": "Gabriel Attal : tenir davantage compte du travail pour attribuer un logement social, et élargir la garantie Visale. Bruno Retailleau : alléger les normes de construction. Jean-Luc Mélenchon : réquisitionner les logements vacants. Raphaël Glucksmann : relancer la construction de logements sociaux.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Associations",
+          "titre": "Couper les subventions des associations « politisées »",
+          "candidats": [
+            "rn",
+            "ps",
+            "renaissance"
+          ],
+          "citation": "Un ramassis de gauchistes",
+          "auteur": "rn",
+          "texte": "Interrogée par Romain Colucci, fils de Coluche et bénévole, Marine Le Pen assure ne pas toucher à ce qui fait fonctionner les Restos du cœur, mais veut couper les subventions des associations qu'elle juge politisées. Poussée par Raphaël Glucksmann à donner un exemple, elle qualifie ainsi la Ligue des droits de l'Homme. Gabriel Attal et Raphaël Glucksmann dénoncent un financement qui dépendrait des opinions.",
+          "video": null,
+          "source": 3
+        },
+        {
+          "theme": "Associations",
+          "titre": "Financer les associations sur cinq ans",
+          "candidats": [
+            "ps",
+            "lr",
+            "lfi"
+          ],
+          "texte": "Raphaël Glucksmann propose un financement des associations garanti sur cinq ans. Bruno Retailleau salue les bénévoles mais distingue les associations utiles de celles qu'il accuse de mal gérer l'argent public. Jean-Luc Mélenchon défend le maintien des aides.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Jeunes",
+          "titre": "Ce que chacun promet aux étudiants",
+          "candidats": [
+            "rn",
+            "lfi",
+            "ps",
+            "renaissance"
+          ],
+          "texte": "Marine Le Pen : une prime d'activité étudiante jusqu'à 200 € (300 € pour certains boursiers), le permis gratuit et des trains gratuits aux heures creuses. Jean-Luc Mélenchon : une allocation d'autonomie d'environ 1 337 € par mois, financée en taxant davantage les très gros héritages. Raphaël Glucksmann : un pass mobilité à 1 € par jour pour les moins de 25 ans. Gabriel Attal insiste sur l'investissement dans l'éducation.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Familles",
+          "titre": "Sandrine, mère seule de trois enfants",
+          "candidats": [
+            "ps",
+            "renaissance",
+            "rn"
+          ],
+          "texte": "Face à son témoignage, Raphaël Glucksmann propose un statut de parent isolé : places prioritaires en crèche, horaires de garde adaptés, pensions alimentaires prélevées à la source. Gabriel Attal veut changer l'imposition des pensions alimentaires reçues par les mères seules. Marine Le Pen raconte avoir elle-même élevé seule ses enfants.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Retraites",
+          "titre": "65 ans, 60 ans, ou la durée de cotisation ?",
+          "candidats": [
+            "lr",
+            "renaissance",
+            "lfi",
+            "ps",
+            "rn"
+          ],
+          "texte": "Après le témoignage d'une retraitée de 73 ans. Bruno Retailleau : départ à 65 ans. Gabriel Attal : garder la durée de cotisation, tenir compte de la pénibilité, ajouter une part de capitalisation. Jean-Luc Mélenchon : non à la capitalisation, pas de retraite sous le SMIC. Raphaël Glucksmann : défendre la répartition, relever les petites pensions. Marine Le Pen : départ à 60 ans après 40 annuités pour ceux qui ont commencé avant 20 ans.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Les absents",
+          "titre": "Édouard Philippe est resté au Havre",
+          "candidats": [
+            "horizons",
+            "ecologistes"
+          ],
+          "texte": "Invité, Édouard Philippe a préféré présider le conseil municipal du Havre consacré au budget. Son équipe annonce qu'il en sera ainsi toute la campagne. Marine Tondelier n'était pas invitée : LCI a retenu les six personnalités les mieux placées dans les sondages au 21 octobre.",
+          "video": null,
+          "source": 2
+        }
+      ]
+    },
+    {
+      "id": "medef-2026-08-27",
+      "titre": "Rencontre des entrepreneurs de France",
+      "sous_titre": "Le premier débat de la campagne, devant les patrons",
+      "date": "2026-08-27",
+      "heure": null,
+      "chaines": [
+        "LCI"
+      ],
+      "couleur": "#1F2A44",
+      "lieu": "Court Philippe-Chatrier, Roland-Garros, en clôture de la REF du Medef",
+      "partenaire": "Le Medef",
+      "animateurs": "Cinq chefs d'entreprise posent les questions",
+      "duree": "Plus de 3 heures",
+      "format": "Les sept candidats sur un même plateau, chronomètre strict, face à un public d'entrepreneurs. Cinq blocs : dette, retraites, industrie, coût du travail, normes.",
+      "participants": [
+        "rn",
+        "lfi",
+        "horizons",
+        "renaissance",
+        "lr",
+        "ps",
+        "ecologistes"
+      ],
+      "replay": null,
+      "sources": [
+        {
+          "titre": "LCP, ce qu'il faut retenir du débat devant le Medef (27 août 2026)",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qu-il-faut-retenir-du-premier-debat-entre-les-candidats-440670"
+        },
+        {
+          "titre": "AEF info, retraites, coût du travail… (28 août 2026)",
+          "url": "https://www.aefinfo.fr/depeche/755741-retraites-cout-du-travail-ce-quil-faut-retenir-du-debat-entre-candidats-a-lelection-presidentielle-devant-le-medef"
+        },
+        {
+          "titre": "Affiches Parisiennes, que retenir du débat à LaREF 2026 (27 août 2026)",
+          "url": "https://mesinfos.fr/75000-paris/presidentielle-2027-que-retenir-du-debat-organise-par-le-medef-a-laref-2026-337765.html"
+        },
+        {
+          "titre": "Usine de France, ce que les 7 candidats ont dit de l'industrie (30 août 2026)",
+          "url": "https://usinedefrance.fr/articles/debat-medef-2026-reindustrialisation-candidats.html"
+        },
+        {
+          "titre": "Tv-programme.com, annonce du débat sur LCI",
+          "url": "https://tv-programme.com/news/presidentielle-2027-lci-prepare-le-premier-debat-avec-sept-candidats-le-27-aout-2026-a06375"
+        }
+      ],
+      "moments": [
+        {
+          "theme": "Dette",
+          "titre": "Toucher à la dette publique ?",
+          "candidats": [
+            "lfi",
+            "horizons",
+            "renaissance"
+          ],
+          "citation": "Vous expliquez qu'on va brûler la dette et vous allez faire en sorte que la France finisse interdit bancaire",
+          "auteur": "horizons",
+          "texte": "Jean-Luc Mélenchon défend une mesure sur une partie de la dette publique : la presse parle selon les cas de la geler, de l'annuler ou d'effacer celle détenue par la BCE. Édouard Philippe lui répond sèchement, Gabriel Attal critique aussi la proposition.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Dette",
+          "titre": "125 milliards d'économies",
+          "candidats": [
+            "rn"
+          ],
+          "texte": "Marine Le Pen annonce une trajectoire de redressement des finances publiques avec 125 milliards d'euros d'économies, présentée avant le débat budgétaire. Elle vise les agences de l'État, l'immigration et la contribution de la France à l'Union européenne, et veut inscrire une règle d'or dans la Constitution.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Salaires",
+          "titre": "Mélenchon met les patrons en garde",
+          "candidats": [
+            "lfi"
+          ],
+          "citation": "Si vous n'augmentez pas les salaires, la France va tomber en récession",
+          "auteur": "lfi",
+          "texte": "Il affirme aussi que supprimer toutes les aides aux entreprises suffirait à faire disparaître le déficit de l'État, et promet de désobéir aux décisions européennes qu'il juge contraires aux intérêts des Français.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Retraites",
+          "titre": "L'âge de départ lié à l'espérance de vie",
+          "candidats": [
+            "lr"
+          ],
+          "citation": "Aucun des candidats ne pourra résoudre le problème des finances publiques et de la dette sans les retraites",
+          "auteur": "lr",
+          "texte": "Bruno Retailleau veut faire évoluer l'âge de départ avec l'espérance de vie, garder un âge légal, et introduire une part de capitalisation pour la prochaine génération.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Retraites",
+          "titre": "60 ou 62 ans ?",
+          "candidats": [
+            "rn",
+            "lfi"
+          ],
+          "texte": "Marine Le Pen : départ à 60 ans pour ceux qui ont commencé avant 20 ans, et à terme 42 ans de cotisations avec un âge légal de 62 ans. Elle assume un « choix de société » à 9 milliards d'euros par an. Jean-Luc Mélenchon : retour à 62 ans, puis à 60 ans « le plus vite possible ».",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Face-à-face",
+          "titre": "Attal contre Le Pen : la copropriété",
+          "candidats": [
+            "renaissance",
+            "rn"
+          ],
+          "citation": "C'est parce que vos propositions sont injustes M. l'ancien Premier ministre !",
+          "auteur": "rn",
+          "texte": "Gabriel Attal reproche à Marine Le Pen de voter contre les réformes qui font des économies, en prenant l'image d'une assemblée de copropriété. Elle lui répond du tac au tac.",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Face-à-face",
+          "titre": "Glucksmann contre le bilan Attal-Philippe",
+          "candidats": [
+            "ps",
+            "renaissance",
+            "horizons"
+          ],
+          "citation": "Recevoir de vous des leçons d'écologie après l'été qu'on a passé ? Il y a une limite à l'arrogance",
+          "auteur": "ps",
+          "texte": "Raphaël Glucksmann vise Gabriel Attal, puis les deux anciens Premiers ministres ensemble : « Pour défendre ce bilan, vaut mieux être deux » (rapporté par Affiches Parisiennes).",
+          "video": null,
+          "source": 0
+        },
+        {
+          "theme": "Coût du travail",
+          "titre": "Baisser ce que coûte un salarié ?",
+          "candidats": [
+            "renaissance",
+            "horizons",
+            "rn",
+            "ecologistes"
+          ],
+          "texte": "Gabriel Attal veut revenir sur les hausses du coût du travail intervenues depuis 2024. Édouard Philippe veut « rapprocher le brut du net ». Marine Le Pen estime qu'il n'y a plus de marge budgétaire pour aller plus loin. Marine Tondelier propose un SMIC à 2 000 euros brut.",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Normes",
+          "titre": "Supprimer les normes « les plus stupides »",
+          "candidats": [
+            "lr",
+            "rn",
+            "ps",
+            "horizons"
+          ],
+          "texte": "Bruno Retailleau veut supprimer par ordonnance une centaine de normes, « les plus stupides ». Marine Le Pen répond qu'il faut en supprimer « des milliers ». Édouard Philippe : « Les normes sont un énorme problème. » Raphaël Glucksmann nuance : « La norme, c'est comme le cholestérol » (la formule exacte varie selon les comptes rendus).",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Industrie",
+          "titre": "Reconstruire des usines en France",
+          "candidats": [
+            "rn",
+            "lr",
+            "ecologistes",
+            "ps"
+          ],
+          "citation": "Toute implantation industrielle sera considérée par nous comme un projet d'intérêt national majeur",
+          "auteur": "rn",
+          "texte": "Bruno Retailleau : « Je supprimerai d'ailleurs la PPE3 », le plan énergie de l'État. Marine Tondelier alerte : si ArcelorMittal ferme, la France dépendra de la Chine et des États-Unis pour son acier. Raphaël Glucksmann prévient que l'Europe risque de devenir « l'Empire ottoman du XXIe siècle ».",
+          "video": null,
+          "source": 3
+        },
+        {
+          "theme": "Écologie",
+          "titre": "Tondelier parle de liberté au Medef",
+          "candidats": [
+            "ecologistes",
+            "horizons"
+          ],
+          "citation": "Les écologistes aussi veulent la liberté, et l'écologie est la condition de cette liberté",
+          "auteur": "ecologistes",
+          "texte": "Marine Tondelier s'adresse directement à Patrick Martin, le président du Medef. Elle juge qu'on n'a « jamais été aussi proches d'une rupture du pacte social » et reproche à Édouard Philippe de critiquer les dépenses sociales « à la cantonade ».",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Fiscalité",
+          "titre": "La transmission des entreprises familiales",
+          "candidats": [
+            "renaissance",
+            "horizons",
+            "rn",
+            "ps",
+            "ecologistes"
+          ],
+          "texte": "Le pacte Dutreil allège fortement l'impôt quand on transmet une entreprise familiale. Raphaël Glucksmann et Marine Tondelier veulent le réformer. Gabriel Attal, Édouard Philippe et Marine Le Pen promettent de ne pas y toucher selon Affiches Parisiennes ; Usine de France rapporte plutôt, chez Édouard Philippe et Gabriel Attal, un resserrement pour les entreprises de plus de 50 millions d'euros. Les deux comptes rendus divergent.",
+          "video": null,
+          "source": 2
+        }
+      ]
+    }
+  ]
+}

@@ -238,8 +238,8 @@ async function chargerJournal() {
         <span class="journal-type t-${esc(e.type)}">${TYPES_JOURNAL[e.type] || ""}</span>
         <strong>${esc(e.titre)}</strong><span class="journal-detail">${esc(e.detail)}</span>`;
       return c
-        ? `<button type="button" class="journal-ligne" data-candidat="${esc(c.id)}">${corps}</button>`
-        : `<div class="journal-ligne">${corps}</div>`;
+        ? `<button type="button" class="journal-ligne" data-candidat="${esc(c.id)}" data-date="${esc(e.date)}">${corps}</button>`
+        : `<div class="journal-ligne" data-date="${esc(e.date)}">${corps}</div>`;
     }).join("") || `<p class="vide">Aucun changement enregistré.</p>`;
   } catch (e) {
     zone.innerHTML = erreurHtml(e.message);
@@ -254,7 +254,7 @@ const SECTIONS_RECHERCHE = [
   ["accueil", "Accueil", "accueil"], ["situation", "La situation économique", "situation"],
   ["programmes", "Les programmes des candidats", "programmes"], ["histoire", "Histoire des partis et des candidats", "histoire"],
   ["classement", "Le classement et vos priorités", "classement"], ["profil", "Mon profil : ce qui change pour moi", "profil"],
-  ["debattre", "Débattre et se rencontrer", "debattre"], ["matieres", "Les prix : carburants, énergie, alimentation", "prix"],
+  ["sondages", "Les sondages : intentions de vote, évolutions, projection", "sondages"], ["debattre", "Débattre et se rencontrer", "debattre"], ["matieres", "Les prix : carburants, énergie, alimentation", "prix"],
   ["methode", "La méthode", "methode"],
 ];
 

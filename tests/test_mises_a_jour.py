@@ -148,6 +148,15 @@ def test_synchro_installe_une_nouvelle_version(depot):
         prog = json.loads((data / "programmes.json").read_text(encoding="utf-8"))
         prog["candidats"]["nouveau"] = prog["candidats"][candidats[0]["id"]]
         (data / "programmes.json").write_text(json.dumps(prog, ensure_ascii=False), encoding="utf-8")
+        # … et une position sur chacun des sujets du profil
+        sujets = json.loads((data / "sujets.json").read_text(encoding="utf-8"))
+        for s in sujets["sujets"]:
+            s["positions"]["nouveau"] = s["positions"][candidats[0]["id"]]
+        (data / "sujets.json").write_text(json.dumps(sujets, ensure_ascii=False), encoding="utf-8")
+        # … et ses comptes
+        chif = json.loads((data / "chiffrage.json").read_text(encoding="utf-8"))
+        chif["candidats"]["nouveau"] = chif["candidats"][candidats[0]["id"]]
+        (data / "chiffrage.json").write_text(json.dumps(chif, ensure_ascii=False), encoding="utf-8")
 
     _publier(depot, depart + 1, ajouter_candidat)
     resume = synchro.synchroniser(force=True)

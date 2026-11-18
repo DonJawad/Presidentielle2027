@@ -130,8 +130,10 @@
         "mesure": "Suppression des impôts de production (CFE, C3S, CVAE)",
         "probabilite": 0.4,
         "effets": [
-          {"si": {"statut": ["chef_entreprise"]}, "points": 2, "pourquoi": "Votre entreprise paierait moins d'impôts avant même de faire un bénéfice."},
-          {"si": {"statut": ["independant"]}, "points": 1, "pourquoi": "Suppression de la cotisation foncière des entreprises."}
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": 1, "pourquoi": "Votre TPE paie surtout la cotisation foncière des entreprises : gain réel mais modeste."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": 2, "pourquoi": "Votre entreprise paierait moins d'impôts avant même de faire un bénéfice."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": 3, "pourquoi": "Les impôts de production pèsent surtout sur les grandes entreprises : votre gain serait le plus fort."},
+          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Suppression de la cotisation foncière des entreprises."}
         ]
       },
       {
@@ -149,6 +151,39 @@
           {"si": {}, "points": -2, "pourquoi": "Un programme non financé se paie plus tard, par tout le monde : hausse d'impôts, coupes ou taux d'intérêt."},
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Vous êtes en âge d'acheter : une hausse des taux renchérirait votre futur crédit."},
           {"si": {"statut": ["chef_entreprise"]}, "points": -1, "pourquoi": "Le financement bancaire de votre entreprise deviendrait plus cher."}
+        ]
+      },
+      {
+        "mesure": "Pas d'impôt sur le revenu avant 30 ans",
+        "probabilite": 0.4,
+        "note": "Coût élevé, financement non précisé.",
+        "effets": [
+          {"si": {"actif": true, "age": [null, 30], "revenu_net": [1400, null]}, "points": 2, "pourquoi": "Vous avez moins de 30 ans et payez probablement l'impôt sur le revenu : il disparaîtrait."},
+          {"si": {"statut": ["etudiant"], "age": [null, 26]}, "points": 1, "pourquoi": "Vos premiers salaires, à la sortie des études, ne seraient pas imposés."}
+        ]
+      },
+      {
+        "mesure": "Chèque-formation de 200 à 300 € par mois pour les apprentis",
+        "probabilite": 0.5,
+        "note": "Versé aux apprentis, aux alternants et à leurs employeurs : la part de chacun n'est pas précisée.",
+        "effets": [
+          {"si": {"statut": ["alternant"]}, "points": 3, "pourquoi": "En alternance, vous recevriez une aide chaque mois."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 1, "pourquoi": "Embaucher un apprenti vous coûterait moins cher."}
+        ]
+      },
+      {
+        "mesure": "Pas d'impôt sur les sociétés pendant cinq ans pour les entrepreneurs de moins de 30 ans",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "age": [null, 30]}, "points": 3, "pourquoi": "Vous avez moins de 30 ans : votre société ne paierait pas d'impôt sur ses bénéfices pendant cinq ans."},
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "Si vous créez votre entreprise avant 30 ans, elle serait exonérée d'impôt sur les sociétés pendant cinq ans."}
+        ]
+      },
+      {
+        "mesure": "100 000 logements étudiants en cinq ans",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"statut": ["etudiant", "alternant"], "logement": ["locataire", "heberge"]}, "points": 1, "pourquoi": "Se loger près de votre lieu d'études deviendrait plus facile."}
         ]
       }
     ]
@@ -243,7 +278,9 @@
           {"si": {"salarie": true, "revenu_smic": [null, 1.15]}, "points": 3, "pourquoi": "Vous êtes au SMIC ou juste au-dessus : hausse directe de salaire."},
           {"si": {"salarie": true, "revenu_smic": [1.15, 1.4]}, "points": 2, "pourquoi": "Les salaires proches du nouveau SMIC seraient rattrapés par effet de grille."},
           {"si": {"salarie": true, "revenu_smic": [1.4, null]}, "points": 1, "pourquoi": "Votre salaire suivrait automatiquement l'inflation."},
-          {"si": {"statut": ["chef_entreprise"]}, "points": -2, "pourquoi": "Votre masse salariale augmenterait nettement."}
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": -3, "pourquoi": "Dans une petite entreprise, les salaires pèsent lourd : la hausse serait difficile à absorber."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": -2, "pourquoi": "Votre masse salariale augmenterait nettement."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": -1, "pourquoi": "Hausse de la masse salariale, plus facile à absorber pour une grande entreprise."}
         ]
       },
       {
@@ -276,7 +313,7 @@
           {"si": {"actif": true, "age": [45, 62]}, "points": 3, "pourquoi": "Vous partiriez plusieurs années plus tôt."},
           {"si": {"actif": true, "age": [30, 45]}, "points": 2, "pourquoi": "Départ nettement avancé, si la mesure tient jusqu'à votre retraite."},
           {"si": {"actif": true, "age": [null, 30]}, "points": 1, "pourquoi": "Horizon lointain : la mesure a peu de chances de survivre sans être réformée d'ici là."},
-          {"si": {"statut": ["etudiant"]}, "points": 1, "pourquoi": "Horizon lointain : la mesure a peu de chances de survivre sans être réformée d'ici là."}
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "Horizon lointain : la mesure a peu de chances de survivre sans être réformée d'ici là."}
         ]
       },
       {
@@ -321,6 +358,30 @@
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Vous êtes en âge d'acheter : une hausse des taux renchérirait votre futur crédit."},
           {"si": {"statut": ["chef_entreprise"]}, "points": -1, "pourquoi": "Le financement bancaire de votre entreprise deviendrait plus cher."},
           {"si": {"patrimoine": ["moyen", "eleve"]}, "points": -1, "pourquoi": "Votre assurance-vie en fonds euros est largement investie en dette française."}
+        ]
+      },
+      {
+        "mesure": "Études supérieures gratuites, de la licence au doctorat",
+        "probabilite": 0.4,
+        "note": "Concerne les frais d'inscription des universités publiques ; les écoles privées ne sont pas visées.",
+        "effets": [
+          {"si": {"etudes": ["universite"]}, "points": 1, "pourquoi": "Vos frais d'inscription à l'université seraient supprimés."}
+        ]
+      },
+      {
+        "mesure": "Pas plus de 10 % de contrats précaires dans les PME, 5 % dans les grandes entreprises",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme", "eti", "grande"]}, "points": -1, "pourquoi": "Moins de souplesse pour recourir aux CDD et à l'intérim."},
+          {"si": {"statut": ["salarie_prive"], "csp": ["ouvrier", "employe"]}, "points": 1, "pourquoi": "Plus de chances d'obtenir un CDI."}
+        ]
+      },
+      {
+        "mesure": "Sanctions contre les retards de paiement des grands groupes",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 1, "pourquoi": "Vos clients grands groupes vous paieraient plus vite : votre trésorerie respirerait."},
+          {"si": {"statut": ["auto_entrepreneur", "independant"]}, "points": 1, "pourquoi": "Des factures payées plus vite par les grands clients."}
         ]
       }
     ]
@@ -414,7 +475,7 @@
         "effets": [
           {"si": {"actif": true, "age": [null, 58]}, "points": -2, "pourquoi": "Vous partiriez plus tard, et devriez cotiser 45 ans."},
           {"si": {"actif": true, "age": [58, 62]}, "points": -1, "pourquoi": "Proche du départ : la hausse progressive vous toucherait peu, mais vous toucherait."},
-          {"si": {"statut": ["etudiant"]}, "points": -2, "pourquoi": "45 annuités après des études : un départ probablement après 65 ans."}
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": -2, "pourquoi": "45 annuités après des études : un départ probablement après 65 ans."}
         ]
       },
       {
@@ -468,7 +529,21 @@
         "mesure": "Levée des blocages structurels et simplification",
         "probabilite": 0.5,
         "effets": [
-          {"si": {"statut": ["chef_entreprise", "independant"]}, "points": 1, "pourquoi": "Moins de contraintes administratives."}
+          {"si": {"statut": ["chef_entreprise", "independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Moins de contraintes administratives."}
+        ]
+      },
+      {
+        "mesure": "Développer l'apprentissage",
+        "probabilite": 0.6,
+        "effets": [
+          {"si": {"statut": ["alternant"]}, "points": 1, "pourquoi": "Plus de places et de moyens pour l'apprentissage."}
+        ]
+      },
+      {
+        "mesure": "Un plan d'épargne retraite avec 500 € versés par l'État au premier emploi",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "À votre premier emploi, l'État verserait 500 € sur un plan d'épargne retraite à votre nom."}
         ]
       }
     ]
@@ -560,7 +635,7 @@
         "probabilite": 0.3,
         "effets": [
           {"si": {"actif": true, "csp": ["cadre", "intermediaire"]}, "points": 1, "pourquoi": "Des emplois qualifiés supplémentaires dans les filières technologiques."},
-          {"si": {"statut": ["etudiant"]}, "points": 1, "pourquoi": "Des débouchés dans les filières d'avenir à votre sortie d'études."}
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "Des débouchés dans les filières d'avenir à votre sortie d'études."}
         ]
       },
       {
@@ -577,7 +652,7 @@
         "effets": [
           {"si": {"actif": true, "carriere_longue": true}, "points": 2, "pourquoi": "Vous avez commencé tôt : vos années de cotisation vous feraient partir plus tôt."},
           {"si": {"actif": true, "etudes_longues": true}, "points": -1, "pourquoi": "Vous avez commencé tard : un système à la durée retarde votre départ."},
-          {"si": {"statut": ["etudiant"]}, "points": -1, "pourquoi": "Entrée tardive sur le marché du travail : départ plus tardif."}
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": -1, "pourquoi": "Entrée tardive sur le marché du travail : départ plus tardif."}
         ]
       },
       {
@@ -601,6 +676,21 @@
         "effets": [
           {"si": {}, "points": -1, "pourquoi": "Une partie des baisses de prélèvements et des investissements n'est pas encore compensée."},
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Un déficit plus lent à se réduire pèse sur les taux de crédit."}
+        ]
+      },
+      {
+        "mesure": "Statut « Auto-TPE » pour embaucher son premier salarié",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["auto_entrepreneur"]}, "points": 2, "pourquoi": "Embaucher votre premier salarié deviendrait plus simple."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": 1, "pourquoi": "Règles simplifiées pour les toutes petites entreprises qui recrutent."}
+        ]
+      },
+      {
+        "mesure": "Un « test PME » avant chaque loi",
+        "probabilite": 0.6,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 1, "pourquoi": "Chaque nouvelle loi serait évaluée pour son effet sur les petites entreprises comme la vôtre."}
         ]
       }
     ]
@@ -692,7 +782,7 @@
         "effets": [
           {"si": {"actif": true, "age": [null, 45]}, "points": -2, "pourquoi": "Votre âge de départ reculerait avec les gains d'espérance de vie."},
           {"si": {"actif": true, "age": [45, 58]}, "points": -1, "pourquoi": "Recul modéré de votre âge de départ."},
-          {"si": {"statut": ["etudiant"]}, "points": -2, "pourquoi": "Votre âge de départ reculerait avec les gains d'espérance de vie."}
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": -2, "pourquoi": "Votre âge de départ reculerait avec les gains d'espérance de vie."}
         ]
       },
       {
@@ -707,7 +797,7 @@
         "mesure": "21 Md€ rendus aux ménages : baisse des cotisations et de la facture d'électricité",
         "probabilite": 0.45,
         "effets": [
-          {"si": {"statut": ["salarie_prive", "fonctionnaire", "independant"]}, "points": 1, "pourquoi": "Moins de prélèvements sur votre revenu du travail."},
+          {"si": {"statut": ["salarie_prive", "fonctionnaire", "alternant", "independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Moins de prélèvements sur votre revenu du travail."},
           {"si": {"chauffage": ["electrique", "pac"]}, "points": 1, "pourquoi": "Vous vous chauffez à l'électricité : la baisse de facture vous concerne directement."}
         ]
       },
@@ -715,15 +805,17 @@
         "mesure": "Suppression des impôts de production (30 Md€ rendus aux entreprises)",
         "probabilite": 0.45,
         "effets": [
-          {"si": {"statut": ["chef_entreprise"]}, "points": 2, "pourquoi": "Votre entreprise paierait moins d'impôts avant même de faire un bénéfice."},
-          {"si": {"statut": ["independant"]}, "points": 1, "pourquoi": "Suppression de la cotisation foncière des entreprises."}
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": 1, "pourquoi": "Votre TPE paie surtout la cotisation foncière des entreprises : gain réel mais modeste."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": 2, "pourquoi": "Votre entreprise paierait moins d'impôts avant même de faire un bénéfice."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": 3, "pourquoi": "Les impôts de production pèsent surtout sur les grandes entreprises : votre gain serait le plus fort."},
+          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Suppression de la cotisation foncière des entreprises."}
         ]
       },
       {
         "mesure": "Suppression d'une centaine de normes par ordonnance",
         "probabilite": 0.6,
         "effets": [
-          {"si": {"statut": ["chef_entreprise", "independant"]}, "points": 1, "pourquoi": "Allègement des obligations réglementaires."},
+          {"si": {"statut": ["chef_entreprise", "independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Allègement des obligations réglementaires."},
           {"si": {"csp": ["agriculteur"]}, "points": 1, "pourquoi": "L'agriculture est l'un des secteurs les plus concernés par les normes."}
         ]
       },
@@ -844,6 +936,15 @@
           {"si": {}, "points": -1, "pourquoi": "Une partie du programme reste à financer."},
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Un déficit plus lent à se réduire pèse sur les taux de crédit."}
         ]
+      },
+      {
+        "mesure": "Un capital formation universel pour les étudiants",
+        "probabilite": 0.3,
+        "note": "Montant et conditions encore à définir avec les syndicats et les universités.",
+        "effets": [
+          {"si": {"statut": ["etudiant"]}, "points": 2, "pourquoi": "Vous pourriez toucher une allocation pendant vos études."},
+          {"si": {"statut": ["alternant"]}, "points": 1, "pourquoi": "Allocation de formation, sans doute réduite pour les alternants déjà rémunérés."}
+        ]
       }
     ]
   },
@@ -922,7 +1023,9 @@
         "effets": [
           {"si": {"salarie": true, "revenu_smic": [null, 1.08]}, "points": 3, "pourquoi": "Hausse directe de votre salaire."},
           {"si": {"salarie": true, "revenu_smic": [1.08, 1.3]}, "points": 1, "pourquoi": "Effet de rattrapage sur les salaires proches du SMIC."},
-          {"si": {"statut": ["chef_entreprise"]}, "points": -1, "pourquoi": "Hausse de votre masse salariale, compensée seulement en partie par les aides annoncées."}
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": -1, "pourquoi": "Hausse de votre masse salariale, en partie compensée par l'aide annoncée pour les petites entreprises."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": -2, "pourquoi": "Hausse de votre masse salariale ; l'aide annoncée vise surtout les plus petites structures."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": -1, "pourquoi": "Hausse de la masse salariale, plus facile à absorber pour une grande entreprise."}
         ]
       },
       {
@@ -945,8 +1048,9 @@
         "mesure": "Aides publiques réorientées vers les TPE et PME",
         "probabilite": 0.5,
         "effets": [
-          {"si": {"statut": ["chef_entreprise"]}, "points": 2, "pourquoi": "Votre entreprise deviendrait prioritaire pour les aides publiques."},
-          {"si": {"statut": ["independant"]}, "points": 1, "pourquoi": "Accès facilité aux aides publiques."}
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 2, "pourquoi": "Votre entreprise deviendrait prioritaire pour les aides publiques."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": -1, "pourquoi": "Les aides publiques iraient d'abord aux plus petites entreprises que la vôtre."},
+          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Accès facilité aux aides publiques."}
         ]
       },
       {
@@ -956,6 +1060,35 @@
         "effets": [
           {"si": {}, "points": -1, "pourquoi": "Une partie du programme reste à financer."},
           {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Un déficit plus lent à se réduire pèse sur les taux de crédit."}
+        ]
+      },
+      {
+        "mesure": "Hausse des impôts des grandes entreprises (« pacte fiscal vert »)",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["grande"]}, "points": -2, "pourquoi": "Votre entreprise paierait davantage d'impôts."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti"]}, "points": -1, "pourquoi": "Votre entreprise pourrait être concernée par la hausse."}
+        ]
+      },
+      {
+        "mesure": "Prêt à taux zéro pour les PME qui réduisent leur pollution",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 1, "pourquoi": "Vous pourriez financer à 0 % vos investissements pour moins polluer."}
+        ]
+      },
+      {
+        "mesure": "Banque nationale des stages et des alternances, logements étudiants",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "Trouver un stage, une alternance et un logement deviendrait plus facile."}
+        ]
+      },
+      {
+        "mesure": "Financement durable des universités publiques",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"etudes": ["universite"]}, "points": 1, "pourquoi": "Plus de moyens pour votre université."}
         ]
       }
     ]

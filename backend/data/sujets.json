@@ -1,0 +1,206 @@
+{
+  "_aide": "Les dix sujets du profil, choisis d'après les sondages sur les préoccupations des Français. Pour chaque sujet, la personne donne son avis (ou aucun) et l'importance qu'elle y accorde. Les options sont rangées d'un pôle à l'autre : l'accord avec un candidat diminue avec l'écart entre l'option choisie et la sienne. « positions » : la position retenue pour chaque candidat du classement, avec une phrase qui la justifie d'après son programme. C'est une lecture simplifiée, discutable et modifiable.",
+
+  "sources": [
+    {"titre": "Ipsos BVA, « Fractures françaises 2026 » (novembre 2026), Fondation Jean-Jaurès", "url": "https://www.jean-jaures.org/publication/une-france-en-colere-mais-pas-resignee-les-grands-enseignements-de-fractures-francaises-2026/"},
+    {"titre": "Ipsos, « Ce qui préoccupe les Français » (août 2026)", "url": "https://www.ipsos.com/fr-fr/ce-qui-preoccupe-les-francais"},
+    {"titre": "CSA pour CNews, Europe 1 et le JDD, priorités pour 2027 (octobre 2026)", "url": "https://www.cnews.fr/france/2026-10-15/sondage-pouvoir-dachat-insecurite-et-sante-au-coeur-des-priorites-des-francais"},
+    {"titre": "Ipsos pour le CESE, « État de la France 2026 »", "url": "https://www.ipsos.com/fr-fr/etat-france-2026-preoccupations-francais"}
+  ],
+
+  "importances": {
+    "beaucoup": {"libelle": "Beaucoup", "poids": 3},
+    "moyen": {"libelle": "Moyennement", "poids": 2},
+    "peu": {"libelle": "Un peu", "poids": 1}
+  },
+
+  "sujets": [
+    {
+      "id": "pouvoir_achat", "nom": "Le pouvoir d'achat", "icone": "argent", "rang": "1re inquiétude des Français",
+      "question": "Pour améliorer le pouvoir d'achat, que faudrait-il faire d'abord ?",
+      "options": [
+        {"id": "smic_prix", "libelle": "Augmenter fortement le SMIC et bloquer le prix des produits de base"},
+        {"id": "tva", "libelle": "Baisser la TVA sur l'énergie et l'alimentation"},
+        {"id": "cotisations", "libelle": "Baisser les cotisations et la CSG pour augmenter le salaire net"},
+        {"id": "entreprises", "libelle": "Baisser le coût du travail pour que les entreprises augmentent elles-mêmes les salaires"}
+      ],
+      "positions": {
+        "rn": {"option": "tva", "pourquoi": "TVA à 5,5 % sur l'énergie et les carburants, suppression de la TVA sur une centaine de produits de base."},
+        "lfi": {"option": "smic_prix", "pourquoi": "SMIC à 1 700 € net et blocage des prix des produits de première nécessité."},
+        "horizons": {"option": "cotisations", "pourquoi": "Heures supplémentaires exonérées de cotisations, pas de coup de pouce au SMIC."},
+        "renaissance": {"option": "entreprises", "pourquoi": "Annuler les hausses du coût du travail décidées depuis 2024."},
+        "lr": {"option": "cotisations", "pourquoi": "21 Md€ rendus aux ménages, surtout par une baisse des cotisations."},
+        "ps": {"option": "cotisations", "pourquoi": "Baisse de la CSG sur les salaires, financée par la fiscalité des plus aisés."},
+        "ecologistes": {"option": "smic_prix", "pourquoi": "SMIC à 2 000 € brut dès 2027."}
+      }
+    },
+    {
+      "id": "insecurite", "nom": "L'insécurité", "icone": "bouclier", "rang": "2e inquiétude",
+      "question": "Face à la délinquance, quelle réponse vous semble la bonne ?",
+      "options": [
+        {"id": "prevention", "libelle": "Priorité à la prévention, à l'éducation et à l'insertion"},
+        {"id": "equilibre", "libelle": "Autant de prévention que de sanctions"},
+        {"id": "fermete", "libelle": "Plus de policiers et des peines plus sévères"},
+        {"id": "fermete_max", "libelle": "Fermeté maximale : peines planchers, plus de prisons, expulsion des délinquants étrangers"}
+      ],
+      "positions": {
+        "rn": {"option": "fermete_max", "pourquoi": "Peines planchers, places de prison supplémentaires, expulsion des délinquants étrangers."},
+        "lfi": {"option": "prevention", "pourquoi": "Police de proximité, prévention et refonte de la police plutôt que durcissement des peines."},
+        "horizons": {"option": "fermete", "pourquoi": "Retour des juges de proximité et réponse pénale plus rapide."},
+        "renaissance": {"option": "fermete", "pourquoi": "Faire payer les dégradations, y compris aux mineurs, et sanctionner plus vite."},
+        "lr": {"option": "fermete_max", "pourquoi": "Peines planchers, construction de prisons et expulsions renforcées."},
+        "ps": {"option": "equilibre", "pourquoi": "Justice de proximité plus rapide, médiation et travaux d'intérêt général."},
+        "ecologistes": {"option": "prevention", "pourquoi": "Police de proximité et prévention plutôt que durcissement pénal."}
+      }
+    },
+    {
+      "id": "dette", "nom": "La dette et les déficits", "icone": "banque", "rang": "3e inquiétude",
+      "question": "Que faire de la dette publique ?",
+      "options": [
+        {"id": "investir", "libelle": "Ce n'est pas l'urgence : investir d'abord, quitte à s'endetter"},
+        {"id": "lentement", "libelle": "La réduire lentement, en faisant contribuer les plus aisés"},
+        {"id": "economies", "libelle": "La réduire surtout par des économies"},
+        {"id": "vite", "libelle": "La réduire vite, en coupant fortement dans les dépenses publiques"}
+      ],
+      "positions": {
+        "rn": {"option": "economies", "pourquoi": "Économies annoncées sur l'immigration, la fraude et la contribution à l'Union européenne ; financement jugé incomplet par les chiffrages indépendants."},
+        "lfi": {"option": "investir", "pourquoi": "Relance par l'investissement public, gel de la dette détenue par la BCE."},
+        "horizons": {"option": "vite", "pourquoi": "Assainissement rapide des comptes, un départ de fonctionnaire sur trois non remplacé."},
+        "renaissance": {"option": "economies", "pourquoi": "Économies sur les agences de l'État et réorganisation territoriale, sans hausse d'impôts."},
+        "lr": {"option": "vite", "pourquoi": "400 000 postes de fonctionnaires non remplacés et 42 Md€ d'économies sur les retraites."},
+        "ps": {"option": "lentement", "pourquoi": "Retour progressif sous 3 % de déficit, avec une contribution des plus hauts patrimoines."},
+        "ecologistes": {"option": "lentement", "pourquoi": "« Pacte fiscal vert » : hausse des impôts des grandes entreprises et des plus riches."}
+      }
+    },
+    {
+      "id": "immigration", "nom": "L'immigration", "icone": "frontiere", "rang": "4e inquiétude",
+      "question": "Quelle politique d'immigration souhaitez-vous ?",
+      "options": [
+        {"id": "accueillir", "libelle": "Accueillir davantage et faciliter les régularisations"},
+        {"id": "maintenir", "libelle": "Garder le niveau actuel en améliorant l'intégration"},
+        {"id": "reduire", "libelle": "Réduire l'immigration et durcir les règles"},
+        {"id": "reduire_fort", "libelle": "La réduire fortement : priorité nationale, référendum"}
+      ],
+      "positions": {
+        "rn": {"option": "reduire_fort", "pourquoi": "Référendum sur l'immigration, priorité nationale pour l'emploi et le logement."},
+        "lfi": {"option": "accueillir", "pourquoi": "Régularisation des travailleurs sans papiers et accueil plus large."},
+        "horizons": {"option": "reduire", "pourquoi": "Objectif de diviser l'immigration par deux."},
+        "renaissance": {"option": "reduire", "pourquoi": "Durcissement des conditions d'entrée et des expulsions, dans le cadre européen."},
+        "lr": {"option": "reduire_fort", "pourquoi": "Référendum sur l'immigration et forte baisse des titres de séjour."},
+        "ps": {"option": "maintenir", "pourquoi": "Politique d'intégration et d'accueil encadré, refus de la priorité nationale."},
+        "ecologistes": {"option": "accueillir", "pourquoi": "Voies légales d'accès et régularisations facilitées."}
+      }
+    },
+    {
+      "id": "sante", "nom": "La santé", "icone": "hopital", "rang": "5e inquiétude",
+      "question": "Pour le système de santé, quelle priorité ?",
+      "options": [
+        {"id": "moyens_publics", "libelle": "Beaucoup plus de moyens pour l'hôpital public et les soignants"},
+        {"id": "organisation", "libelle": "Plus de moyens, mais surtout lutter contre les déserts médicaux"},
+        {"id": "efficacite", "libelle": "Mieux s'organiser sans dépenser plus, avec plus de place pour le privé"}
+      ],
+      "positions": {
+        "rn": {"option": "organisation", "pourquoi": "Lutte contre les déserts médicaux et hausse des moyens des hôpitaux."},
+        "lfi": {"option": "moyens_publics", "pourquoi": "Recrutement massif de soignants et hôpital public renforcé."},
+        "horizons": {"option": "efficacite", "pourquoi": "Réorganisation du système et maîtrise des dépenses de santé."},
+        "renaissance": {"option": "organisation", "pourquoi": "Accès aux soins et organisation des soins de proximité."},
+        "lr": {"option": "efficacite", "pourquoi": "Économies et simplification de l'organisation des soins."},
+        "ps": {"option": "moyens_publics", "pourquoi": "Plan pluriannuel de recrutement de soignants."},
+        "ecologistes": {"option": "moyens_publics", "pourquoi": "Moyens renforcés pour l'hôpital public et la santé environnementale."}
+      }
+    },
+    {
+      "id": "climat", "nom": "Le climat et l'environnement", "icone": "feuille", "rang": "6e inquiétude",
+      "question": "Que pensez-vous de la transition écologique ?",
+      "options": [
+        {"id": "accelerer", "libelle": "Il faut l'accélérer fortement, même si cela demande des efforts"},
+        {"id": "rythme", "libelle": "La poursuivre à un rythme raisonnable"},
+        {"id": "pause", "libelle": "Faire une pause : les normes écologiques coûtent trop cher"},
+        {"id": "exagere", "libelle": "Le sujet est exagéré : il faut supprimer les contraintes écologiques"}
+      ],
+      "positions": {
+        "rn": {"option": "pause", "pourquoi": "Moratoire sur l'éolien, opposition aux zones à faibles émissions, nucléaire privilégié."},
+        "lfi": {"option": "accelerer", "pourquoi": "Planification écologique et règle verte : ne pas prélever plus que ce que la nature reconstitue."},
+        "horizons": {"option": "rythme", "pourquoi": "Transition appuyée sur le nucléaire, sans normes nouvelles jugées punitives."},
+        "renaissance": {"option": "rythme", "pourquoi": "Poursuite de la planification écologique, leasing social pour les voitures électriques."},
+        "lr": {"option": "pause", "pourquoi": "Suppression d'une centaine de normes, priorité au nucléaire, refus de « l'écologie punitive »."},
+        "ps": {"option": "accelerer", "pourquoi": "Plan rail, voiture électrique française abordable, investissement climat."},
+        "ecologistes": {"option": "accelerer", "pourquoi": "La transition écologique est au cœur de tout le programme."}
+      }
+    },
+    {
+      "id": "impots", "nom": "Les impôts", "icone": "impot", "rang": "7e inquiétude",
+      "question": "Que faudrait-il faire des impôts ?",
+      "options": [
+        {"id": "riches", "libelle": "Augmenter les impôts des plus riches et des grandes entreprises"},
+        {"id": "stable", "libelle": "Ne pas toucher à leur niveau, mais les stabiliser et mieux les répartir"},
+        {"id": "classes_moyennes", "libelle": "Baisser les impôts des classes moyennes et des familles"},
+        {"id": "baisse_generale", "libelle": "Les baisser pour tous, entreprises comprises"}
+      ],
+      "positions": {
+        "rn": {"option": "classes_moyennes", "pourquoi": "Baisse de l'impôt sur le revenu entre 1 500 et 3 000 € nets, pas d'impôt avant 30 ans."},
+        "lfi": {"option": "riches", "pourquoi": "Impôt sur le revenu à 14 tranches, ISF climatique, fin de la flat tax."},
+        "horizons": {"option": "classes_moyennes", "pourquoi": "Réduction d'impôt d'environ 3 000 € pour les familles qui travaillent."},
+        "renaissance": {"option": "stable", "pourquoi": "Loi de stabilité fiscale sur dix ans, sans hausse d'impôts."},
+        "lr": {"option": "baisse_generale", "pourquoi": "Suppression des impôts de production et baisse des prélèvements des ménages."},
+        "ps": {"option": "riches", "pourquoi": "Taxation des très hauts patrimoines pour financer la baisse de la CSG."},
+        "ecologistes": {"option": "riches", "pourquoi": "Hausse des impôts des grandes entreprises et des plus riches."}
+      }
+    },
+    {
+      "id": "retraites", "nom": "Les retraites", "icone": "aine", "rang": "8e inquiétude",
+      "question": "À quel âge devrait-on pouvoir partir à la retraite ?",
+      "options": [
+        {"id": "soixante", "libelle": "60 ans"},
+        {"id": "soixante_deux", "libelle": "62 ans, en revenant sur la réforme de 2023"},
+        {"id": "soixante_quatre", "libelle": "64 ans, comme le prévoit la loi actuelle"},
+        {"id": "plus", "libelle": "65 ans ou plus, ou selon l'espérance de vie"}
+      ],
+      "positions": {
+        "rn": {"option": "soixante_deux", "pourquoi": "60 ans pour les carrières commencées avant 20 ans, 62 ans pour les autres."},
+        "lfi": {"option": "soixante", "pourquoi": "Retraite à 60 ans avec 40 annuités."},
+        "horizons": {"option": "plus", "pourquoi": "Retraite à 65 ans et 45 annuités."},
+        "renaissance": {"option": "soixante_quatre", "pourquoi": "Retraite universelle fondée sur la durée de cotisation, sans retour en arrière sur l'âge."},
+        "lr": {"option": "plus", "pourquoi": "Âge de départ indexé sur l'espérance de vie."},
+        "ps": {"option": "soixante_deux", "pourquoi": "Abrogation de la réforme de 2023, nouvelle réforme fondée sur la pénibilité."},
+        "ecologistes": {"option": "soixante_deux", "pourquoi": "Abrogation de la réforme des retraites de 2023."}
+      }
+    },
+    {
+      "id": "education", "nom": "L'éducation", "icone": "ecole", "rang": "9e inquiétude",
+      "question": "Pour l'école, quelle priorité ?",
+      "options": [
+        {"id": "moyens", "libelle": "Plus de moyens : recruter et mieux payer les enseignants, réduire les classes"},
+        {"id": "equilibre", "libelle": "Des moyens, mais aussi plus d'exigence"},
+        {"id": "autorite", "libelle": "Priorité à l'autorité, aux savoirs fondamentaux et au mérite"}
+      ],
+      "positions": {
+        "rn": {"option": "autorite", "pourquoi": "Uniforme, autorité des enseignants, priorité aux fondamentaux."},
+        "lfi": {"option": "moyens", "pourquoi": "Recrutement d'enseignants, scolarité obligatoire jusqu'à 18 ans, études supérieures gratuites."},
+        "horizons": {"option": "equilibre", "pourquoi": "Soutien scolaire public et gratuit pour tous, exigence sur les savoirs."},
+        "renaissance": {"option": "autorite", "pourquoi": "« Choc des savoirs », méthode de Singapour en mathématiques, groupes de niveau."},
+        "lr": {"option": "autorite", "pourquoi": "Autorité, fondamentaux et apprentissage possible dès 14 ans."},
+        "ps": {"option": "moyens", "pourquoi": "Rénovation de 2 800 collèges et lycées, capital formation pour les étudiants."},
+        "ecologistes": {"option": "moyens", "pourquoi": "Financement durable des universités et plus de moyens pour l'école publique."}
+      }
+    },
+    {
+      "id": "emploi", "nom": "L'emploi et le chômage", "icone": "mallette", "rang": "10e inquiétude",
+      "question": "Pour l'emploi, que faut-il privilégier ?",
+      "options": [
+        {"id": "proteger", "libelle": "Protéger les salariés et les chômeurs : droits renforcés, garantie d'emploi"},
+        {"id": "equilibre", "libelle": "Un équilibre entre protection et incitation à reprendre un emploi"},
+        {"id": "inciter", "libelle": "Inciter au retour à l'emploi : durcir l'assurance chômage, assouplir le droit du travail"}
+      ],
+      "positions": {
+        "rn": {"option": "equilibre", "pourquoi": "Pas de durcissement majeur de l'assurance chômage, aides à l'apprentissage."},
+        "lfi": {"option": "proteger", "pourquoi": "Garantie d'emploi et annulation des réformes de l'assurance chômage."},
+        "horizons": {"option": "inciter", "pourquoi": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans."},
+        "renaissance": {"option": "inciter", "pourquoi": "« Constitution du travail » et incitations à travailler davantage."},
+        "lr": {"option": "inciter", "pourquoi": "Durcissement de l'assurance chômage et allègement des normes."},
+        "ps": {"option": "equilibre", "pourquoi": "Réindustrialisation et sécurisation des parcours professionnels."},
+        "ecologistes": {"option": "proteger", "pourquoi": "Plan contre le chômage des jeunes, droits des salariés renforcés."}
+      }
+    }
+  ]
+}
