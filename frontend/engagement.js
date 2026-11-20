@@ -26,13 +26,13 @@
   const RUBRIQUES = {
     situation:  ["La situation",    "Dette, inflation, taux : le décor du vote en 30 secondes."],
     programmes: ["Les programmes",  "Toutes les propositions, rangées par thème, expliquées simplement."],
-    histoire:   ["Histoire",        "D'où viennent les candidats : études, métiers, parcours."],
+    histoire:   ["Portraits",       "D'où viennent les candidats : études, métiers, parcours."],
     classement: ["Le classement",   "Bougez les curseurs : le classement change selon vos priorités."],
-    profil:     ["Mon profil",      "Quel programme vous serait le plus favorable, en quatre étapes."],
+    profil:     ["Pour moi",        "Quel programme vous serait le plus favorable, en quatre étapes."],
     sondages:   ["Les sondages",    "Qui monte, qui baisse, et où mène la tendance."],
-    debattre:   ["Débattre",        "Placez-vous, lisez le camp d'en face, voyez si vous bougez."],
+    debattre:   ["Débats",          "Placez-vous, lisez le camp d'en face, voyez si vous bougez."],
     matieres:   ["Les prix",        "Votre inflation à vous, et votre panier selon l'enseigne."],
-    methode:    ["La méthode",      "Comment les notes sont calculées, et ce qu'elles ne disent pas."],
+    methode:    ["Méthode",         "Comment les notes sont calculées, et ce qu'elles ne disent pas."],
   };
   // Suites logiques d'une rubrique à l'autre ; celles pas encore vues passent devant.
   const SUITES = {

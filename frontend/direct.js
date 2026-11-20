@@ -93,6 +93,8 @@ async function forcerMiseAJour() {
 }
 
 function afficherCompteARebours() {
+  const jour = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  $("#date-du-jour").textContent = jour.charAt(0).toUpperCase() + jour.slice(1);
   const jours = Math.ceil((dateDe(PREMIER_TOUR).getTime() - Date.now()) / 86400000);
   $("#compte-a-rebours").textContent = jours > 1 ? `Premier tour dans ${jours} jours`
     : jours === 1 ? "Premier tour demain" : jours === 0 ? "Premier tour aujourd'hui" : "Premier tour le 18 avril 2027";
@@ -325,8 +327,6 @@ function ouvrirRecherche() {
 }
 
 function brancherRecherche() {
-  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  $("#raccourci-recherche").textContent = mac ? "⌘ K" : "Ctrl K";
   document.addEventListener("click", (e) => { if (e.target.closest("[data-ouvrir-recherche]")) ouvrirRecherche(); });
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); ouvrirRecherche(); }

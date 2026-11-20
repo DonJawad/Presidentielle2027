@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Économie 2027 : comparateur des programmes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232438C9'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23D7261E' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
 <script>
   // Thème choisi lors d'une visite précédente, appliqué avant l'affichage pour éviter un flash.
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="stylesheet" href="polices/onest.css">
-<link rel="stylesheet" href="polices/bricolage.css">
+<link rel="stylesheet" href="polices/dela-gothic.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,39 +32,33 @@
   <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol>
 </svg>
 
-<header class="entete-mobile">
-  <a class="marque" href="#accueil"><i>27</i>Économie 2027</a>
-  <div class="entete-actions">
-    <button class="theme" type="button" data-ouvrir-recherche aria-label="Rechercher"><svg class="ico"><use href="#i-recherche"/></svg>Rechercher</button>
-    <button class="theme" type="button" data-bascule-theme></button>
+<header class="manchette">
+  <div class="manchette-haut">
+    <p class="manchette-infos"><span id="date-du-jour"></span><span id="compte-a-rebours">Premier tour le 18 avril 2027</span></p>
+    <div class="manchette-outils">
+      <button class="fraicheur" type="button" id="fraicheur" title="Mettre à jour maintenant"><i></i><span>Mises à jour automatiques</span></button>
+      <button class="outil" type="button" data-ouvrir-recherche aria-label="Rechercher"><svg class="ico"><use href="#i-recherche"/></svg><span class="lib">Rechercher</span></button>
+      <button class="outil theme" type="button" data-bascule-theme></button>
+    </div>
   </div>
-</header>
-
-<aside class="barre">
-  <a class="marque" href="#accueil"><i>27</i>Économie 2027</a>
-  <button class="chercher" type="button" data-ouvrir-recherche><svg class="ico"><use href="#i-recherche"/></svg><span>Rechercher</span><kbd id="raccourci-recherche">Ctrl K</kbd></button>
-  <nav aria-label="Sections">
+  <a class="marque" href="#accueil">Économie <span>2027</span></a>
+  <p class="manchette-devise">Les programmes de la présidentielle, expliqués simplement <span class="sep-point" aria-hidden="true">·</span> <span id="date-arrete">Comparateur économique</span></p>
+  <nav class="barre" aria-label="Rubriques">
     <ul class="nav">
-      <li><button type="button" data-tab="accueil"><svg class="ico"><use href="#i-accueil"/></svg><span class="long">Accueil</span><span class="court">Accueil</span></button></li>
+      <li><button type="button" data-tab="accueil"><svg class="ico"><use href="#i-accueil"/></svg><span class="long">À la une</span><span class="court">Une</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="situation"><svg class="ico"><use href="#i-situation"/></svg><span class="long">La situation</span><span class="court">Situation</span></button></li>
       <li><button type="button" data-tab="programmes"><svg class="ico"><use href="#i-programmes"/></svg><span class="long">Les programmes</span><span class="court">Candidats</span></button></li>
-      <li class="hors-mobile"><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Histoire</span><span class="court">Histoire</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="histoire"><svg class="ico"><use href="#i-histoire"/></svg><span class="long">Portraits</span><span class="court">Portraits</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="classement"><svg class="ico"><use href="#i-classement"/></svg><span class="long">Le classement</span><span class="court">Notes</span></button></li>
-      <li><button type="button" data-tab="profil"><svg class="ico"><use href="#i-profil"/></svg><span class="long">Mon profil</span><span class="court">Profil</span></button></li>
-      <li><button type="button" data-tab="sondages"><svg class="ico"><use href="#i-sondages"/></svg><span class="long">Les sondages</span><span class="court">Sondages</span></button></li>
-      <li><button type="button" data-tab="debattre"><svg class="ico"><use href="#i-debattre"/></svg><span class="long">Débattre</span><span class="court">Débattre</span></button></li>
+      <li><button type="button" data-tab="profil"><svg class="ico"><use href="#i-profil"/></svg><span class="long">Pour moi</span><span class="court">Pour moi</span></button></li>
+      <li><button type="button" data-tab="sondages"><svg class="ico"><use href="#i-sondages"/></svg><span class="long">Sondages</span><span class="court">Sondages</span></button></li>
+      <li><button type="button" data-tab="debattre"><svg class="ico"><use href="#i-debattre"/></svg><span class="long">Débats</span><span class="court">Débats</span></button></li>
       <li class="hors-mobile"><button type="button" data-tab="matieres"><svg class="ico"><use href="#i-prix"/></svg><span class="long">Les prix</span><span class="court">Prix</span></button></li>
-      <li class="hors-mobile"><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">La méthode</span><span class="court">Méthode</span></button></li>
+      <li class="hors-mobile"><button type="button" data-tab="methode"><svg class="ico"><use href="#i-methode"/></svg><span class="long">Méthode</span><span class="court">Méthode</span></button></li>
       <li class="mobile-seul"><button type="button" data-ouvrir-recherche><svg class="ico"><use href="#i-menu"/></svg><span class="court">Menu</span></button></li>
     </ul>
   </nav>
-  <div class="pied-barre">
-    <button class="fraicheur" type="button" id="fraicheur" title="Mettre à jour maintenant"><i></i><span>Mises à jour automatiques</span></button>
-    <p id="compte-a-rebours">Premier tour le 18 avril 2027</p>
-    <p id="date-arrete">Comparateur économique</p>
-    <button class="theme" type="button" data-bascule-theme></button>
-  </div>
-</aside>
+</header>
 
 <main>
 <div id="erreur-globale" hidden></div>
@@ -72,22 +66,23 @@
 <!-- ======================================================= ACCUEIL -->
 <section id="t-accueil" class="contenu" role="region" aria-labelledby="titre-accueil" hidden>
   <div class="ticker" id="ticker-accueil" hidden>
-    <span class="ticker-etiquette">L'essentiel</span>
+    <span class="ticker-etiquette">Les chiffres du jour</span>
     <div class="ticker-fenetre" aria-label="Les chiffres clés de l'économie"><div class="ticker-piste"></div></div>
   </div>
 
   <div class="hero">
     <div class="hero-texte">
-      <p class="hero-surtitre"><span class="pouls" aria-hidden="true"></span>Présidentielle 2027 · comparateur économique</p>
+      <p class="hero-surtitre">Présidentielle 2027 · Notre guide</p>
       <h1 id="titre-accueil">Le 18 avril 2027, vous votez. Voici ce que chaque programme changerait <mark>pour vous</mark>.</h1>
       <p class="intro">Sept programmes économiques expliqués simplement, confrontés aux comptes publics et à votre situation. Aucune consigne de vote : des faits, des chiffres et leurs sources.</p>
       <div class="hero-actions">
-        <button type="button" class="btn principal grand" data-aller="profil">Voir ce qui change pour moi <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn principal grand" data-aller="profil">Ce qui change pour moi <span aria-hidden="true">→</span></button>
         <button type="button" class="btn hero-second" data-aller="programmes">Lire les programmes</button>
       </div>
-      <p class="hero-aide">4 étapes, environ 3 minutes. Vos réponses restent sur votre ordinateur.</p>
+      <p class="hero-aide">Quatre questions simples, environ 3 minutes. Vos réponses ne sont pas enregistrées.</p>
     </div>
     <div class="hero-carte" aria-label="Compte à rebours">
+      <p class="hero-carte-titre">Le compte à rebours</p>
       <p class="hero-jours"><b id="hero-jours">150</b><span>jours avant le premier tour</span></p>
       <div class="hero-visages" id="hero-visages" aria-hidden="true"></div>
       <p class="hero-carte-pied">7 candidats comparés sur les mêmes critères</p>
@@ -99,7 +94,7 @@
   <section aria-labelledby="titre-cands">
     <div class="rang-titre">
       <h2 id="titre-cands">Les candidats</h2>
-      <p>Même place pour chacun, comme sur les panneaux devant votre bureau de vote. L'ordre est tiré au sort à chaque visite.</p>
+      <p>Même place pour chacun. L'ordre est tiré au sort à chaque visite. Touchez un visage pour lire son programme.</p>
     </div>
     <div class="panneaux" id="accueil-cands"></div>
   </section>
@@ -120,7 +115,7 @@
 
   <div class="deux-col">
     <section class="bloc" aria-labelledby="titre-journal">
-      <h2 class="bloc-titre" id="titre-journal">Ce qui a changé</h2>
+      <h2 class="bloc-titre" id="titre-journal">Les dernières nouvelles</h2>
       <div id="journal"></div>
     </section>
     <section class="bloc" aria-labelledby="titre-point">
@@ -148,7 +143,7 @@
       <p id="direct-etat-complet"></p>
     </div>
     <div class="tuiles" id="direct-complet"></div>
-    <p class="legende">Ces chiffres viennent directement de la BCE, d'Eurostat et de Yahoo Finance, deux fois par jour. Le texte ci-dessous est, lui, rédigé à la main : sa date figure en bas de la barre de navigation.</p>
+    <p class="legende">Ces chiffres viennent directement de la BCE, d'Eurostat et de Yahoo Finance, deux fois par jour. Le texte ci-dessous est, lui, rédigé à la main : sa date figure sous le titre du site.</p>
   </section>
 
   <div class="bloc essentiel">
@@ -166,8 +161,8 @@
   <p class="legende">Dette publique en % du PIB. Les barres claires sont des prévisions du gouvernement, établies avant la hausse des taux d'octobre.</p>
   <ul class="faits">
     <li><strong>Le taux à dix ans a dépassé 5 %</strong> le 21 octobre, une première depuis 2002. Il est redescendu à 4,76 % le 6 novembre. Cet été, il était autour de 4 %.</li>
-    <li><strong>L'écart avec l'Allemagne a doublé</strong> : 76 points de base en août, 160 le 21 octobre.</li>
-    <li><strong>La France a payé plus cher que l'Italie</strong>, d'environ 40 points de base, alors que l'Italie est plus endettée et moins bien notée.</li>
+    <li><strong>L'écart avec l'Allemagne a doublé</strong> : la France payait 0,76 point de plus que l'Allemagne en août, 1,6 point de plus le 21 octobre.</li>
+    <li><strong>La France a payé plus cher que l'Italie</strong>, d'environ 0,4 point, alors que l'Italie est plus endettée et moins bien notée.</li>
     <li><strong>Les agences de notation surveillent</strong> : Moody's a maintenu sa note le 23 octobre, à condition qu'un budget réduise le déficit. S&amp;P se prononce le 27 novembre.</li>
   </ul>
   <details class="approfondir">
@@ -214,7 +209,7 @@
   <p>Presque tout le débat économique se joue entre deux traditions. Aucune n'est « la bonne » : elles répondent à des questions différentes.</p>
   <div class="duo">
     <div>
-      <h4>La lecture keynésienne</h4>
+      <h4>Relancer la demande <small>(lecture « keynésienne »)</small></h4>
       <p>Ce qui fait tourner l'économie, c'est la demande.</p>
       <ul>
         <li>En période de ralentissement, l'État doit dépenser ou baisser les impôts pour relancer.</li>
@@ -224,7 +219,7 @@
       <p><em>Sa limite ici :</em> contre un choc d'énergie importée, distribuer du pouvoir d'achat fait surtout monter les prix.</p>
     </div>
     <div>
-      <h4>La lecture néoclassique</h4>
+      <h4>Renforcer la production <small>(lecture « néoclassique »)</small></h4>
       <p>Ce qui fait la richesse à long terme, c'est la capacité à produire.</p>
       <ul>
         <li>Travailler, investir et embaucher doivent rester rentables.</li>
@@ -379,7 +374,7 @@
   <div id="profil-resultat" aria-live="polite" hidden></div>
 
   <div class="note">
-    <p>Ce calcul combine un intérêt économique direct estimé et la proximité entre vos avis et les positions des candidats. Ce n'est pas une consigne de vote : les positions retenues sont une lecture simplifiée des programmes, et bien des sujets (institutions, Europe, valeurs) n'y figurent pas. Quand un montant en euros vient du candidat lui-même, c'est indiqué : il n'a pas été vérifié de façon indépendante. Vos réponses ne quittent pas votre ordinateur, elles sont envoyées au seul serveur que vous avez lancé.</p>
+    <p>Ce calcul combine un intérêt économique direct estimé et la proximité entre vos avis et les positions des candidats. Ce n'est pas une consigne de vote : les positions retenues sont une lecture simplifiée des programmes, et bien des sujets (institutions, Europe, valeurs) n'y figurent pas. Quand un montant en euros vient du candidat lui-même, c'est indiqué : il n'a pas été vérifié de façon indépendante. Vos réponses servent uniquement au calcul : elles ne sont pas enregistrées.</p>
   </div>
 </section>
 
@@ -494,7 +489,7 @@
   <div id="sond-contenu" aria-live="polite"><p class="chargement">Chargement des sondages…</p></div>
   <details class="approfondir">
     <summary>Pourquoi ces trois instituts ?</summary>
-    <p>Ce sont ceux qui ont publié le plus d'intentions de vote pour 2027 : Ifop, Harris Interactive (groupe Toluna) et Elabe. D'autres instituts (OpinionWay, Ipsos, Cluster17, Odoxa…) publient aussi ; on peut les ajouter dans <code>backend/data/instituts.json</code>.</p>
+    <p>Ce sont ceux qui ont publié le plus d'intentions de vote pour 2027 : Ifop, Harris Interactive (groupe Toluna) et Elabe. D'autres instituts (OpinionWay, Ipsos, Cluster17, Odoxa…) publient aussi.</p>
     <p>Un sondage n'est pas une prédiction : c'est une photographie, avec une marge d'erreur d'environ 2 à 3 points pour un échantillon de 1 000 personnes.</p>
   </details>
 </section>
@@ -511,7 +506,7 @@
   </div>
 
   <div class="note" id="debat-local" hidden>
-    <p><strong>Vous êtes seul pour l'instant.</strong> L'application tourne sur votre ordinateur : les positions et les rencontres ne sont visibles que par vous. Pour débattre à plusieurs, il faut la mettre en ligne (voir « Mettre en ligne » dans le README). « Animer un débat » fonctionne dès maintenant, autour d'une table.</p>
+    <p><strong>Vous êtes seul pour l'instant.</strong> Les positions et les rencontres ne sont visibles que par vous sur cette version. « Animer un débat » fonctionne dès maintenant, autour d'une table.</p>
   </div>
 
   <div id="vue-tele" hidden></div>
@@ -561,7 +556,7 @@
 <!-- ======================================================= MÉTHODE -->
 <section id="t-methode" class="lecture" role="region" aria-labelledby="titre-methode" hidden>
   <h1 id="titre-methode">La méthode</h1>
-  <p class="intro">Comment les notes et le profil sont calculés, et ce qu'ils ne disent pas.</p>
+  <p class="intro">Comment les notes et le calcul « Pour moi » sont faits, et ce qu'ils ne disent pas.</p>
 
   <h2>La note de chaque programme</h2>
   <ul class="faits">
@@ -571,7 +566,7 @@
   </ul>
   <div class="defile"><table class="meth" id="table-themes"></table></div>
 
-  <h2>Le calcul de votre profil</h2>
+  <h2>Le calcul « Pour moi »</h2>
   <ul class="faits">
     <li><strong>Chaque programme est découpé en mesures</strong>, avec les situations qu'elles touchent et l'effet, positif ou négatif, sur chacune.</li>
     <li><strong>Chaque mesure a une probabilité d'être appliquée</strong> : une mesure contraire au droit européen compte moins qu'une mesure qui se prend par simple décret.</li>
@@ -585,7 +580,7 @@
 
   <h2>Ce que ces notes ne disent pas</h2>
   <ul class="faits">
-    <li><strong>Ce sont des jugements argumentés, pas des faits.</strong> Ils s'appuient sur des chiffrages publics (IFRAP, Institut Montaigne, Institut de l'Entreprise, France Budget), le droit européen et la jurisprudence du Conseil constitutionnel. Tout est modifiable dans <code>backend/data/candidats.json</code>.</li>
+    <li><strong>Ce sont des jugements argumentés, pas des faits.</strong> Ils s'appuient sur des chiffrages publics (IFRAP, Institut Montaigne, Institut de l'Entreprise, France Budget), le droit européen et la jurisprudence du Conseil constitutionnel. Chaque note est accompagnée de sa justification.</li>
     <li><strong>Un programme n'est pas une politique.</strong> Ce qui sera appliqué dépendra de la majorité issue des législatives.</li>
     <li><strong>Seule l'économie est notée.</strong> Institutions, sécurité, immigration, santé, école et politique étrangère n'entrent pas dans le calcul.</li>
     <li><strong>Les programmes bougent.</strong> Le chiffrage complet de La France insoumise est annoncé pour début 2027, celui de Raphaël Glucksmann est attendu, et les Écologistes décident mi-décembre s'ils maintiennent leur candidate.</li>

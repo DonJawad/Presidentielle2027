@@ -80,7 +80,7 @@ async function api(chemin, options = {}) {
   try {
     reponse = await fetch(chemin, { headers: { "Content-Type": "application/json" }, ...options });
   } catch {
-    throw new Error("Impossible de joindre le serveur. Lancez « python3 -m uvicorn backend.main:app --reload » dans le dossier du projet, puis ouvrez http://127.0.0.1:8000 (et non le fichier index.html directement).");
+    throw new Error("Le site ne répond pas pour le moment. Vérifiez votre connexion à Internet, puis rechargez la page.");
   }
   let corps = null;
   try { corps = await reponse.json(); } catch { /* réponse sans contenu */ }
