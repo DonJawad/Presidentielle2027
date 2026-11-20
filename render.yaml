@@ -1,0 +1,20 @@
+# Mise en ligne sur Render (offre gratuite) : voir « Mettre en ligne » dans le README.
+# Render lit ce fichier, construit l'image avec le Dockerfile et redéploie
+# automatiquement à chaque push sur main.
+services:
+  - type: web
+    name: presidentielle2027
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/themes
+    envVars:
+      # Les données sont déjà à jour à chaque déploiement : pas besoin de synchro git.
+      - key: P2027_SANS_SYNCHRO
+        value: "1"
+      # Mot de passe pour supprimer un message dans les débats (en-tête X-Admin).
+      # Render le génère ; il est visible dans Environment, sur le tableau de bord.
+      - key: P2027_JETON_ADMIN
+        generateValue: true

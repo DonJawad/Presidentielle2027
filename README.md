@@ -121,8 +121,36 @@ l'historique des prix à la pompe sans trou :
 
 ## Mettre en ligne
 
-Lancée sur votre ordinateur, l'application n'est visible que par vous : les
-débats et les rencontres n'ont de sens qu'une fois l'application hébergée.
+Lancée sur votre ordinateur, l'application n'est visible que par vous. Pour la
+partager (une classe, des amis), on l'héberge sur Render, gratuitement.
+
+### Sur Render (gratuit, une seule fois)
+
+1. Créer un compte sur [render.com](https://render.com) avec « Sign in with GitHub ».
+2. **New** → **Blueprint** → choisir le dépôt `Presidentielle2027` → **Apply**.
+   Render lit `render.yaml`, construit l'image avec le `Dockerfile` (3 à 5 minutes)
+   et donne une adresse du type `https://presidentielle2027.onrender.com`.
+3. C'est tout : chaque push sur `main` redéploie l'appli automatiquement.
+
+Limites de l'offre gratuite :
+- après 15 minutes sans visite, le serveur s'endort ; la visite suivante attend
+  environ une minute qu'il se réveille ;
+- le disque n'est pas conservé : à chaque réveil ou redéploiement, les débats et
+  les rencontres repartent de zéro, et les prix sont recollectés (les sondages
+  ont un relevé livré avec l'appli, ils s'affichent tout de suite).
+
+Pour une séance en classe, ouvrez l'adresse une minute avant. Pour que le
+serveur ne s'endorme pas, un service de surveillance gratuit (UptimeRobot,
+par exemple) peut appeler `/api/themes` toutes les 10 minutes : les 750 heures
+gratuites par mois couvrent un serveur allumé en permanence. Pour garder les
+débats dans la durée, il faut un disque persistant (offre payante de Render).
+
+`P2027_JETON_ADMIN` (généré par Render, visible dans **Environment**) permet de
+supprimer un contenu signalé. La modération est minimale (pas de liens, limite
+par heure, masquage après trois signalements) : prévoyez quelqu'un pour relire
+avant d'ouvrir à un large public.
+
+### Avec Docker, sur n'importe quel serveur
 
 ```bash
 docker build -t economie2027 .
@@ -130,9 +158,6 @@ docker run -p 8000:8000 -v economie2027:/donnees -e P2027_JETON_ADMIN=un-secret 
 ```
 
 Le volume `/donnees` garde les débats, les rencontres et l'historique des prix.
-`P2027_JETON_ADMIN` permet de supprimer un contenu signalé. La modération est
-minimale (pas de liens, limite par heure, masquage après trois signalements) :
-prévoyez quelqu'un pour relire avant d'ouvrir à un large public.
 
 ## Tests
 

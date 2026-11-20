@@ -1,0 +1,13 @@
+# Ce qui ne doit pas partir dans l'image : données locales, environnements, historique git.
+.git
+.venv
+venv
+cache
+communaute
+__pycache__
+**/__pycache__
+.pytest_cache
+tests
+docs
+*.sqlite
+.DS_Store
