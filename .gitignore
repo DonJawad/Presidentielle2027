@@ -16,3 +16,6 @@ communaute/
 .vscode/
 .idea/
 *.bak
+
+# Variables d'environnement locales (adresse de la base, avec son mot de passe)
+.env

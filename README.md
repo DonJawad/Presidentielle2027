@@ -27,6 +27,7 @@ python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
 
 ```bash
 python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # si l'exécution de scripts est désactivée
 .venv\Scripts\activate
 pip install -r requirements.txt
 $env:DATABASE_URL = "postgresql://postgres:motdepasse@localhost:5432/presidentielle2027"
@@ -146,19 +147,16 @@ partager (une classe, des amis), on l'héberge sur Render, gratuitement.
    et donne une adresse du type `https://presidentielle2027.onrender.com`.
 3. C'est tout : chaque push sur `main` redéploie l'appli automatiquement.
 
-`render.yaml` déclare aussi une base PostgreSQL gratuite et passe son adresse
-à l'application (`DATABASE_URL`). Le disque du serveur, lui, est effacé à
-chaque réveil ou redéploiement : c'est pour cela que tout ce qui doit durer
-(débats, rencontres, historique des prix) est dans la base, séparée de
-l'application.
+La base PostgreSQL est hébergée chez [Neon](https://neon.tech) (gratuit, sans
+expiration). Son adresse (bouton **Connect** du projet Neon) se colle dans le
+service Render, **Environment** → `DATABASE_URL` : elle contient un mot de
+passe, elle n'est donc jamais écrite dans le dépôt. Le disque du serveur, lui,
+est effacé à chaque réveil ou redéploiement : c'est pour cela que tout ce qui
+doit durer (débats, rencontres, historique des prix) est dans la base, séparée
+de l'application.
 
-Limites de l'offre gratuite :
-- après 15 minutes sans visite, le serveur s'endort ; la visite suivante attend
-  environ une minute qu'il se réveille ;
-- la base PostgreSQL gratuite de Render expire au bout de quelques semaines
-  (voir leurs conditions). Pour la garder, créer une base gratuite chez
-  [Neon](https://neon.tech) ou [Supabase](https://supabase.com) et coller son
-  adresse dans **Environment** → `DATABASE_URL`, à la place de celle de Render.
+Limite de l'offre gratuite : après 15 minutes sans visite, le serveur
+s'endort ; la visite suivante attend environ une minute qu'il se réveille.
 
 Pour une séance en classe, ouvrez l'adresse une minute avant. Pour que le
 serveur ne s'endorme pas, un service de surveillance gratuit (UptimeRobot,
