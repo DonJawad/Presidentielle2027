@@ -929,7 +929,7 @@ function afficherEtape(i) {
     if (j === etat.etape) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
   });
   $("#btn-precedent").hidden = etat.etape === 0;
-  $("#btn-suivant").textContent = etat.etape === ETAPES - 1 ? "Voir mon résultat" : "Suivant";
+  $("#btn-suivant").textContent = etat.etape === ETAPES - 1 ? "Voir mes matchs ♥" : "Suivant";
   $("#form-err").hidden = true;
 }
 
@@ -983,7 +983,7 @@ function rendreAvis() {
           ${s.options.map((op) => `<button type="button" data-sujet="${esc(s.id)}" data-pos="${esc(op.id)}" aria-pressed="${a.position === op.id}">${esc(op.libelle)}</button>`).join("")}
           <button type="button" class="sans-avis" data-sujet="${esc(s.id)}" data-pos="" aria-pressed="${!a.position}">Pas d'avis</button>
         </div>
-        ${a.position ? `<div class="avis-imp" role="group" aria-label="Importance de ce sujet pour vous"><span>Ce sujet compte pour moi :</span>
+        ${a.position ? `<div class="avis-imp" role="group" aria-label="Importance de ce sujet pour vous"><span>Ça compte pour moi :</span>
           ${Object.entries(o.importances).map(([k, v]) => `<button type="button" data-sujet="${esc(s.id)}" data-imp="${k}" aria-pressed="${a.importance === k}">${esc(v.libelle)}</button>`).join("")}</div>` : ""}
       </fieldset>`;
     }).join("");
@@ -1082,8 +1082,11 @@ async function envoyerProfil(profil) {
     zone.hidden = false;
     $("#assistant").hidden = true;
     brancherResultat(params);
+    brancherDeck(r);
     ecrireAdresse("profil", params);
-    window.scrollTo({ top: 0 });
+    // On amène la pile de profils en haut de l'écran : cartes et boutons ♥ / ✕ visibles d'un coup.
+    const pile = $("#titre-matchs");
+    window.scrollTo({ top: pile ? pile.getBoundingClientRect().top + window.scrollY - 12 : 0 });
   } catch (e) {
     $("#form-err").textContent = e.message;
     $("#form-err").hidden = false;
@@ -1180,7 +1183,9 @@ function rendreResultatProfil(r, params) {
       </details>`;
   }).join("");
 
-  return `
+  return `${rendreDeck(r)}
+    <details class="approfondir detail-calcul">
+    <summary>Le détail du calcul, candidat par candidat</summary>
     <div class="verdict">
       ${verdict}
       ${proximite}
@@ -1196,7 +1201,8 @@ function rendreResultatProfil(r, params) {
       <div class="lien-partage" id="lien-partage" hidden>Copiez ce lien :<input type="text" readonly aria-label="Lien de ce résultat"></div>
       <p class="legende">Le lien rouvre ce résultat dans l'application, chez vous ou chez quiconque l'a installée. Il contient vos réponses en clair.</p>
     </div>
-    <div class="resultats">${lignes}</div>`;
+    <div class="resultats">${lignes}</div>
+    </details>`;
 }
 
 /* ---------------------------------------------------------- 9. prix */

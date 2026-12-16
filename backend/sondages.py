@@ -2,7 +2,9 @@
 
 Source : la page Wikipédia qui recense tous les sondages publiés (avec, pour
 chacun, le lien vers la publication de l'institut). On la relit une fois par
-jour ; un relevé est livré avec l'application pour fonctionner hors ligne.
+jour et on range chaque sondage dans la base (tables sondages et intentions).
+Un relevé est livré avec l'application (data/sondages_releve.json) : il remplit
+la base au tout premier lancement, avant la première collecte.
 
 Pour un institut et une période (1, 6 ou 12 mois) :
   - classement du dernier sondage : un sondage teste souvent plusieurs
@@ -26,12 +28,13 @@ from datetime import date, datetime, timedelta
 import requests
 
 from . import config
+from .base import connexion, ecrire_meta, lire_meta
 from .donnees import candidats as conf_candidats, instituts as conf_instituts, programmes as conf_programmes
 
 log = logging.getLogger("sondages")
 
-CACHE = lambda: config.CACHE / "sondages.json"
 RELEVE = config.DATA / "sondages_releve.json"
+VERROU_SONDAGES = 2027_03
 PERIODES = {"1m": 31, "6m": 183, "12m": 365}
 MOIS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
@@ -182,9 +185,32 @@ def collecter() -> dict:
     if len(donnees["premier_tour"]) < 20:
         raise RuntimeError(f"seulement {len(donnees['premier_tour'])} sondages lus : la page a dû changer de forme")
     donnees["releve"] = datetime.now().isoformat(timespec="seconds")
-    config.CACHE.mkdir(parents=True, exist_ok=True)
-    CACHE().write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+    with connexion() as con:
+        con.execute("SELECT pg_advisory_xact_lock(%s)", (VERROU_SONDAGES,))
+        _enregistrer(con, donnees)
     return donnees
+
+
+def _enregistrer(con, rel: dict) -> None:
+    """Remplace tous les sondages par ceux du relevé, en une transaction (les lecteurs ne
+    voient jamais une table à moitié remplie)."""
+    con.execute("DELETE FROM sondages")   # les intentions partent avec (ON DELETE CASCADE)
+    with con.cursor() as cur:
+        sondages = [(tour, s["institut"], date.fromisoformat(s["date"]), s.get("url"), s.get("echantillon"))
+                    for tour, cle in ((1, "premier_tour"), (2, "second_tour")) for s in rel[cle]]
+        ids = []
+        if sondages:
+            cur.executemany("""INSERT INTO sondages (tour, institut, date, url, echantillon)
+                               VALUES (%s, %s, %s, %s, %s) RETURNING id""", sondages, returning=True)
+            while True:
+                ids.append(cur.fetchone()["id"])
+                if not cur.nextset():
+                    break
+        tous = rel["premier_tour"] + rel["second_tour"]
+        cur.executemany("INSERT INTO intentions (sondage, candidat, ordre, valeur) VALUES (%s, %s, %s, %s)",
+                        [(sid, nom, i, valeur) for sid, s in zip(ids, tous)
+                         for i, (nom, valeur) in enumerate(s["resultats"].items())])
+    ecrire_meta(con, "sondages_releve", rel.get("releve"))
 
 
 def _rafraichir() -> None:
@@ -207,22 +233,45 @@ def rafraichir_en_fond() -> bool:
     if _etat["en_cours"] or os.environ.get("P2027_SANS_COLLECTE") == "1":
         return False
     try:
-        if json.loads(CACHE().read_text(encoding="utf-8"))["releve"][:10] == date.today().isoformat():
-            return False
-    except (OSError, ValueError, KeyError):
-        pass
+        with connexion() as con:
+            if (lire_meta(con, "sondages_releve") or "")[:10] == date.today().isoformat():
+                return False
+    except Exception as e:   # base injoignable : on n'ajoute pas une collecte qui échouerait aussi
+        log.warning("Sondages : base indisponible (%s)", e)
+        return False
     threading.Thread(target=_rafraichir, daemon=True).start()
     return True
 
 
+def _amorcer(con) -> None:
+    """Base neuve : on y range le relevé livré avec l'application."""
+    con.execute("SELECT pg_advisory_xact_lock(%s)", (VERROU_SONDAGES,))
+    if lire_meta(con, "sondages_releve") is not None:   # une autre requête l'a fait entre-temps
+        return
+    try:
+        livre = json.loads(RELEVE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    _enregistrer(con, livre)
+
+
 def releve() -> dict:
-    """Le relevé le plus récent : celui du cache s'il existe, sinon celui livré avec l'application."""
-    for chemin in (CACHE(), RELEVE):
-        try:
-            return json.loads(chemin.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-    return {"premier_tour": [], "second_tour": [], "releve": None}
+    """Le relevé le plus récent, lu dans la base."""
+    with connexion() as con:
+        if lire_meta(con, "sondages_releve") is None:
+            _amorcer(con)
+        quand = lire_meta(con, "sondages_releve")
+        sondages = con.execute("SELECT id, tour, institut, url, date, echantillon FROM sondages ORDER BY id").fetchall()
+        intentions = con.execute("SELECT sondage, candidat, valeur FROM intentions ORDER BY sondage, ordre").fetchall()
+    resultats: dict[int, dict] = {}
+    for i in intentions:
+        resultats.setdefault(i["sondage"], {})[i["candidat"]] = i["valeur"]
+    rel = {"premier_tour": [], "second_tour": [], "releve": quand}
+    for s in sondages:
+        rel["premier_tour" if s["tour"] == 1 else "second_tour"].append({
+            "institut": s["institut"], "url": s["url"], "date": s["date"].isoformat(),
+            "echantillon": s["echantillon"], "resultats": resultats.get(s["id"], {})})
+    return rel
 
 
 # ---------------------------------------------------------------- calculs

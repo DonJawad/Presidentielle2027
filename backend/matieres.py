@@ -5,22 +5,22 @@ Trois sources :
     L'historique est téléchargé une fois (5 ans), puis complété par petits morceaux.
   - Le flux officiel « prix des carburants » du ministère de l'Économie
     (data.economie.gouv.fr), qui ne donne que le prix du moment. L'historique
-    se construit donc au fil des jours, une photo par jour dans la base SQLite.
+    se construit donc au fil des jours, une photo par jour dans la base.
   - L'Insee pour l'inflation et les prix de détail mensuels (voir conso.py).
 
-Tout est stocké dans cache/prix.sqlite. Supprimer ce fichier repart de zéro.
+Tout est stocké dans la base PostgreSQL (tables cours, pompe, insee, meta) : cet
+historique, qui ne peut pas être retéléchargé, survit aux redéploiements.
 """
 import json
 import logging
 import math
-import sqlite3
 import threading
 from datetime import date, datetime, timedelta
 
 import pandas as pd
 import requests
 
-from . import config, conso
+from . import base, config, conso
 from .donnees import matieres as conf_matieres
 
 log = logging.getLogger("matieres")
@@ -34,27 +34,12 @@ _etat = {"en_cours": False}
 
 # ---------------------------------------------------------------- stockage
 
-def _connexion() -> sqlite3.Connection:
-    config.CACHE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(config.BASE_PRIX, timeout=30)
-    con.executescript("""
-        CREATE TABLE IF NOT EXISTS cours (
-            ticker TEXT NOT NULL, date TEXT NOT NULL, cloture REAL NOT NULL,
-            PRIMARY KEY (ticker, date));
-        CREATE TABLE IF NOT EXISTS pompe (
-            date TEXT NOT NULL, carburant TEXT NOT NULL, prix REAL NOT NULL, stations INTEGER,
-            PRIMARY KEY (date, carburant));
-        CREATE TABLE IF NOT EXISTS meta (cle TEXT PRIMARY KEY, valeur TEXT);
-    """)
-    return con
-
-
-def _meta(con, cle, valeur=None):
-    if valeur is None:
-        ligne = con.execute("SELECT valeur FROM meta WHERE cle = ?", (cle,)).fetchone()
-        return ligne[0] if ligne else None
-    con.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (cle, valeur))
-    con.commit()
+def _meta(cle, valeur=None):
+    """Lit (ou écrit, si valeur est donnée) une valeur de la table meta, dans sa propre transaction."""
+    with base.connexion() as con:
+        if valeur is None:
+            return base.lire_meta(con, cle)
+        base.ecrire_meta(con, cle, valeur)
 
 
 # ---------------------------------------------------------------- sources
@@ -84,15 +69,15 @@ def _champs_carburants(base: str, jeu: str) -> list[str]:
 
 def _telecharger_pompe(conf: dict) -> list[tuple[str, float, int]]:
     """Prix moyen national de chaque carburant, en €/litre."""
-    base = conf["api"].rstrip("/")
+    adresse = conf["api"].rstrip("/")
     jeu = conf["dataset"]
-    champs = conf.get("champs") or _champs_carburants(base, jeu)
+    champs = conf.get("champs") or _champs_carburants(adresse, jeu)
     resultats = []
     for champ in champs:
         # Filtre des valeurs aberrantes, que le prix soit publié en euros ou en millièmes d'euro
         filtre = f"({champ} > 0.5 and {champ} < 5) or ({champ} > 500 and {champ} < 5000)"
         reponse = requests.get(
-            f"{base}/{jeu}/records",
+            f"{adresse}/{jeu}/records",
             params={"select": f"avg({champ}) as moyenne, count({champ}) as stations", "where": filtre, "limit": 1},
             timeout=config.TIMEOUT_HTTP,
         )
@@ -125,15 +110,13 @@ def rafraichir(force: bool = False) -> dict:
     if not _verrou.acquire(blocking=False):
         return {"statut": "deja_en_cours"}
     _etat["en_cours"] = True
-    con = None
     try:
-        con = _connexion()
         maintenant = datetime.now()
         if not force:
-            derniere = _meta(con, "derniere_maj")
+            derniere = _meta("derniere_maj")
             if derniere and maintenant - datetime.fromisoformat(derniere) < timedelta(hours=config.TTL_HEURES):
                 return {"statut": "cache_recent", "derniere_maj": derniere}
-            tentative = _meta(con, "derniere_tentative")
+            tentative = _meta("derniere_tentative")
             if tentative and maintenant - datetime.fromisoformat(tentative) < timedelta(minutes=config.RELANCE_MIN_APRES_ECHEC):
                 return {"statut": "attente_apres_echec", "derniere_tentative": tentative}
 
@@ -142,15 +125,18 @@ def rafraichir(force: bool = False) -> dict:
         reussites = 0
 
         for ticker in _tickers(conf):
-            deja = con.execute("SELECT COUNT(*) FROM cours WHERE ticker = ?", (ticker,)).fetchone()[0]
+            with base.connexion() as con:
+                deja = con.execute("SELECT COUNT(*) AS n FROM cours WHERE ticker = %s", (ticker,)).fetchone()["n"]
             periode = config.HISTORIQUE_INCREMENT if deja > 20 else config.HISTORIQUE_INITIAL
             try:
                 serie = _telecharger_yahoo(ticker, periode)
-                con.executemany(
-                    "INSERT OR REPLACE INTO cours VALUES (?, ?, ?)",
-                    [(ticker, d, float(v)) for d, v in serie.items() if not math.isnan(float(v))],
-                )
-                con.commit()
+                # Une transaction par source : une source en panne n'annule pas les autres.
+                with base.connexion() as con, con.cursor() as cur:
+                    cur.executemany(
+                        """INSERT INTO cours (ticker, date, cloture) VALUES (%s, %s, %s)
+                           ON CONFLICT (ticker, date) DO UPDATE SET cloture = EXCLUDED.cloture""",
+                        [(ticker, date.fromisoformat(d), float(v)) for d, v in serie.items() if not math.isnan(float(v))],
+                    )
                 reussites += 1
             except Exception as e:  # une source en panne ne doit pas bloquer les autres
                 erreurs[ticker] = f"{type(e).__name__} : {e}"
@@ -159,41 +145,43 @@ def rafraichir(force: bool = False) -> dict:
         conf_carb = conf.get("carburants", {})
         if conf_carb.get("actif", True):
             try:
-                jour = date.today().isoformat()
+                jour = date.today()
                 lignes = _telecharger_pompe(conf_carb)
-                con.executemany(
-                    "INSERT OR REPLACE INTO pompe VALUES (?, ?, ?, ?)",
-                    [(jour, nom, prix, n) for nom, prix, n in lignes],
-                )
-                con.commit()
+                with base.connexion() as con, con.cursor() as cur:
+                    cur.executemany(
+                        """INSERT INTO pompe (date, carburant, prix, stations) VALUES (%s, %s, %s, %s)
+                           ON CONFLICT (date, carburant) DO UPDATE SET prix = EXCLUDED.prix, stations = EXCLUDED.stations""",
+                        [(jour, nom, prix, n) for nom, prix, n in lignes],
+                    )
                 reussites += 1
             except Exception as e:
                 erreurs["carburants"] = f"{type(e).__name__} : {e}"
                 log.warning("Échec prix à la pompe : %s", e)
 
         try:
-            conso.collecter(con)            # prix de détail et inflation (Insee, mensuel)
+            with base.connexion() as con:
+                conso.collecter(con)        # prix de détail et inflation (Insee, mensuel)
             reussites += 1
         except Exception as e:
             erreurs["insee"] = f"{type(e).__name__} : {e}"
             log.warning("Échec Insee : %s", e)
 
         horodatage = maintenant.isoformat(timespec="seconds")
-        _meta(con, "derniere_tentative", horodatage)
-        _meta(con, "erreurs", json.dumps(erreurs, ensure_ascii=False))
-        if reussites:
-            _meta(con, "derniere_maj", horodatage)
+        with base.connexion() as con:
+            base.ecrire_meta(con, "derniere_tentative", horodatage)
+            base.ecrire_meta(con, "erreurs", json.dumps(erreurs, ensure_ascii=False))
+            if reussites:
+                base.ecrire_meta(con, "derniere_maj", horodatage)
         return {"statut": "ok" if reussites else "echec", "derniere_maj": horodatage if reussites else None, "erreurs": erreurs}
     finally:
-        if con is not None:
-            con.close()
         _etat["en_cours"] = False
         _verrou.release()
 
 
 def rafraichir_en_fond(force: bool = False) -> bool:
-    """Lance la collecte dans un fil séparé. Renvoie False si une collecte tourne déjà."""
-    if _etat["en_cours"]:
+    """Lance la collecte dans un fil séparé. Renvoie False si une collecte tourne déjà,
+    ou si les téléchargements sont coupés (P2027_SANS_COLLECTE=1, tests, hors-ligne)."""
+    if _etat["en_cours"] or not config.COLLECTE_AU_DEMARRAGE:
         return False
     threading.Thread(target=rafraichir, kwargs={"force": force}, daemon=True).start()
     return True
@@ -205,12 +193,8 @@ def en_cours() -> bool:
 
 def derniere_maj() -> str | None:
     try:
-        con = _connexion()
-        try:
-            return _meta(con, "derniere_maj")
-        finally:
-            con.close()
-    except sqlite3.Error:
+        return _meta("derniere_maj")
+    except base.ERREURS:
         return None
 
 
@@ -240,15 +224,12 @@ def _alleger(serie: pd.Series, decimales: int) -> list[list]:
 def prix_gazole_recent() -> float | None:
     """Dernier prix moyen du gazole collecté, ou None. N'accède jamais au réseau."""
     try:
-        con = _connexion()
-        try:
+        with base.connexion() as con:
             ligne = con.execute(
                 "SELECT prix FROM pompe WHERE carburant = 'gazole' ORDER BY date DESC LIMIT 1"
             ).fetchone()
-        finally:
-            con.close()
-        return float(ligne[0]) if ligne else None
-    except sqlite3.Error:
+        return float(ligne["prix"]) if ligne else None
+    except base.ERREURS:
         return None
 
 
@@ -256,15 +237,14 @@ def lire(periode: str = "1a") -> dict:
     if periode not in PERIODES:
         raise ValueError(f"Période inconnue : {periode}. Valeurs possibles : {', '.join(PERIODES)}")
     conf = conf_matieres()
-    con = _connexion()
-    try:
-        cours = pd.read_sql_query("SELECT ticker, date, cloture FROM cours", con)
-        pompe = pd.read_sql_query("SELECT date, carburant, prix, stations FROM pompe ORDER BY date", con)
-        derniere = _meta(con, "derniere_maj")
-        tentative = _meta(con, "derniere_tentative")
-        erreurs = json.loads(_meta(con, "erreurs") or "{}")
-    finally:
-        con.close()
+    with base.connexion() as con:
+        cours = pd.DataFrame(con.execute("SELECT ticker, date, cloture FROM cours").fetchall(),
+                             columns=["ticker", "date", "cloture"])
+        pompe = pd.DataFrame(con.execute("SELECT date, carburant, prix, stations FROM pompe ORDER BY date").fetchall(),
+                             columns=["date", "carburant", "prix", "stations"])
+        derniere = base.lire_meta(con, "derniere_maj")
+        tentative = base.lire_meta(con, "derniere_tentative")
+        erreurs = json.loads(base.lire_meta(con, "erreurs") or "{}")
 
     series = []
     if not cours.empty:
@@ -276,21 +256,21 @@ def lire(periode: str = "1a") -> dict:
         table, change = None, None
 
     for m in conf["yahoo"]:
-        base = {k: m[k] for k in ("id", "ticker", "nom", "famille", "unite", "decimales", "impact", "hausse_defavorable")}
+        fiche = {k: m[k] for k in ("id", "ticker", "nom", "famille", "unite", "decimales", "impact", "hausse_defavorable")}
         if table is None or m["ticker"] not in table:
-            series.append({**base, "disponible": False, "erreur": erreurs.get(m["ticker"])})
+            series.append({**fiche, "disponible": False, "erreur": erreurs.get(m["ticker"])})
             continue
         brut = table[m["ticker"]].dropna()
         if m["devise"] == "USD":
             if change is None:
-                series.append({**base, "disponible": False, "erreur": "taux de change EUR/USD indisponible"})
+                series.append({**fiche, "disponible": False, "erreur": "taux de change EUR/USD indisponible"})
                 continue
             valeurs = brut * m["facteur"] / change.reindex(brut.index)
         else:
             valeurs = brut * m["facteur"]
         valeurs = valeurs.dropna()
         if valeurs.empty:
-            series.append({**base, "disponible": False, "erreur": erreurs.get(m["ticker"])})
+            series.append({**fiche, "disponible": False, "erreur": erreurs.get(m["ticker"])})
             continue
 
         dernier_jour = valeurs.index[-1]
@@ -298,7 +278,7 @@ def lire(periode: str = "1a") -> dict:
         fenetre = valeurs[valeurs.index >= dernier_jour - timedelta(days=PERIODES[periode])]
         dec = m["decimales"]
         series.append({
-            **base,
+            **fiche,
             "disponible": True,
             "dernier": round(actuel, dec),
             "date": dernier_jour.strftime("%Y-%m-%d"),

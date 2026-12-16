@@ -11,7 +11,12 @@ RACINE = DOSSIER_BACKEND.parent
 DATA = DOSSIER_BACKEND / "data"
 FRONTEND = RACINE / "frontend"
 CACHE = Path(os.environ.get("P2027_DOSSIER_CACHE", RACINE / "cache"))
-BASE_PRIX = CACHE / "prix.sqlite"
+
+# Base PostgreSQL : toutes les données servies par le site (voir base.py et schema.sql).
+# Render, Neon, Supabase… donnent une adresse de la forme postgresql://utilisateur:motdepasse@hote/base
+DATABASE_URL = os.environ.get("DATABASE_URL", "")
+CONNEXIONS_MAX = int(os.environ.get("P2027_CONNEXIONS_MAX", "10"))   # taille du pool de connexions
+TIMEOUT_BASE = 30              # secondes pour joindre la base au démarrage
 
 # Matières premières
 TTL_HEURES = 6                 # âge maximal du cache avant nouveau téléchargement
@@ -38,9 +43,7 @@ BRANCHE = "main"
 URL_DONNEES = os.environ.get("P2027_URL_DONNEES", "")
 TIMEOUT_GIT = 40               # secondes
 
-# Débats et rencontres : contenu écrit par les visiteurs. Hors du cache, qui peut être effacé.
-COMMUNAUTE = Path(os.environ.get("P2027_DOSSIER_COMMUNAUTE", RACINE / "communaute"))
-BASE_DEBATS = COMMUNAUTE / "debats.sqlite"
+# Débats et rencontres : contenu écrit par les visiteurs (tables de la base PostgreSQL).
 JETON_ADMIN = os.environ.get("P2027_JETON_ADMIN", "")   # vide = pas d'accès administrateur
 SIGNALEMENTS_AVANT_MASQUAGE = 3
 ARGUMENTS_MAX_PAR_HEURE = 5

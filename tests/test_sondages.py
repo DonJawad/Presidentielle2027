@@ -6,7 +6,7 @@ os.environ["P2027_SANS_COLLECTE"] = "1"
 import pytest
 from fastapi.testclient import TestClient
 
-from backend import config, sondages
+from backend import base, sondages
 
 WIKI = """
 == First round ==
@@ -81,12 +81,21 @@ WIKI = """
 
 
 @pytest.fixture
-def releve(tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "CACHE", tmp_path)
+def releve():
     donnees = sondages.analyser(WIKI)
     donnees["releve"] = "2026-11-17T10:00:00"
-    (tmp_path / "sondages.json").write_text(__import__("json").dumps(donnees), encoding="utf-8")
+    with base.connexion() as con:
+        sondages._enregistrer(con, donnees)
     return donnees
+
+
+def test_la_base_rend_le_releve_tel_quel(releve):
+    assert sondages.releve() == releve
+
+
+def test_base_neuve_amorcee_avec_le_releve_livre():
+    livre = __import__("json").loads(sondages.RELEVE.read_text(encoding="utf-8"))
+    assert sondages.releve() == livre
 
 
 def test_lecture_des_tableaux(releve):

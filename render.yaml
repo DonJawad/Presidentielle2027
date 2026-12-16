@@ -18,3 +18,19 @@ services:
       # Render le génère ; il est visible dans Environment, sur le tableau de bord.
       - key: P2027_JETON_ADMIN
         generateValue: true
+      # Adresse de la base PostgreSQL déclarée plus bas : Render la renseigne tout seul.
+      # (Pour une base hébergée ailleurs, Neon ou Supabase : remplacer ces deux lignes
+      # par « value: postgresql://... », ou saisir DATABASE_URL dans Environment.)
+      - key: DATABASE_URL
+        fromDatabase:
+          name: presidentielle2027-base
+          property: connectionString
+
+# Base PostgreSQL séparée de l'application : elle survit aux redéploiements.
+# Attention : sur Render, une base gratuite expire au bout de quelques semaines
+# (voir leurs conditions) ; Neon ou Supabase proposent des bases gratuites sans expiration.
+databases:
+  - name: presidentielle2027-base
+    plan: free
+    region: frankfurt
+    databaseName: presidentielle2027

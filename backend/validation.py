@@ -434,7 +434,8 @@ def _verifier_enseignes(conf: dict) -> list[str]:
 
 
 if __name__ == "__main__":
-    liste = valider()
+    with donnees.depuis(donnees.dossier_actif()):   # contrôle des fichiers JSON, sans base de données
+        liste = valider()
     if liste:
         print(f"{len(liste)} problème(s) :")
         for p in liste:

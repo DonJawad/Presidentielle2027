@@ -6,7 +6,7 @@ Trois sources publiques, sans clé ni inscription :
   - Yahoo Finance (via yfinance)      CAC 40, euro-dollar.
 
 La liste des indicateurs est dans data/indicateurs.json : en ajouter un ne
-demande aucune ligne de code. Les valeurs sont gardées dans cache/prix.sqlite
+demande aucune ligne de code. Les valeurs sont gardées dans la base PostgreSQL
 (table « indicateurs »). Une source en panne ne bloque pas les autres : on
 garde alors la dernière valeur connue.
 
@@ -16,13 +16,12 @@ import csv
 import io
 import json
 import logging
-import sqlite3
 import threading
 from datetime import datetime, timedelta
 
 import requests
 
-from . import config, planification
+from . import base, config, planification
 from .donnees import indicateurs as conf_indicateurs
 
 log = logging.getLogger("indicateurs")
@@ -37,24 +36,9 @@ _etat = {"en_cours": False}
 
 # ---------------------------------------------------------------- stockage
 
-def _connexion() -> sqlite3.Connection:
-    config.CACHE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(config.BASE_PRIX, timeout=30)
-    con.executescript("""
-        CREATE TABLE IF NOT EXISTS indicateurs (
-            id TEXT NOT NULL, periode TEXT NOT NULL, valeur REAL NOT NULL,
-            PRIMARY KEY (id, periode));
-        CREATE TABLE IF NOT EXISTS meta (cle TEXT PRIMARY KEY, valeur TEXT);
-    """)
-    return con
-
-
-def _meta(con, cle, valeur=None):
-    if valeur is None:
-        ligne = con.execute("SELECT valeur FROM meta WHERE cle = ?", (cle,)).fetchone()
-        return ligne[0] if ligne else None
-    con.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (cle, valeur))
-    con.commit()
+def _meta(cle):
+    with base.connexion() as con:
+        return base.lire_meta(con, cle)
 
 
 # ---------------------------------------------------------------- lecture des formats
@@ -156,15 +140,13 @@ def rafraichir(force: bool = False) -> dict:
     if not _verrou.acquire(blocking=False):
         return {"statut": "deja_en_cours"}
     _etat["en_cours"] = True
-    con = None
     try:
-        con = _connexion()
         maintenant = datetime.now()
         if not force:
-            derniere = _meta(con, "indicateurs_maj")
+            derniere = _meta("indicateurs_maj")
             if not planification.est_due(derniere, maintenant):
                 return {"statut": "a_jour", "derniere_maj": derniere}
-            tentative = _meta(con, "indicateurs_tentative")
+            tentative = _meta("indicateurs_tentative")
             if tentative and maintenant - datetime.fromisoformat(tentative) < timedelta(minutes=config.RELANCE_MIN_APRES_ECHEC):
                 return {"statut": "attente_apres_echec", "derniere_tentative": tentative}
 
@@ -173,24 +155,24 @@ def rafraichir(force: bool = False) -> dict:
         for conf in conf_indicateurs()["indicateurs"]:
             try:
                 lignes = telecharger(conf)
-                con.executemany("INSERT OR REPLACE INTO indicateurs VALUES (?, ?, ?)",
-                                [(conf["id"], p, v) for p, v in lignes])
-                con.commit()
+                with base.connexion() as con, con.cursor() as cur:
+                    cur.executemany("""INSERT INTO indicateurs (id, periode, valeur) VALUES (%s, %s, %s)
+                                       ON CONFLICT (id, periode) DO UPDATE SET valeur = EXCLUDED.valeur""",
+                                    [(conf["id"], p, v) for p, v in lignes])
                 reussites += 1
             except Exception as e:   # une source en panne ne doit pas bloquer les autres
                 erreurs[conf["id"]] = f"{type(e).__name__} : {e}"
                 log.warning("Échec %s : %s", conf["id"], e)
 
         horodatage = maintenant.isoformat(timespec="seconds")
-        _meta(con, "indicateurs_tentative", horodatage)
-        _meta(con, "indicateurs_erreurs", json.dumps(erreurs, ensure_ascii=False))
-        if reussites:
-            _meta(con, "indicateurs_maj", horodatage)
+        with base.connexion() as con:
+            base.ecrire_meta(con, "indicateurs_tentative", horodatage)
+            base.ecrire_meta(con, "indicateurs_erreurs", json.dumps(erreurs, ensure_ascii=False))
+            if reussites:
+                base.ecrire_meta(con, "indicateurs_maj", horodatage)
         return {"statut": "ok" if reussites else "echec",
                 "derniere_maj": horodatage if reussites else None, "erreurs": erreurs}
     finally:
-        if con is not None:
-            con.close()
         _etat["en_cours"] = False
         _verrou.release()
 
@@ -211,12 +193,8 @@ def en_cours() -> bool:
 
 def derniere_maj() -> str | None:
     try:
-        con = _connexion()
-        try:
-            return _meta(con, "indicateurs_maj")
-        finally:
-            con.close()
-    except sqlite3.Error:
+        return _meta("indicateurs_maj")
+    except base.ERREURS:
         return None
 
 
@@ -225,26 +203,23 @@ def derniere_maj() -> str | None:
 def lire() -> dict:
     """Tous les indicateurs avec leur dernière valeur, la précédente et la série courte."""
     conf = conf_indicateurs()
-    con = _connexion()
-    try:
-        lignes = con.execute("SELECT id, periode, valeur FROM indicateurs ORDER BY id, periode").fetchall()
-        maj = _meta(con, "indicateurs_maj")
-        tentative = _meta(con, "indicateurs_tentative")
-        erreurs = json.loads(_meta(con, "indicateurs_erreurs") or "{}")
-    finally:
-        con.close()
+    with base.connexion() as con:
+        lignes = con.execute("SELECT id, periode, valeur FROM indicateurs ORDER BY id, periode COLLATE \"C\"").fetchall()
+        maj = base.lire_meta(con, "indicateurs_maj")
+        tentative = base.lire_meta(con, "indicateurs_tentative")
+        erreurs = json.loads(base.lire_meta(con, "indicateurs_erreurs") or "{}")
 
     series: dict[str, list] = {}
-    for identifiant, periode, valeur in lignes:
-        series.setdefault(identifiant, []).append([periode, valeur])
+    for l in lignes:
+        series.setdefault(l["id"], []).append([l["periode"], l["valeur"]])
 
     resultat = []
     for c in conf["indicateurs"]:
-        base = {k: c.get(k) for k in ("id", "nom", "unite", "decimales", "origine", "explication",
+        fiche = {k: c.get(k) for k in ("id", "nom", "unite", "decimales", "origine", "explication",
                                       "hausse_defavorable", "famille")}
         points = series.get(c["id"], [])[-int(c.get("observations") or config.OBSERVATIONS_INDICATEUR):]
         if not points:
-            resultat.append({**base, "disponible": False, "erreur": erreurs.get(c["id"])})
+            resultat.append({**fiche, "disponible": False, "erreur": erreurs.get(c["id"])})
             continue
         dec = int(c.get("decimales", 1))
         dernier = points[-1][1]
@@ -257,7 +232,7 @@ def lire() -> dict:
         else:
             ecart = round(dernier - precedent, dec + 1)
         resultat.append({
-            **base, "disponible": True,
+            **fiche, "disponible": True,
             "valeur": round(dernier, dec), "periode": points[-1][0],
             "precedent": None if precedent is None else round(precedent, dec),
             "periode_precedente": points[-2][0] if len(points) > 1 else None,

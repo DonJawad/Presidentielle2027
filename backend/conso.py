@@ -2,18 +2,17 @@
 
 Source : banque de données macroéconomiques de l'Insee (API SDMX, sans clé).
 Une seule requête rapporte toutes les séries de conso.json ; elles sont rangées
-dans la même base SQLite que les matières premières (table « insee »).
+dans la base PostgreSQL, table « insee ».
 
 Tout le calcul du panier est fait ici : le navigateur n'envoie que la liste
 des produits et des quantités, et reçoit les montants.
 """
 import logging
-import sqlite3
 import xml.etree.ElementTree as ET
 
 import requests
 
-from . import config, enseignes
+from . import base, config, enseignes
 from .donnees import conso as conf_conso
 
 log = logging.getLogger("conso")
@@ -44,13 +43,12 @@ def _telecharger(conf: dict) -> list[tuple[str, str, float]]:
     return lignes
 
 
-def collecter(con: sqlite3.Connection) -> int:
+def collecter(con) -> int:
     """Met à jour la table insee. Appelée par matieres.rafraichir ; lève en cas d'échec."""
-    con.execute("CREATE TABLE IF NOT EXISTS insee (idbank TEXT NOT NULL, periode TEXT NOT NULL, "
-                "valeur REAL NOT NULL, PRIMARY KEY (idbank, periode))")
     lignes = _telecharger(conf_conso())
-    con.executemany("INSERT OR REPLACE INTO insee VALUES (?, ?, ?)", lignes)
-    con.commit()
+    with con.cursor() as cur:
+        cur.executemany("""INSERT INTO insee (idbank, periode, valeur) VALUES (%s, %s, %s)
+                           ON CONFLICT (idbank, periode) DO UPDATE SET valeur = EXCLUDED.valeur""", lignes)
     return len(lignes)
 
 
@@ -58,17 +56,11 @@ def collecter(con: sqlite3.Connection) -> int:
 
 def _series() -> dict[str, dict[str, float]]:
     """{idbank: {période: valeur}} depuis le cache, sans réseau."""
-    config.CACHE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(config.BASE_PRIX, timeout=30)
-    try:
-        con.execute("CREATE TABLE IF NOT EXISTS insee (idbank TEXT NOT NULL, periode TEXT NOT NULL, "
-                    "valeur REAL NOT NULL, PRIMARY KEY (idbank, periode))")
-        rangs = con.execute("SELECT idbank, periode, valeur FROM insee ORDER BY periode").fetchall()
-    finally:
-        con.close()
+    with base.connexion() as con:
+        rangs = con.execute("SELECT idbank, periode, valeur FROM insee ORDER BY periode COLLATE \"C\"").fetchall()
     out: dict[str, dict[str, float]] = {}
-    for idbank, periode, valeur in rangs:
-        out.setdefault(idbank, {})[periode] = valeur
+    for l in rangs:
+        out.setdefault(l["idbank"], {})[l["periode"]] = l["valeur"]
     return out
 
 
@@ -104,15 +96,15 @@ def lire() -> dict:
     produits = []
     for p in conf["produits"]:
         brut = series.get(p["idbank"], {})
-        base = {k: p[k] for k in ("id", "nom", "unite", "famille", "icone")}
+        fiche = {k: p[k] for k in ("id", "nom", "unite", "famille", "icone")}
         if not brut:
-            produits.append({**base, "disponible": False})
+            produits.append({**fiche, "disponible": False})
             continue
         points = sorted((per, v * p["facteur"]) for per, v in brut.items())
         periode, prix = points[-1]
         d = dict(points)
         produits.append({
-            **base, "disponible": True,
+            **fiche, "disponible": True,
             "prix": round(prix, 2), "periode": periode,
             "var_1m": _var(prix, d.get(_mois_avant(periode, 1))),
             "var_1a": _var(prix, d.get(_mois_avant(periode, 12))),

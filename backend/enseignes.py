@@ -14,7 +14,6 @@ sont écartés, ainsi que les valeurs aberrantes (erreurs de saisie).
 import logging
 import os
 import re
-import sqlite3
 import statistics
 import threading
 import time
@@ -22,7 +21,7 @@ from datetime import date, timedelta
 
 import requests
 
-from . import config
+from . import base, config
 from .donnees import enseignes as conf_enseignes
 
 log = logging.getLogger("enseignes")
@@ -32,12 +31,6 @@ LABELS_HALAL = {"en:halal", "fr:halal"}
 UNITES = {"kg": {"g": 0.001, "kg": 1.0}, "l": {"ml": 0.001, "cl": 0.01, "l": 1.0}}
 PRIX_PAR = {"kg": "KILOGRAM", "piece": "UNIT"}
 ECART_ABERRANT = 2.5            # au-delà de 2,5 fois (ou en deçà) la médiane nationale
-
-
-def _table(con: sqlite3.Connection) -> None:
-    con.execute("CREATE TABLE IF NOT EXISTS enseignes (jour TEXT NOT NULL, produit TEXT NOT NULL, "
-                "enseigne TEXT NOT NULL, prix REAL NOT NULL, releves INTEGER NOT NULL, dernier TEXT, "
-                "PRIMARY KEY (jour, produit, enseigne))")
 
 
 # ---------------------------------------------------------------- normalisation
@@ -140,11 +133,10 @@ def agreger(releves: list[dict], produit: dict, conf: dict) -> dict[str, tuple[f
             for g, xs in groupes.items() if xs}
 
 
-def collecter(con: sqlite3.Connection) -> int:
-    """Relève tous les produits configurés. Appelée par matieres.rafraichir ; lève si tout échoue."""
-    _table(con)
+def collecter() -> int:
+    """Relève tous les produits configurés et remplace les prix du jour. Lève si tout échoue."""
     conf = conf_enseignes()
-    jour = date.today().isoformat()
+    jour = date.today()
     lignes, echecs = [], []
     deja_lus: dict[tuple, list] = {}   # une même catégorie sert à plusieurs produits (halal ou non)
     for produit in conf["produits"]:
@@ -160,9 +152,12 @@ def collecter(con: sqlite3.Connection) -> int:
         lignes += [(jour, produit["id"], ens, prix, n, dernier) for ens, (prix, n, dernier) in resultat.items()]
     if echecs and len(echecs) == len(conf["produits"]):
         raise RuntimeError("Open Prices injoignable")
-    con.execute("DELETE FROM enseignes WHERE jour = ?", (jour,))
-    con.executemany("INSERT INTO enseignes VALUES (?, ?, ?, ?, ?, ?)", lignes)
-    con.commit()
+    # Même transaction pour l'effacement et l'insertion : un lecteur voit l'ancien relevé
+    # ou le nouveau, jamais une table à moitié vide.
+    with base.connexion() as con, con.cursor() as cur:
+        cur.execute("DELETE FROM enseignes WHERE jour = %s", (jour,))
+        cur.executemany("""INSERT INTO enseignes (jour, produit, enseigne, prix, releves, dernier)
+                           VALUES (%s, %s, %s, %s, %s, %s)""", lignes)
     return len(lignes)
 
 
@@ -176,21 +171,16 @@ def _rafraichir(force: bool) -> None:
     if not _verrou.acquire(blocking=False):
         return
     _etat["en_cours"] = True
-    con = None
     try:
-        config.CACHE.mkdir(parents=True, exist_ok=True)
-        con = sqlite3.connect(config.BASE_PRIX, timeout=30)
-        _table(con)
-        dernier = con.execute("SELECT MAX(jour) FROM enseignes").fetchone()[0]
-        if force or dernier != date.today().isoformat():
-            collecter(con)
+        with base.connexion() as con:
+            dernier = con.execute("SELECT MAX(jour) AS jour FROM enseignes").fetchone()["jour"]
+        if force or dernier != date.today():
+            collecter()
         _etat["erreur"] = None
     except Exception as e:
         _etat["erreur"] = f"{type(e).__name__} : {e}"
         log.warning("Échec de la collecte Open Prices : %s", e)
     finally:
-        if con is not None:
-            con.close()
         _etat["en_cours"] = False
         _verrou.release()
 
@@ -206,19 +196,15 @@ def rafraichir_en_fond(force: bool = False) -> None:
 
 def lire() -> dict:
     conf = conf_enseignes()
-    config.CACHE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(config.BASE_PRIX, timeout=30)
-    try:
-        _table(con)
-        jour = con.execute("SELECT MAX(jour) FROM enseignes").fetchone()[0]
-        rangs = con.execute("SELECT produit, enseigne, prix, releves, dernier FROM enseignes WHERE jour = ?",
+    with base.connexion() as con:
+        jour = con.execute("SELECT MAX(jour) AS jour FROM enseignes").fetchone()["jour"]
+        rangs = con.execute("SELECT produit, enseigne, prix, releves, dernier FROM enseignes WHERE jour = %s",
                             (jour,)).fetchall() if jour else []
-    finally:
-        con.close()
 
     par_produit: dict[str, dict] = {}
-    for produit, ens, prix, n, dernier in rangs:
-        par_produit.setdefault(produit, {})[ens] = {"prix": prix, "releves": n, "dernier": dernier}
+    for l in rangs:
+        par_produit.setdefault(l["produit"], {})[l["enseigne"]] = {"prix": l["prix"], "releves": l["releves"],
+                                                                   "dernier": l["dernier"]}
 
     fiables = conf.get("releves_fiables", 3)
     ids_ens = [e["id"] for e in conf["enseignes"]]
@@ -250,7 +236,7 @@ def lire() -> dict:
                         "ecart": round(statistics.fmean(ecarts) * 100, 1) if len(ecarts) >= 3 else None})
     return {
         "source": "Open Prices (Open Food Facts), prix relevés par les consommateurs, licence ODbL",
-        "jour": jour,
+        "jour": jour.isoformat() if jour else None,
         "fenetre_jours": conf.get("fenetre_jours", 120),
         "enseignes": [{"id": e["id"], "nom": e["nom"]} for e in conf["enseignes"]],
         "indices": indices,

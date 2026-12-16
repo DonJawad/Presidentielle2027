@@ -1,7 +1,12 @@
-"""Lecture des fichiers de données.
+"""Lecture des données éditoriales.
 
-Les fichiers sont relus à chaque appel : une modification d'un JSON est visible
-au rechargement de la page, sans redémarrer le serveur.
+Les gros fichiers (candidats, programmes, parcours) sont importés dans PostgreSQL
+(voir editorial.py) : en temps normal, candidats(), programmes() et parcours()
+interrogent la base. Pendant un contrôle de fichiers (bloc « with depuis(dossier) »,
+utilisé par validation.py avant chaque import), ils lisent les JSON eux-mêmes.
+
+Les petits fichiers de réglages (thèmes, paramètres, sujets…) restent en JSON et
+sont relus à chaque appel : une modification est visible au rechargement de la page.
 
 Deux dossiers possibles :
   - backend/data            les fichiers du projet, ceux que l'on modifie à la main ;
@@ -75,25 +80,39 @@ def themes():
     return charger("themes.json")
 
 
+def _controle_de_fichiers() -> bool:
+    """Vrai dans un bloc « with depuis(dossier) » : on lit alors les JSON, pas la base."""
+    return _dossier_force.get() is not None
+
+
 def candidats():
-    return charger("candidats.json")
+    if _controle_de_fichiers():
+        return charger("candidats.json")
+    from . import editorial
+    return editorial.candidats()
 
 
 def candidat(identifiant: str):
-    for c in candidats():
-        if c["id"] == identifiant:
-            return c
-    return None
+    if _controle_de_fichiers():
+        return next((c for c in candidats() if c["id"] == identifiant), None)
+    from . import editorial
+    return editorial.candidat(identifiant)
 
 
 def programmes():
     """Propositions de chaque candidat classées par thématique, avec photo et sources."""
-    return charger("programmes.json")
+    if _controle_de_fichiers():
+        return charger("programmes.json")
+    from . import editorial
+    return editorial.programmes()
 
 
 def parcours():
     """Onglet Histoire : parti, origines, études, métiers, parcours politique et actualité."""
-    return charger("parcours.json")
+    if _controle_de_fichiers():
+        return charger("parcours.json")
+    from . import editorial
+    return editorial.parcours()
 
 
 def instituts():

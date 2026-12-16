@@ -306,59 +306,59 @@
 
 <!-- ======================================================= PROFIL -->
 <section id="t-profil" class="contenu" role="region" aria-labelledby="titre-profil" hidden>
-  <h1 id="titre-profil">Ce qui changerait pour vous</h1>
+  <h1 id="titre-profil">Trouvez votre match politique</h1>
 
   <div id="assistant">
-    <p class="intro">Répondez à quelques questions, ou partez d'un profil type. Le calcul estime quel programme vous serait le plus favorable <strong>économiquement</strong>, en tenant compte des chances réelles de chaque mesure d'être appliquée.</p>
-    <p class="ou">Partir d'un profil type :</p>
+    <p class="intro">Créez votre profil comme sur une appli de rencontre. On vous présente ensuite les candidats, du plus compatible au moins compatible : likez celui qui vous plaît. La compatibilité mêle ce que chaque programme changerait <strong>pour votre porte-monnaie</strong> et ce que vous pensez des grands sujets.</p>
+    <p class="ou">Pressé·e ? Empruntez un profil tout fait :</p>
     <div class="types" id="presets"></div>
 
     <form id="form-profil" class="bloc" novalidate>
       <ol class="etapes" id="etapes">
-        <li>Vous</li><li>Revenus et famille</li><li>Logement et trajets</li><li>Vos avis</li>
+        <li>Moi</li><li>Ma vie</li><li>Mon quotidien</li><li>Ce que je recherche</li>
       </ol>
 
       <fieldset class="etape" data-etape="0">
-        <h2>Vous</h2>
-        <p>Votre âge et votre situation professionnelle décident de la plupart des effets : retraite, salaire minimum, chômage.</p>
+        <h2>Parlez-nous de vous</h2>
+        <p class="bulle-q">Commençons par les présentations. Votre âge et votre travail décident de la plupart des effets : retraite, salaire minimum, chômage.</p>
         <div class="grille-champs">
-          <div class="champ"><label for="f-age">Âge</label><input id="f-age" name="age" type="number" min="16" max="110" inputmode="numeric"></div>
-          <div class="champ"><label for="f-statut">Situation</label><select id="f-statut" name="statut"></select></div>
+          <div class="champ"><label for="f-age">J'ai… (âge)</label><input id="f-age" name="age" type="number" min="16" max="110" inputmode="numeric"></div>
+          <div class="champ"><label for="f-statut">En ce moment, je suis…</label><select id="f-statut" name="statut"></select></div>
           <div class="champ" id="champ-taille" hidden><label for="f-taille_entreprise">Taille de votre entreprise</label><select id="f-taille_entreprise" name="taille_entreprise"></select><span class="aide">Une même mesure ne touche pas une TPE et une multinationale de la même façon.</span></div>
           <div class="champ" id="champ-etudes" hidden><label for="f-etudes">Vos études</label><select id="f-etudes" name="etudes"></select><span class="aide">Certaines mesures ne concernent que l'université, ou que les alternants.</span></div>
-          <div class="champ"><label for="f-csp">Métier, actuel ou dernier</label><select id="f-csp" name="csp"></select></div>
-          <div class="champ"><label for="f-debut_carriere">Âge de votre premier emploi</label><input id="f-debut_carriere" name="debut_carriere" type="number" min="14" max="45" inputmode="numeric"><span class="aide">Facultatif. Avant 20 ans, vous avez une carrière longue.</span></div>
+          <div class="champ"><label for="f-csp">Mon métier (actuel ou dernier)</label><select id="f-csp" name="csp"></select></div>
+          <div class="champ"><label for="f-debut_carriere">J'ai commencé à travailler à… (âge)</label><input id="f-debut_carriere" name="debut_carriere" type="number" min="14" max="45" inputmode="numeric"><span class="aide">Facultatif. Avant 20 ans, vous avez une carrière longue.</span></div>
         </div>
       </fieldset>
 
       <fieldset class="etape" data-etape="1" hidden>
-        <h2>Revenus et famille</h2>
-        <p>Votre revenu, comparé au SMIC, détermine l'effet des hausses de salaire minimum et de nombreuses aides.</p>
+        <h2>Côté cœur et porte-monnaie</h2>
+        <p class="bulle-q">On ne le dira à personne : rien n'est enregistré. Votre revenu, comparé au SMIC, change l'effet du salaire minimum et de nombreuses aides.</p>
         <div class="grille-champs">
-          <div class="champ"><label for="f-revenu_net">Revenu net par mois</label><input id="f-revenu_net" name="revenu_net" type="number" min="0" step="10" inputmode="numeric"><span class="aide">Salaire, pension ou revenu d'activité, en euros.</span></div>
+          <div class="champ"><label for="f-revenu_net">Je gagne, net par mois…</label><input id="f-revenu_net" name="revenu_net" type="number" min="0" step="10" inputmode="numeric"><span class="aide">Salaire, pension ou revenu d'activité, en euros.</span></div>
           <div class="champ"><label for="f-enfants">Enfants à charge</label><input id="f-enfants" name="enfants" type="number" min="0" max="15" inputmode="numeric"></div>
-          <div class="champ"><label for="f-patrimoine">Patrimoine total, logement compris</label><select id="f-patrimoine" name="patrimoine"></select></div>
+          <div class="champ"><label for="f-patrimoine">Mon patrimoine, logement compris</label><select id="f-patrimoine" name="patrimoine"></select></div>
         </div>
       </fieldset>
 
       <fieldset class="etape" data-etape="2" hidden>
-        <h2>Logement et trajets</h2>
-        <p>L'énergie est le poste qui a le plus augmenté : chauffage et kilomètres changent beaucoup le résultat.</p>
+        <h2>Mon quotidien</h2>
+        <p class="bulle-q">Plutôt ville ou campagne ? L'énergie est le poste qui a le plus augmenté : chauffage et kilomètres changent beaucoup le résultat.</p>
         <div class="grille-champs">
-          <div class="champ"><label for="f-logement">Logement</label><select id="f-logement" name="logement"></select></div>
-          <div class="champ"><label for="f-chauffage">Chauffage</label><select id="f-chauffage" name="chauffage"></select></div>
-          <div class="champ"><label for="f-zone">Lieu de vie</label><select id="f-zone" name="zone"></select></div>
-          <div class="champ"><label for="f-km_an">Kilomètres en voiture par an</label><input id="f-km_an" name="km_an" type="number" min="0" step="500" inputmode="numeric"><span class="aide">0 si vous n'avez pas de voiture.</span></div>
+          <div class="champ"><label for="f-logement">Je vis…</label><select id="f-logement" name="logement"></select></div>
+          <div class="champ"><label for="f-chauffage">Je me chauffe au…</label><select id="f-chauffage" name="chauffage"></select></div>
+          <div class="champ"><label for="f-zone">J'habite…</label><select id="f-zone" name="zone"></select></div>
+          <div class="champ"><label for="f-km_an">Je roule, en km par an…</label><input id="f-km_an" name="km_an" type="number" min="0" step="500" inputmode="numeric"><span class="aide">0 si vous n'avez pas de voiture.</span></div>
         </div>
       </fieldset>
 
       <fieldset class="etape" data-etape="3" hidden>
-        <h2>Vos avis sur les dix sujets qui inquiètent le plus les Français</h2>
-        <p>Pour chaque sujet, choisissez ce qui se rapproche le plus de votre avis, puis dites s'il compte beaucoup pour vous. Vous pouvez aussi répondre « Pas d'avis ». Vos réponses sont comparées à la position de chaque candidat.</p>
+        <h2>Ce que je recherche</h2>
+        <p class="bulle-q">Dix sujets qui comptent pour les Français. Dites ce que vous attendez de votre futur·e président·e, et si c'est rédhibitoire pour vous. « Pas d'avis » est permis.</p>
         <div class="avis-liste" id="f-avis"></div>
         <p class="legende" id="avis-sources"></p>
         <div class="ctl">
-          <label for="beta">Votre intérêt personnel face à vos idées pour le pays<span id="beta-label"></span></label>
+          <label for="beta">Je cherche surtout quelqu'un qui… m'arrange personnellement, ou partage mes idées pour le pays<span id="beta-label"></span></label>
           <input type="range" id="beta" min="0" max="100" step="5" value="60">
         </div>
       </fieldset>
@@ -640,6 +640,7 @@
 <div class="fil-tele" id="fil-tele" role="dialog" aria-modal="true" aria-label="Moments forts du débat" hidden></div>
 
 <script src="app.js"></script>
+<script src="matchs.js"></script>
 <script src="direct.js"></script>
 <script src="debats.js"></script>
 <script src="sondages.js"></script>

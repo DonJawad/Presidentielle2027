@@ -133,6 +133,12 @@ class Avis(BaseModel):
 Profil.model_rebuild()
 
 
+class DemandeMatch(BaseModel):
+    session: str = Field(max_length=64, description="Identifiant tiré au hasard pour une série de swipes.")
+    ordre: list[str] = Field(max_length=30, description="Candidats dans l'ordre proposé, du plus compatible au moins compatible.")
+    aime: str | None = Field(None, max_length=60, description="Candidat liké, ou rien si aucun ne plaît.")
+
+
 class DemandePosition(BaseModel):
     position: int = Field(ge=1, le=5, description="1 = pas d'accord, 5 = d'accord.")
     etape: str = Field("avant", pattern="^(avant|apres)$")

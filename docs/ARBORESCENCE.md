@@ -29,7 +29,11 @@ presidentielle2027/
 ├── backend/                     # Tout le calcul. Python.
 │   ├── __init__.py              # Fait de « backend » un paquet importable. Vide.
 │   ├── config.py                # Chemins, durées de cache, variable d'environnement
-│   ├── donnees.py               # Lecture des JSON + erreur dédiée
+│   ├── base.py                  # Connexion à PostgreSQL (pool), table meta
+│   ├── schema.sql               # Toutes les tables, clés étrangères, contraintes et index (commenté)
+│   ├── editorial.py             # Import des JSON (candidats, programmes, parcours) dans la base, et lecture
+│   ├── migrer_sqlite.py         # Reprise unique des anciennes bases SQLite dans PostgreSQL
+│   ├── donnees.py               # Lecture des données : base pour les gros fichiers, JSON pour les réglages
 │   ├── modeles.py               # Valeurs possibles du formulaire + validation des requêtes
 │   ├── notation.py              # Note nationale sur 20 et classement
 │   ├── profil.py                # Moteur de recommandation personnalisée
@@ -42,7 +46,7 @@ presidentielle2027/
 │   ├── indicateurs.py           # Indicateurs économiques en direct (BCE, Eurostat, Yahoo)
 │   ├── synchro.py               # Récupère la dernière version des programmes et candidats
 │   ├── debats.py                # Débats, arguments, rencontres (contenu des visiteurs)
-│   ├── validation.py            # Contrôle de cohérence des JSON au démarrage
+│   ├── validation.py            # Contrôle de cohérence des JSON avant chaque import
 │   ├── collecte.py              # Mise à jour complète à la main ou par cron
 │   ├── main.py                  # Serveur FastAPI, définition des routes
 │   │
@@ -93,8 +97,8 @@ presidentielle2027/
 ├── docs/
 │   └── ARBORESCENCE.md          # Ce document
 │
-├── cache/                       # Créé automatiquement
-│   └── prix.sqlite              # Historique des prix. Supprimable sans risque.
+├── cache/                       # Créé automatiquement : état de la synchro, copie des données reçues
+│
 │
 ├── pytest.ini                   # Configuration des tests
 └── README.md                    # Démarrage rapide
@@ -277,7 +281,7 @@ d'un recensement tiers qui cite le site du parti.
 | `produits` | Prix moyens de vente au détail : `idbank`, `facteur` (conversion vers l'unité affichée), `unite`, `famille`, `icone`, `quantite_type` (quantité par mois dans le panier proposé par défaut) |
 
 Les séries sont téléchargées en même temps que les matières premières et rangées
-dans `cache/prix.sqlite` (table `insee`). Les prix de produits courants comme le
+dans la base PostgreSQL (table `insee`). Les prix de produits courants comme le
 lait ou le café ne sont plus publiés par l'Insee depuis 2019 et ne figurent donc pas :
 ils viennent des relevés en magasin (`enseignes.json`, ci-dessous).
 
@@ -370,7 +374,7 @@ Prix d'une enseigne = médiane de ses relevés ; moyenne = moyenne des enseignes
 qui ont au moins un relevé. L'indice « plus ou moins cher » compare chaque
 enseigne à la moyenne, sur les produits où elle a au moins trois relevés et où
 trois enseignes au moins sont présentes. Collecte une fois par jour en arrière-plan
-(table `enseignes` de `cache/prix.sqlite`, une ligne par jour, produit et enseigne).
+(table `enseignes` de la base, une ligne par jour, produit et enseigne).
 Lidl a très peu de relevés : ses produits sont rarement enregistrés dans Open Food Facts.
 
 Halal : un produit avec `"halal": true` ne garde que les relevés portant le label
@@ -529,17 +533,15 @@ Ce que renvoie `recommander` :
 
 ### `matieres.py` — les prix
 
-Deux sources, un cache SQLite dans `cache/prix.sqlite` (trois tables : `cours`,
-`pompe`, `meta`).
+Deux sources, rangées dans la base PostgreSQL (tables `cours`, `pompe`, `meta`).
 
-**Pourquoi un cache ?** Yahoo donne l'historique, mais l'API officielle des
+**Pourquoi les garder ?** Yahoo donne l'historique, mais l'API officielle des
 carburants ne donne **que le prix de l'instant**. L'historique à la pompe
 n'existe donc que si on le photographie chaque jour. D'où le script `collecte.py`.
 
 | Fonction | Rôle |
 |---|---|
-| `_connexion()` | Ouvre SQLite et crée les tables si besoin |
-| `_meta(con, cle, valeur=None)` | Lit ou écrit une clé technique (`derniere_maj`, `derniere_tentative`, `erreurs`) |
+| `_meta(cle, valeur=None)` | Lit ou écrit une clé technique (`derniere_maj`, `derniere_tentative`, `erreurs`) |
 | `_telecharger_yahoo(ticker, periode)` | Appelle yfinance, renvoie les clôtures indexées par date. Import local : l'appli démarre même si yfinance casse |
 | `_champs_carburants(base, jeu)` | Interroge le schéma du jeu de données et repère les colonnes `*_prix`. Évite de coder les noms en dur |
 | `_telecharger_pompe(conf)` | Moyenne nationale par carburant. Filtre les valeurs aberrantes et gère les prix publiés en millièmes d'euro |
@@ -569,7 +571,7 @@ dernière réussie date d'avant la dernière échéance passée** (8 h ou 18 h,
 
 ### `indicateurs.py` — les chiffres en direct
 
-Stockage dans `cache/prix.sqlite`, table `indicateurs(id, periode, valeur)`.
+Stockage dans la base PostgreSQL, table `indicateurs(id, periode, valeur)`.
 
 | Fonction | Rôle |
 |---|---|
@@ -601,7 +603,9 @@ version invalide est refusée et l'ancienne reste en place ; après un
 
 ### `debats.py` — débats et rencontres
 
-Base `communaute/debats.sqlite` (hors du cache : c'est du contenu, pas une copie).
+Tables `positions`, `arguments`, `reactions`, `rencontres`, `inscriptions`,
+`signalements` de la base PostgreSQL. Les réactions et les inscriptions sont
+supprimées avec leur argument ou leur rencontre (clé étrangère `ON DELETE CASCADE`).
 Pas de compte : le navigateur envoie un identifiant aléatoire dans l'en-tête
 `X-Participant`, le serveur n'en garde qu'une empreinte.
 
@@ -1113,7 +1117,7 @@ a plus de 6 h), clic sur « Mettre à jour maintenant », ou cron quotidien.
       │     sinon                      → le dernier mois seulement
       │     échec → mémorisé, ON CONTINUE AVEC LES AUTRES
       └─ prix à la pompe : moyenne nationale, une photo datée du jour
-3.  Écriture dans cache/prix.sqlite (INSERT OR REPLACE : rejouer est sans risque)
+3.  Écriture dans PostgreSQL (INSERT … ON CONFLICT DO UPDATE : rejouer est sans risque)
 4.  Le frontend interroge /api/matieres toutes les 4 s tant que en_cours = true
 5.  lire(periode)
       ├─ conversion dollar → euro au taux du même jour
@@ -1131,9 +1135,10 @@ a plus de 6 h), clic sur « Mettre à jour maintenant », ou cron quotidien.
    les dix minutes.
 2. À chaque réveil, et à chaque ouverture de la page (`/api/etat`),
    `tout_rafraichir()` demande à chaque collecte si elle est due.
-3. Indicateurs et prix : téléchargement, enregistrement dans `cache/prix.sqlite`.
+3. Indicateurs et prix : téléchargement, enregistrement dans la base PostgreSQL.
 4. Données : `synchro.synchroniser()` compare les numéros de version ; s'il y a
-   du nouveau, télécharge, contrôle, installe dans `cache/donnees/`.
+   du nouveau, télécharge, contrôle, installe dans `cache/donnees/`, puis
+   `editorial.preparer()` l'importe dans la base.
 5. La page, qui interroge `/api/etat` toutes les 4 secondes pendant la mise à
    jour, recharge les tuiles. Si les programmes ont changé, la pastille propose
    de recharger la page.
@@ -1302,7 +1307,7 @@ il rattrape les exécutions manquées au réveil.
 | « Impossible de joindre le serveur » | Vous avez ouvert `index.html` directement. Passez par `http://127.0.0.1:8000` |
 | Cartes « Données indisponibles » | Pas de connexion, ou Yahoo bloque. Le motif est affiché sur la carte |
 | Prix à la pompe sans courbe | Normal au début : l'historique se construit un jour à la fois |
-| Historique incohérent | Supprimer `cache/prix.sqlite` et relancer une collecte |
+| Historique incohérent | Vider les tables concernées (`TRUNCATE cours, pompe;`) et relancer une collecte |
 
 ---
 

@@ -10,7 +10,8 @@ Données arrêtées au **8 novembre 2026**. Premier tour le **18 avril 2027**.
 
 ## Démarrer
 
-Python 3.10 ou plus récent requis (`python3 --version` pour vérifier).
+Python 3.10 ou plus récent requis (`python3 --version` pour vérifier), et une
+base **PostgreSQL** (voir [Base de données](#base-de-données) pour en obtenir une).
 
 **Mac / Linux**, depuis le dossier `presidentielle2027` :
 
@@ -18,17 +19,22 @@ Python 3.10 ou plus récent requis (`python3 --version` pour vérifier).
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+export DATABASE_URL=postgresql://postgres:motdepasse@localhost:5432/presidentielle2027
 python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
 ```
 
-**Windows** :
+**Windows** (PowerShell) :
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+$env:DATABASE_URL = "postgresql://postgres:motdepasse@localhost:5432/presidentielle2027"
 python -m uvicorn backend.main:app --reload --reload-include "*.json"
 ```
+
+Au premier démarrage, l'application crée ses tables et y importe les fichiers
+de `backend/data`.
 
 Puis ouvrir **http://127.0.0.1:8000**. Le terminal doit rester ouvert tant
 qu'on utilise l'app.
@@ -38,6 +44,8 @@ dernière commande sont nécessaires.
 
 > Pour partager le projet, n'envoyez pas les dossiers `.venv` et `cache` : ils
 > sont propres à votre machine et se recréent avec les commandes ci-dessus.
+> L'adresse de la base (`DATABASE_URL`) contient un mot de passe : ne la mettez
+> pas dans un fichier du dépôt.
 
 > N'ouvrez pas `frontend/index.html` directement : la page a besoin du serveur
 > pour ses calculs. L'application le dit clairement si vous le faites.
@@ -76,8 +84,13 @@ Tout ce qui est discutable est dans `backend/data/` :
 | `matieres.json` | Tickers, conversions, textes d'impact |
 | `frontend/glossaire.json` | Les mots expliqués au survol |
 
-Les fichiers sont relus à chaque appel : **modifiez, rechargez la page, c'est
-pris en compte**. Aucun redémarrage nécessaire.
+Les fichiers JSON restent la source : on les modifie à la main et on les
+versionne avec git. Au démarrage, le serveur compare leur empreinte à celle du
+dernier import ; s'ils ont changé, il les contrôle puis importe
+`candidats.json`, `programmes.json` et `parcours.json` dans PostgreSQL. Avec
+`--reload-include '*.json'`, le serveur redémarre tout seul à chaque
+enregistrement : **modifiez, rechargez la page, c'est pris en compte**. Les
+petits fichiers de réglages (thèmes, paramètres, sujets…) restent lus en JSON.
 
 Vérifier la cohérence après modification :
 
@@ -85,8 +98,9 @@ Vérifier la cohérence après modification :
 python3 -m backend.validation
 ```
 
-Le serveur lance cette vérification au démarrage et refuse de démarrer sur des
-données incohérentes, en indiquant le fichier et la ligne en cause.
+Le serveur lance cette vérification avant chaque import et refuse de démarrer
+sur des données incohérentes, en indiquant le fichier et la ligne en cause. La
+base garde alors la version précédente.
 
 ## Mises à jour automatiques
 
@@ -132,18 +146,24 @@ partager (une classe, des amis), on l'héberge sur Render, gratuitement.
    et donne une adresse du type `https://presidentielle2027.onrender.com`.
 3. C'est tout : chaque push sur `main` redéploie l'appli automatiquement.
 
+`render.yaml` déclare aussi une base PostgreSQL gratuite et passe son adresse
+à l'application (`DATABASE_URL`). Le disque du serveur, lui, est effacé à
+chaque réveil ou redéploiement : c'est pour cela que tout ce qui doit durer
+(débats, rencontres, historique des prix) est dans la base, séparée de
+l'application.
+
 Limites de l'offre gratuite :
 - après 15 minutes sans visite, le serveur s'endort ; la visite suivante attend
   environ une minute qu'il se réveille ;
-- le disque n'est pas conservé : à chaque réveil ou redéploiement, les débats et
-  les rencontres repartent de zéro, et les prix sont recollectés (les sondages
-  ont un relevé livré avec l'appli, ils s'affichent tout de suite).
+- la base PostgreSQL gratuite de Render expire au bout de quelques semaines
+  (voir leurs conditions). Pour la garder, créer une base gratuite chez
+  [Neon](https://neon.tech) ou [Supabase](https://supabase.com) et coller son
+  adresse dans **Environment** → `DATABASE_URL`, à la place de celle de Render.
 
 Pour une séance en classe, ouvrez l'adresse une minute avant. Pour que le
 serveur ne s'endorme pas, un service de surveillance gratuit (UptimeRobot,
 par exemple) peut appeler `/api/themes` toutes les 10 minutes : les 750 heures
-gratuites par mois couvrent un serveur allumé en permanence. Pour garder les
-débats dans la durée, il faut un disque persistant (offre payante de Render).
+gratuites par mois couvrent un serveur allumé en permanence.
 
 `P2027_JETON_ADMIN` (généré par Render, visible dans **Environment**) permet de
 supprimer un contenu signalé. La modération est minimale (pas de liens, limite
@@ -154,10 +174,47 @@ avant d'ouvrir à un large public.
 
 ```bash
 docker build -t economie2027 .
-docker run -p 8000:8000 -v economie2027:/donnees -e P2027_JETON_ADMIN=un-secret economie2027
+docker run -p 8000:8000 -e DATABASE_URL=postgresql://... -e P2027_JETON_ADMIN=un-secret economie2027
 ```
 
-Le volume `/donnees` garde les débats, les rencontres et l'historique des prix.
+Le conteneur ne garde rien : tout est dans la base désignée par `DATABASE_URL`.
+
+## Base de données
+
+Toutes les données servies par le site sont dans PostgreSQL. Le schéma complet,
+commenté, est dans `backend/schema.sql` :
+
+| Tables | Contenu | Rempli par |
+|---|---|---|
+| `personnalites`, `candidats`, `themes_programme`, `propositions`, `parcours` | Programmes (une ligne par proposition), fiches des candidats, parcours | Import des JSON de `backend/data` (`editorial.py`) |
+| `sondages`, `intentions` | Un sondage par ligne, une intention de vote par candidat | Collecte quotidienne sur Wikipédia (`sondages.py`) |
+| `cours`, `pompe`, `insee`, `enseignes`, `indicateurs`, `meta` | Prix et indicateurs économiques | Collectes deux fois par jour |
+| `positions`, `arguments`, `reactions`, `rencontres`, `inscriptions`, `signalements`, `matchs` | Ce qu'écrivent les visiteurs | Le site |
+
+Pourquoi une base plutôt que des fichiers JSON :
+- **une requête ne lit que ce qu'il faut** : `/api/propositions?theme=retraites`
+  passe par un index, au lieu de décoder les 800 Ko du programme complet ;
+- **les données restent cohérentes** : clés étrangères (une proposition ne peut
+  pas viser un candidat inexistant ; supprimer un argument supprime ses
+  réactions), contraintes `CHECK` (couleur, note de 1 à 5…), transactions (un
+  import qui échoue ne laisse rien à moitié écrit) ;
+- **plusieurs visiteurs écrivent en même temps** sans se gêner, et deux
+  personnes qui prennent la dernière place d'une rencontre passent l'une après
+  l'autre (`SELECT … FOR UPDATE`) ;
+- **la base survit aux redéploiements**, puisqu'elle est séparée de l'application.
+
+Obtenir une base :
+- **en local** : installer PostgreSQL ([postgresql.org/download](https://www.postgresql.org/download/)),
+  puis créer une base : `createdb -U postgres presidentielle2027` ;
+- **en ligne, gratuitement** : Neon ou Supabase donnent directement une adresse
+  `postgresql://…` à mettre dans `DATABASE_URL`.
+
+Reprendre les données d'une ancienne installation (fichiers `cache/prix.sqlite`,
+`communaute/debats.sqlite` et `cache/sondages.json`), une seule fois :
+
+```bash
+python3 -m backend.migrer_sqlite
+```
 
 ## Tests
 
@@ -166,7 +223,12 @@ pip install pytest httpx
 python3 -m pytest
 ```
 
-74 tests, aucun accès réseau : les sources externes sont simulées.
+Aucun accès réseau : les sources externes sont simulées. Les tests lancent
+leur propre serveur PostgreSQL temporaire, à condition que PostgreSQL soit
+installé (`initdb` dans le PATH ou dans `C:\Program Files\PostgreSQL`, ou
+dossier indiqué par `P2027_PG_BIN`). Ils peuvent aussi utiliser une base
+**jetable** donnée par `P2027_TEST_DATABASE_URL` : elle est vidée à chaque test.
+Sans PostgreSQL, les tests qui ont besoin de la base sont sautés.
 
 ## Documentation complète
 

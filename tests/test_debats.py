@@ -14,12 +14,6 @@ SUJET = "smic-1700"
 ARGUMENT = "Dans mon entreprise de douze salariés, la marge ne permet pas cette hausse."
 
 
-@pytest.fixture(autouse=True)
-def base_temporaire(tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "COMMUNAUTE", tmp_path)
-    monkeypatch.setattr(config, "BASE_DEBATS", tmp_path / "debats.sqlite")
-
-
 def test_on_se_place_avant_de_voir_les_autres():
     debats.se_placer(SUJET, ALICE, 5, "avant")
     vu_par_bob = debats.detail(SUJET, BOB)

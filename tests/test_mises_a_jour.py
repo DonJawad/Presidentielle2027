@@ -66,7 +66,6 @@ def test_lecture_des_formats():
 @pytest.fixture
 def base_temporaire(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "CACHE", tmp_path)
-    monkeypatch.setattr(config, "BASE_PRIX", tmp_path / "prix.sqlite")
     return tmp_path
 
 
@@ -110,6 +109,8 @@ def depot(tmp_path, monkeypatch):
     """Un dépôt « distant » et son clone, avec les vraies données du projet."""
     if not shutil.which("git"):
         pytest.skip("git absent")
+    if not config.DATABASE_URL:
+        pytest.skip("pas de PostgreSQL pour les tests (la synchro importe dans la base)")
     distant, clone = tmp_path / "distant", tmp_path / "clone"
     (distant / "backend").mkdir(parents=True)
     shutil.copytree(config.DATA, distant / "backend" / "data")

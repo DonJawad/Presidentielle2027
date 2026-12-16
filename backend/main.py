@@ -6,15 +6,17 @@ Puis ouvrir http://127.0.0.1:8000 (documentation de l'API : /docs).
 import logging
 from contextlib import asynccontextmanager
 
+import psycopg
+
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import chiffrage, config, conso, debats, donnees, enseignes, indicateurs, matieres, notation, planification, sondages, synchro
+from . import (base, chiffrage, config, conso, debats, donnees, editorial, enseignes, indicateurs, matchs, matieres,
+               notation, planification, sondages, synchro)
 from . import profil as moteur_profil
-from .modeles import (OPTIONS, DemandeArgument, DemandeClassement, DemandeInscription, DemandePanier,
+from .modeles import (OPTIONS, DemandeArgument, DemandeClassement, DemandeInscription, DemandeMatch, DemandePanier,
                       DemandePosition, DemandeProfil, DemandeRencontre)
-from .validation import valider
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
 log = logging.getLogger("app")
@@ -22,14 +24,17 @@ log = logging.getLogger("app")
 
 @asynccontextmanager
 async def cycle_de_vie(app: FastAPI):
-    problemes = valider()
-    if problemes:
-        for p in problemes:
+    # Contrôle puis import des fichiers JSON dans PostgreSQL, seulement s'ils ont changé.
+    try:
+        editorial.preparer()
+    except editorial.DonneesRefusees as e:
+        for p in e.problemes:
             log.error(p)
-        raise RuntimeError(f"{len(problemes)} problème(s) dans les fichiers de données, voir ci-dessus.")
-    log.info("Données valides : %d candidats.", len(donnees.candidats()))
+        raise RuntimeError(f"{e}, voir ci-dessus.") from None
+    log.info("Données prêtes : %d candidats.", len(donnees.candidats()))
     planification.demarrer()   # deux mises à jour par jour, et rattrapage immédiat si l'une a été manquée
     yield
+    base.fermer()
 
 
 app = FastAPI(
@@ -42,6 +47,13 @@ app = FastAPI(
 @app.exception_handler(donnees.ErreurDonnees)
 async def _erreur_donnees(request: Request, exc: donnees.ErreurDonnees):
     return JSONResponse(status_code=500, content={"detail": str(exc)})
+
+
+@app.exception_handler(base.BaseIndisponible)
+@app.exception_handler(psycopg.OperationalError)
+async def _base_injoignable(request: Request, exc: Exception):
+    log.error("Base de données : %s", exc)
+    return JSONResponse(status_code=503, content={"detail": "Base de données momentanément injoignable. Réessayez dans un instant."})
 
 
 @app.exception_handler(debats.Refus)
@@ -139,6 +151,16 @@ def lire_programmes():
     return donnees.programmes()
 
 
+@app.get("/api/propositions", tags=["Contenus"])
+def chercher_propositions(theme: str | None = Query(None, max_length=60),
+                          candidat: str | None = Query(None, max_length=60)):
+    """Les propositions d'un thème (tous candidats confondus) et/ou d'un candidat.
+
+    Exemple : /api/propositions?theme=retraites. Une requête SQL indexée : seules
+    les lignes utiles sont lues, au lieu de tout le programme."""
+    return editorial.propositions(theme, candidat)
+
+
 # ------------------------------------------------------------ notation
 
 @app.get("/api/chiffrage", tags=["Contenus"])
@@ -198,6 +220,17 @@ def calculer_profil(demande: DemandeProfil):
         return moteur_profil.recommander(demande.profil.model_dump(), demande.beta)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
+
+
+@app.get("/api/profil/precision", tags=["Profil"])
+def lire_precision():
+    """Part des visiteurs qui likent le candidat que le calcul leur a présenté en premier."""
+    return matchs.precision()
+
+
+@app.post("/api/profil/match", tags=["Profil"])
+def enregistrer_match(demande: DemandeMatch, participant: str | None = Header(None, alias="X-Participant", max_length=100)):
+    return matchs.enregistrer(participant, demande.session, demande.ordre, demande.aime)
 
 
 # ------------------------------------------------------------ matières premières

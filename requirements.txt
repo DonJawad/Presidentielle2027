@@ -7,6 +7,9 @@ uvicorn[standard]>=0.27
 pandas>=2.1
 yfinance>=0.2.40
 requests>=2.31
+# PostgreSQL : pilote (avec sa bibliothèque C incluse) et pool de connexions
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
 
-# Pour lancer les tests (facultatif) :
+# Pour lancer les tests (facultatif) : il faut aussi PostgreSQL installé, voir tests/conftest.py
 #   pip install pytest httpx

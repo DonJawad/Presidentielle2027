@@ -10,7 +10,8 @@ Fonctionnement :
   2. s'il est plus grand que le nôtre, on télécharge les fichiers de données
      dans un dossier provisoire ;
   3. on les contrôle avec les mêmes règles qu'au démarrage du serveur ;
-  4. s'ils sont valides, ils remplacent la copie de cache/donnees.
+  4. s'ils sont valides, ils remplacent la copie de cache/donnees, puis sont
+     importés dans la base PostgreSQL (voir editorial.py).
 Les fichiers de backend/data ne sont jamais modifiés. Supprimer cache/donnees
 revient aux fichiers du projet.
 
@@ -138,6 +139,8 @@ def synchroniser(force: bool = False) -> dict:
             shutil.copytree(provisoire, config.DONNEES_SYNCHRO)
             shutil.rmtree(ancien, ignore_errors=True)
 
+        from . import editorial   # import tardif : editorial importe validation, qui importe donnees
+        editorial.preparer(config.DONNEES_SYNCHRO)
         _ecrire_etat(derniere_verification=horodatage, derniere_installation=horodatage, erreur=None, source=nom_source)
         log.info("Données mises à jour : version %s (au lieu de %s).", publiee, actuelle)
         return {"statut": "mis_a_jour", "version": publiee, "precedente": actuelle}

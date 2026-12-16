@@ -6,9 +6,9 @@ Le format d'un débat, en trois temps :
   2. on lit les arguments, ceux du camp d'en face en premier, et on peut en écrire un ;
   3. on se replace. L'application mesure combien de personnes ont bougé.
 
-Les affirmations viennent de data/debats.json (elles sont relues comme les
-programmes). Les positions, les arguments et les rencontres sont dans
-communaute/debats.sqlite.
+Les affirmations viennent de data/debats.json. Les positions, les arguments
+et les rencontres sont dans la base PostgreSQL (tables positions, arguments,
+reactions, rencontres, inscriptions, signalements : voir schema.sql).
 
 Aucun compte : chaque navigateur tire un identifiant au hasard, envoyé dans
 l'en-tête X-Participant. Le serveur n'en garde qu'une empreinte. Ni adresse
@@ -17,10 +17,9 @@ e-mail, ni nom réel, ni adresse IP ne sont enregistrés.
 import hashlib
 import re
 import secrets
-import sqlite3
 from datetime import datetime, timedelta
 
-from . import config, donnees
+from . import base, config, donnees
 
 POSITIONS = {1: "Pas d'accord", 2: "Plutôt pas d'accord", 3: "Partagé", 4: "Plutôt d'accord", 5: "D'accord"}
 CAMPS = ("pour", "contre")
@@ -38,45 +37,23 @@ class Refus(Exception):
 
 # ---------------------------------------------------------------- stockage
 
-def _connexion() -> sqlite3.Connection:
-    config.COMMUNAUTE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(config.BASE_DEBATS, timeout=30)
-    con.row_factory = sqlite3.Row
-    con.executescript("""
-        CREATE TABLE IF NOT EXISTS positions (
-            sujet TEXT NOT NULL, auteur TEXT NOT NULL, avant INTEGER NOT NULL, apres INTEGER,
-            maj TEXT NOT NULL, PRIMARY KEY (sujet, auteur));
-        CREATE TABLE IF NOT EXISTS arguments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, sujet TEXT NOT NULL, auteur TEXT NOT NULL,
-            pseudo TEXT NOT NULL, camp TEXT NOT NULL, texte TEXT NOT NULL, cree TEXT NOT NULL,
-            masque INTEGER NOT NULL DEFAULT 0);
-        CREATE TABLE IF NOT EXISTS reactions (
-            argument INTEGER NOT NULL, auteur TEXT NOT NULL, PRIMARY KEY (argument, auteur));
-        CREATE TABLE IF NOT EXISTS signalements (
-            cible TEXT NOT NULL, cible_id INTEGER NOT NULL, auteur TEXT NOT NULL,
-            PRIMARY KEY (cible, cible_id, auteur));
-        CREATE TABLE IF NOT EXISTS rencontres (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, auteur TEXT NOT NULL, pseudo TEXT NOT NULL,
-            titre TEXT NOT NULL, sujet TEXT, mode TEXT NOT NULL, ville TEXT, lieu TEXT, lien TEXT,
-            debut TEXT NOT NULL, duree_min INTEGER NOT NULL, places INTEGER NOT NULL,
-            description TEXT, cree TEXT NOT NULL, masque INTEGER NOT NULL DEFAULT 0);
-        CREATE TABLE IF NOT EXISTS inscriptions (
-            rencontre INTEGER NOT NULL, auteur TEXT NOT NULL, pseudo TEXT NOT NULL,
-            PRIMARY KEY (rencontre, auteur));
-        CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT);
-    """)
-    return con
+def _connexion():
+    """Une connexion PostgreSQL dans une transaction (validée en sortie de bloc « with »)."""
+    return base.connexion()
+
+
+def _maintenant() -> datetime:
+    return datetime.now().replace(microsecond=0)
 
 
 def _sel(con) -> str:
     """Valeur secrète propre à cette installation, pour que les empreintes ne soient pas devinables."""
     ligne = con.execute("SELECT valeur FROM reglages WHERE cle = 'sel'").fetchone()
     if ligne:
-        return ligne[0]
-    sel = secrets.token_hex(16)
-    con.execute("INSERT OR IGNORE INTO reglages VALUES ('sel', ?)", (sel,))
-    con.commit()
-    return con.execute("SELECT valeur FROM reglages WHERE cle = 'sel'").fetchone()[0]
+        return ligne["valeur"]
+    # Deux premières visites simultanées : la seconde insertion est ignorée, et on relit la première.
+    con.execute("INSERT INTO reglages VALUES ('sel', %s) ON CONFLICT (cle) DO NOTHING", (secrets.token_hex(16),))
+    return con.execute("SELECT valeur FROM reglages WHERE cle = 'sel'").fetchone()["valeur"]
 
 
 def empreinte(con, participant: str | None) -> str | None:
@@ -121,7 +98,7 @@ def _repartition(lignes, champ: str) -> list[int]:
 
 def _synthese(con, sujet_id: str, auteur) -> dict:
     """Chiffres d'un sujet. La répartition n'est dévoilée qu'à ceux qui se sont placés."""
-    lignes = con.execute("SELECT auteur, avant, apres FROM positions WHERE sujet = ?", (sujet_id,)).fetchall()
+    lignes = con.execute("SELECT auteur, avant, apres FROM positions WHERE sujet = %s", (sujet_id,)).fetchall()
     moi = next((l for l in lignes if l["auteur"] == auteur), None) if auteur else None
     replaces = [l for l in lignes if l["apres"] is not None]
     resultat = {
@@ -138,16 +115,13 @@ def _synthese(con, sujet_id: str, auteur) -> dict:
 
 def lister(participant: str | None) -> dict:
     conf = donnees.debats()
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
-        nb_arguments = dict(con.execute(
-            "SELECT sujet, COUNT(*) FROM arguments WHERE masque = 0 GROUP BY sujet").fetchall())
+        nb_arguments = {l["sujet"]: l["n"] for l in con.execute(
+            "SELECT sujet, COUNT(*) AS n FROM arguments WHERE NOT masque GROUP BY sujet")}
         sujets = [{**{k: s.get(k) for k in ("id", "theme", "affirmation", "pour", "contre", "candidats")},
                    **_synthese(con, s["id"], auteur), "arguments": nb_arguments.get(s["id"], 0)}
                   for s in conf["sujets"]]
-    finally:
-        con.close()
     return {"charte": conf["charte"], "positions": POSITIONS, "sujets": sujets}
 
 
@@ -155,8 +129,7 @@ def detail(sujet_id: str, participant: str | None) -> dict:
     sujet = _sujets().get(sujet_id)
     if sujet is None:
         raise Refus("Ce débat n'existe pas.", 404)
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         synthese = _synthese(con, sujet_id, auteur)
         arguments = []
@@ -164,14 +137,12 @@ def detail(sujet_id: str, participant: str | None) -> dict:
             lignes = con.execute("""
                 SELECT a.id, a.pseudo, a.camp, a.texte, a.cree, a.auteur,
                        (SELECT COUNT(*) FROM reactions r WHERE r.argument = a.id) AS reflechir,
-                       EXISTS(SELECT 1 FROM reactions r WHERE r.argument = a.id AND r.auteur = ?) AS moi
-                FROM arguments a WHERE a.sujet = ? AND a.masque = 0
+                       EXISTS(SELECT 1 FROM reactions r WHERE r.argument = a.id AND r.auteur = %s) AS moi
+                FROM arguments a WHERE a.sujet = %s AND NOT a.masque
                 ORDER BY reflechir DESC, a.id DESC LIMIT 200""", (auteur, sujet_id)).fetchall()
             arguments = [{"id": l["id"], "pseudo": l["pseudo"], "camp": l["camp"], "texte": l["texte"],
-                          "cree": l["cree"], "reflechir": l["reflechir"], "j_ai_reagi": bool(l["moi"]),
-                          "de_moi": l["auteur"] == auteur} for l in lignes]
-    finally:
-        con.close()
+                          "cree": l["cree"].isoformat(timespec="seconds"), "reflechir": l["reflechir"],
+                          "j_ai_reagi": l["moi"], "de_moi": l["auteur"] == auteur} for l in lignes]
     return {**{k: sujet.get(k) for k in ("id", "theme", "affirmation", "pour", "contre", "candidats")},
             **synthese, "liste_arguments": arguments}
 
@@ -183,24 +154,23 @@ def se_placer(sujet_id: str, participant: str | None, position: int, etape: str)
         raise Refus("La position va de 1 (pas d'accord) à 5 (d'accord).")
     if etape not in ("avant", "apres"):
         raise Refus("Étape inconnue.")
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        maintenant = datetime.now().isoformat(timespec="seconds")
-        existe = con.execute("SELECT 1 FROM positions WHERE sujet = ? AND auteur = ?", (sujet_id, auteur)).fetchone()
+        maintenant = _maintenant()
         if etape == "avant":
-            if existe:   # la première position ne se réécrit pas : c'est elle qui mesure le déplacement
+            # La première position ne se réécrit pas : c'est elle qui mesure le déplacement.
+            # ON CONFLICT DO NOTHING + RETURNING : deux clics simultanés ne créent pas deux lignes.
+            cree = con.execute("""INSERT INTO positions (sujet, auteur, avant, apres, maj) VALUES (%s, %s, %s, NULL, %s)
+                                  ON CONFLICT (sujet, auteur) DO NOTHING RETURNING sujet""",
+                               (sujet_id, auteur, position, maintenant)).fetchone()
+            if cree is None:
                 raise Refus("Vous vous êtes déjà placé sur ce débat. Vous pouvez vous replacer après avoir lu les arguments.", 409)
-            con.execute("INSERT INTO positions VALUES (?, ?, ?, NULL, ?)", (sujet_id, auteur, position, maintenant))
         else:
-            if not existe:
+            modifiee = con.execute("UPDATE positions SET apres = %s, maj = %s WHERE sujet = %s AND auteur = %s",
+                                   (position, maintenant, sujet_id, auteur)).rowcount
+            if not modifiee:
                 raise Refus("Placez-vous une première fois avant de vous replacer.", 409)
-            con.execute("UPDATE positions SET apres = ?, maj = ? WHERE sujet = ? AND auteur = ?",
-                        (position, maintenant, sujet_id, auteur))
-        con.commit()
-    finally:
-        con.close()
     return detail(sujet_id, participant)
 
 
@@ -211,44 +181,36 @@ def argumenter(sujet_id: str, participant: str | None, camp: str, texte: str, ps
         raise Refus("Un argument est « pour » ou « contre ».")
     texte = _propre(texte, 20, 400, "L'argument")
     pseudo = _pseudo(pseudo)
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        if not con.execute("SELECT 1 FROM positions WHERE sujet = ? AND auteur = ?", (sujet_id, auteur)).fetchone():
+        if not con.execute("SELECT 1 FROM positions WHERE sujet = %s AND auteur = %s", (sujet_id, auteur)).fetchone():
             raise Refus("Placez-vous d'abord sur la ligne.", 409)
-        limite = (datetime.now() - timedelta(hours=1)).isoformat(timespec="seconds")
-        recents = con.execute("SELECT COUNT(*) FROM arguments WHERE auteur = ? AND cree > ?", (auteur, limite)).fetchone()[0]
+        limite = _maintenant() - timedelta(hours=1)
+        recents = con.execute("SELECT COUNT(*) AS n FROM arguments WHERE auteur = %s AND cree > %s",
+                              (auteur, limite)).fetchone()["n"]
         if recents >= config.ARGUMENTS_MAX_PAR_HEURE:
             raise Refus(f"Pas plus de {config.ARGUMENTS_MAX_PAR_HEURE} arguments par heure. Revenez un peu plus tard.", 429)
-        con.execute("INSERT INTO arguments (sujet, auteur, pseudo, camp, texte, cree) VALUES (?, ?, ?, ?, ?, ?)",
-                    (sujet_id, auteur, pseudo, camp, texte, datetime.now().isoformat(timespec="seconds")))
-        con.commit()
-    finally:
-        con.close()
+        con.execute("INSERT INTO arguments (sujet, auteur, pseudo, camp, texte, cree) VALUES (%s, %s, %s, %s, %s, %s)",
+                    (sujet_id, auteur, pseudo, camp, texte, _maintenant()))
     return detail(sujet_id, participant)
 
 
 def reagir(argument_id: int, participant: str | None) -> dict:
     """Bascule « m'a fait réfléchir ». On ne peut pas réagir à son propre argument."""
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        arg = con.execute("SELECT auteur FROM arguments WHERE id = ? AND masque = 0", (argument_id,)).fetchone()
+        arg = con.execute("SELECT auteur FROM arguments WHERE id = %s AND NOT masque", (argument_id,)).fetchone()
         if arg is None:
             raise Refus("Cet argument n'existe plus.", 404)
         if arg["auteur"] == auteur:
             raise Refus("C'est votre argument.", 409)
-        deja = con.execute("SELECT 1 FROM reactions WHERE argument = ? AND auteur = ?", (argument_id, auteur)).fetchone()
-        if deja:
-            con.execute("DELETE FROM reactions WHERE argument = ? AND auteur = ?", (argument_id, auteur))
-        else:
-            con.execute("INSERT INTO reactions VALUES (?, ?)", (argument_id, auteur))
-        con.commit()
-        total = con.execute("SELECT COUNT(*) FROM reactions WHERE argument = ?", (argument_id,)).fetchone()[0]
-    finally:
-        con.close()
+        deja = con.execute("DELETE FROM reactions WHERE argument = %s AND auteur = %s",
+                           (argument_id, auteur)).rowcount > 0
+        if not deja:
+            con.execute("INSERT INTO reactions VALUES (%s, %s) ON CONFLICT DO NOTHING", (argument_id, auteur))
+        total = con.execute("SELECT COUNT(*) AS n FROM reactions WHERE argument = %s", (argument_id,)).fetchone()["n"]
     return {"reflechir": total, "j_ai_reagi": not deja}
 
 
@@ -257,20 +219,16 @@ def signaler(cible: str, cible_id: int, participant: str | None) -> dict:
     table = {"argument": "arguments", "rencontre": "rencontres"}.get(cible)
     if table is None:
         raise Refus("Cible inconnue.")
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        if not con.execute(f"SELECT 1 FROM {table} WHERE id = ?", (cible_id,)).fetchone():
+        if not con.execute(f"SELECT 1 FROM {table} WHERE id = %s", (cible_id,)).fetchone():
             raise Refus("Ce contenu n'existe plus.", 404)
-        con.execute("INSERT OR IGNORE INTO signalements VALUES (?, ?, ?)", (cible, cible_id, auteur))
-        total = con.execute("SELECT COUNT(*) FROM signalements WHERE cible = ? AND cible_id = ?",
-                            (cible, cible_id)).fetchone()[0]
+        con.execute("INSERT INTO signalements VALUES (%s, %s, %s) ON CONFLICT DO NOTHING", (cible, cible_id, auteur))
+        total = con.execute("SELECT COUNT(*) AS n FROM signalements WHERE cible = %s AND cible_id = %s",
+                            (cible, cible_id)).fetchone()["n"]
         if total >= config.SIGNALEMENTS_AVANT_MASQUAGE:
-            con.execute(f"UPDATE {table} SET masque = 1 WHERE id = ?", (cible_id,))
-        con.commit()
-    finally:
-        con.close()
+            con.execute(f"UPDATE {table} SET masque = TRUE WHERE id = %s", (cible_id,))
     return {"signale": True}
 
 
@@ -279,38 +237,31 @@ def supprimer(cible: str, cible_id: int, participant: str | None, jeton_admin: s
     table = {"argument": "arguments", "rencontre": "rencontres"}.get(cible)
     if table is None:
         raise Refus("Cible inconnue.")
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
-        ligne = con.execute(f"SELECT auteur FROM {table} WHERE id = ?", (cible_id,)).fetchone()
+        ligne = con.execute(f"SELECT auteur FROM {table} WHERE id = %s", (cible_id,)).fetchone()
         if ligne is None:
             raise Refus("Ce contenu n'existe plus.", 404)
         admin = bool(config.JETON_ADMIN) and secrets.compare_digest(jeton_admin or "", config.JETON_ADMIN)
         if not admin and ligne["auteur"] != auteur:
             raise Refus("Seul son auteur peut supprimer ce contenu.", 403)
-        con.execute(f"DELETE FROM {table} WHERE id = ?", (cible_id,))
-        if cible == "argument":
-            con.execute("DELETE FROM reactions WHERE argument = ?", (cible_id,))
-        else:
-            con.execute("DELETE FROM inscriptions WHERE rencontre = ?", (cible_id,))
-        con.execute("DELETE FROM signalements WHERE cible = ? AND cible_id = ?", (cible, cible_id))
-        con.commit()
-    finally:
-        con.close()
+        # Les réactions et les inscriptions partent avec lui (clé étrangère ON DELETE CASCADE).
+        con.execute(f"DELETE FROM {table} WHERE id = %s", (cible_id,))
+        con.execute("DELETE FROM signalements WHERE cible = %s AND cible_id = %s", (cible, cible_id))
     return {"supprime": True}
 
 
 # ---------------------------------------------------------------- rencontres
 
 def _rencontre(con, ligne, auteur) -> dict:
-    inscrits = con.execute("SELECT auteur, pseudo FROM inscriptions WHERE rencontre = ? ORDER BY rowid",
+    inscrits = con.execute("SELECT auteur, pseudo FROM inscriptions WHERE rencontre = %s ORDER BY inscrit",
                            (ligne["id"],)).fetchall()
     organisateur = ligne["auteur"] == auteur
     inscrit = any(i["auteur"] == auteur for i in inscrits) if auteur else False
     sujet = _sujets().get(ligne["sujet"]) if ligne["sujet"] else None
     r = {
         "id": ligne["id"], "titre": ligne["titre"], "mode": ligne["mode"], "ville": ligne["ville"],
-        "debut": ligne["debut"], "duree_min": ligne["duree_min"], "places": ligne["places"],
+        "debut": ligne["debut"].isoformat(timespec="minutes"), "duree_min": ligne["duree_min"], "places": ligne["places"],
         "description": ligne["description"], "organisateur": ligne["pseudo"],
         "sujet": {"id": sujet["id"], "affirmation": sujet["affirmation"]} if sujet else None,
         "inscrits": len(inscrits) + 1,   # l'organisateur compte
@@ -326,19 +277,16 @@ def _rencontre(con, ligne, auteur) -> dict:
 
 def rencontres(participant: str | None, mode: str | None = None) -> list[dict]:
     """Rencontres à venir (et celles commencées depuis moins de trois heures)."""
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
-        depuis = (datetime.now() - timedelta(hours=3)).isoformat(timespec="minutes")
-        requete = "SELECT * FROM rencontres WHERE masque = 0 AND debut >= ?"
+        depuis = _maintenant() - timedelta(hours=3)
+        requete = "SELECT * FROM rencontres WHERE NOT masque AND debut >= %s"
         params: list = [depuis]
         if mode in MODES:
-            requete += " AND mode = ?"
+            requete += " AND mode = %s"
             params.append(mode)
         lignes = con.execute(requete + " ORDER BY debut LIMIT 100", params).fetchall()
         return [_rencontre(con, l, auteur) for l in lignes]
-    finally:
-        con.close()
 
 
 def creer_rencontre(participant: str | None, d: dict) -> dict:
@@ -355,7 +303,7 @@ def creer_rencontre(participant: str | None, d: dict) -> dict:
         debut = datetime.fromisoformat(str(d.get("debut")))
     except ValueError as e:
         raise Refus("La date n'est pas lisible.") from e
-    debut = debut.replace(tzinfo=None)
+    debut = debut.replace(tzinfo=None, second=0, microsecond=0)
     if not datetime.now() < debut < datetime.now() + timedelta(days=365):
         raise Refus("La date doit être dans le futur, à moins d'un an.")
     duree = int(d.get("duree_min") or 90)
@@ -373,45 +321,43 @@ def creer_rencontre(participant: str | None, d: dict) -> dict:
         if not lien.startswith("https://") or " " in lien:
             raise Refus("Le lien de visio doit commencer par https://")
 
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        limite = (datetime.now() - timedelta(days=1)).isoformat(timespec="seconds")
-        recentes = con.execute("SELECT COUNT(*) FROM rencontres WHERE auteur = ? AND cree > ?", (auteur, limite)).fetchone()[0]
+        limite = _maintenant() - timedelta(days=1)
+        recentes = con.execute("SELECT COUNT(*) AS n FROM rencontres WHERE auteur = %s AND cree > %s",
+                               (auteur, limite)).fetchone()["n"]
         if recentes >= config.RENCONTRES_MAX_PAR_JOUR:
             raise Refus(f"Pas plus de {config.RENCONTRES_MAX_PAR_JOUR} rencontres créées par jour.", 429)
-        curseur = con.execute(
+        ligne = con.execute(
             """INSERT INTO rencontres (auteur, pseudo, titre, sujet, mode, ville, lieu, lien, debut, duree_min, places, description, cree)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (auteur, pseudo, titre, sujet, mode, ville, lieu, lien, debut.isoformat(timespec="minutes"),
-             duree, places, description, datetime.now().isoformat(timespec="seconds")))
-        con.commit()
-        ligne = con.execute("SELECT * FROM rencontres WHERE id = ?", (curseur.lastrowid,)).fetchone()
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING *""",
+            (auteur, pseudo, titre, sujet, mode, ville, lieu, lien, debut,
+             duree, places, description, _maintenant())).fetchone()
         return _rencontre(con, ligne, auteur)
-    finally:
-        con.close()
 
 
 def inscrire(rencontre_id: int, participant: str | None, pseudo: str | None, quitter: bool = False) -> dict:
-    con = _connexion()
-    try:
+    with _connexion() as con:
         auteur = empreinte(con, participant)
         _exiger(auteur)
-        ligne = con.execute("SELECT * FROM rencontres WHERE id = ? AND masque = 0", (rencontre_id,)).fetchone()
+        # FOR UPDATE verrouille la rencontre jusqu'à la fin de la transaction : deux personnes
+        # qui prennent la dernière place au même instant passent l'une après l'autre.
+        ligne = con.execute("SELECT * FROM rencontres WHERE id = %s AND NOT masque FOR UPDATE",
+                            (rencontre_id,)).fetchone()
         if ligne is None:
             raise Refus("Cette rencontre n'existe plus.", 404)
         if quitter:
-            con.execute("DELETE FROM inscriptions WHERE rencontre = ? AND auteur = ?", (rencontre_id, auteur))
+            con.execute("DELETE FROM inscriptions WHERE rencontre = %s AND auteur = %s", (rencontre_id, auteur))
         else:
             if ligne["auteur"] == auteur:
                 raise Refus("Vous organisez cette rencontre : vous y êtes déjà.", 409)
-            nb = con.execute("SELECT COUNT(*) FROM inscriptions WHERE rencontre = ?", (rencontre_id,)).fetchone()[0]
-            deja = con.execute("SELECT 1 FROM inscriptions WHERE rencontre = ? AND auteur = ?", (rencontre_id, auteur)).fetchone()
+            nb = con.execute("SELECT COUNT(*) AS n FROM inscriptions WHERE rencontre = %s", (rencontre_id,)).fetchone()["n"]
+            deja = con.execute("SELECT 1 FROM inscriptions WHERE rencontre = %s AND auteur = %s",
+                               (rencontre_id, auteur)).fetchone()
             if not deja and nb + 1 >= ligne["places"]:
                 raise Refus("Cette rencontre est complète.", 409)
-            con.execute("INSERT OR REPLACE INTO inscriptions VALUES (?, ?, ?)", (rencontre_id, auteur, _pseudo(pseudo)))
-        con.commit()
+            con.execute("""INSERT INTO inscriptions (rencontre, auteur, pseudo) VALUES (%s, %s, %s)
+                           ON CONFLICT (rencontre, auteur) DO UPDATE SET pseudo = EXCLUDED.pseudo""",
+                        (rencontre_id, auteur, _pseudo(pseudo)))
         return _rencontre(con, ligne, auteur)
-    finally:
-        con.close()

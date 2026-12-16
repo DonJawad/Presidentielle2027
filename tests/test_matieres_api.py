@@ -13,7 +13,6 @@ from backend import config, conso, matieres
 @pytest.fixture
 def base_temporaire(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "CACHE", tmp_path)
-    monkeypatch.setattr(config, "BASE_PRIX", tmp_path / "prix.sqlite")
     return tmp_path
 
 

@@ -28,7 +28,7 @@
     programmes: ["Les programmes",  "Toutes les propositions, rangées par thème, expliquées simplement."],
     histoire:   ["Portraits",       "D'où viennent les candidats : études, métiers, parcours."],
     classement: ["Le classement",   "Bougez les curseurs : le classement change selon vos priorités."],
-    profil:     ["Pour moi",        "Quel programme vous serait le plus favorable, en quatre étapes."],
+    profil:     ["Pour moi",        "Votre match politique, façon appli de rencontre : swipez les candidats."],
     sondages:   ["Les sondages",    "Qui monte, qui baisse, et où mène la tendance."],
     debattre:   ["Débats",          "Placez-vous, lisez le camp d'en face, voyez si vous bougez."],
     matieres:   ["Les prix",        "Votre inflation à vous, et votre panier selon l'enseigne."],

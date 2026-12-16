@@ -3,7 +3,6 @@ import os
 
 os.environ["P2027_SANS_COLLECTE"] = "1"
 
-import sqlite3
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,7 +23,6 @@ def _releve(prix, magasin, quantite=500, unite="g", pays="FR", **autres):
 @pytest.fixture
 def base_temporaire(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "CACHE", tmp_path)
-    monkeypatch.setattr(config, "BASE_PRIX", tmp_path / "prix.sqlite")
     return tmp_path
 
 
@@ -85,9 +83,7 @@ def test_collecte_lecture_et_api(base_temporaire, monkeypatch):
             return []
         return [_releve(1.0, "E.Leclerc")] * 3 + [_releve(1.5, "Carrefour")] * 3 + [_releve(1.25, "Super U")] * 3
     monkeypatch.setattr(enseignes, "_releves", faux_releves)
-    con = sqlite3.connect(config.BASE_PRIX)
-    enseignes.collecter(con)
-    con.close()
+    enseignes.collecter()
 
     d = enseignes.lire()
     pates = next(p for p in d["produits"] if p["id"] == "pates")
@@ -115,9 +111,7 @@ def test_panier_magasin_halal_et_perso(base_temporaire, monkeypatch):
             return [halal] * 3 + [_releve(3.0, "Carrefour", 500, "g")] * 3
         return []
     monkeypatch.setattr(enseignes, "_releves", faux_releves)
-    con = sqlite3.connect(config.BASE_PRIX)
-    enseignes.collecter(con)
-    con.close()
+    enseignes.collecter()
 
     cat = {p["id"]: p for p in conso.catalogue_magasin()}
     assert cat["m:volaille-halal"]["prix"] == 8.0 and cat["m:volaille"]["prix"] == 6.0   # halal séparé du reste
