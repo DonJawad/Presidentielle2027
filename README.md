@@ -19,7 +19,7 @@ base **PostgreSQL** (voir [Base de données](#base-de-données) pour en obtenir 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export DATABASE_URL=postgresql://postgres:motdepasse@localhost:5432/presidentielle2027
+export DATABASE_URL="adresse-de-la-base"   # Neon : bouton Connect, branche dev
 python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
 ```
 
@@ -30,7 +30,7 @@ python -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # si l'exécution de scripts est désactivée
 .venv\Scripts\activate
 pip install -r requirements.txt
-$env:DATABASE_URL = "postgresql://postgres:motdepasse@localhost:5432/presidentielle2027"
+$env:DATABASE_URL = "adresse-de-la-base"   # Neon : bouton Connect, branche dev
 python -m uvicorn backend.main:app --reload --reload-include "*.json"
 ```
 
