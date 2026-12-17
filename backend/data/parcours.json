@@ -1,6 +1,6 @@
 {
   "_aide": "Onglet Histoire : le parti et le parcours de chaque candidat, en six rubriques. Une entrée par candidat, avec le même identifiant que dans programmes.json (photo et identité viennent de là). Les dates des listes sont libres (« 1992 », « 2004–2017 », « Années 1980 ») ; celles de l'actualité au format AAAA-MM-JJ, avec leur source. Uniquement des faits vérifiables, sans jugement. Pour ajouter un candidat, copier un bloc existant.",
-  "date_collecte": "2026-11-17",
+  "date_collecte": "2026-12-17",
   "candidats": {
     "rn": {
       "parti": {
@@ -489,8 +489,16 @@
         ["2022", "Candidate aux législatives dans le Pas-de-Calais, battue au second tour par Marine Le Pen."],
         ["Décembre 2022", "Élue secrétaire nationale du parti, avec 90,8 % des voix au second tour."]
       ],
-      "presidentielles": "Première candidature à la présidentielle, soumise au vote des adhérents en décembre 2026.",
+      "presidentielles": "Candidate désignée par son parti en 2026, elle retire sa candidature le 13 décembre 2026 au profit de Jean-Luc Mélenchon, après le vote de ses adhérents.",
       "actualite": [
+        {
+          "date": "2026-12-13",
+          "texte": "Les adhérents des Écologistes approuvent à 67 % l'accord de coalition avec La France insoumise : elle retire sa candidature et fera campagne pour Jean-Luc Mélenchon.",
+          "source": {
+            "titre": "Franceinfo",
+            "url": "https://www.franceinfo.fr/elections/les-militants-des-ecologistes-approuvent-a-67-le-ralliement-a-jean-luc-melenchon-pour-la-presidentielle_8327481.html"
+          }
+        },
         {
           "date": "2026-11-15",
           "texte": "Sandrine Rousseau refuse de la parrainer et appelle à soutenir Jean-Luc Mélenchon plutôt qu'une candidature écologiste ; Marine Tondelier dénonce une « provocation ». Les adhérents se prononcent en décembre.",
@@ -798,6 +806,22 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
+        {
+          "date": "2026-12-13",
+          "texte": "Meeting à Lyon, où il récapitule ses principales mesures ; son programme officiel n'est pas encore publié.",
+          "source": {
+            "titre": "LCP",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "texte": "Un sondage Ifop le place pour la première fois au second tour, dans une hypothèse où il est le seul candidat de la droite et du centre (47 % contre 53 % pour Marine Le Pen).",
+          "source": {
+            "titre": "Ouest-France",
+            "url": "https://www.ouest-france.fr/politique/presidentielle-2027-pour-la-premiere-fois-un-sondage-donne-le-candidat-nouvelle-energie-david-lisnard-au-second-tour-0f0f7ffc-efd2-11f1-b810-09f66d0429b0"
+          }
+        },
         {
           "date": "2026-03-31",
           "texte": "Annonce sur France 2 qu'il quitte Les Républicains et sera candidat ; il plaide pour une « grande primaire ouverte à droite ».",

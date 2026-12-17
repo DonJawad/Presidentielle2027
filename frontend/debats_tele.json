@@ -3,6 +3,103 @@
   "prochains": [],
   "debats": [
     {
+      "id": "bfmtv-adopt-ai-2026-12-04",
+      "titre": "Débat sur l'intelligence artificielle",
+      "sous_titre": "Emploi, formation, fonction publique, règles européennes",
+      "date": "2026-12-04",
+      "heure": "14 h 30",
+      "chaines": [
+        "BFMTV"
+      ],
+      "couleur": "#0B3D6E",
+      "lieu": "Le Grand Palais, à Paris, pendant le sommet Adopt AI",
+      "partenaire": "Artefact, organisateur du sommet Adopt AI",
+      "animateurs": null,
+      "duree": "Près de 2 heures",
+      "format": "Cinq candidats sur le même plateau, uniquement sur l'intelligence artificielle. Jean-Luc Mélenchon, invité, a décliné pour préparer un meeting au Havre ; David Lisnard était aussi absent.",
+      "participants": [
+        "rn",
+        "horizons",
+        "renaissance",
+        "lr",
+        "ps"
+      ],
+      "replay": null,
+      "sources": [
+        {
+          "titre": "LCP, ce qu'il faut retenir du débat sur l'IA (4 décembre 2026)",
+          "url": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir"
+        },
+        {
+          "titre": "Atelier Homemade, ce que cinq candidats proposent sur l'IA (5 décembre 2026)",
+          "url": "https://atelierhomemade.fr/blog/presidentielle-2027-debat-ia-candidats-tpe/"
+        },
+        {
+          "titre": "Intelligence-artificielle.com, cinq candidats débattent de l'IA",
+          "url": "https://intelligence-artificielle.com/cinq-candidats-a-la-presidentielle-debattent-de-lia-lors-du-sommet-adopt-ai/"
+        }
+      ],
+      "moments": [
+        {
+          "theme": "Fonction publique",
+          "titre": "L'IA pour réduire le nombre de fonctionnaires ?",
+          "candidats": [
+            "lr",
+            "ps"
+          ],
+          "texte": "Bruno Retailleau estime que l'IA pourrait économiser 300 000 des quelque 6 millions de postes publics : la moitié redéployée sur le terrain, l'autre non remplacée au départ en retraite. Raphaël Glucksmann refuse de se servir de l'IA pour supprimer des postes : elle doit selon lui « réhumaniser » le travail.",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Fonction publique",
+          "titre": "Pas de suppressions obligatoires pour Marine Le Pen",
+          "candidats": [
+            "rn",
+            "horizons"
+          ],
+          "texte": "Marine Le Pen refuse des suppressions de postes imposées dans la fonction publique. Édouard Philippe accepte une baisse des effectifs, sans chiffre, en citant l'exemple du prélèvement à la source.",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Fiscalité",
+          "titre": "Faut-il taxer la valeur créée par l'IA ?",
+          "candidats": [
+            "ps",
+            "renaissance",
+            "horizons"
+          ],
+          "texte": "Raphaël Glucksmann veut faire contribuer l'IA et les robots au financement de la Sécurité sociale. Gabriel Attal, Édouard Philippe, Bruno Retailleau et Marine Le Pen s'y opposent : une taxe ralentirait l'adoption de l'IA en France.",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Formation",
+          "titre": "Former tout le monde, mais comment ?",
+          "candidats": [
+            "renaissance",
+            "lr",
+            "rn"
+          ],
+          "texte": "Les cinq candidats veulent former à l'IA dès l'école. Gabriel Attal vise 20 millions de salariés formés en trois ans ; Bruno Retailleau veut tripler le financement de formations courtes de 400 heures ; Marine Le Pen veut obliger les entreprises à former pendant le temps de travail, en modernisant la loi Astier de 1919.",
+          "video": null,
+          "source": 1
+        },
+        {
+          "theme": "Europe",
+          "titre": "Assouplir ou appliquer les règles européennes ?",
+          "candidats": [
+            "lr",
+            "ps"
+          ],
+          "texte": "Bruno Retailleau demande un moratoire de deux à trois ans sur l'AI Act et le RGPD pour entraîner des modèles en Europe. Raphaël Glucksmann veut au contraire faire appliquer les règles européennes aux géants étrangers et lancer un grand projet européen d'IA.",
+          "video": null,
+          "source": 1
+        }
+      ]
+    },
+    {
       "id": "tf1-lci-2026-11-16",
       "titre": "Quelle société pour demain ?",
       "sous_titre": "Pouvoir d'achat, précarité, solidarité",

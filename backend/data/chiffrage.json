@@ -1,6 +1,6 @@
 {
   "_aide": "Approximation des recettes et des dépenses de chaque programme, en milliards d'euros par an une fois les mesures pleinement appliquées (vers 2030). Chaque poste a trois valeurs : basse, centrale, haute. En général, la fourchette va de l'estimation indépendante la plus prudente au montant annoncé par le candidat ; la valeur centrale est notre estimation. Types : « depense » (dépense nouvelle), « baisse_impots » (recette en moins), « recette » (impôt nouveau ou plus élevé), « economie » (dépense en moins). Ce n'est pas un chiffrage officiel : l'Institut Montaigne et d'autres publieront le leur au premier trimestre 2027.",
-  "date": "2026-11-17",
+  "date": "2026-12-17",
 
   "reference": {
     "_aide": "Trajectoire de référence : projet de loi de finances pour 2027, puis déficit maintenu à 5,0 % du PIB (politique inchangée). PIB nominal 2026 approximatif, croissance nominale de 2,7 % par an (1 % en volume, 1,7 % de prix).",
@@ -76,17 +76,20 @@
       ]
     },
     "renaissance": {
-      "resume": "Peu de mesures coûteuses et une stabilité fiscale promise ; l'investissement public dans l'IA n'a pas de financement indiqué. C'est le programme le moins documenté en chiffres.",
+      "resume": "La suppression de la CSG sur les revenus du travail, annoncée le 2 décembre, en fait le programme le plus coûteux en baisses de prélèvements après celui de David Lisnard, sans financement indiqué ; le plan de 150 Md€ d'économies sur le quinquennat n'est détaillé que pour l'année blanche sur les prestations (8 Md€).",
       "postes": [
         {"libelle": "Investissement public dans l'IA et le quantique (moitié publique de 200 Md€ d'ici 2040)", "type": "depense", "bas": 3, "moyen": 6, "haut": 8},
         {"libelle": "Leasing social, soutien aux PME de défense, école", "type": "depense", "bas": 3, "moyen": 5, "haut": 8},
+        {"libelle": "Suppression de la CSG sur les revenus d'activité (« droit au brut »)", "type": "baisse_impots", "bas": 40, "moyen": 70, "haut": 100, "note": "La CSG sur les revenus d'activité rapporte de l'ordre de 100 Md€ par an ; le livret ne dit ni le calendrier ni le financement."},
         {"libelle": "Annulation des hausses du coût du travail depuis 2024", "type": "baisse_impots", "bas": 3, "moyen": 5, "haut": 8},
         {"libelle": "Intéressement, statut « Auto-TPE », divers", "type": "baisse_impots", "bas": 0.5, "moyen": 1, "haut": 2},
-        {"libelle": "Agences de l'État et réorganisation territoriale", "type": "economie", "bas": 3, "moyen": 8, "haut": 15},
+        {"libelle": "Plan de 150 Md€ sur le quinquennat : agences, territoires, année blanche sur les prestations (8 Md€)", "type": "economie", "bas": 10, "moyen": 25, "haut": 40},
         {"libelle": "Retraite universelle fondée sur la durée de cotisation", "type": "economie", "bas": 0, "moyen": 3, "haut": 8}
       ],
       "sources": [
-        {"titre": "Site de campagne de Gabriel Attal", "url": "https://attalpresident.fr/"}
+        {"titre": "Site de campagne de Gabriel Attal", "url": "https://attalpresident.fr/"},
+        {"titre": "Gabriel Attal, les 20 mesures principales (2 décembre 2026)", "url": "https://freedom.fr/wp-content/uploads/2026/12/Conference-de-presse-2-decembre.pdf"},
+        {"titre": "France Budget, impact du programme Renaissance", "url": "https://francebudget.fr/scenarios/renaissance-2027"}
       ]
     },
     "lr": {
@@ -123,23 +126,24 @@
         {"titre": "AdCF, la taxe Zucman rapporterait 10 à 20 Md€", "url": "https://www.adcf.org/taxe-zucman-etude-pertes-fiscales-presidentielle-2027/"}
       ]
     },
-    "ecologistes": {
-      "resume": "Un programme sans chiffrage global : de gros investissements de transition financés surtout par la fiscalité des héritages, des grandes entreprises et des plus riches.",
+    "lisnard": {
+      "resume": "L'effort d'économies le plus lourd du panel (200 Md€ par an annoncés en fin de mandat), mais 160 Md€ sont rendus en baisses de prélèvements. Le détail des économies n'est pas publié et plusieurs chiffres ont changé au fil des annonces.",
       "postes": [
-        {"libelle": "Investissements de transition écologique", "type": "depense", "bas": 30, "moyen": 50, "haut": 100, "note": "Jusqu'à environ 100 Md€ par an d'après les présentations du programme."},
-        {"libelle": "SMIC à 2 000 € brut : part publique et aide aux petites entreprises", "type": "depense", "bas": 3, "moyen": 6, "haut": 10},
-        {"libelle": "Abrogation de la réforme de 2023 et petites retraites", "type": "depense", "bas": 10, "moyen": 15, "haut": 20},
-        {"libelle": "Logement, universités, santé", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
-        {"libelle": "Baisses ciblées", "type": "baisse_impots", "bas": 0, "moyen": 1, "haut": 3},
-        {"libelle": "Impôt sur l'héritage (« grande transmission »)", "type": "recette", "bas": 10, "moyen": 20, "haut": 30},
-        {"libelle": "Impôts des grandes entreprises (« pacte fiscal vert »)", "type": "recette", "bas": 5, "moyen": 10, "haut": 15},
-        {"libelle": "Patrimoine des plus riches", "type": "recette", "bas": 5, "moyen": 10, "haut": 15},
-        {"libelle": "Fin des niches fiscales polluantes", "type": "recette", "bas": 3, "moyen": 6, "haut": 10},
-        {"libelle": "Renoncement aux nouveaux réacteurs nucléaires", "type": "economie", "bas": 0, "moyen": 3, "haut": 8}
+        {"libelle": "Défense, justice (budget doublé), sécurité", "type": "depense", "bas": 3, "moyen": 6, "haut": 10},
+        {"libelle": "Baisse des cotisations et de la CSG des actifs (120 Md€ annoncés)", "type": "baisse_impots", "bas": 60, "moyen": 100, "haut": 120},
+        {"libelle": "Impôts de production (C3S, CVAE) et impôt sur les sociétés à 20 %", "type": "baisse_impots", "bas": 11.5, "moyen": 30, "haut": 40, "note": "Le programme écrit parlait de 11,5 Md€ ; le candidat annonce 40 Md€."},
+        {"libelle": "Droits de succession en ligne directe et IFI supprimés (non chiffré par le candidat)", "type": "baisse_impots", "bas": 8, "moyen": 11, "haut": 14},
+        {"libelle": "Capitalisation : 3 points de cotisation retirés aux régimes par répartition", "type": "baisse_impots", "bas": 0, "moyen": 15, "haut": 28, "note": "Coût de transition : ces cotisations ne paient plus les pensions actuelles. Bas = capitalisation financée en plus des cotisations actuelles."},
+        {"libelle": "Fonction publique : 450 000 postes en moins (près de 30 Md€ annoncés)", "type": "economie", "bas": 10, "moyen": 20, "haut": 30},
+        {"libelle": "Retraites : 65 ans, pensions élevées moins revalorisées, fin de l'abattement de 10 %", "type": "economie", "bas": 8, "moyen": 15, "haut": 25},
+        {"libelle": "Aides aux entreprises supprimées « au maximum »", "type": "economie", "bas": 10, "moyen": 30, "haut": 60},
+        {"libelle": "Cinq ans de résidence pour les allocations (8 Md€), fin de l'AME (0,7 Md€)", "type": "economie", "bas": 3, "moyen": 6, "haut": 9},
+        {"libelle": "Agences supprimées, normes et autres économies non détaillées", "type": "economie", "bas": 10, "moyen": 40, "haut": 76}
       ],
       "sources": [
-        {"titre": "Les Écologistes, dossier de presse du budget 2027", "url": "https://lesecologistes.fr/document/3uFsOCRc1JbiqUtDqkoLVd/dossierpresse-budget2027.pdf"},
-        {"titre": "Candidats présidentielle 2027, programme des Écologistes", "url": "https://candidats-presidentielle-2027.fr/parti/ecologistes"}
+        {"titre": "L'Hémicycle, programme de David Lisnard", "url": "https://lhemicycle.com/candidat/david-lisnard/"},
+        {"titre": "Le Rempart, les mesures économiques de David Lisnard", "url": "https://www.le-rempart.org/presidentielle-2027/david-lisnard"},
+        {"titre": "L'Essentiel de l'Éco, « Lisnard : comme un doute »", "url": "https://lessentieldeleco.fr/10070-lisnard-comme-un-doute/"}
       ]
     }
   }

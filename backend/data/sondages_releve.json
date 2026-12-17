@@ -1,6 +1,198 @@
 {
  "premier_tour": [
   {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+   "date": "2026-12-03",
+   "echantillon": 12490,
+   "resultats": {
+    "Marine Le Pen": 29.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "David Lisnard": 13.5,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 7.5,
+    "Gabriel Attal": 3.0,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 3.0,
+    "Marine Tondelier": 2.5,
+    "Dominique de Villepin": 2.5,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Teddy Riner": 1.5,
+    "Natacha Polony": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+   "date": "2026-12-03",
+   "echantillon": 12490,
+   "resultats": {
+    "Marine Le Pen": 30.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "David Lisnard": 15.5,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 9.5,
+    "Marine Tondelier": 3.0,
+    "Dominique de Villepin": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Teddy Riner": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+   "date": "2026-12-03",
+   "echantillon": 12490,
+   "resultats": {
+    "Marine Le Pen": 30.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "David Lisnard": 17.0,
+    "Raphaël Glucksmann": 13.0,
+    "Gabriel Attal": 6.0,
+    "Dominique de Villepin": 3.5,
+    "Marine Tondelier": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Teddy Riner": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+   "date": "2026-12-03",
+   "echantillon": 12490,
+   "resultats": {
+    "Marine Le Pen": 33.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 12.0,
+    "Bruno Retailleau": 7.0,
+    "Dominique de Villepin": 3.5,
+    "Éric Zemmour": 3.5,
+    "Marine Tondelier": 3.0,
+    "Teddy Riner": 2.5,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ipsos",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+   "date": "2026-12-03",
+   "echantillon": 12490,
+   "resultats": {
+    "Marine Le Pen": 34.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "Raphaël Glucksmann": 14.0,
+    "Bruno Retailleau": 9.0,
+    "Gabriel Attal": 7.5,
+    "Dominique de Villepin": 4.0,
+    "Éric Zemmour": 3.5,
+    "Marine Tondelier": 3.0,
+    "Teddy Riner": 3.0,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "David Lisnard": 18.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 7.0,
+    "Gabriel Attal": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Bruno Retailleau": 2.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "David Lisnard": 19.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 9.0,
+    "Dominique de Villepin": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 35.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Édouard Philippe": 17.0,
+    "Raphaël Glucksmann": 15.5,
+    "Éric Zemmour": 5.0,
+    "Fabien Roussel": 3.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "David Lisnard": 23.0,
+    "Jean-Luc Mélenchon": 21.0,
+    "Raphaël Glucksmann": 15.0,
+    "Éric Zemmour": 3.5,
+    "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Marine Le Pen": 36.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "David Lisnard": 16.5,
+    "Édouard Philippe": 10.0,
+    "Raphaël Glucksmann": 9.5,
+    "Marine Tondelier": 2.5,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Éric Zemmour": 2.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
    "institut": "Elabe",
    "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
    "date": "2026-11-13",
@@ -5330,5 +5522,5 @@
    }
   }
  ],
- "releve": "2026-11-17T12:00:00"
+ "releve": "2026-12-17T12:00:00"
 }

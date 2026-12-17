@@ -31,7 +31,7 @@
         "renaissance": {"option": "entreprises", "pourquoi": "Annuler les hausses du coût du travail décidées depuis 2024."},
         "lr": {"option": "cotisations", "pourquoi": "21 Md€ rendus aux ménages, surtout par une baisse des cotisations."},
         "ps": {"option": "cotisations", "pourquoi": "Baisse de la CSG sur les salaires, financée par la fiscalité des plus aisés."},
-        "ecologistes": {"option": "smic_prix", "pourquoi": "SMIC à 2 000 € brut dès 2027."}
+        "lisnard": {"option": "cotisations", "pourquoi": "120 Md€ de baisse des cotisations et CSG des actifs à 6,6 % : environ 400 € nets par mois annoncés."}
       }
     },
     {
@@ -50,7 +50,7 @@
         "renaissance": {"option": "fermete", "pourquoi": "Faire payer les dégradations, y compris aux mineurs, et sanctionner plus vite."},
         "lr": {"option": "fermete_max", "pourquoi": "Peines planchers, construction de prisons et expulsions renforcées."},
         "ps": {"option": "equilibre", "pourquoi": "Justice de proximité plus rapide, médiation et travaux d'intérêt général."},
-        "ecologistes": {"option": "prevention", "pourquoi": "Police de proximité et prévention plutôt que durcissement pénal."}
+        "lisnard": {"option": "fermete_max", "pourquoi": "Peines planchers, majorité pénale à 16 ans, fin des réductions de peine automatiques."}
       }
     },
     {
@@ -69,7 +69,7 @@
         "renaissance": {"option": "economies", "pourquoi": "Économies sur les agences de l'État et réorganisation territoriale, sans hausse d'impôts."},
         "lr": {"option": "vite", "pourquoi": "400 000 postes de fonctionnaires non remplacés et 42 Md€ d'économies sur les retraites."},
         "ps": {"option": "lentement", "pourquoi": "Retour progressif sous 3 % de déficit, avec une contribution des plus hauts patrimoines."},
-        "ecologistes": {"option": "lentement", "pourquoi": "« Pacte fiscal vert » : hausse des impôts des grandes entreprises et des plus riches."}
+        "lisnard": {"option": "vite", "pourquoi": "80 Md€ d'économies dès la première année et 200 Md€ par an en fin de mandat."}
       }
     },
     {
@@ -88,7 +88,7 @@
         "renaissance": {"option": "reduire", "pourquoi": "Durcissement des conditions d'entrée et des expulsions, dans le cadre européen."},
         "lr": {"option": "reduire_fort", "pourquoi": "Référendum sur l'immigration et forte baisse des titres de séjour."},
         "ps": {"option": "maintenir", "pourquoi": "Politique d'intégration et d'accueil encadré, refus de la priorité nationale."},
-        "ecologistes": {"option": "accueillir", "pourquoi": "Voies légales d'accès et régularisations facilitées."}
+        "lisnard": {"option": "reduire_fort", "pourquoi": "Diviser par huit les titres de séjour, supprimer l'aide médicale d'État."}
       }
     },
     {
@@ -106,7 +106,7 @@
         "renaissance": {"option": "organisation", "pourquoi": "Accès aux soins et organisation des soins de proximité."},
         "lr": {"option": "efficacite", "pourquoi": "Économies et simplification de l'organisation des soins."},
         "ps": {"option": "moyens_publics", "pourquoi": "Plan pluriannuel de recrutement de soignants."},
-        "ecologistes": {"option": "moyens_publics", "pourquoi": "Moyens renforcés pour l'hôpital public et la santé environnementale."}
+        "lisnard": {"option": "efficacite", "pourquoi": "Supprimer les ARS, mêmes tarifs pour l'hôpital public et les cliniques."}
       }
     },
     {
@@ -125,7 +125,7 @@
         "renaissance": {"option": "rythme", "pourquoi": "Poursuite de la planification écologique, leasing social pour les voitures électriques."},
         "lr": {"option": "pause", "pourquoi": "Suppression d'une centaine de normes, priorité au nucléaire, refus de « l'écologie punitive »."},
         "ps": {"option": "accelerer", "pourquoi": "Plan rail, voiture électrique française abordable, investissement climat."},
-        "ecologistes": {"option": "accelerer", "pourquoi": "La transition écologique est au cœur de tout le programme."}
+        "lisnard": {"option": "pause", "pourquoi": "Suppression des ZFE et de l'ADEME, nucléaire prolongé, « fiscalité écologique à prélèvements constants »."}
       }
     },
     {
@@ -144,7 +144,7 @@
         "renaissance": {"option": "stable", "pourquoi": "Loi de stabilité fiscale sur dix ans, sans hausse d'impôts."},
         "lr": {"option": "baisse_generale", "pourquoi": "Suppression des impôts de production et baisse des prélèvements des ménages."},
         "ps": {"option": "riches", "pourquoi": "Taxation des très hauts patrimoines pour financer la baisse de la CSG."},
-        "ecologistes": {"option": "riches", "pourquoi": "Hausse des impôts des grandes entreprises et des plus riches."}
+        "lisnard": {"option": "baisse_generale", "pourquoi": "Baisse des cotisations, des impôts de production, de l'impôt sur les sociétés ; fin des droits de succession en ligne directe."}
       }
     },
     {
@@ -163,7 +163,7 @@
         "renaissance": {"option": "soixante_quatre", "pourquoi": "Retraite universelle fondée sur la durée de cotisation, sans retour en arrière sur l'âge."},
         "lr": {"option": "plus", "pourquoi": "Âge de départ indexé sur l'espérance de vie."},
         "ps": {"option": "soixante_deux", "pourquoi": "Abrogation de la réforme de 2023, nouvelle réforme fondée sur la pénibilité."},
-        "ecologistes": {"option": "soixante_deux", "pourquoi": "Abrogation de la réforme des retraites de 2023."}
+        "lisnard": {"option": "plus", "pourquoi": "Âge légal à 65 ans, avec une part de capitalisation."}
       }
     },
     {
@@ -181,7 +181,7 @@
         "renaissance": {"option": "autorite", "pourquoi": "« Choc des savoirs », méthode de Singapour en mathématiques, groupes de niveau."},
         "lr": {"option": "autorite", "pourquoi": "Autorité, fondamentaux et apprentissage possible dès 14 ans."},
         "ps": {"option": "moyens", "pourquoi": "Rénovation de 2 800 collèges et lycées, capital formation pour les étudiants."},
-        "ecologistes": {"option": "moyens", "pourquoi": "Financement durable des universités et plus de moyens pour l'école publique."}
+        "lisnard": {"option": "autorite", "pourquoi": "Autorité du professeur, savoirs fondamentaux, libre choix de l'école."}
       }
     },
     {
@@ -199,7 +199,7 @@
         "renaissance": {"option": "inciter", "pourquoi": "« Constitution du travail » et incitations à travailler davantage."},
         "lr": {"option": "inciter", "pourquoi": "Durcissement de l'assurance chômage et allègement des normes."},
         "ps": {"option": "equilibre", "pourquoi": "Réindustrialisation et sécurisation des parcours professionnels."},
-        "ecologistes": {"option": "proteger", "pourquoi": "Plan contre le chômage des jeunes, droits des salariés renforcés."}
+        "lisnard": {"option": "inciter", "pourquoi": "Contrat unique, allocation unique plafonnée, charges négatives pour embaucher des allocataires du RSA."}
       }
     }
   ]

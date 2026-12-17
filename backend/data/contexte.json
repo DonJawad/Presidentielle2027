@@ -1,21 +1,21 @@
 {
-  "date_arrete": "2026-11-08",
+  "date_arrete": "2026-12-17",
   "chiffres": [
     {
-      "valeur": "4,76 %",
+      "valeur": "4,49 %",
       "libelle": "Taux d'emprunt de l'État à 10 ans",
-      "detail": "6 novembre ; pic à 5,14 % le 22 octobre"
+      "detail": "7 décembre ; pic à 5,14 % le 22 octobre"
     },
     {
-      "valeur": "−0,1 %",
+      "valeur": "−0,2 %",
       "libelle": "PIB au troisième trimestre",
-      "detail": "Première estimation de l'Insee"
+      "detail": "Résultats détaillés de l'Insee (27 novembre), après −0,1 % en première estimation"
     },
     {
       "auto": "inflation",
-      "valeur": "3,4 %",
-      "libelle": "Inflation en octobre",
-      "detail": "Plus haut depuis janvier 2024"
+      "valeur": "2,8 %",
+      "libelle": "Inflation en novembre",
+      "detail": "Après 3,4 % en octobre, grâce au recul des prix de l'énergie"
     },
     {
       "valeur": "121,7 %",
@@ -45,5 +45,5 @@
       "prevision": true
     }
   ],
-  "sources": "Insee (PIB du troisième trimestre et inflation d'octobre, estimations provisoires), ministère de l'Économie (projet de budget 2027), Agence France Trésor, BCE (29 octobre), Moody's (23 octobre), marchés obligataires au 6 novembre 2026."
+  "sources": "Insee (PIB du troisième trimestre, résultats détaillés du 27 novembre ; inflation de novembre, résultats définitifs du 11 décembre), ministère de l'Économie (projet de budget 2027), Agence France Trésor (taux à 10 ans du 7 décembre), BCE (29 octobre), Moody's (23 octobre)."
 }

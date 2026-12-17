@@ -1,5 +1,5 @@
 {
-  "date_collecte": "2026-11-16",
+  "date_collecte": "2026-12-17",
   "themes": [
     {
       "id": "pouvoir_achat",
@@ -6411,13 +6411,16 @@
       ]
     },
     "ecologistes": {
+      "nom": "Marine Tondelier",
+      "parti": "Les Écologistes",
+      "couleur": "#22875B",
       "photo": {
         "fichier": "images/candidats/ecologistes.jpg",
         "auteur": "Selbymay",
         "licence": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg"
       },
-      "note": "Le programme compte 66 chapitres et plusieurs centaines de propositions. Sont reprises ici les premières propositions de chaque chapitre.",
+      "note": "Marine Tondelier a retiré sa candidature le 13 décembre 2026 : les adhérents des Écologistes ont choisi à 67 % de soutenir Jean-Luc Mélenchon. Son programme reste consultable ici. Le programme compte 66 chapitres et plusieurs centaines de propositions. Sont reprises ici les premières propositions de chaque chapitre.",
       "sources": [
         {
           "titre": "« Pour une prospérité écologique », programme des Écologistes (juillet 2026, PDF)",
@@ -10371,9 +10374,6 @@
       ]
     },
     "lisnard": {
-      "nom": "David Lisnard",
-      "parti": "Nouvelle Énergie",
-      "couleur": "#009FE3",
       "photo": {
         "fichier": "images/candidats/lisnard.jpg",
         "auteur": "Grégor Sauvagère",

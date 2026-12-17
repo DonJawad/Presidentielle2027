@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-17",
+    "type": "candidat",
+    "titre": "David Lisnard entre dans le classement",
+    "detail": "Troisième des sondages de décembre, le candidat de Nouvelle Énergie est désormais noté, chiffré et comparé comme les autres. Son programme officiel n'est pas encore publié : la fiche s'appuie sur ses annonces."
+  },
+  {
+    "date": "2026-12-17",
+    "type": "candidat",
+    "titre": "Marine Tondelier retire sa candidature",
+    "detail": "Les adhérents des Écologistes ont choisi le 13 décembre, à 67 %, de soutenir Jean-Luc Mélenchon. Elle sort du classement ; son programme reste dans l'onglet Programmes."
+  },
+  {
+    "date": "2026-12-17",
+    "type": "programme",
+    "titre": "Le programme de Gabriel Attal",
+    "detail": "Livret de 74 engagements du 2 décembre : suppression de la CSG sur les revenus du travail, 150 milliards d'économies, retraite sans âge légal. Fiche, notes et chiffrage mis à jour."
+  },
+  {
+    "date": "2026-12-17",
+    "type": "contexte",
+    "titre": "Sondages et débats de décembre",
+    "detail": "Sondages Ipsos et Ifop de décembre, débat sur l'intelligence artificielle du 4 décembre, et date du pourvoi de Marine Le Pen (4 mars 2027)."
+  },
+  {
     "date": "2026-11-17",
     "type": "outil",
     "titre": "Un panier vraiment à vous",

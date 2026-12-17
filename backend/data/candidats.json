@@ -4,7 +4,7 @@
     "nom": "Marine Le Pen",
     "parti": "Rassemblement national",
     "couleur": "#14315C",
-    "remarque": "Condamnée en appel le 7 juillet 2026 à 45 mois d'inéligibilité dont 30 avec sursis, sans exécution provisoire ; le pourvoi en cassation suspend la peine. Le procureur général vise une décision au plus tard début avril 2027, avant l'arrêt de la liste des candidats le 19 mars ou juste après. Jordan Bardella se présente comme son futur Premier ministre, et comme candidat de repli.",
+    "remarque": "Condamnée en appel le 7 juillet 2026 à 45 mois d'inéligibilité dont 30 avec sursis, sans exécution provisoire ; le pourvoi en cassation suspend la peine. Le 16 décembre 2026, la Cour de cassation a refusé de transmettre ses questions prioritaires de constitutionnalité : le pourvoi sera examiné le 4 mars 2027, quinze jours avant l'arrêt de la liste des candidats le 19 mars. Jordan Bardella se présente comme son futur Premier ministre, et comme candidat de repli.",
     "ligne": "Un programme qui promet à la fois un allègement massif des prélèvements sur les ménages et un retour sous 3 % de déficit. Le contre-budget publié le 6 octobre a enfin mis des chiffres sur la table ; leur crédibilité est vivement contestée.",
     "en_bref": [
       "Baisser la TVA sur l'énergie, les carburants et une centaine de produits de base.",
@@ -194,7 +194,7 @@
     "nom": "Jean-Luc Mélenchon",
     "parti": "La France insoumise",
     "couleur": "#C1272D",
-    "remarque": "Nouvelle version du programme « L'Avenir en commun » publiée le 6 novembre 2026 (1 069 mesures, dont 238 nouvelles) et présentée au Bourget le 7 novembre. Le chiffrage complet est annoncé pour début 2027. Hors de toute primaire ; une partie des Écologistes plaide pour un ralliement, leurs adhérents trancheront du 10 au 13 décembre.",
+    "remarque": "Nouvelle version du programme « L'Avenir en commun » publiée le 6 novembre 2026 (1 069 mesures, dont 238 nouvelles) et présentée au Bourget le 7 novembre. Le chiffrage complet est annoncé pour début 2027. Le 13 décembre 2026, les adhérents des Écologistes ont approuvé à 67 % l'accord de coalition conclu avec LFI le 30 novembre : Marine Tondelier retire sa candidature et fait campagne pour lui.",
     "ligne": "La rupture la plus assumée : relance par les salaires et la consommation populaire, refus du remboursement intégral de la dette détenue par la BCE, écologie placée en tête du programme avec une sortie progressive du nucléaire, et désobéissance aux règles européennes qui bloqueraient l'ensemble.",
     "en_bref": [
       "SMIC à 1 700 € net et salaires indexés sur l'inflation.",
@@ -554,12 +554,12 @@
     "nom": "Gabriel Attal",
     "parti": "Renaissance",
     "couleur": "#D98A14",
-    "remarque": "",
-    "ligne": "La ligne de l'offre et de la croissance : baisser le coût du travail, simplifier massivement, investir dans les technologies d'avenir, avec un objectif affiché de doubler le rythme de croissance en dix ans.",
+    "remarque": "Livret « Prenons un temps d'avance » de 74 engagements présenté le 2 décembre 2026, détaillé sur son site de campagne. Il défend une primaire du bloc central et de la droite ; faute d'accord d'ici Noël, il propose de réunir en janvier les candidats qui refusent le RN et LFI.",
+    "ligne": "La ligne de l'offre et de la croissance, avec désormais une grande promesse sur le salaire net : supprimer la CSG sur les revenus du travail, baisser le coût du travail, simplifier, investir dans les technologies d'avenir, et 150 milliards d'économies sur le quinquennat.",
     "en_bref": [
-      "Revenir sur les hausses du coût du travail intervenues depuis 2024.",
-      "200 milliards d'investissement dans l'IA et le quantique d'ici 2040, moitié public, moitié privé.",
-      "Un Code du travail allégé et une loi de stabilité fiscale de dix ans."
+      "Supprimer la CSG sur les revenus du travail : jusqu'à 270 € nets de plus par mois.",
+      "150 milliards d'économies sur le quinquennat, dont une année blanche sur les prestations sociales.",
+      "200 milliards d'investissement dans l'IA et le quantique d'ici 2040, moitié public, moitié privé."
     ],
     "histoire": {
       "positionnement": "Centre. Parti du président Emmanuel Macron.",
@@ -584,6 +584,11 @@
     ],
     "mesures": [
       {
+        "titre": "Supprimer la CSG sur les revenus d'activité (« droit au brut ») : jusqu'à 270 € nets de plus par mois",
+        "explication": "La CSG est prélevée sur le salaire brut, au taux de 9,2 %. Sa suppression sur les revenus du travail augmenterait le salaire net d'autant. Le livret ne dit pas comment remplacer cette recette, qui finance surtout l'Assurance maladie.",
+        "pour_vous": "Gain direct pour tous les salariés, d'autant plus fort que le salaire est élevé. C'est la mesure la plus coûteuse de son programme : la CSG sur les revenus d'activité rapporte de l'ordre de 100 milliards par an."
+      },
+      {
         "titre": "Annuler les hausses du coût du travail intervenues depuis 2024",
         "explication": "Les allègements de cotisations sur les bas salaires ont été rabotés par les budgets successifs. Il s'agit de revenir en arrière.",
         "pour_vous": "Embaucher redevient moins cher, ce qui aide surtout les emplois peu qualifiés. Mais chaque euro de cotisation rendu est un euro de moins pour la Sécurité sociale, à financer ailleurs."
@@ -599,13 +604,13 @@
         "pour_vous": "Plus de souplesse pour les entreprises, au prix d'une protection qui dépendrait davantage de la négociation dans votre branche."
       },
       {
-        "titre": "Un système de retraite universel fondé sur la durée de cotisation",
-        "explication": "Remplacer les régimes actuels par un système unique où c'est le nombre d'années travaillées qui détermine le droit à partir, plutôt qu'un âge couperet.",
+        "titre": "Un système de retraite universel fondé sur la durée de cotisation, sans âge légal, avec un pilier de capitalisation",
+        "explication": "Remplacer les régimes actuels par un système unique, géré par les partenaires sociaux, où c'est le nombre d'années travaillées qui ouvre le droit à partir, plutôt qu'un âge couperet. Chaque enfant recevrait 1 000 € à la naissance, placés pour sa retraite.",
         "pour_vous": "Avantage ceux qui ont commencé tôt, désavantage ceux qui ont fait de longues études. Chantier lourd : la précédente tentative a échoué en 2019-2020."
       },
       {
-        "titre": "Économies sur les agences de l'État, l'organisation territoriale, l'immigration et la contribution européenne ; réduire d'un quart la charge administrative des entreprises",
-        "explication": "Fusionner ou supprimer des opérateurs publics, simplifier le millefeuille administratif, renégocier ce que la France verse à l'Union.",
+        "titre": "150 milliards d'économies sur le quinquennat : agences de l'État, organisation territoriale, année blanche sur les prestations ; réduire d'un quart la charge administrative des entreprises",
+        "explication": "Le livret du 2 décembre chiffre l'année blanche sur les prestations sociales à 8 milliards, sans détailler le reste. Il vise un déficit sous 3 % avant la fin du mandat et l'équilibre des comptes en 2037.",
         "pour_vous": "Ordre de grandeur crédible sur les agences et les collectivités, beaucoup plus incertain sur la contribution européenne, qui résulte d'un accord entre États."
       }
     ],
@@ -613,14 +618,30 @@
     "lecture_neo": "Largement approuvé sur le principe. Le coût du travail est identifié comme le prix qui bloque l'ajustement du marché de l'emploi, la simplification réduit les coûts d'entrée, et la stabilité fiscale réduit l'incertitude qui freine l'investissement. La réserve porte sur le chiffrage : les baisses de recettes sont immédiates et certaines, les économies et la croissance attendues sont lointaines et incertaines.",
     "friction": "La baisse du coût du travail coûte plusieurs milliards dès la première année et doit être compensée, sinon elle creuse le déficit qu'elle prétend combattre. Les 100 milliards d'investissement public n'ont pas de source de financement indiquée, au moment où chaque milliard emprunté coûte plus de 5 %. L'objectif de 2,4 % de croissance par an n'a été atteint par la France sur aucune décennie depuis les années 1970. La réforme systémique des retraites a déjà échoué une fois. Le candidat porte enfin le bilan des dix dernières années, ce que ses concurrents lui rappellent.",
     "scores": {
-      "pouvoir_achat": [10, 11],
-      "finances_publiques": [11, 9],
+      "pouvoir_achat": [13, 7],
+      "finances_publiques": [10, 8],
       "emploi": [14, 10],
       "retraites": [12, 7],
       "industrie_energie": [13, 10],
       "climat": [10, 11]
     },
     "leviers": [
+      {
+        "mesure": "Suppression de la CSG sur les revenus d'activité (« droit au brut »)",
+        "probabilite": 0.3,
+        "note": "Le financement de cette recette d'environ 100 Md€ par an n'est pas indiqué.",
+        "effets": [
+          {"si": {"salarie": true}, "points": 2, "pourquoi": "Votre salaire net augmenterait de 9,2 % du brut, jusqu'à 270 € par mois."},
+          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Moins de prélèvements sur votre revenu d'activité."}
+        ]
+      },
+      {
+        "mesure": "Année blanche sur les prestations sociales (8 Md€)",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"statut": ["retraite", "demandeur_emploi"]}, "points": -1, "pourquoi": "Vos prestations ne seraient pas revalorisées pendant un an, alors que les prix continuent de monter."}
+        ]
+      },
       {
         "mesure": "Annulation des hausses du coût du travail depuis 2024",
         "probabilite": 0.5,
@@ -647,7 +668,7 @@
         ]
       },
       {
-        "mesure": "Retraite universelle fondée sur la durée de cotisation",
+        "mesure": "Retraite universelle fondée sur la durée de cotisation, sans âge légal",
         "probabilite": 0.25,
         "effets": [
           {"si": {"actif": true, "carriere_longue": true}, "points": 2, "pourquoi": "Vous avez commencé tôt : vos années de cotisation vous feraient partir plus tôt."},
@@ -950,145 +971,153 @@
   },
 
   {
-    "id": "ecologistes",
-    "nom": "Marine Tondelier",
-    "parti": "Les Écologistes",
-    "couleur": "#22875B",
-    "remarque": "Candidature en suspens. Les Écologistes ont enterré la primaire de la gauche unie le 21 septembre ; leurs adhérents choisiront du 10 au 13 décembre entre sa candidature et un ralliement. Le 26 octobre, elle s'est dite prête à se retirer en échange d'un accord de gouvernement, d'un accord aux législatives, d'un accord programmatique et d'un accord de campagne.",
-    "ligne": "Le pouvoir d'achat par le salaire minimum, compensé pour les petites entreprises, adossé à une transition écologique présentée comme une politique industrielle plutôt que comme une contrainte.",
+    "id": "lisnard",
+    "nom": "David Lisnard",
+    "parti": "Nouvelle Énergie",
+    "couleur": "#009FE3",
+    "remarque": "Pas encore de programme officiel : ses mesures sont réparties entre le site de Nouvelle Énergie, ses interventions et son meeting de Lyon du 13 décembre 2026. Plusieurs chiffres ont changé en cours de route (11,5 puis 40 milliards sur les impôts de production, 450 000 puis 750 000 postes publics supprimés). Troisième dans les sondages de décembre.",
+    "ligne": "La ligne libérale la plus nette du panel : couper massivement la dépense publique (200 milliards d'euros par an en fin de mandat) et en rendre l'essentiel en salaire net et en baisses d'impôts pour les entreprises.",
     "en_bref": [
-      "SMIC à 2 000 € brut, avec une aide aux petites entreprises.",
-      "Abroger la réforme des retraites de 2023.",
-      "Planification écologique : rénovation, renouvelables, filières bas carbone."
+      "80 milliards d'économies la première année, 200 milliards par an en fin de mandat.",
+      "120 milliards rendus en salaire net par la baisse des cotisations, environ 400 € par mois annoncés.",
+      "Retraite à 65 ans, avec une part de capitalisation obligatoire."
     ],
     "histoire": {
-      "positionnement": "Gauche écologiste.",
+      "positionnement": "Droite libérale.",
       "parti": [
-        "Issu des Verts, fondés en 1984, devenus Europe Écologie Les Verts en 2010 puis Les Écologistes en 2023.",
-        "Marine Tondelier en est la secrétaire nationale depuis décembre 2022.",
-        "N'a jamais accédé au second tour d'une présidentielle ; a participé à plusieurs gouvernements de gauche."
+        "Nouvelle Énergie, mouvement fondé par David Lisnard, longtemps associé aux Républicains.",
+        "Devenu le parti de sa candidature quand il quitte LR, en mars 2026.",
+        "Ses militants viennent surtout de la droite libérale et du monde des élus locaux."
       ],
-      "naissance": "Née le 23 août 1986 à Bois-Bernard (Pas-de-Calais).",
+      "naissance": "Né le 12 mai 1969 à Cannes (Alpes-Maritimes).",
       "reperes": [
-        ["2011–2017", "Assistante parlementaire, notamment de Cécile Duflot."],
-        ["2014", "Élue conseillère municipale d'opposition à Hénin-Beaumont."],
-        ["Depuis 2021", "Conseillère régionale des Hauts-de-France."],
-        ["2022", "Candidate aux législatives dans le Pas-de-Calais, battue au second tour par Marine Le Pen."],
-        ["Décembre 2022", "Élue secrétaire nationale du parti, avec 90,8 % des voix au second tour."]
+        ["2001", "Adjoint au maire de Cannes, Bernard Brochand."],
+        ["Depuis 2014", "Maire de Cannes, réélu en 2020."],
+        ["Depuis 2021", "Président de l'Association des maires de France (AMF)."],
+        ["Mars 2026", "Quitte Les Républicains et annonce sa candidature sur France 2."],
+        ["Décembre 2026", "Troisième des intentions de vote, entre 13,5 et 23 % selon les instituts et les hypothèses."]
       ],
-      "presidentielles": "Première candidature à la présidentielle, en attente du vote des adhérents de décembre 2026."
+      "presidentielles": "Première candidature à la présidentielle."
     },
     "liens": [
-      {"type": "pdf", "titre": "« Pour une prospérité écologique », programme des Écologistes", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"},
-      {"type": "parti", "titre": "Site des Écologistes", "url": "https://lesecologistes.fr/"}
+      {"type": "programme", "titre": "Le programme de Nouvelle Énergie", "url": "https://www.unenouvelleenergie.fr/notre-programme/"},
+      {"type": "parti", "titre": "Site de Nouvelle Énergie", "url": "https://www.unenouvelleenergie.fr/"}
     ],
     "mesures": [
       {
-        "titre": "Porter le SMIC à 2 000 euros brut, avec un plan d'aide aux TPE et PME",
-        "explication": "Relever le salaire minimum par décret, et compenser aux très petites entreprises le surcoût qu'elles ne peuvent pas absorber.",
-        "pour_vous": "Hausse directe pour les salariés au minimum, et par ricochet pour ceux juste au-dessus. Mais la compensation aux TPE transforme une hausse de salaire privée en dépense publique, qu'il faut financer."
+        "titre": "80 milliards d'euros d'économies la première année, puis au moins 200 milliards par an en fin de mandat",
+        "explication": "Après une revue générale de la dépense. Objectif : faire passer la dépense publique sous 50 % du PIB en dix ans, soit 8 points de moins. Les pistes citées : moins de postes publics, la moitié des agences de l'État supprimées, les aides aux entreprises réduites « au maximum », cinq ans de résidence pour les allocations non contributives (8 milliards annoncés).",
+        "pour_vous": "C'est l'effort le plus lourd du panel, environ cinq fois le rythme annuel de Bruno Retailleau en fin de mandat. Aucun document ne dit poste par poste quelles dépenses disparaîtraient."
       },
       {
-        "titre": "Abroger la réforme des retraites de 2023",
-        "explication": "Retour à l'âge de départ antérieur.",
-        "pour_vous": "Même effet et même coût que dans les autres programmes de gauche : plusieurs milliards par an à financer."
+        "titre": "120 milliards rendus en salaire net : baisse des cotisations et CSG des actifs alignée sur celle des retraités",
+        "explication": "60 % des économies financeraient une baisse des cotisations sociales, soit « environ 400 euros net de plus par mois » en moyenne à terme, selon le candidat. La CSG sur les salaires passerait de 9,2 % à 6,6 %.",
+        "pour_vous": "La promesse de pouvoir d'achat la plus forte du panel pour les salariés. Elle n'arrive que si les économies sont faites d'abord : sinon, c'est autant de déficit en plus."
       },
       {
-        "titre": "Planification écologique et politique industrielle de la transition",
-        "explication": "Orienter l'investissement public et privé vers la rénovation, les renouvelables et les filières bas carbone.",
-        "pour_vous": "Avec un Brent remonté au-dessus de 110 $ et un gazole en hausse de 44 % sur un an, chaque point de dépendance au pétrole importé en moins est un gain de pouvoir d'achat et de sécurité. C'est l'argument le plus fort du programme en 2026."
+        "titre": "40 milliards de baisse des impôts de production, suppression de la C3S, impôt sur les sociétés à 20 %",
+        "explication": "Les impôts de production sont payés par les entreprises avant tout bénéfice. Le programme écrit parlait de 11,5 milliards ; le candidat annonce désormais 40 milliards. L'impôt sur les sociétés passerait de 25 % à 20 %.",
+        "pour_vous": "Gain net surtout pour les entreprises moyennes et grandes et pour l'industrie. Les très petites entreprises paient peu de ces impôts."
       },
       {
-        "titre": "Une présidence tournée vers les petites et moyennes entreprises",
-        "explication": "Réorienter les aides publiques des grands groupes vers le tissu de PME.",
-        "pour_vous": "Redistribution de l'aide publique existante plutôt que dépense nouvelle, donc à coût budgétaire limité."
+        "titre": "Retraite à 65 ans, une part de capitalisation obligatoire et les pensions les plus élevées moins revalorisées",
+        "explication": "Trois points de cotisation sur environ 28 iraient vers une capitalisation collective, organisée par branche. Les pensions au-dessus de 2 000 à 2 200 € par mois seraient moins revalorisées certaines années, et l'abattement fiscal de 10 % des retraités supprimé.",
+        "pour_vous": "Un départ plus tard pour les actifs, une épargne retraite à votre nom en plus. Les cotisations envoyées vers la capitalisation manquent pour payer les pensions actuelles : c'est le coût de la transition."
+      },
+      {
+        "titre": "Contrat de travail unique, durée du travail fixée par accord d'entreprise, allocation sociale unique",
+        "explication": "Fusion du CDI et du CDD pour les nouvelles embauches, avec des indemnités qui montent avec l'ancienneté. Les entreprises pourraient déroger à la durée légale par accord. Les aides seraient regroupées et plafonnées pour qu'un temps plein au SMIC rapporte au moins 500 € de plus.",
+        "pour_vous": "Plus de souplesse pour embaucher, moins de protection en début de contrat. Le plafond de l'allocation unique n'est pas chiffré."
+      },
+      {
+        "titre": "Suppression des droits de succession en ligne directe et de l'impôt sur la fortune immobilière",
+        "explication": "Plus aucun impôt sur ce que l'on transmet à ses enfants, sans plafond, et des donations « massivement libéralisées ». Ces mesures ne sont pas chiffrées par le candidat.",
+        "pour_vous": "Gain important pour les familles qui ont un patrimoine à transmettre, nul pour les autres. Ces deux impôts rapportent de l'ordre de 10 à 14 milliards par an."
       }
     ],
-    "lecture_keynes": "Programme largement compatible. La hausse du salaire minimum soutient la demande des ménages qui consomment le plus, et l'investissement dans la transition est de la dépense publique à fort multiplicateur qui construit du capital productif. Un keynésien avertirait toutefois que relever le salaire minimum pendant un choc d'offre, alors que les entreprises absorbent déjà une hausse de leurs coûts énergétiques, concentre la pression sur les marges des plus petites d'entre elles.",
-    "lecture_neo": "Rejet sur le salaire minimum, qui est vu comme le cas d'école du prix administré : au-dessus de la productivité des travailleurs les moins qualifiés, il supprime leurs emplois plutôt qu'il n'augmente leurs revenus. La compensation aux TPE est analysée comme un aveu de ce mécanisme. En revanche, la réduction de la dépendance énergétique importée est reconnue comme un gain d'offre réel, et le recentrage des aides publiques vers les PME comme une amélioration de leur allocation.",
-    "friction": "Le coût de la compensation aux TPE n'est pas chiffré et conditionne tout l'équilibre. Le relèvement du SMIC comprime aussi la grille salariale : les salariés situés juste au-dessus se retrouvent rattrapés, ce qui déclenche des négociations de branche en cascade et renchérit l'ensemble de la masse salariale bien au-delà du seul SMIC. S'y ajoute le coût de l'abrogation des retraites. Enfin, la candidature elle-même n'est pas acquise : elle dépend du vote des adhérents de décembre.",
+    "lecture_keynes": "Critique très sévère. Retirer 200 milliards de dépense publique par an, soit près de 7 points de PIB, provoquerait une forte contraction de l'activité, même si 160 milliards sont rendus en baisses de prélèvements : les ménages modestes, qui dépensent tout ce qu'ils reçoivent, perdent des services et des prestations, quand les baisses d'impôts profitent davantage à ceux qui épargnent. La suppression des droits de succession renforcerait la concentration du patrimoine.",
+    "lecture_neo": "Le programme le plus proche de cette grille. Baisser fortement les prélèvements sur le travail augmente l'offre de travail et la compétitivité, et la baisse de la dépense publique libère des ressources pour le secteur privé. La capitalisation partielle rapproche la France de ses voisins du Nord. Réserve : rendre 160 des 200 milliards avant d'avoir réalisé les économies ferait monter le déficit au début du mandat.",
+    "friction": "Aucun pays de l'OCDE n'a réduit sa dépense publique de 8 points de PIB en dix ans sans crise majeure : la Suède et le Canada l'ont fait dans les années 1990, sur fond de croissance et de dévaluation. Le passage à la capitalisation suppose de financer en même temps les pensions actuelles. Supprimer la moitié des agences et réformer le statut des fonctionnaires par ordonnances demande une loi d'habilitation, donc une majorité à l'Assemblée. Les chiffres ont varié au fil des annonces, et le programme complet n'est pas publié.",
     "scores": {
-      "pouvoir_achat": [15, 7],
-      "finances_publiques": [7, 6],
-      "emploi": [11, 8],
-      "retraites": [13, 7],
-      "industrie_energie": [13, 10],
-      "climat": [18, 11]
+      "pouvoir_achat": [14, 5],
+      "finances_publiques": [15, 5],
+      "emploi": [14, 9],
+      "retraites": [11, 8],
+      "industrie_energie": [13, 9],
+      "climat": [6, 9]
     },
     "leviers": [
       {
-        "mesure": "SMIC à 2 000 € brut",
+        "mesure": "120 Md€ de baisse des cotisations : environ 400 € nets de plus par mois annoncés",
+        "probabilite": 0.25,
+        "note": "Seulement si les économies sont faites : le candidat présente la baisse comme leur contrepartie.",
+        "effets": [
+          {"si": {"salarie": true}, "points": 3, "pourquoi": "Hausse de votre salaire net, de l'ordre de 400 € par mois en moyenne selon le candidat."},
+          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Moins de cotisations sur votre revenu."}
+        ]
+      },
+      {
+        "mesure": "Retraite à 65 ans et 3 points de cotisation en capitalisation",
         "probabilite": 0.45,
-        "calcul": {"type": "smic", "cible_brut": 2000},
         "effets": [
-          {"si": {"salarie": true, "revenu_smic": [null, 1.08]}, "points": 3, "pourquoi": "Hausse directe de votre salaire."},
-          {"si": {"salarie": true, "revenu_smic": [1.08, 1.3]}, "points": 1, "pourquoi": "Effet de rattrapage sur les salaires proches du SMIC."},
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe"]}, "points": -1, "pourquoi": "Hausse de votre masse salariale, en partie compensée par l'aide annoncée pour les petites entreprises."},
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": -2, "pourquoi": "Hausse de votre masse salariale ; l'aide annoncée vise surtout les plus petites structures."},
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": -1, "pourquoi": "Hausse de la masse salariale, plus facile à absorber pour une grande entreprise."}
+          {"si": {"actif": true, "age": [45, 62]}, "points": -2, "pourquoi": "Votre départ serait repoussé à 65 ans."},
+          {"si": {"actif": true, "age": [null, 45]}, "points": -1, "pourquoi": "Départ à 65 ans, compensé en partie par une épargne retraite à votre nom."},
+          {"si": {"statut": ["etudiant", "alternant"]}, "points": -1, "pourquoi": "Départ à 65 ans, compensé en partie par une épargne retraite à votre nom."}
         ]
       },
       {
-        "mesure": "Abrogation de la réforme des retraites de 2023",
-        "probabilite": 0.3,
-        "effets": [
-          {"si": {"actif": true, "age": [45, 62]}, "points": 2, "pourquoi": "Retour sur le report de l'âge légal."},
-          {"si": {"actif": true, "age": [30, 45]}, "points": 1, "pourquoi": "Départ plus tôt, si la mesure tient jusqu'à votre retraite."}
-        ]
-      },
-      {
-        "mesure": "Planification écologique : rénovation et sortie des énergies fossiles",
-        "probabilite": 0.4,
-        "effets": [
-          {"si": {"chauffage": ["gaz", "fioul"], "logement": ["proprietaire", "accedant"]}, "points": 2, "pourquoi": "Aides pour rénover et changer de chauffage, facture fossile réduite."},
-          {"si": {"chauffage": ["gaz", "fioul"], "logement": ["locataire"]}, "points": 1, "pourquoi": "Rénovation des logements loués, charges réduites."}
-        ]
-      },
-      {
-        "mesure": "Aides publiques réorientées vers les TPE et PME",
+        "mesure": "Pensions élevées moins revalorisées, fin de l'abattement fiscal de 10 % des retraités",
         "probabilite": 0.5,
         "effets": [
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 2, "pourquoi": "Votre entreprise deviendrait prioritaire pour les aides publiques."},
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": -1, "pourquoi": "Les aides publiques iraient d'abord aux plus petites entreprises que la vôtre."},
-          {"si": {"statut": ["independant", "auto_entrepreneur"]}, "points": 1, "pourquoi": "Accès facilité aux aides publiques."}
+          {"si": {"statut": ["retraite"], "revenu_net": [2000, null]}, "points": -2, "pourquoi": "Votre pension serait moins revalorisée certaines années, et votre impôt augmenterait avec la fin de l'abattement."},
+          {"si": {"statut": ["retraite"], "revenu_net": [null, 2000]}, "points": -1, "pourquoi": "Si vous payez l'impôt sur le revenu, la fin de l'abattement de 10 % l'augmenterait."}
+        ]
+      },
+      {
+        "mesure": "Baisse de 40 Md€ des impôts de production, C3S supprimée, impôt sur les sociétés à 20 %",
+        "probabilite": 0.45,
+        "effets": [
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["pme"]}, "points": 2, "pourquoi": "Moins d'impôts avant même de faire un bénéfice, et un impôt sur les sociétés plus bas."},
+          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti", "grande"]}, "points": 3, "pourquoi": "Les impôts de production et la C3S pèsent surtout sur les grandes entreprises : votre gain serait le plus fort."}
+        ]
+      },
+      {
+        "mesure": "Suppression des droits de succession en ligne directe et de l'IFI",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"patrimoine": ["eleve"]}, "points": 2, "pourquoi": "Vos enfants hériteraient sans impôt, et l'IFI disparaîtrait."},
+          {"si": {"patrimoine": ["moyen"]}, "points": 1, "pourquoi": "Vos enfants hériteraient sans impôt."}
+        ]
+      },
+      {
+        "mesure": "Contrat de travail unique et durée du travail fixée par accord d'entreprise",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"statut": ["demandeur_emploi"]}, "points": 1, "pourquoi": "Les entreprises embaucheraient plus facilement."},
+          {"si": {"statut": ["salarie_prive"]}, "points": -1, "pourquoi": "Moins de protection en cas de rupture pour les nouveaux contrats, et une durée du travail qui pourrait changer par accord."}
+        ]
+      },
+      {
+        "mesure": "Moins de postes publics, contrats généralisés hors fonctions régaliennes",
+        "probabilite": 0.3,
+        "note": "Le nombre a varié : 450 000 postes en moins, puis 750 000 supprimés dont 300 000 agents réaffectés.",
+        "effets": [
+          {"si": {"statut": ["fonctionnaire"]}, "points": -3, "pourquoi": "Moins de recrutements, des postes supprimés ou réaffectés, et la fin du statut pour une partie des agents."}
+        ]
+      },
+      {
+        "mesure": "Suspension des certificats d'économies d'énergie sur les carburants, suppression des ZFE",
+        "probabilite": 0.5,
+        "effets": [
+          {"si": {"voiture": ["quotidienne"]}, "points": 1, "pourquoi": "Le carburant baisserait pendant six mois (17 centimes par litre selon le candidat), et les zones à faibles émissions disparaîtraient."}
         ]
       },
       {
         "mesure": "Écart de financement",
         "probabilite": 0.4,
-        "note": "Le coût de la compensation aux TPE et de l'abrogation des retraites n'est pas chiffré.",
+        "note": "Les 200 Md€ d'économies ne sont pas détaillés poste par poste, et 160 Md€ sont rendus en baisses de prélèvements.",
         "effets": [
-          {"si": {}, "points": -1, "pourquoi": "Une partie du programme reste à financer."},
-          {"si": {"primo_accedant": true}, "points": -1, "pourquoi": "Un déficit plus lent à se réduire pèse sur les taux de crédit."}
-        ]
-      },
-      {
-        "mesure": "Hausse des impôts des grandes entreprises (« pacte fiscal vert »)",
-        "probabilite": 0.5,
-        "effets": [
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["grande"]}, "points": -2, "pourquoi": "Votre entreprise paierait davantage d'impôts."},
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["eti"]}, "points": -1, "pourquoi": "Votre entreprise pourrait être concernée par la hausse."}
-        ]
-      },
-      {
-        "mesure": "Prêt à taux zéro pour les PME qui réduisent leur pollution",
-        "probabilite": 0.5,
-        "effets": [
-          {"si": {"statut": ["chef_entreprise"], "taille_entreprise": ["tpe", "pme"]}, "points": 1, "pourquoi": "Vous pourriez financer à 0 % vos investissements pour moins polluer."}
-        ]
-      },
-      {
-        "mesure": "Banque nationale des stages et des alternances, logements étudiants",
-        "probabilite": 0.5,
-        "effets": [
-          {"si": {"statut": ["etudiant", "alternant"]}, "points": 1, "pourquoi": "Trouver un stage, une alternance et un logement deviendrait plus facile."}
-        ]
-      },
-      {
-        "mesure": "Financement durable des universités publiques",
-        "probabilite": 0.5,
-        "effets": [
-          {"si": {"etudes": ["universite"]}, "points": 1, "pourquoi": "Plus de moyens pour votre université."}
+          {"si": {}, "points": -1, "pourquoi": "Si les économies arrivent moins vite que les baisses de prélèvements, le déficit et les taux d'intérêt montent."}
         ]
       }
     ]

@@ -36,8 +36,8 @@ def test_les_mesures_suivent_le_statut_et_la_taille():
     assert "Chèque-formation de 200 à 300 € par mois pour les apprentis" in _mesures(alternant, "rn")
     grande = profil.recommander(Profil(**{**BASE, "statut": "chef_entreprise", "taille_entreprise": "grande"}).model_dump())
     tpe = profil.recommander(Profil(**{**BASE, "statut": "chef_entreprise", "taille_entreprise": "tpe"}).model_dump())
-    assert "Hausse des impôts des grandes entreprises (« pacte fiscal vert »)" in _mesures(grande, "ecologistes")
-    assert "Hausse des impôts des grandes entreprises (« pacte fiscal vert »)" not in _mesures(tpe, "ecologistes")
+    assert "Baisse de 40 Md€ des impôts de production, C3S supprimée, impôt sur les sociétés à 20 %" in _mesures(grande, "lisnard")
+    assert "Baisse de 40 Md€ des impôts de production, C3S supprimée, impôt sur les sociétés à 20 %" not in _mesures(tpe, "lisnard")
 
 
 def test_accord_parfait_avec_les_positions_d_un_candidat():
