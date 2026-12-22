@@ -1,252 +1,317 @@
-# Comparateur des programmes économiques — présidentielle 2027
+# Présidentielle 2027 : le comparateur économique
 
-Application locale qui compare les programmes économiques des candidats à la
-présidentielle française de 2027, avec trois entrées : une note nationale dont
-**vous** fixez les priorités, une recommandation adaptée à votre situation
-personnelle, et un suivi quotidien des matières premières qui pèsent sur le
-budget des ménages.
+Une application web qui compare les programmes économiques des candidats à la
+présidentielle française de 2027, sans dire pour qui voter. Elle répond à trois
+questions :
 
-Données arrêtées au **8 novembre 2026**. Premier tour le **18 avril 2027**.
+- **Que proposent-ils ?** Les mesures expliquées simplement, avec leurs sources et leur coût estimé.
+- **Que valent ces programmes ?** Une note sur 20, dont vous choisissez les priorités.
+- **Qu'est-ce que ça change pour moi ?** Un calcul selon votre situation et vos idées.
 
-## Démarrer
+Données à jour au **17 décembre 2026**. Premier tour le **18 avril 2027**.
 
-Python 3.10 ou plus récent requis (`python3 --version` pour vérifier), et une
-base **PostgreSQL** (voir [Base de données](#base-de-données) pour en obtenir une).
+**Sommaire** : [Lancer l'application](#lancer-lapplication) ·
+[Ce qu'on y trouve](#ce-quon-y-trouve) ·
+[Comment ça marche](#comment-ça-marche) ·
+[Les calculs](#les-calculs) ·
+[Modifier les données](#modifier-les-données) ·
+[Mises à jour automatiques](#mises-à-jour-automatiques) ·
+[Base de données](#base-de-données) ·
+[Mettre en ligne](#mettre-en-ligne) ·
+[Tests](#tests) ·
+[En cas de problème](#en-cas-de-problème) ·
+[Limites](#limites)
 
-**Mac / Linux**, depuis le dossier `presidentielle2027` :
+## Lancer l'application
+
+Il faut **Python 3.10 ou plus récent** et l'adresse d'une base **PostgreSQL**.
+Dans l'équipe, c'est celle de la branche **dev** du projet Neon (bouton
+**Connect**). Sinon, voir [Obtenir une base](#obtenir-une-base).
+
+### 1. Installer (une seule fois)
+
+Depuis le dossier du projet, sur Mac ou Linux :
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export DATABASE_URL="adresse-de-la-base"   # Neon : bouton Connect, branche dev
-python3 -m uvicorn backend.main:app --reload --reload-include '*.json'
 ```
 
-**Windows** (PowerShell) :
+Sur Windows (PowerShell) :
 
-```bash
+```powershell
 python -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # si l'exécution de scripts est désactivée
 .venv\Scripts\activate
 pip install -r requirements.txt
-$env:DATABASE_URL = "adresse-de-la-base"   # Neon : bouton Connect, branche dev
-python -m uvicorn backend.main:app --reload --reload-include "*.json"
 ```
 
-Au premier démarrage, l'application crée ses tables et y importe les fichiers
-de `backend/data`.
+Si Windows refuse d'activer l'environnement, lancer d'abord
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-Puis ouvrir **http://127.0.0.1:8000**. Le terminal doit rester ouvert tant
-qu'on utilise l'app.
+### 2. Indiquer la base (une seule fois)
 
-Les fois suivantes, seules l'activation (`source .venv/bin/activate`) et la
-dernière commande sont nécessaires.
+Créer un fichier nommé `.env` à la racine du projet, avec cette seule ligne :
 
-> Pour partager le projet, n'envoyez pas les dossiers `.venv` et `cache` : ils
-> sont propres à votre machine et se recréent avec les commandes ci-dessus.
-> L'adresse de la base (`DATABASE_URL`) contient un mot de passe : ne la mettez
-> pas dans un fichier du dépôt.
+```
+DATABASE_URL="postgresql://utilisateur:motdepasse@hote/base?sslmode=require"
+```
 
-> N'ouvrez pas `frontend/index.html` directement : la page a besoin du serveur
-> pour ses calculs. L'application le dit clairement si vous le faites.
+Garder les guillemets et ne mettre aucun espace autour du `=`. Cette adresse
+contient un mot de passe : `.env` est ignoré par git, il ne doit jamais être
+envoyé sur GitHub.
 
-Documentation interactive de l'API : http://127.0.0.1:8000/docs
+### 3. Démarrer
 
-## Les sections
+```bash
+source .venv/bin/activate        # Windows : .venv\Scripts\activate
+python -m uvicorn backend.main:app --reload --reload-include '*.json' --env-file .env
+```
 
-| Section | Contenu |
+Ouvrir **http://127.0.0.1:8000** et laisser le terminal ouvert. Au premier
+démarrage, l'application crée ses tables et y importe les données.
+
+Les fois suivantes, l'étape 3 suffit. Après un `git pull`, relancer aussi
+`pip install -r requirements.txt` si `requirements.txt` a changé.
+
+## Ce qu'on y trouve
+
+| Onglet | Contenu |
 |---|---|
-| **Accueil** | Les candidats, les chiffres de l'économie mis à jour deux fois par jour, ce qui a changé récemment |
-| **La situation** | L'état de l'économie française sans détour : taux, croissance, inflation, budget, choc pétrolier, et les deux grilles de lecture (keynésienne et néoclassique) |
-| **Les programmes** | Un portrait par candidat ; un clic ouvre toutes ses propositions, rangées par thématique et expliquées simplement. Pour les sept principaux : les comptes du programme (fourchette basse, centrale, haute) et la projection du déficit et de la dette jusqu'en 2032 |
-| **Histoire** | Un portrait par candidat, puis six rubriques : son parti, d'où il vient (milieu social), ses études, ses métiers, son parcours politique et son actualité, avec les sources. Factuel, sans jugement |
-| **Le classement** | Notes sur 20, avec **vos** pondérations. Six curseurs, un arbitrage intérêt/faisabilité |
-| **Mon profil** | Quatre étapes, ou un profil type (salarié, alternant, auto-entrepreneur, chef d'entreprise selon la taille…), puis votre avis sur les dix sujets qui inquiètent le plus les Français : le programme le plus favorable pour vous, mesure par mesure, et le plus proche de vos idées. Résultat partageable par lien |
-| **Les sondages** | Un sous-onglet par institut (Ifop, Harris Interactive, Elabe) : classement des intentions de vote, plus fortes évolutions sur 1, 6 ou 12 mois, courbes, et projection si la tendance se poursuivait jusqu'au vote |
-| **Débattre** | Se placer sur une affirmation, lire d'abord le camp d'en face, se replacer. Proposer ou rejoindre une rencontre, en vrai ou en ligne. Animer un débat autour d'une table |
-| **Les prix** | L'inflation (Insee), votre panier et votre inflation personnelle, le prix de 26 produits selon l'enseigne (E.Leclerc, Carrefour, Intermarché, Super U, Lidl, Auchan, via Open Prices), les prix à la pompe, pétrole, gaz, blé, café, cacao, change |
-| **La méthode** | Comment les notes sont construites, et surtout ce qu'elles ne disent pas |
+| **À la une** | Les candidats, les chiffres clés de l'économie, ce qui a changé récemment |
+| **La situation** | L'état de l'économie française, lu avec deux grilles : keynésienne et néoclassique |
+| **Les programmes** | Les propositions de 28 personnalités, par thème. Pour les candidats du classement : le coût du programme et son effet sur le déficit et la dette jusqu'en 2032 |
+| **Portraits** | Origines, études, métiers, parcours politique et actualité de chacun, avec les sources |
+| **Le classement** | Les notes sur 20, avec vos propres priorités |
+| **Pour moi** | Votre situation et votre avis sur dix sujets, puis le programme le plus favorable, mesure par mesure |
+| **Sondages** | Les intentions de vote de l'Ifop, de Harris Interactive et d'Elabe, et leur évolution |
+| **Débats** | Se placer sur une affirmation, lire le camp d'en face, se replacer ; organiser une rencontre ; revoir les débats télévisés |
+| **Les prix** | L'inflation, votre panier, les prix par enseigne, les carburants et les matières premières |
+| **Méthode** | Comment les notes sont construites, et ce qu'elles ne disent pas |
 
-Les mots techniques (spread, OAT, flat tax…) sont soulignés : un survol ou un
-appui affiche leur définition. Un bouton bascule entre mode clair et sombre.
+Sept candidats sont notés et comparés : Gabriel Attal, Raphaël Glucksmann,
+Marine Le Pen, David Lisnard, Jean-Luc Mélenchon, Édouard Philippe et Bruno
+Retailleau.
+
+## Comment ça marche
+
+```
+Sources publiques ──► collecte ──┐
+(BCE, Eurostat, Insee…)          ├──► PostgreSQL ──► API FastAPI ──► navigateur
+backend/data/*.json ──► contrôle ┘                   (calculs)       (affichage)
+```
+
+- **Le navigateur affiche** : HTML, CSS et JavaScript, sans framework.
+- **Python calcule** : notes, profil, chiffrage et tendances des sondages.
+- **PostgreSQL conserve** : programmes, prix, sondages et messages des visiteurs.
+
+| Dossier | Rôle |
+|---|---|
+| `backend/main.py` | Le serveur et toutes les adresses de l'API |
+| `backend/notation.py`, `profil.py`, `chiffrage.py` | Les calculs |
+| `backend/indicateurs.py`, `matieres.py`, `conso.py`, `enseignes.py`, `sondages.py` | La collecte, une source par module |
+| `backend/editorial.py`, `validation.py` | Le contrôle des fichiers JSON et leur import dans la base |
+| `backend/data/` | Les données écrites à la main |
+| `frontend/` | L'interface |
+| `tests/` | Les tests |
+| `docs/ARBORESCENCE.md` | La documentation détaillée, fichier par fichier |
+
+L'API se teste directement dans le navigateur : http://127.0.0.1:8000/docs.
+
+## Les calculs
+
+**Note du classement.** Chaque candidat a deux notes sur 20 pour chacun des six
+thèmes : l'intérêt pour les Français et la faisabilité.
+
+```
+note du thème = α × intérêt + (1 − α) × faisabilité
+note finale   = moyenne des thèmes, pondérée par vos priorités
+```
+
+**Note « Pour moi ».** Chaque mesure rapporte ou coûte des points selon votre
+situation, multipliés par la probabilité qu'elle soit appliquée. Le résultat est
+combiné avec la proximité entre vos idées et celles du candidat.
+
+```
+note personnelle = 10 + échelle × somme (points × probabilité), entre 0 et 20
+note finale      = β × note personnelle + (1 − β) × proximité des idées
+```
+
+**Coût des programmes.** Trois scénarios (prudent, central, favorable), puis une
+projection du déficit et de la dette. Ce calcul ignore l'effet des mesures sur la
+croissance.
+
+**Sondages.** La projection prolonge la tendance récente. Ce n'est pas une prévision.
+
+Les notes d'intérêt et de faisabilité, les points et les probabilités sont des
+**jugements** : ils sont tous dans `candidats.json`, où chacun peut les lire et
+les discuter.
 
 ## Modifier les données
 
-Tout ce qui est discutable est dans `backend/data/` :
+Tout se passe dans `backend/data/` :
 
-| Fichier | Contenu |
+| Pour changer… | Fichier |
 |---|---|
-| `candidats.json` | Candidats, mesures, « en bref », histoire, liens officiels, notes, leviers du moteur de profil |
-| `themes.json` | Les six sujets et leur poids par défaut |
-| `parametres.json` | SMIC, TVA, prix de repli du gazole, échelles de notation |
-| `contexte.json` | Chiffres clés et trajectoire de dette |
-| `profils_types.json` | Les quatre profils préremplis |
-| `matieres.json` | Tickers, conversions, textes d'impact |
-| `frontend/glossaire.json` | Les mots expliqués au survol |
+| Un candidat du classement : mesures, notes, effets selon le profil | `candidats.json` |
+| Les propositions détaillées, par thème | `programmes.json` |
+| Le coût d'un programme | `chiffrage.json` |
+| Un portrait | `parcours.json` |
+| La position des candidats sur les dix sujets | `sujets.json` |
+| Les chiffres clés de l'économie | `contexte.json` |
+| Les thèmes et leur poids par défaut | `themes.json` |
+| Le SMIC, la TVA, les échelles de notation | `parametres.json` |
+| Les affirmations à débattre | `debats.json` |
 
-Les fichiers JSON restent la source : on les modifie à la main et on les
-versionne avec git. Au démarrage, le serveur compare leur empreinte à celle du
-dernier import ; s'ils ont changé, il les contrôle puis importe
-`candidats.json`, `programmes.json` et `parcours.json` dans PostgreSQL. Avec
-`--reload-include '*.json'`, le serveur redémarre tout seul à chaque
-enregistrement : **modifiez, rechargez la page, c'est pris en compte**. Les
-petits fichiers de réglages (thèmes, paramètres, sujets…) restent lus en JSON.
+Les définitions affichées au survol sont dans `frontend/glossaire.json`, les
+débats télévisés dans `frontend/debats_tele.json`.
 
-Vérifier la cohérence après modification :
+Pour publier une modification :
 
-```bash
-python3 -m backend.validation
-```
+1. Modifier le fichier. Avec la commande de démarrage ci-dessus, le serveur
+   redémarre seul : il suffit de recharger la page.
+2. Ajouter une entrée dans `journal.json` et augmenter `numero` dans `version.json`.
+3. Vérifier : `python -m backend.validation`, puis `python -m pytest`.
+4. Pousser sur `main`. Le site en ligne se met à jour tout seul.
 
-Le serveur lance cette vérification avant chaque import et refuse de démarrer
-sur des données incohérentes, en indiquant le fichier et la ligne en cause. La
-base garde alors la version précédente.
+Si les données sont incohérentes, le serveur refuse de démarrer et indique ce
+qu'il faut corriger. La base garde la version précédente.
+
+Les étapes pour ajouter ou retirer un candidat sont dans
+[`docs/ARBORESCENCE.md`](docs/ARBORESCENCE.md).
 
 ## Mises à jour automatiques
 
-Tant que le serveur tourne, tout se met à jour **deux fois par jour (8 h et
-18 h)**, et à chaque ouverture de la page si une échéance a été manquée :
+Les chiffres se mettent à jour **à 8 h et à 18 h** tant que le serveur tourne.
+Une mise à jour manquée est rattrapée à l'ouverture de la page.
 
-| Quoi | D'où | Comment |
-|---|---|---|
-| Indicateurs (taux, inflation, chômage, PIB, dette, CAC 40, euro) | BCE, Eurostat, Yahoo Finance | Automatique |
-| Prix (carburants, énergie, alimentation) | Yahoo Finance, data.economie.gouv.fr | Automatique |
-| Programmes, candidats, contexte, débats | Le dépôt du projet | Automatique dès qu'une nouvelle version y est publiée |
+| Données | Source |
+|---|---|
+| Taux, inflation, chômage, croissance, dette | BCE, Eurostat |
+| CAC 40, euro, pétrole, gaz, blé, café, cacao | Yahoo Finance |
+| Prix à la pompe | data.economie.gouv.fr |
+| Prix de détail et inflation | Insee |
+| Prix par enseigne | Open Prices (Open Food Facts) |
+| Sondages | Wikipédia |
 
-Les programmes ne sont pas réécrits par une machine : quelqu'un corrige
-`backend/data`, augmente le numéro de `version.json` et pousse. Chaque
-installation récupère alors la nouvelle version, la contrôle, et l'utilise.
-Vos fichiers locaux ne sont jamais modifiés.
+Si une source tombe en panne, les autres continuent et la dernière valeur connue
+reste affichée.
 
-```bash
-python3 -m backend.indicateurs   # vérifier chaque source d'indicateur
-python3 -m backend.collecte      # tout mettre à jour maintenant
-```
+**Les programmes et les candidats ne se mettent pas à jour seuls** : quelqu'un
+les relit et les corrige dans `backend/data`. Les autres copies du projet
+récupèrent ensuite la nouvelle version automatiquement.
 
-Pour désactiver : `P2027_SANS_SYNCHRO=1` (garder strictement les fichiers
-locaux) ou `P2027_SANS_COLLECTE=1` (aucun téléchargement).
-
-Si le serveur ne tourne pas en continu, une ligne de `crontab -e` garde
-l'historique des prix à la pompe sans trou :
-
-```
-30 7 * * * cd /chemin/vers/presidentielle2027 && /usr/bin/python3 -m backend.collecte >> cache/collecte.log 2>&1
-```
-
-## Mettre en ligne
-
-Lancée sur votre ordinateur, l'application n'est visible que par vous. Pour la
-partager (une classe, des amis), on l'héberge sur Render, gratuitement.
-
-### Sur Render (gratuit, une seule fois)
-
-1. Créer un compte sur [render.com](https://render.com) avec « Sign in with GitHub ».
-2. **New** → **Blueprint** → choisir le dépôt `Presidentielle2027` → **Apply**.
-   Render lit `render.yaml`, construit l'image avec le `Dockerfile` (3 à 5 minutes)
-   et donne une adresse du type `https://presidentielle2027.onrender.com`.
-3. C'est tout : chaque push sur `main` redéploie l'appli automatiquement.
-
-La base PostgreSQL est hébergée chez [Neon](https://neon.tech) (gratuit, sans
-expiration). Son adresse (bouton **Connect** du projet Neon) se colle dans le
-service Render, **Environment** → `DATABASE_URL` : elle contient un mot de
-passe, elle n'est donc jamais écrite dans le dépôt. Le disque du serveur, lui,
-est effacé à chaque réveil ou redéploiement : c'est pour cela que tout ce qui
-doit durer (débats, rencontres, historique des prix) est dans la base, séparée
-de l'application.
-
-Limite de l'offre gratuite : après 15 minutes sans visite, le serveur
-s'endort ; la visite suivante attend environ une minute qu'il se réveille.
-
-Pour une séance en classe, ouvrez l'adresse une minute avant. Pour que le
-serveur ne s'endorme pas, un service de surveillance gratuit (UptimeRobot,
-par exemple) peut appeler `/api/themes` toutes les 10 minutes : les 750 heures
-gratuites par mois couvrent un serveur allumé en permanence.
-
-`P2027_JETON_ADMIN` (généré par Render, visible dans **Environment**) permet de
-supprimer un contenu signalé. La modération est minimale (pas de liens, limite
-par heure, masquage après trois signalements) : prévoyez quelqu'un pour relire
-avant d'ouvrir à un large public.
-
-### Avec Docker, sur n'importe quel serveur
+Pour lancer une collecte à la main, sur Mac ou Linux :
 
 ```bash
-docker build -t economie2027 .
-docker run -p 8000:8000 -e DATABASE_URL=postgresql://... -e P2027_JETON_ADMIN=un-secret economie2027
+set -a; source .env; set +a      # charge l'adresse de la base
+python -m backend.indicateurs    # teste chaque source d'indicateur
+python -m backend.collecte       # met tout à jour maintenant
 ```
-
-Le conteneur ne garde rien : tout est dans la base désignée par `DATABASE_URL`.
 
 ## Base de données
 
-Toutes les données servies par le site sont dans PostgreSQL. Le schéma complet,
-commenté, est dans `backend/schema.sql` :
+Le schéma complet et commenté est dans `backend/schema.sql`.
 
-| Tables | Contenu | Rempli par |
-|---|---|---|
-| `personnalites`, `candidats`, `themes_programme`, `propositions`, `parcours` | Programmes (une ligne par proposition), fiches des candidats, parcours | Import des JSON de `backend/data` (`editorial.py`) |
-| `sondages`, `intentions` | Un sondage par ligne, une intention de vote par candidat | Collecte quotidienne sur Wikipédia (`sondages.py`) |
-| `cours`, `pompe`, `insee`, `enseignes`, `indicateurs`, `meta` | Prix et indicateurs économiques | Collectes deux fois par jour |
-| `positions`, `arguments`, `reactions`, `rencontres`, `inscriptions`, `signalements`, `matchs` | Ce qu'écrivent les visiteurs | Le site |
+| Contenu | Tables |
+|---|---|
+| Programmes et portraits | `personnalites`, `candidats`, `themes_programme`, `propositions`, `parcours` |
+| Sondages | `sondages`, `intentions` |
+| Prix et indicateurs | `cours`, `pompe`, `insee`, `enseignes`, `indicateurs`, `meta` |
+| Messages des visiteurs | `positions`, `arguments`, `reactions`, `rencontres`, `inscriptions`, `signalements`, `matchs` |
 
-Pourquoi une base plutôt que des fichiers JSON :
-- **une requête ne lit que ce qu'il faut** : `/api/propositions?theme=retraites`
-  passe par un index, au lieu de décoder les 800 Ko du programme complet ;
-- **les données restent cohérentes** : clés étrangères (une proposition ne peut
-  pas viser un candidat inexistant ; supprimer un argument supprime ses
-  réactions), contraintes `CHECK` (couleur, note de 1 à 5…), transactions (un
-  import qui échoue ne laisse rien à moitié écrit) ;
-- **plusieurs visiteurs écrivent en même temps** sans se gêner, et deux
-  personnes qui prennent la dernière place d'une rencontre passent l'une après
-  l'autre (`SELECT … FOR UPDATE`) ;
-- **la base survit aux redéploiements**, puisqu'elle est séparée de l'application.
+Les fichiers JSON restent la référence pour les programmes : au démarrage, ils
+sont réimportés s'ils ont changé.
 
-Obtenir une base :
-- **en local** : installer PostgreSQL ([postgresql.org/download](https://www.postgresql.org/download/)),
-  puis créer une base : `createdb -U postgres presidentielle2027` ;
-- **en ligne, gratuitement** : Neon ou Supabase donnent directement une adresse
-  `postgresql://…` à mettre dans `DATABASE_URL`.
+> **Ne pas travailler en local sur la base du site en ligne.** Le démarrage
+> importe vos fichiers JSON dans la base : une copie en retard pourrait remplacer les
+> données du site. Utiliser la branche **dev** de Neon ou une base locale.
 
-Reprendre les données d'une ancienne installation (fichiers `cache/prix.sqlite`,
-`communaute/debats.sqlite` et `cache/sondages.json`), une seule fois :
+### Obtenir une base
+
+- **En ligne et gratuitement** : créer un projet sur [Neon](https://neon.tech) et
+  copier l'adresse donnée par le bouton **Connect**.
+- **Sur Mac**, avec Homebrew :
+
+  ```bash
+  brew install postgresql@16
+  brew services start postgresql@16
+  /opt/homebrew/opt/postgresql@16/bin/createdb presidentielle2027
+  ```
+
+  L'adresse est alors `postgresql://localhost/presidentielle2027`.
+- **Ailleurs** : installer [PostgreSQL](https://www.postgresql.org/download/),
+  puis lancer `createdb -U postgres presidentielle2027`.
+
+Pour reprendre les données d'une installation antérieure à PostgreSQL (fichiers
+SQLite), charger `.env` comme ci-dessus, puis lancer une seule fois
+`python -m backend.migrer_sqlite`.
+
+## Mettre en ligne
+
+Le site est hébergé sur [Render](https://render.com) et sa base sur Neon, avec
+leurs offres gratuites. **Chaque push sur `main` met le site à jour.**
+
+Pour refaire l'installation :
+
+1. Se connecter à Render avec GitHub.
+2. **New** → **Blueprint** → choisir le dépôt → **Apply**. Render lit `render.yaml`.
+3. Dans **Environment**, coller l'adresse de la base dans `DATABASE_URL`.
+
+Après 15 minutes sans visite, le serveur gratuit s'endort et la visite suivante
+attend environ une minute. Avant une présentation, ouvrir le site un peu en avance.
+
+La modération des débats est minimale : pas de liens, nombre de messages limité,
+masquage après trois signalements. Le mot de passe `P2027_JETON_ADMIN`, visible
+dans **Environment**, permet de supprimer un contenu.
+
+Avec Docker, sur un autre serveur :
 
 ```bash
-python3 -m backend.migrer_sqlite
+docker build -t presidentielle2027 .
+docker run -p 8000:8000 -e DATABASE_URL="postgresql://..." presidentielle2027
 ```
+
+### Réglages
+
+| Variable | Effet |
+|---|---|
+| `DATABASE_URL` | Adresse de la base (obligatoire) |
+| `P2027_JETON_ADMIN` | Mot de passe de modération ; vide, la suppression est désactivée |
+| `P2027_SANS_COLLECTE=1` | Aucun téléchargement (travail hors ligne) |
+| `P2027_SANS_SYNCHRO=1` | Garde strictement les programmes locaux |
+| `P2027_CONNEXIONS_MAX` | Nombre de connexions à la base (10 par défaut) |
 
 ## Tests
 
 ```bash
 pip install pytest httpx
-python3 -m pytest
+python -m pytest
 ```
 
-Aucun accès réseau : les sources externes sont simulées. Les tests lancent
-leur propre serveur PostgreSQL temporaire, à condition que PostgreSQL soit
-installé (`initdb` dans le PATH ou dans `C:\Program Files\PostgreSQL`, ou
-dossier indiqué par `P2027_PG_BIN`). Ils peuvent aussi utiliser une base
-**jetable** donnée par `P2027_TEST_DATABASE_URL` : elle est vidée à chaque test.
-Sans PostgreSQL, les tests qui ont besoin de la base sont sautés.
+Les sources externes sont simulées. Si PostgreSQL est installé, les tests lancent
+leur propre base temporaire ; sinon, ceux qui en ont besoin sont ignorés. Si
+PostgreSQL n'est pas trouvé, indiquer son dossier `bin` dans `P2027_PG_BIN`.
 
-## Documentation complète
+`P2027_TEST_DATABASE_URL` permet d'utiliser une autre base, mais elle est **vidée
+à chaque test** : ne jamais y mettre celle du site.
 
-`docs/ARBORESCENCE.md` décrit l'arborescence, chaque fichier, chaque fonction et
-les parcours étape par étape (démarrage, calcul du classement, calcul du profil,
-collecte des prix), avec des recettes de modification et un journal des mises à
-jour de données.
+## En cas de problème
 
-## Ce que cet outil n'est pas
+| Message ou symptôme | Solution |
+|---|---|
+| `No module named 'psycopg'` | Activer `.venv`, puis `pip install -r requirements.txt` |
+| `La variable DATABASE_URL n'est pas définie` | Créer `.env` et démarrer avec `--env-file .env` |
+| `missing "=" after …` | L'adresse n'est pas la bonne : elle doit commencer par `postgresql://` |
+| `not a valid identifier` | Il y a un espace après le `=` dans la commande `export` |
+| `createdb` demande un mot de passe | Un autre PostgreSQL est installé : utiliser le chemin complet indiqué dans [Obtenir une base](#obtenir-une-base) |
+| Rien ne change après un `git pull` | Arrêter le serveur (Ctrl + C), le relancer, puis recharger la page |
+| La page s'ouvre sans données | Passer par http://127.0.0.1:8000, pas par le fichier `index.html` |
 
-Un outil d'aide à la réflexion, pas un conseil de vote. Les notes sont des
-jugements argumentés, appuyés sur des chiffrages publics (IFRAP, Institut
-Montaigne, Institut de l'Entreprise, France Budget), la jurisprudence du Conseil
-constitutionnel et le droit européen — mais elles restent contestables, et
-modifiables. Seule l'économie est notée : institutions, sécurité, santé, école,
-politique étrangère n'entrent pas dans le calcul.
+## Limites
 
-Les prochaines échéances qui feront bouger ces données : chômage du troisième
-trimestre mi-novembre, examen du budget au Sénat, verdict de S&P le 27 novembre,
-comptes trimestriels révisés fin novembre, vote des Écologistes du 10 au 13
-décembre, possible application du budget par ordonnance si le Parlement ne s'est
-pas prononcé au 17 décembre à minuit, chiffrage complet du programme de LFI début
-2027. Vérifiez les chiffres avant de les citer.
+- C'est un outil de réflexion, pas un conseil de vote.
+- Les notes et les probabilités sont des jugements argumentés, donc contestables.
+- Les coûts sont des ordres de grandeur : tous les candidats ne chiffrent pas leur programme.
+- Seule l'économie est notée, pas la sécurité, l'école ni la politique étrangère.
+- La campagne évolue vite : vérifier un chiffre à sa source avant de le citer.
