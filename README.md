@@ -1,5 +1,8 @@
 # Présidentielle 2027 : le comparateur économique
 
+**Site en ligne : https://presidentielle2027.onrender.com/**
+(après un moment sans visite, la première ouverture prend environ une minute)
+
 Une application web qui compare les programmes économiques des candidats à la
 présidentielle française de 2027, sans dire pour qui voter. Elle répond à trois
 questions :
@@ -26,7 +29,10 @@ Données à jour au **17 décembre 2026**. Premier tour le **18 avril 2027**.
 
 Il faut **Python 3.10 ou plus récent** et l'adresse d'une base **PostgreSQL**.
 Dans l'équipe, c'est celle de la branche **dev** du projet Neon (bouton
-**Connect**). Sinon, voir [Obtenir une base](#obtenir-une-base).
+**Connect**). **Pour la correction, l'adresse de la base Neon est envoyée par
+mail au professeur** : elle contient un mot de passe, elle ne figure donc pas
+dans ce dépôt. C'est une ligne qui commence par `postgresql://`, à coller dans
+le fichier `.env` (étape 2 ci-dessous). Sinon, voir [Obtenir une base](#obtenir-une-base).
 
 ### 1. Installer (une seule fois)
 
