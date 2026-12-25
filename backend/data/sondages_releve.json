@@ -1,6 +1,446 @@
 {
  "premier_tour": [
   {
+   "institut": "Harris Interactive",
+   "url": "https://sondax.fr/sondages/harris-2026-12-17.html",
+   "date": "2026-12-17",
+   "echantillon": 2059,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 17.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 6.0,
+    "Gabriel Attal": 5.0,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 1.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://sondax.fr/sondages/harris-2026-12-17.html",
+   "date": "2026-12-17",
+   "echantillon": 2059,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 18.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 8.0,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://sondax.fr/sondages/harris-2026-12-17.html",
+   "date": "2026-12-17",
+   "echantillon": 2059,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "David Lisnard": 18.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 6.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Marine Le Pen": 31.5,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 17.0,
+    "Raphaël Glucksmann": 11.5,
+    "Édouard Philippe": 6.0,
+    "Gabriel Attal": 3.0,
+    "Bruno Retailleau": 2.5,
+    "Éric Zemmour": 2.5,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 1.5,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Natacha Polony": 1.0,
+    "Teddy Riner": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Marine Le Pen": 33.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "David Lisnard": 18.5,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 8.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.5,
+    "Dominique de Villepin": 2.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Nathalie Arthaud": 0.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Marine Le Pen": 35.5,
+    "Jean-Luc Mélenchon": 21.5,
+    "Raphaël Glucksmann": 15.5,
+    "Édouard Philippe": 16.5,
+    "Éric Zemmour": 5.0,
+    "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Marine Le Pen": 33.0,
+    "Jean-Luc Mélenchon": 21.5,
+    "David Lisnard": 23.0,
+    "Raphaël Glucksmann": 15.0,
+    "Éric Zemmour": 2.5,
+    "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Marine Le Pen": 30.0,
+    "David Lisnard": 14.5,
+    "Jean-Luc Mélenchon": 17.0,
+    "Raphaël Glucksmann": 11.5,
+    "Édouard Philippe": 6.5,
+    "Éric Zemmour": 3.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Fabien Roussel": 1.5,
+    "Gabriel Attal": 3.0,
+    "Bruno Retailleau": 2.5,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Marine Tondelier": 1.5,
+    "Natacha Polony": 1.5,
+    "Teddy Riner": 1.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "David Lisnard": 18.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "Raphaël Glucksmann": 13.0,
+    "Édouard Philippe": 9.5,
+    "Éric Zemmour": 3.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Fabien Roussel": 2.0,
+    "Nathalie Arthaud": 1.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "David Lisnard": 19.5,
+    "Jean-Luc Mélenchon": 20.0,
+    "Édouard Philippe": 10.5,
+    "François Hollande": 8.0,
+    "Éric Zemmour": 3.0,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Fabien Roussel": 3.0,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Marine Le Pen": 33.0,
+    "David Lisnard": 21.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Raphaël Glucksmann": 17.0,
+    "Éric Zemmour": 3.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Fabien Roussel": 2.5,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Marine Le Pen": 38.5,
+    "Jean-Luc Mélenchon": 19.0,
+    "Raphaël Glucksmann": 15.5,
+    "Édouard Philippe": 15.5,
+    "Éric Zemmour": 4.0,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Fabien Roussel": 3.0,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Nathalie Arthaud": 0.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "Fabien Roussel": 2.0,
+    "Natacha Polony": 1.0,
+    "Marine Tondelier": 1.5,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 3.0,
+    "Teddy Riner": 1.5,
+    "Dominique de Villepin": 1.5,
+    "Édouard Philippe": 7.0,
+    "David Lisnard": 17.0,
+    "Bruno Retailleau": 2.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Marine Le Pen": 31.0,
+    "Éric Zemmour": 3.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "David Lisnard": 18.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 7.0,
+    "Gabriel Attal": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Bruno Retailleau": 2.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "David Lisnard": 19.0,
+    "Jean-Luc Mélenchon": 18.5,
+    "Raphaël Glucksmann": 12.0,
+    "Édouard Philippe": 9.0,
+    "Dominique de Villepin": 3.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 35.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Édouard Philippe": 17.0,
+    "Raphaël Glucksmann": 15.5,
+    "Éric Zemmour": 5.0,
+    "Fabien Roussel": 3.5,
+    "Nicolas Dupont-Aignan": 3.0,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "David Lisnard": 23.0,
+    "Jean-Luc Mélenchon": 21.0,
+    "Raphaël Glucksmann": 15.0,
+    "Éric Zemmour": 3.5,
+    "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "David Lisnard": 16.0,
+    "Raphaël Glucksmann": 9.0,
+    "Édouard Philippe": 6.0,
+    "Gabriel Attal": 5.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 5.0,
+    "Fabien Roussel": 1.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Marine Tondelier": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "David Lisnard": 16.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 6.0,
+    "Gabriel Attal": 5.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 5.0,
+    "Fabien Roussel": 1.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "David Lisnard": 18.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 8.0,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 1.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Marine Tondelier": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "David Lisnard": 17.0,
+    "Raphaël Glucksmann": 10.0,
+    "Édouard Philippe": 8.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 33.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "David Lisnard": 16.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 6.0,
+    "Bruno Retailleau": 5.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Marine Tondelier": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Marine Le Pen": 33.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "David Lisnard": 17.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 6.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Nicolas Dupont-Aignan": 1.0,
+    "Teddy Riner": 1.0
+   }
+  },
+  {
    "institut": "Ipsos",
    "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
    "date": "2026-12-03",
@@ -105,89 +545,292 @@
   },
   {
    "institut": "Ifop",
-   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
-   "date": "2026-12-09",
-   "echantillon": 1884,
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
    "resultats": {
-    "Marine Le Pen": 32.0,
-    "Jean-Luc Mélenchon": 18.5,
-    "David Lisnard": 18.0,
-    "Raphaël Glucksmann": 11.0,
-    "Édouard Philippe": 7.0,
+    "Marine Le Pen": 34.0,
+    "David Lisnard": 15.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Édouard Philippe": 8.0,
+    "Raphaël Glucksmann": 8.0,
     "Gabriel Attal": 3.0,
-    "Éric Zemmour": 3.0,
-    "Fabien Roussel": 2.0,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 2.0,
+    "Fabien Roussel": 1.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Tondelier": 2.0,
     "Dominique de Villepin": 2.0,
-    "Bruno Retailleau": 2.0,
-    "Nicolas Dupont-Aignan": 1.0,
-    "Nathalie Arthaud": 0.5
+    "Nathalie Arthaud": 0.5,
+    "Teddy Riner": 1.5,
+    "Natacha Polony": 1.0,
+    "Karim Bouamrane": 0.0
    }
   },
   {
    "institut": "Ifop",
-   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
-   "date": "2026-12-09",
-   "echantillon": 1884,
-   "resultats": {
-    "Marine Le Pen": 32.0,
-    "David Lisnard": 19.0,
-    "Jean-Luc Mélenchon": 18.5,
-    "Raphaël Glucksmann": 12.0,
-    "Édouard Philippe": 9.0,
-    "Dominique de Villepin": 3.0,
-    "Éric Zemmour": 3.0,
-    "Fabien Roussel": 2.0,
-    "Nicolas Dupont-Aignan": 1.0,
-    "Nathalie Arthaud": 0.5
-   }
-  },
-  {
-   "institut": "Ifop",
-   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
-   "date": "2026-12-09",
-   "echantillon": 1884,
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
    "resultats": {
     "Marine Le Pen": 35.0,
+    "David Lisnard": 15.0,
+    "Jean-Luc Mélenchon": 17.5,
+    "Édouard Philippe": 8.0,
+    "Raphaël Glucksmann": 8.0,
+    "Gabriel Attal": 3.5,
+    "Bruno Retailleau": 3.0,
+    "Éric Zemmour": 2.0,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Tondelier": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Marine Le Pen": 36.0,
+    "David Lisnard": 16.5,
+    "Jean-Luc Mélenchon": 17.5,
+    "Édouard Philippe": 10.0,
+    "Raphaël Glucksmann": 9.5,
+    "Éric Zemmour": 2.0,
+    "Fabien Roussel": 2.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Marine Tondelier": 2.5,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Marine Le Pen": 39.0,
     "Jean-Luc Mélenchon": 20.0,
-    "Édouard Philippe": 17.0,
-    "Raphaël Glucksmann": 15.5,
-    "Éric Zemmour": 5.0,
+    "Raphaël Glucksmann": 16.0,
+    "Gabriel Attal": 13.0,
+    "Éric Zemmour": 4.0,
     "Fabien Roussel": 3.5,
     "Nicolas Dupont-Aignan": 3.0,
+    "Nathalie Arthaud": 1.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Marine Le Pen": 36.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Édouard Philippe": 19.0,
+    "Raphaël Glucksmann": 13.0,
+    "Éric Zemmour": 4.5,
+    "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 3.5,
     "Nathalie Arthaud": 1.0
    }
   },
   {
    "institut": "Ifop",
-   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
-   "date": "2026-12-09",
-   "echantillon": 1884,
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
    "resultats": {
-    "Marine Le Pen": 32.0,
-    "David Lisnard": 23.0,
+    "Marine Le Pen": 37.0,
     "Jean-Luc Mélenchon": 21.0,
-    "Raphaël Glucksmann": 15.0,
+    "Raphaël Glucksmann": 17.0,
+    "Bruno Retailleau": 13.0,
+    "Éric Zemmour": 4.0,
+    "Fabien Roussel": 3.5,
+    "Nicolas Dupont-Aignan": 3.5,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Marine Le Pen": 34.0,
+    "David Lisnard": 22.0,
+    "Jean-Luc Mélenchon": 20.0,
+    "Raphaël Glucksmann": 14.0,
     "Éric Zemmour": 3.5,
     "Fabien Roussel": 3.0,
+    "Nicolas Dupont-Aignan": 2.5,
+    "Nathalie Arthaud": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-11-19",
+   "echantillon": 2378,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 18.0,
+    "David Lisnard": 11.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 9.0,
+    "Gabriel Attal": 4.0,
+    "Bruno Retailleau": 4.0,
+    "Teddy Riner": 4.0,
+    "Éric Zemmour": 3.0,
+    "Marine Tondelier": 1.0,
+    "Dominique de Villepin": 1.0,
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 1.0,
+    "Nicolas Dupont-Aignan": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-11-19",
+   "echantillon": 2378,
+   "resultats": {
+    "Marine Le Pen": 31.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 11.0,
+    "Raphaël Glucksmann": 11.0,
+    "Édouard Philippe": 10.0,
+    "Bruno Retailleau": 4.0,
+    "Teddy Riner": 4.0,
+    "Éric Zemmour": 4.0,
+    "Marine Tondelier": 1.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 1.0,
+    "Nicolas Dupont-Aignan": 1.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-11-19",
+   "echantillon": 2378,
+   "resultats": {
+    "Marine Le Pen": 30.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 12.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 7.0,
+    "Bruno Retailleau": 5.0,
+    "Teddy Riner": 5.0,
+    "Éric Zemmour": 4.0,
+    "Marine Tondelier": 2.0,
+    "Dominique de Villepin": 2.0,
+    "Nathalie Arthaud": 1.0,
+    "Fabien Roussel": 1.0,
+    "Nicolas Dupont-Aignan": 1.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-16",
+   "echantillon": 1823,
+   "resultats": {
+    "Marine Le Pen": 32.0,
+    "Jean-Luc Mélenchon": 17.0,
+    "Édouard Philippe": 10.0,
+    "David Lisnard": 8.0,
+    "Raphaël Glucksmann": 8.0,
+    "Gabriel Attal": 4.5,
+    "Bruno Retailleau": 4.0,
+    "Teddy Riner": 4.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 2.0,
+    "François Ruffin": 2.0,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Dominique de Villepin": 1.5,
+    "Natacha Polony": 1.0,
+    "Nathalie Arthaud": 0.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-16",
+   "echantillon": 1823,
+   "resultats": {
+    "Marine Le Pen": 34.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "Édouard Philippe": 11.0,
+    "David Lisnard": 9.0,
+    "Raphaël Glucksmann": 10.0,
+    "Gabriel Attal": 4.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 1.5,
+    "Marine Tondelier": 2.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Nathalie Arthaud": 0.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-16",
+   "echantillon": 1823,
+   "resultats": {
+    "Marine Le Pen": 35.0,
+    "Jean-Luc Mélenchon": 19.5,
+    "Édouard Philippe": 12.0,
+    "David Lisnard": 10.0,
+    "Raphaël Glucksmann": 10.0,
+    "Bruno Retailleau": 4.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.5,
+    "Marine Tondelier": 2.5,
+    "Nicolas Dupont-Aignan": 1.5,
+    "Nathalie Arthaud": 0.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-16",
+   "echantillon": 1823,
+   "resultats": {
+    "Marine Le Pen": 35.0,
+    "Jean-Luc Mélenchon": 19.0,
+    "David Lisnard": 11.0,
+    "Raphaël Glucksmann": 11.0,
+    "Gabriel Attal": 9.0,
+    "Bruno Retailleau": 5.0,
+    "Éric Zemmour": 3.0,
+    "Fabien Roussel": 2.0,
+    "Marine Tondelier": 2.5,
     "Nicolas Dupont-Aignan": 2.0,
     "Nathalie Arthaud": 0.5
    }
   },
   {
    "institut": "Ifop",
-   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
-   "date": "2026-12-16",
-   "echantillon": 1605,
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-16",
+   "echantillon": 1823,
    "resultats": {
-    "Marine Le Pen": 36.0,
-    "Jean-Luc Mélenchon": 17.5,
-    "David Lisnard": 16.5,
-    "Édouard Philippe": 10.0,
-    "Raphaël Glucksmann": 9.5,
-    "Marine Tondelier": 2.5,
+    "Marine Le Pen": 34.0,
+    "Jean-Luc Mélenchon": 19.5,
+    "Édouard Philippe": 14.0,
+    "David Lisnard": 12.0,
+    "Raphaël Glucksmann": 11.0,
+    "Éric Zemmour": 3.0,
     "Fabien Roussel": 2.0,
-    "Dominique de Villepin": 2.0,
-    "Éric Zemmour": 2.0,
+    "Marine Tondelier": 2.5,
     "Nicolas Dupont-Aignan": 1.5,
     "Nathalie Arthaud": 0.5
    }
@@ -1616,7 +2259,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Jean-Luc Mélenchon": 15.0,
@@ -1635,7 +2278,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Jean-Luc Mélenchon": 16.0,
@@ -1653,7 +2296,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 15.0,
@@ -1671,7 +2314,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 17.0,
@@ -1689,7 +2332,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 16.0,
@@ -1707,7 +2350,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Jean-Luc Mélenchon": 15.0,
@@ -1725,7 +2368,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 17.0,
@@ -1743,7 +2386,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 17.0,
@@ -1761,7 +2404,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Jean-Luc Mélenchon": 16.0,
@@ -1779,7 +2422,7 @@
    "institut": "Ifop",
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
    "date": "2026-09-29",
-   "echantillon": 1,
+   "echantillon": 1527,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Jean-Luc Mélenchon": 14.0,
@@ -2713,7 +3356,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Fabien Roussel": 3.0,
@@ -2732,7 +3375,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 0.5,
     "Fabien Roussel": 3.0,
@@ -2750,7 +3393,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Fabien Roussel": 3.0,
@@ -2768,7 +3411,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Fabien Roussel": 3.0,
@@ -2785,7 +3428,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 1.0,
     "Jean-Luc Mélenchon": 18.0,
@@ -2801,7 +3444,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 1.5,
     "Jean-Luc Mélenchon": 18.5,
@@ -2817,7 +3460,7 @@
    "institut": "Ifop",
    "url": "https://www.sudradio.fr/sud-radio/marine-le-pen-vainqueure-de-la-presidentielle-2027-dans-tous-les-scenarios",
    "date": "2026-08-25",
-   "echantillon": 1,
+   "echantillon": null,
    "resultats": {
     "Nathalie Arthaud": 1.5,
     "Jean-Luc Mélenchon": 19.0,
@@ -4693,6 +5336,236 @@
  "second_tour": [
   {
    "institut": "Harris Interactive",
+   "url": "https://sondax.fr/sondages/harris-2026-12-17.html",
+   "date": "2026-12-17",
+   "echantillon": 2059,
+   "resultats": {
+    "Jean-Luc Mélenchon": 34.0,
+    "Marine Le Pen": 66.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://sondax.fr/sondages/harris-2026-12-17.html",
+   "date": "2026-12-17",
+   "echantillon": 2059,
+   "resultats": {
+    "David Lisnard": 50.0,
+    "Marine Le Pen": 50.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Jean-Luc Mélenchon": 34.0,
+    "Marine Le Pen": 66.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Raphaël Glucksmann": 45.0,
+    "Marine Le Pen": 55.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "Édouard Philippe": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+   "date": "2026-12-16",
+   "echantillon": 1605,
+   "resultats": {
+    "David Lisnard": 49.0,
+    "Marine Le Pen": 51.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.5,
+    "Marine Le Pen": 67.5
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Raphaël Glucksmann": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "Édouard Philippe": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Elabe",
+   "url": "https://elabe.fr/presidentielle-2027-decembre/",
+   "date": "2026-12-11",
+   "echantillon": 1420,
+   "resultats": {
+    "David Lisnard": 50.5,
+    "Marine Le Pen": 49.5
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Jean-Luc Mélenchon": 33.0,
+    "Marine Le Pen": 67.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Raphaël Glucksmann": 44.0,
+    "Marine Le Pen": 56.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "Édouard Philippe": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+   "date": "2026-12-09",
+   "echantillon": 1884,
+   "resultats": {
+    "David Lisnard": 50.0,
+    "Marine Le Pen": 50.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "Jean-Luc Mélenchon": 31.0,
+    "Marine Le Pen": 69.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-12-03",
+   "echantillon": 2103,
+   "resultats": {
+    "David Lisnard": 50.0,
+    "Marine Le Pen": 50.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Jean-Luc Mélenchon": 32.0,
+    "Marine Le Pen": 68.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Raphaël Glucksmann": 41.0,
+    "Marine Le Pen": 59.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Gabriel Attal": 40.0,
+    "Marine Le Pen": 60.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Édouard Philippe": 43.0,
+    "Marine Le Pen": 57.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "Bruno Retailleau": 39.0,
+    "Marine Le Pen": 61.0
+   }
+  },
+  {
+   "institut": "Ifop",
+   "url": "https://la-sonde.fr/institut/ifop/",
+   "date": "2026-11-30",
+   "echantillon": 1820,
+   "resultats": {
+    "David Lisnard": 47.0,
+    "Marine Le Pen": 53.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
+   "url": "https://la-sonde.fr/institut/harris-interactive/",
+   "date": "2026-11-19",
+   "echantillon": 2378,
+   "resultats": {
+    "Jean-Luc Mélenchon": 35.0,
+    "Marine Le Pen": 65.0
+   }
+  },
+  {
+   "institut": "Harris Interactive",
    "url": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
    "date": "2026-11-05",
    "echantillon": 2101,
@@ -5522,5 +6395,5 @@
    }
   }
  ],
- "releve": "2026-12-17T12:00:00"
+ "releve": "2026-12-25T20:00:00"
 }

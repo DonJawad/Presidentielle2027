@@ -1,7 +1,7 @@
 "use strict";
 /* Onglet Sondages : un sous-onglet par institut, trois périodes, et une projection.
 
-   Tous les calculs (moyenne des hypothèses, évolutions, tendance, projection)
+   Tous les calculs (hypothèse principale, évolutions, tendance, projection)
    sont faits par Python (/api/sondages/…) ; ce fichier ne fait qu'afficher.
    Adresse : #sondages?i=ifop&p=6m */
 
@@ -53,7 +53,11 @@ async function chargerSondages(memoriser = true) {
   }
 }
 
-function evolutionHtml(v) {
+/* En dessous de cet écart, un duel est dans la marge d'erreur (environ ± 2,5 points par candidat). */
+const ECART_DUEL_NET = 5;
+
+function evolutionHtml(v, autreListe) {
+  if (autreListe) return `<span class="evo stable" title="Absent de la liste de candidats comparée">–</span>`;
   if (v === null || v === undefined) return `<span class="evo nouveau">nouveau</span>`;
   if (Math.abs(v) < 0.05) return `<span class="evo stable">stable</span>`;
   return `<span class="evo ${v > 0 ? "monte" : "descend"}">${v > 0 ? "▲" : "▼"} ${pts(v)}</span>`;
@@ -63,16 +67,16 @@ function rendreSondages(d) {
   const per = LIB_PERIODE[d.periode];
   const max = Math.max(...d.classement.map((c) => c.valeur));
   const ref = d.reference
-    ? `Évolutions comparées au sondage ${esc(d.institut.nom)} du ${fmtDate(d.reference.date)}, le plus proche du début de la période parmi ceux qui la couvrent.`
+    ? `Évolutions comparées au sondage ${esc(d.institut.nom)} du ${fmtDate(d.reference.date)}, le plus proche du début de la période parmi ceux qui la couvrent.${d.reference.absents.length ? ` La liste testée alors était différente (sans ${esc(d.reference.absents.map(nomCourt).join(", "))}) : une partie des écarts vient de là.` : ""}`
     : `Pas de sondage ${esc(d.institut.nom)} plus ancien que ${per} : évolutions indisponibles.`;
 
   const classement = d.classement.map((c, i) => `
     <li style="--c:${esc(c.couleur)}">
       <span class="rg">${i + 1}</span>
-      <span class="cand-nom"><i class="pastille-c" aria-hidden="true"></i>${esc(c.nom)}</span>
+      <span class="cand-nom"${c.fourchette[1] > c.fourchette[0] ? ` title="De ${nf(c.fourchette[0], 1)} à ${nf(c.fourchette[1], 1)} % selon la liste de candidats testée"` : ""}><i class="pastille-c" aria-hidden="true"></i>${esc(c.nom)}</span>
       <span class="barre-sond"><i style="width:${(c.valeur / max) * 100}%"></i></span>
       <b class="val-sond">${pct(c.valeur)}</b>
-      ${evolutionHtml(c.evolution)}
+      ${evolutionHtml(c.evolution, c.autre_liste)}
     </li>`).join("");
 
   const evol = (liste, sens) => liste.length ? liste.map((c) => `
@@ -89,14 +93,16 @@ function rendreSondages(d) {
         <div class="duel-barre">${duel.resultats.map((r) => `<i style="width:${r.valeur}%;--c:${esc(r.couleur)}"></i>`).join("")}</div>
         <div class="duel-noms">${duel.resultats.map((r) => `<span><b>${esc(r.nom)}</b> ${pct(r.valeur)}</span>`).join("")}</div>
       </div>
-      <p class="elu">Personne élue si la tendance se poursuivait : <strong>${esc(duel.resultats[0].nom)}</strong></p>
+      <p class="elu">${duel.resultats[0].valeur - duel.resultats[1].valeur < ECART_DUEL_NET
+    ? "Trop serré pour départager : l'écart est dans la marge d'erreur."
+    : `En tête si la tendance se poursuivait : <strong>${esc(duel.resultats[0].nom)}</strong>`}</p>
       <p class="legende">Second tour : tendance de ${nombreDe(duel.nb_sondages, "sondage")} ${esc(duel.origine === d.institut.nom ? d.institut.nom : "de tous les instituts")} sur ce duel ;
         dernier : ${esc(duel.dernier.institut)}, ${fmtDate(duel.dernier.date)}${duel.dernier.url ? ` (<a href="${esc(duel.dernier.url)}" target="_blank" rel="noopener noreferrer">source ↗</a>)` : ""}.</p>`
     : `<p class="legende">Le duel ${esc(pr.qualifies.join(" – "))} n'a pas encore été testé au second tour : pas de projection possible.</p>`;
 
   return `
     <div class="sond-tete">
-      <p>Dernier sondage ${esc(d.institut.nom)} : <strong>${fmtDate(d.dernier.date)}</strong>${d.dernier.echantillon ? `, ${nf(d.dernier.echantillon, 0)} personnes interrogées` : ""}${d.dernier.hypotheses > 1 ? `, ${d.dernier.hypotheses} hypothèses de candidatures (moyenne affichée)` : ""}.
+      <p>Dernier sondage ${esc(d.institut.nom)} : <strong>${fmtDate(d.dernier.date)}</strong>${d.dernier.echantillon ? `, ${nf(d.dernier.echantillon, 0)} personnes interrogées` : ""}${d.dernier.hypotheses > 1 ? `, ${d.dernier.hypotheses} listes de candidats testées (la plus complète est affichée)` : ""}.
         ${d.dernier.url ? `<a href="${esc(d.dernier.url)}" target="_blank" rel="noopener noreferrer">Voir la publication ↗</a>` : ""}</p>
       <p class="legende">${ref}</p>
     </div>
@@ -142,8 +148,8 @@ function rendreSondages(d) {
       </div>
       <details class="approfondir">
         <summary>Comment est faite cette projection ?</summary>
-        <p>Pour chaque candidat, on trace la droite qui résume le mieux ses scores dans les sondages ${esc(d.institut.nom)} de la période, puis on la prolonge jusqu'au jour du vote. Deux garde-fous évitent les emballements : il faut au moins trois sondages étalés sur 45 jours, sinon on garde le dernier score ; et d'ici l'élection, la tendance ne peut pas déplacer un candidat de plus que ce qu'elle l'a déjà déplacé pendant la période. Les scores sont ensuite remis à la même somme qu'aujourd'hui.</p>
-        <p>Un sondage testant souvent plusieurs listes de candidats, le score d'un candidat est la moyenne des hypothèses où il figure.</p>
+        <p>Pour chaque candidat, on trace la droite qui résume le mieux ses scores dans les sondages ${esc(d.institut.nom)} de la période, puis on la prolonge jusqu'au jour du vote. Deux garde-fous évitent les emballements : il faut au moins trois sondages étalés sur 45 jours, sinon on garde le dernier score ; et d'ici l'élection, la tendance déplace un candidat d'au plus la moitié de ce qu'elle l'a déjà déplacé pendant la période, et jamais de plus de 5 points. Les scores sont ensuite remis à la même somme qu'aujourd'hui.</p>
+        <p>Un sondage teste souvent plusieurs listes de candidats. On retient la plus complète, sans faire de moyenne : le score d'un candidat dépend de ceux qu'il a en face de lui.</p>
       </details>
     </section>
 

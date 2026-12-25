@@ -8,12 +8,15 @@ la base au tout premier lancement, avant la première collecte.
 
 Pour un institut et une période (1, 6 ou 12 mois) :
   - classement du dernier sondage : un sondage teste souvent plusieurs
-    hypothèses (avec Attal ou avec Philippe, par exemple) ; on prend, pour chaque
-    candidat, la moyenne des hypothèses où il figure ;
-  - évolution : écart avec le sondage le plus proche du début de la période ;
+    hypothèses (avec ou sans Attal, par exemple). On n'en fait pas la moyenne :
+    les scores ne sont comparables qu'au sein d'une même liste. On affiche
+    l'hypothèse principale, celle qui réunit le plus de candidats du
+    comparateur (puis la liste la plus longue) ; le total fait donc 100 % ;
+  - évolution : écart avec l'hypothèse principale du sondage le plus proche du
+    début de la période ;
   - projection : la droite de tendance de chaque candidat sur la période est
-    prolongée jusqu'au premier tour ; les deux premiers sont départagés avec
-    la tendance des sondages de second tour du même duel.
+    prolongée jusqu'au premier tour, avec un plafond (voir _tendance) ; les deux
+    premiers sont départagés avec la tendance des sondages du même duel.
 Une projection de ce type n'est pas une prévision : elle dit seulement où
 mènerait la tendance récente si elle se poursuivait.
 """
@@ -35,8 +38,14 @@ log = logging.getLogger("sondages")
 
 RELEVE = config.DATA / "sondages_releve.json"
 VERROU_SONDAGES = 2027_03
+# À augmenter quand on corrige la lecture de la page ou le relevé livré : les sondages déjà
+# rangés dans la base par une ancienne version sont alors remplacés sans attendre le lendemain.
+VERSION_LECTURE = "2"
 PERIODES = {"1m": 31, "6m": 183, "12m": 365}
 MOIS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+
+
+TOTAL_PLAUSIBLE = (60, 110)   # somme des scores d'une hypothèse, en % (arrondis, petits candidats omis)
 
 
 # ---------------------------------------------------------------- lecture du wikitext
@@ -131,16 +140,38 @@ def _lignes_tableau(tab: str, nb_colonnes: int) -> list[list[str]]:
     return sortie
 
 
-def _enregistrement(ligne: list[str], noms: list[str], minimum: int) -> dict | None:
+def _a_colonne_abstention(tab: str) -> bool:
+    """Depuis décembre 2026, certains tableaux ont une colonne « Abs. » avant les candidats.
+
+    Sans en tenir compte, tous les scores glissent d'une colonne : l'abstention va au
+    premier candidat, son score au deuxième, etc.
+    """
+    entete = tab.split("vert header", 1)[0]
+    return any(re.search(r"\bAbs(\.|tention\b)", l) for l in entete.split("\n") if l.lstrip().startswith("!"))
+
+
+def _echantillon(texte: str) -> int | None:
+    """« 1,605 », « 1 605 » ou « 1.605 » → 1605."""
+    m = re.match(r"\s*\d[\d\s.,\u00a0\u202f]*", re.sub(r"\{\{[^}]*\}\}|&nbsp;", " ", texte))
+    n = int(re.sub(r"\D", "", m.group(0))) if m else 0
+    return n if n >= 100 else None
+
+
+def _enregistrement(ligne: list[str], noms: list[str], minimum: int, abstention: bool = False) -> dict | None:
+    if abstention:
+        ligne = ligne[:3] + ligne[4:]
     nom_inst, url = _institut(ligne[0])
     d = _date(ligne[1])
     if not d:
         return None
-    ech = _valeur(ligne[2].replace(",", ""))
     res = {n: v for n, v in zip(noms, (_valeur(x) for x in ligne[3:])) if v is not None}
     if len(res) < minimum:
         return None
-    return {"institut": nom_inst, "url": url, "date": d, "echantillon": int(ech) if ech else None, "resultats": res}
+    total = sum(res.values())
+    if not TOTAL_PLAUSIBLE[0] <= total <= TOTAL_PLAUSIBLE[1]:   # colonnes décalées ou cellule illisible
+        log.warning("Sondage écarté (%s, %s) : total de %.1f %%", nom_inst, d, total)
+        return None
+    return {"institut": nom_inst, "url": url, "date": d, "echantillon": _echantillon(ligne[2]), "resultats": res}
 
 
 def analyser(wikitext: str) -> dict:
@@ -155,7 +186,8 @@ def analyser(wikitext: str) -> dict:
         tab = m.group(1)
         noms = re.findall(r"vert header\|[^}]*?\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", tab)
         if noms:
-            scenarios += [e for l in _lignes_tableau(tab, 3 + len(noms)) if (e := _enregistrement(l, noms, 4))]
+            abst = _a_colonne_abstention(tab)
+            scenarios += [e for l in _lignes_tableau(tab, 3 + abst + len(noms)) if (e := _enregistrement(l, noms, 4, abst))]
 
     # Noms complets d'après les en-têtes du premier tour, pour les titres « Philippe vs. Le Pen »
     complets = {n for s in scenarios for n in s["resultats"]}
@@ -166,7 +198,8 @@ def analyser(wikitext: str) -> dict:
     duels = []
     for m in re.finditer(r"=+\s*([^=\n]+?)\s+vs\.?\s+([^=\n]+?)\s*=+\s*\n\{\|(.*?)\n\|\}", second, re.S):
         a, b = (par_nom.get(x.strip(), x.strip()) for x in (m.group(1), m.group(2)))
-        duels += [e for l in _lignes_tableau(m.group(3), 5) if (e := _enregistrement(l, [a, b], 2))]
+        abst = _a_colonne_abstention(m.group(3))
+        duels += [e for l in _lignes_tableau(m.group(3), 5 + abst) if (e := _enregistrement(l, [a, b], 2, abst))]
     return {"premier_tour": scenarios, "second_tour": duels}
 
 
@@ -211,6 +244,12 @@ def _enregistrer(con, rel: dict) -> None:
                         [(sid, nom, i, valeur) for sid, s in zip(ids, tous)
                          for i, (nom, valeur) in enumerate(s["resultats"].items())])
     ecrire_meta(con, "sondages_releve", rel.get("releve"))
+    ecrire_meta(con, "sondages_lecture", VERSION_LECTURE)
+
+
+def _a_amorcer(con) -> bool:
+    """Base neuve, ou remplie par une version qui lisait mal la page."""
+    return lire_meta(con, "sondages_releve") is None or lire_meta(con, "sondages_lecture") != VERSION_LECTURE
 
 
 def _rafraichir() -> None:
@@ -234,7 +273,7 @@ def rafraichir_en_fond() -> bool:
         return False
     try:
         with connexion() as con:
-            if (lire_meta(con, "sondages_releve") or "")[:10] == date.today().isoformat():
+            if not _a_amorcer(con) and (lire_meta(con, "sondages_releve") or "")[:10] == date.today().isoformat():
                 return False
     except Exception as e:   # base injoignable : on n'ajoute pas une collecte qui échouerait aussi
         log.warning("Sondages : base indisponible (%s)", e)
@@ -244,9 +283,9 @@ def rafraichir_en_fond() -> bool:
 
 
 def _amorcer(con) -> None:
-    """Base neuve : on y range le relevé livré avec l'application."""
+    """On range dans la base le relevé livré avec l'application."""
     con.execute("SELECT pg_advisory_xact_lock(%s)", (VERROU_SONDAGES,))
-    if lire_meta(con, "sondages_releve") is not None:   # une autre requête l'a fait entre-temps
+    if not _a_amorcer(con):   # une autre requête l'a fait entre-temps
         return
     try:
         livre = json.loads(RELEVE.read_text(encoding="utf-8"))
@@ -258,7 +297,7 @@ def _amorcer(con) -> None:
 def releve() -> dict:
     """Le relevé le plus récent, lu dans la base."""
     with connexion() as con:
-        if lire_meta(con, "sondages_releve") is None:
+        if _a_amorcer(con):
             _amorcer(con)
         quand = lire_meta(con, "sondages_releve")
         sondages = con.execute("SELECT id, tour, institut, url, date, echantillon FROM sondages ORDER BY id").fetchall()
@@ -291,32 +330,42 @@ def _identites() -> dict[str, dict]:
     return out
 
 
-def sondages_institut(rel: dict, inst: dict) -> list[dict]:
-    """Un enregistrement par sondage (institut + date) : moyenne des hypothèses testées."""
+def _principale(hyps: list[dict], suivis: set[str]) -> dict:
+    """L'hypothèse la plus complète : le plus de candidats du comparateur, puis la liste la plus longue."""
+    return max(hyps, key=lambda h: (len(suivis & set(h["resultats"])), len(h["resultats"])))
+
+
+def sondages_institut(rel: dict, inst: dict, suivis: set[str]) -> list[dict]:
+    """Un enregistrement par sondage (institut + date) : son hypothèse principale, et pour
+    chaque candidat la fourchette de ses scores sur toutes les hypothèses testées."""
     groupes = {}
     for s in rel["premier_tour"]:
         if s["institut"] in inst["alias"]:
             groupes.setdefault(s["date"], []).append(s)
     sortie = []
     for d, hyps in sorted(groupes.items()):
-        noms = {n for h in hyps for n in h["resultats"]}
+        resultats = dict(_principale(hyps, suivis)["resultats"])
+        scores = {n: [h["resultats"][n] for h in hyps if n in h["resultats"]] for n in resultats}
         sortie.append({
             "date": d, "url": next((h["url"] for h in hyps if h["url"]), None),
             "echantillon": max((h["echantillon"] or 0) for h in hyps) or None, "hypotheses": len(hyps),
-            "resultats": {n: round(statistics.fmean(h["resultats"][n] for h in hyps if n in h["resultats"]), 2) for n in noms},
+            "testes": sorted({n for h in hyps for n in h["resultats"]}),   # toutes hypothèses confondues
+            "resultats": resultats, "fourchettes": {n: [min(v), max(v)] for n, v in scores.items()},
         })
     return sortie
 
 
 POINTS_MIN, DUREE_MIN = 3, 45   # en dessous : pas de tendance, on garde la dernière valeur
+PART_MAX, POINTS_MAX = 0.5, 5   # plafond de la projection (voir _tendance)
 
 
 def _tendance(points: list[tuple[int, float]], cible: int) -> float:
     """Prolonge la droite des moindres carrés jusqu'à « cible », avec deux garde-fous.
 
     - Il faut au moins 3 sondages couvrant 45 jours, sinon on garde la dernière valeur.
-    - D'ici la cible, la tendance ne peut pas déplacer le candidat de plus que ce
-      qu'elle l'a déjà déplacé pendant la période observée.
+    - D'ici la cible, la tendance déplace le candidat d'au plus la moitié de ce qu'elle l'a
+      déjà déplacé pendant la période, et jamais de plus de 5 points : une percée ou un
+      recul ne continue pas au même rythme pendant des mois.
     """
     dernier = points[-1][1]
     if len(points) < POINTS_MIN or points[-1][0] - points[0][0] < DUREE_MIN:
@@ -324,9 +373,9 @@ def _tendance(points: list[tuple[int, float]], cible: int) -> float:
     mx = statistics.fmean(x for x, _ in points)
     my = statistics.fmean(y for _, y in points)
     pente = sum((x - mx) * (y - my) for x, y in points) / sum((x - mx) ** 2 for x, _ in points)
-    deja = abs(pente * (points[-1][0] - points[0][0]))
+    plafond = min(POINTS_MAX, PART_MAX * abs(pente * (points[-1][0] - points[0][0])))
     ajout = pente * (cible - points[-1][0])
-    return dernier + max(-deja, min(deja, ajout))
+    return dernier + max(-plafond, min(plafond, ajout))
 
 
 def _second_tour(rel: dict, a: str, b: str, inst: dict, debut: int, cible: int) -> dict | None:
@@ -352,7 +401,7 @@ def calculer(institut_id: str, periode: str) -> dict:
     if periode not in PERIODES:
         raise ValueError(f"Période inconnue : {periode}")
     rel = releve()
-    polls = sondages_institut(rel, inst)
+    polls = sondages_institut(rel, inst, {c["nom"] for c in conf_candidats()})
     ident = _identites()
     habiller = lambda nom: {"nom": nom, **ident.get(nom, {"id": None, "couleur": "#8D96A8", "parti": ""})}
     base = {"institut": {k: inst[k] for k in ("id", "nom", "couleur", "description", "site", "logo")},
@@ -378,7 +427,9 @@ def calculer(institut_id: str, periode: str) -> dict:
     classement = []
     for nom, v in sorted(dernier["resultats"].items(), key=lambda x: -x[1]):
         evo = round(v - reference["resultats"][nom], 1) if reference and nom in reference["resultats"] else None
-        classement.append({**habiller(nom), "valeur": v, "evolution": evo})
+        classement.append({**habiller(nom), "valeur": v, "evolution": evo, "fourchette": dernier["fourchettes"][nom],
+                           # testé à l'époque, mais pas dans la liste affichée : aucun écart à donner
+                           "autre_liste": bool(reference and evo is None and nom in reference["testes"])})
     evols = [c for c in classement if c["evolution"] is not None]
     hausses = sorted([c for c in evols if c["evolution"] > 0], key=lambda c: -c["evolution"])[:3]
     baisses = sorted([c for c in evols if c["evolution"] < 0], key=lambda c: c["evolution"])[:3]
@@ -408,7 +459,9 @@ def calculer(institut_id: str, periode: str) -> dict:
 
     return {**base, "disponible": True,
             "dernier": {k: dernier[k] for k in ("date", "url", "echantillon", "hypotheses")},
-            "reference": {"date": reference["date"]} if reference else None,
+            # « absents » : les principaux candidats d'aujourd'hui qui n'étaient pas dans la liste de référence
+            "reference": {"date": reference["date"], "absents": [c["nom"] for c in classement[:6] if c["evolution"] is None]}
+                         if reference else None,
             "nb_sondages_periode": len(fenetre), "nb_sondages_total": len(polls),
             "classement": classement, "hausses": hausses, "baisses": baisses, "courbes": courbes,
             "projection": {"premier_tour": projetes, "date_premier_tour": conf["date_premier_tour"],
@@ -419,8 +472,9 @@ def calculer(institut_id: str, periode: str) -> dict:
 def resume() -> list[dict]:
     """Les instituts avec leur nombre de sondages et la date du dernier."""
     rel = releve()
+    suivis = {c["nom"] for c in conf_candidats()}
     sortie = []
     for inst in conf_instituts()["instituts"]:
-        p = sondages_institut(rel, inst)
+        p = sondages_institut(rel, inst, suivis)
         sortie.append({k: inst[k] for k in ("id", "nom", "couleur", "logo")} | {"nb_sondages": len(p), "dernier": p[-1]["date"] if p else None})
     return sortie

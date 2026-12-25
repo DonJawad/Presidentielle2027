@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-25",
+    "type": "outil",
+    "titre": "Les sondages sont corrigés",
+    "detail": "La page qui les recense a changé de forme : les scores glissaient d'un candidat à l'autre. La lecture est réparée, les sondages Ifop, Harris et Elabe de novembre et décembre sont ajoutés, et l'onglet affiche une vraie liste testée au lieu d'une moyenne."
+  },
+  {
     "date": "2026-12-17",
     "type": "candidat",
     "titre": "David Lisnard entre dans le classement",

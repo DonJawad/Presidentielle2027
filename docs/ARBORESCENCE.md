@@ -305,18 +305,20 @@ déficit(n). Route : `/api/chiffrage`. Approximation, pas un chiffrage officiel.
 
 Les sondages viennent de la page Wikipédia qui recense toutes les intentions de
 vote publiées pour 2027 (chaque ligne renvoie à la publication de l'institut).
-Elle est relue une fois par jour (`cache/sondages.json`) ; `sondages_releve.json`
-sert tant qu'aucune collecte n'a réussi. Ifop, Harris Interactive et Elabe sont
+Elle est relue une fois par jour ; `sondages_releve.json` sert tant qu'aucune
+collecte n'a réussi. Une hypothèse dont le total est absurde est écartée. Si la
+lecture de la page est corrigée, augmenter `VERSION_LECTURE` : les données déjà
+en base sont alors remplacées tout de suite. Ifop, Harris Interactive et Elabe sont
 les trois instituts qui en publient le plus ; `alias` liste leurs noms dans les
 tableaux. Ajouter un institut : un bloc dans `instituts.json` et son logo dans
 `frontend/images/instituts/`.
 
 Calculs, par institut et période (1, 6 ou 12 mois) : un sondage testant
-plusieurs hypothèses, le score d'un candidat est la moyenne des hypothèses où il
-figure ; l'évolution compare au dernier sondage antérieur au début de la
+plusieurs hypothèses, on affiche la principale (le plus de candidats du
+comparateur, puis la liste la plus longue), sans moyenne ; l'évolution compare au dernier sondage antérieur au début de la
 période ; la projection prolonge la droite de tendance de la période jusqu'au
-premier tour (au moins 3 sondages sur 45 jours, et pas plus de mouvement que
-celui déjà observé), puis celle des sondages de second tour du duel des deux
+premier tour (au moins 3 sondages sur 45 jours, et au plus la moitié du
+mouvement déjà observé, dans la limite de 5 points), puis celle des sondages de second tour du duel des deux
 premiers (même institut si possible). Routes : `/api/sondages` et
 `/api/sondages/{institut}?periode=6m`.
 
