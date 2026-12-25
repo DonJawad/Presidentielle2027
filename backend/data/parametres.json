@@ -1,12 +1,12 @@
 {
   "_aide": "Paramètres économiques utilisés par les calculs. Mettez-les à jour quand la réalité change. Les clés commençant par _ sont des commentaires.",
 
-  "smic_net_mensuel": 1477.93,
-  "smic_brut_mensuel": 1867.02,
-  "_smic_source": "Montants en vigueur depuis le 1er juin 2026 (revalorisation automatique de 2,41 %), info.gouv.fr. Prochaine revalorisation au 1er janvier 2027.",
+  "smic_net_mensuel": 1501.94,
+  "smic_brut_mensuel": 1897.35,
+  "_smic_source": "Montants en vigueur depuis le 1er décembre 2026 (hausse de 1,6 %). Pas de nouvelle hausse au 1er janvier 2027 (Conseil des ministres du 17 décembre).",
 
-  "prix_carburant_repli": 2.21,
-  "_prix_carburant_repli": "€/L. Utilisé seulement si aucun prix à la pompe n'a encore été collecté. Dès qu'une collecte réussit, le prix moyen réel du gazole le remplace. Repère au 6 novembre 2026 : gazole à environ 2,21 €/L, SP95-E10 à environ 2,07 €/L.",
+  "prix_carburant_repli": 1.94,
+  "_prix_carburant_repli": "€/L. Utilisé seulement si aucun prix à la pompe n'a encore été collecté. Dès qu'une collecte réussit, le prix moyen réel du gazole le remplace. Repère au 23 décembre 2026 : gazole à environ 1,94 €/L, SP95-E10 à environ 1,89 €/L.",
   "consommation_l_100km": 6.5,
   "tva_normale": 0.20,
   "seuil_voiture_quotidienne_km": 10000,

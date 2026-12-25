@@ -1,6 +1,30 @@
 [
   {
     "date": "2026-12-25",
+    "type": "contexte",
+    "titre": "L'élection est avancée d'une semaine",
+    "detail": "Premier tour le 11 avril et second tour le 25 avril 2027, a annoncé l'Élysée le 23 décembre. Les parrainages ferment le 5 mars."
+  },
+  {
+    "date": "2026-12-25",
+    "type": "contexte",
+    "titre": "Budget adopté, dette à 119,6 % du PIB",
+    "detail": "Le budget 2027 est adopté sans vote le 18 décembre. La BCE relève son taux à 2,75 %, S&P place la France sous perspective négative, le SMIC est à 1 502 € net."
+  },
+  {
+    "date": "2026-12-25",
+    "type": "programme",
+    "titre": "Les annonces de Raphaël Glucksmann",
+    "detail": "SMIC à 1 700 € net, CSG progressive, retraite à 62 ans et plan de 200 milliards pour la transition. Fiche, chiffrage et profil mis à jour ; son programme complet est annoncé pour janvier."
+  },
+  {
+    "date": "2026-12-25",
+    "type": "candidat",
+    "titre": "Bernard Cazeneuve se retire",
+    "detail": "Il soutient Raphaël Glucksmann depuis le 18 décembre : sa fiche est retirée. Gabriel Attal maintient sa candidature, faute de primaire à droite et au centre."
+  },
+  {
+    "date": "2026-12-25",
     "type": "outil",
     "titre": "Les sondages sont corrigés",
     "detail": "La page qui les recense a changé de forme : les scores glissaient d'un candidat à l'autre. La lecture est réparée, les sondages Ifop, Harris et Elabe de novembre et décembre sont ajoutés, et l'onglet affiche une vraie liste testée au lieu d'une moyenne."

@@ -55,7 +55,7 @@
   /* ------------------------------------------------------ 1. compte à rebours */
 
   function joursAvantVote() {
-    const cible = typeof PREMIER_TOUR !== "undefined" ? PREMIER_TOUR : "2027-04-18";
+    const cible = typeof PREMIER_TOUR !== "undefined" ? PREMIER_TOUR : "2027-04-11";
     return Math.ceil((new Date(cible + "T08:00:00").getTime() - Date.now()) / 86400000);
   }
 
@@ -91,12 +91,12 @@
       exp: "La France a payé environ 40 points de base de plus que l'Italie, pourtant plus endettée et moins bien notée.", aller: "situation" },
     { q: "Quel est aujourd'hui le premier poste du budget de l'État ?", choix: ["L'Éducation nationale", "La Défense", "Les intérêts de la dette"], bon: 2,
       exp: "Les intérêts sont passés devant l'Éducation nationale. Ils ont augmenté de 18 % en un an au premier semestre.", aller: "situation" },
-    { q: "Sur un an, de combien le prix du gazole a-t-il augmenté ?", choix: ["12 %", "25 %", "44 %"], bon: 2,
-      exp: "44 %. L'énergie dans son ensemble a pris 21 %, ce qui tire toute l'inflation vers le haut.", aller: "matieres" },
+    { q: "En novembre, de combien le prix du gazole avait-il augmenté sur un an ?", choix: ["8 %", "28 %", "44 %"], bon: 1,
+      exp: "28 %, après 47 % en octobre. L'énergie dans son ensemble a pris 18,6 %.", aller: "matieres" },
     { q: "La dépense publique française représente environ quelle part du PIB ?", choix: ["45 %", "51 %", "57 %"], bon: 2,
       exp: "Autour de 57 % : la plus élevée de l'OCDE, avec des impôts parmi les plus lourds, autour de 44 %.", aller: "situation" },
-    { q: "Combien de députés ont voté pour les recettes du budget 2027, le 4 novembre ?", choix: ["Aucun", "Environ 120", "Une courte majorité"], bon: 0,
-      exp: "Aucun : 458 voix contre, 0 pour. Le texte est passé au Sénat.", aller: "situation" },
+    { q: "En première lecture, combien de députés ont voté pour les recettes du budget 2027 ?", choix: ["Aucun", "Environ 120", "Une courte majorité"], bon: 0,
+      exp: "Aucun : 458 voix contre, 0 pour. Le budget a finalement été adopté le 18 décembre, sans vote, avec le 49.3.", aller: "situation" },
     { q: "Avant octobre 2026, quand le taux à dix ans de la France avait-il dépassé 5 % pour la dernière fois ?", choix: ["En 2002", "En 2011", "En 2023"], bon: 0,
       exp: "En 2002. Il a franchi 5 % le 21 octobre, contre environ 4 % cet été.", aller: "situation" },
   ];

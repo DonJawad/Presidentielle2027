@@ -4,7 +4,7 @@
     "nom": "Marine Le Pen",
     "parti": "Rassemblement national",
     "couleur": "#14315C",
-    "remarque": "Condamnée en appel le 7 juillet 2026 à 45 mois d'inéligibilité dont 30 avec sursis, sans exécution provisoire ; le pourvoi en cassation suspend la peine. Le 16 décembre 2026, la Cour de cassation a refusé de transmettre ses questions prioritaires de constitutionnalité : le pourvoi sera examiné le 4 mars 2027, quinze jours avant l'arrêt de la liste des candidats le 19 mars. Jordan Bardella se présente comme son futur Premier ministre, et comme candidat de repli.",
+    "remarque": "Condamnée en appel le 7 juillet 2026 à 45 mois d'inéligibilité dont 30 avec sursis, sans exécution provisoire ; le pourvoi en cassation suspend la peine. Le 16 décembre 2026, la Cour de cassation a refusé de transmettre ses questions prioritaires de constitutionnalité : le pourvoi sera examiné le 4 mars 2027, avec une décision attendue vers début avril, après la liste officielle des candidats (19 mars au plus tard) et juste avant le premier tour du 11 avril. Jordan Bardella se présente comme son futur Premier ministre, et comme candidat de repli.",
     "ligne": "Un programme qui promet à la fois un allègement massif des prélèvements sur les ménages et un retour sous 3 % de déficit. Le contre-budget publié le 6 octobre a enfin mis des chiffres sur la table ; leur crédibilité est vivement contestée.",
     "en_bref": [
       "Baisser la TVA sur l'énergie, les carburants et une centaine de produits de base.",
@@ -229,7 +229,7 @@
       {
         "titre": "SMIC à 1 700 euros net et indexation automatique des salaires sur l'inflation",
         "explication": "Le salaire minimum est relevé immédiatement par décret, contre 1 600 € dans la version précédente du programme, et tous les salaires suivent ensuite automatiquement la hausse des prix.",
-        "pour_vous": "Une hausse d'environ 15 % du salaire net pour un salarié au SMIC actuel (1 478 €). Avec une inflation remontée à 3,4 %, c'est le gain le plus fort du panel pour les bas salaires. Mais l'indexation générale est ce qui a provoqué la spirale prix-salaires des années 1970 : les prix montent, les salaires suivent, les entreprises répercutent, les prix remontent."
+        "pour_vous": "Une hausse d'environ 13 % du salaire net pour un salarié au SMIC actuel (1 502 €). Raphaël Glucksmann vise le même montant. Mais l'indexation générale est ce qui a provoqué la spirale prix-salaires des années 1970 : les prix montent, les salaires suivent, les entreprises répercutent, les prix remontent."
       },
       {
         "titre": "Point d'indice des fonctionnaires et aides au logement (APL) relevés de 10 %, garantie d'autonomie au seuil de pauvreté (1 337 €)",
@@ -554,7 +554,7 @@
     "nom": "Gabriel Attal",
     "parti": "Renaissance",
     "couleur": "#D98A14",
-    "remarque": "Livret « Prenons un temps d'avance » de 74 engagements présenté le 2 décembre 2026, détaillé sur son site de campagne. Il défend une primaire du bloc central et de la droite ; faute d'accord d'ici Noël, il propose de réunir en janvier les candidats qui refusent le RN et LFI.",
+    "remarque": "Livret « Prenons un temps d'avance » de 74 engagements présenté le 2 décembre 2026, détaillé sur son site de campagne. Il demandait une primaire du bloc central et de la droite ; le 14 décembre, il a constaté qu'elle n'aurait pas lieu et maintenu sa candidature.",
     "ligne": "La ligne de l'offre et de la croissance, avec désormais une grande promesse sur le salaire net : supprimer la CSG sur les revenus du travail, baisser le coût du travail, simplifier, investir dans les technologies d'avenir, et 150 milliards d'économies sur le quinquennat.",
     "en_bref": [
       "Supprimer la CSG sur les revenus du travail : jusqu'à 270 € nets de plus par mois.",
@@ -855,12 +855,12 @@
     "nom": "Raphaël Glucksmann",
     "parti": "Place publique, candidat commun du PS et de la GRS",
     "couleur": "#D9457A",
-    "remarque": "Désigné dès le premier tour de la primaire « Choisir 2027 » le 11 octobre 2026, avec 66 % des voix devant Olivier Faure (14 %) et Ségolène Royal (8 %). Marine Tondelier et François Ruffin lui ont reproché « le choix du repli ».",
+    "remarque": "Désigné dès le premier tour de la primaire « Choisir 2027 » le 11 octobre 2026, avec 66 % des voix devant Olivier Faure (14 %) et Ségolène Royal (8 %). Marine Tondelier et François Ruffin lui ont reproché « le choix du repli ». Son programme complet est annoncé pour janvier 2027 ; un premier livret, « Révolution écologique », a été présenté le 9 novembre 2026.",
     "ligne": "Une social-démocratie qui refuse à la fois la dette et les coupes, présentée comme un « contrat patriotique » social, écologique et pro-européen : financer le pouvoir d'achat par un transfert fiscal des héritages vers les salaires, réindustrialiser autour de la transition.",
     "en_bref": [
-      "Baisser la CSG sur les salaires en taxant davantage les très gros héritages.",
-      "Abroger la réforme des retraites de 2023, puis refonder le système sur la pénibilité.",
-      "Financer chaque dépense nouvelle par une recette nouvelle, sans dette supplémentaire."
+      "SMIC à 1 700 € net, en combinant hausse du brut et baisse de la CSG.",
+      "CSG progressive : 85 à 150 € nets de plus par mois annoncés sous 4 000 € net, financés par les très gros héritages.",
+      "Retour de la retraite à 62 ans, et 200 milliards d'investissement en cinq ans pour sortir des énergies fossiles."
     ],
     "histoire": {
       "positionnement": "Gauche sociale-démocrate.",
@@ -886,12 +886,17 @@
     ],
     "mesures": [
       {
-        "titre": "Baisser la CSG sur les salaires, financée par les droits de succession sur les très gros héritages",
-        "explication": "La CSG est prélevée directement sur la fiche de paie. La baisser augmente le salaire net sans toucher au coût pour l'employeur. La perte de recettes est compensée en taxant davantage la transmission des plus grands patrimoines.",
-        "pour_vous": "Gain immédiat et visible sur votre feuille de paie, sans effet sur l'emploi. Toute la question est le calibrage : la CSG sur les revenus d'activité est un impôt à très large assiette, les droits de succession portent sur un flux beaucoup plus étroit, l'équilibre ne peut être que partiel."
+        "titre": "SMIC à 1 700 euros net par mois",
+        "explication": "L'objectif serait atteint en combinant une hausse du salaire brut, payée par les employeurs, et la baisse de la CSG. Son parti visait 1 600 € en 2025 ; le chiffre de 1 700 € date d'octobre 2026. Pas de calendrier précis.",
+        "pour_vous": "Environ 13 % de plus pour un salarié au SMIC actuel (1 502 €). Le brut passerait à environ 2 040 €, contre 1 897 € aujourd'hui, à la charge des employeurs : le risque porte sur l'emploi peu qualifié des petites entreprises."
       },
       {
-        "titre": "Abroger la réforme des retraites de 2023 et en refonder une sur la pénibilité",
+        "titre": "CSG progressive sur les salaires, financée par les très gros héritages",
+        "explication": "La CSG serait plus faible sur les salaires inférieurs à 4 000 € net par mois. Elle serait compensée par une hausse d'environ 15 milliards des droits de succession au-delà de 2 millions d'euros.",
+        "pour_vous": "Gain annoncé de 85 à 150 € nets par mois. Le rendement attendu des successions est jugé « très optimiste » par un économiste de l'OFCE, et France Budget estime la baisse de CSG à environ 22 milliards par an (18 après impôt sur le revenu), soit plus que la recette annoncée."
+      },
+      {
+        "titre": "Abroger la réforme des retraites de 2023, retour à 62 ans, puis une refonte sur la pénibilité",
         "explication": "Revenir sur le report de l'âge, puis construire un nouveau système où l'âge de départ dépend de la dureté du métier exercé.",
         "pour_vous": "Un couvreur ou une aide-soignante partiraient plus tôt qu'un cadre. Le principe fait consensus, la mesure objective de la pénibilité est le point où toutes les tentatives précédentes ont échoué."
       },
@@ -901,14 +906,14 @@
         "pour_vous": "Discipline rare dans un programme de gauche, mais elle réduit fortement l'ampleur de ce qui est réalisable."
       },
       {
-        "titre": "Réindustrialisation autour des filières de la transition",
-        "explication": "Politique industrielle ciblée sur le solaire, les batteries et les équipements bas carbone, en citant l'abandon du projet photovoltaïque de Fos-sur-Mer comme contre-exemple.",
-        "pour_vous": "Des emplois industriels dans les bassins sinistrés, si les filières tiennent face à la concurrence chinoise, ce qui suppose une protection commerciale européenne."
+        "titre": "200 milliards d'euros en cinq ans pour sortir des énergies fossiles et réindustrialiser",
+        "explication": "Livret « Révolution écologique » du 9 novembre 2026 : chèque énergie de 200 à 500 €, un million de voitures électriques en location à 100 € par mois, un million de pompes à chaleur. Financement : contribution exceptionnelle sur les patrimoines de plus de 100 millions d'euros (environ 50 milliards, une seule fois), taxes sur les usages polluants, épargne réglementée et emprunt européen.",
+        "pour_vous": "Une aide directe sur la facture d'énergie et la voiture. La contribution exceptionnelle ne couvre qu'un quart du total : le reste repose en partie sur de l'emprunt."
       }
     ],
     "lecture_keynes": "Lecture favorable. Transférer de la fiscalité du travail vers le patrimoine hérité augmente la demande, parce que les salariés dépensent une part de leur revenu bien plus élevée que les héritiers de gros patrimoines. C'est de la relance à déficit constant, exactement ce qu'un keynésien recommande quand la contrainte budgétaire interdit le déficit. L'investissement industriel ciblé complète le dispositif du côté de l'offre.",
     "lecture_neo": "Lecture partagée. Baisser un prélèvement sur le travail est jugé positif : cela réduit le coin fiscal qui décourage l'emploi. Mais alourdir la taxation des successions est vu comme une taxation de l'épargne déjà imposée, susceptible de faire fuir des patrimoines mobiles et de décourager l'accumulation de capital. L'abrogation de la réforme des retraites est rejetée comme une aggravation nette de la contrainte démographique.",
-    "friction": "Le point faible est arithmétique : les masses en jeu ne sont pas du même ordre. Une baisse significative de la CSG ne peut être financée qu'en partie par les droits de succession, sauf à relever les taux successoraux à des niveaux inédits. L'abrogation de la réforme de 2023 coûte par ailleurs plusieurs milliards par an, à financer en plus. Désormais candidat désigné, il doit encore publier un chiffrage d'ensemble et trouver un terrain d'entente avec des Écologistes qui ne décideront de leur stratégie qu'à la mi-décembre.",
+    "friction": "Le point faible est arithmétique : les masses en jeu ne sont pas du même ordre. Une baisse significative de la CSG ne peut être financée qu'en partie par les droits de succession, sauf à relever les taux successoraux à des niveaux inédits. L'abrogation de la réforme de 2023 coûte par ailleurs plusieurs milliards par an, à financer en plus. Le programme complet et son chiffrage d'ensemble sont annoncés pour janvier 2027. Les Écologistes ont choisi de soutenir Jean-Luc Mélenchon.",
     "scores": {
       "pouvoir_achat": [15, 8],
       "finances_publiques": [11, 9],
@@ -919,12 +924,23 @@
     },
     "leviers": [
       {
-        "mesure": "Baisse de la CSG sur les salaires",
-        "probabilite": 0.45,
-        "note": "Ampleur de la baisse non chiffrée à ce jour.",
+        "mesure": "SMIC à 1 700 € net",
+        "probabilite": 0.5,
+        "calcul": {
+          "type": "smic",
+          "cible_net": 1700
+        },
         "effets": [
-          {"si": {"salarie": true, "revenu_smic": [null, 2.5]}, "points": 2, "pourquoi": "Hausse directe de votre salaire net, sans coût pour l'employeur."},
-          {"si": {"salarie": true, "revenu_smic": [2.5, null]}, "points": 1, "pourquoi": "Hausse de votre salaire net."}
+          {"si": {"salarie": true, "revenu_smic": [null, 1.15]}, "points": 3, "pourquoi": "Vous êtes au SMIC ou juste au-dessus : hausse directe de salaire."},
+          {"si": {"salarie": true, "revenu_smic": [1.15, 1.4]}, "points": 1, "pourquoi": "Les salaires proches du nouveau SMIC seraient en partie rattrapés."}
+        ]
+      },
+      {
+        "mesure": "CSG progressive sur les salaires",
+        "probabilite": 0.45,
+        "note": "Le barème n'est pas publié ; le candidat annonce un gain sous 4 000 € net par mois.",
+        "effets": [
+          {"si": {"salarie": true, "revenu_smic": [1.15, null], "revenu_net": [null, 4000]}, "points": 2, "pourquoi": "85 à 150 € nets de plus par mois, selon le candidat."}
         ]
       },
       {
@@ -932,6 +948,14 @@
         "probabilite": 0.6,
         "effets": [
           {"si": {"patrimoine": ["eleve"]}, "points": -3, "pourquoi": "La transmission de votre patrimoine serait davantage taxée."}
+        ]
+      },
+      {
+        "mesure": "Chèque énergie de 200 à 500 € et voiture électrique à 100 € par mois",
+        "probabilite": 0.4,
+        "effets": [
+          {"si": {"revenu_smic": [null, 1.5]}, "points": 1, "pourquoi": "Vous feriez probablement partie des familles visées par le chèque énergie."},
+          {"si": {"voiture": ["quotidienne"]}, "points": 1, "pourquoi": "La location aidée d'une voiture électrique vous concernerait."}
         ]
       },
       {
@@ -975,7 +999,7 @@
     "nom": "David Lisnard",
     "parti": "Nouvelle Énergie",
     "couleur": "#009FE3",
-    "remarque": "Pas encore de programme officiel : ses mesures sont réparties entre le site de Nouvelle Énergie, ses interventions et son meeting de Lyon du 13 décembre 2026. Plusieurs chiffres ont changé en cours de route (11,5 puis 40 milliards sur les impôts de production, 450 000 puis 750 000 postes publics supprimés). Troisième dans les sondages de décembre.",
+    "remarque": "Programme officiel annoncé pour janvier 2027. D'ici là, ses mesures sont réparties entre le site de Nouvelle Énergie, ses interventions et son meeting de Lyon du 13 décembre 2026. Plusieurs chiffres ont changé en cours de route (11,5 puis 40 milliards sur les impôts de production, 450 000 puis 750 000 postes publics supprimés). Troisième dans les sondages de décembre.",
     "ligne": "La ligne libérale la plus nette du panel : couper massivement la dépense publique (200 milliards d'euros par an en fin de mandat) et en rendre l'essentiel en salaire net et en baisses d'impôts pour les entreprises.",
     "en_bref": [
       "80 milliards d'économies la première année, 200 milliards par an en fin de mandat.",
@@ -1011,7 +1035,7 @@
       },
       {
         "titre": "120 milliards rendus en salaire net : baisse des cotisations et CSG des actifs alignée sur celle des retraités",
-        "explication": "60 % des économies financeraient une baisse des cotisations sociales, soit « environ 400 euros net de plus par mois » en moyenne à terme, selon le candidat. La CSG sur les salaires passerait de 9,2 % à 6,6 %.",
+        "explication": "60 % des économies financeraient une baisse des cotisations sociales, soit « environ 400 euros net de plus par mois » en moyenne à terme, selon le candidat. La CSG sur les salaires passerait de 9,2 % à 6,2 % (annonce du 13 décembre ; il parlait de 6,6 % en novembre).",
         "pour_vous": "La promesse de pouvoir d'achat la plus forte du panel pour les salariés. Elle n'arrive que si les économies sont faites d'abord : sinon, c'est autant de déficit en plus."
       },
       {

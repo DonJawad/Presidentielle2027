@@ -11,7 +11,7 @@ questions :
 - **Que valent ces programmes ?** Une note sur 20, dont vous choisissez les priorités.
 - **Qu'est-ce que ça change pour moi ?** Un calcul selon votre situation et vos idées.
 
-Données à jour au **17 décembre 2026**. Premier tour le **18 avril 2027**.
+Données à jour au **25 décembre 2026**. Premier tour le **11 avril 2027**, second tour le **25 avril**.
 
 **Sommaire** : [Lancer l'application](#lancer-lapplication) ·
 [Ce qu'on y trouve](#ce-quon-y-trouve) ·

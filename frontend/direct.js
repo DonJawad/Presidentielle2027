@@ -15,7 +15,7 @@
      5. Branchement
    ========================================================================== */
 
-const PREMIER_TOUR = "2027-04-18";
+const PREMIER_TOUR = "2027-04-11";
 const INDICATEURS_ACCUEIL = ["taux10", "inflation", "chomage", "pib"];
 const SONDAGE_ETAT_MS = 4000;          // pendant une mise à jour
 const VERIFICATION_ETAT_MS = 20 * 60 * 1000;   // page laissée ouverte : on repasse voir
@@ -97,7 +97,7 @@ function afficherCompteARebours() {
   $("#date-du-jour").textContent = jour.charAt(0).toUpperCase() + jour.slice(1);
   const jours = Math.ceil((dateDe(PREMIER_TOUR).getTime() - Date.now()) / 86400000);
   $("#compte-a-rebours").textContent = jours > 1 ? `Premier tour dans ${jours} jours`
-    : jours === 1 ? "Premier tour demain" : jours === 0 ? "Premier tour aujourd'hui" : "Premier tour le 18 avril 2027";
+    : jours === 1 ? "Premier tour demain" : jours === 0 ? "Premier tour aujourd'hui" : "Premier tour le 11 avril 2027";
 }
 
 /* ---------------------------------------------------------- 2. indicateurs */

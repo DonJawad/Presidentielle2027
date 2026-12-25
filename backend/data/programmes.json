@@ -1,5 +1,5 @@
 {
-  "date_collecte": "2026-12-17",
+  "date_collecte": "2026-12-25",
   "themes": [
     {
       "id": "pouvoir_achat",
@@ -5423,7 +5423,7 @@
         "licence": "European Parliament",
         "source": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"
       },
-      "note": "Raphaël Glucksmann n'a pas encore publié de programme présidentiel détaillé. Les propositions viennent des 41 chantiers de l'« Acte I » de Place publique, son parti ; le texte commun avec le Parti socialiste est attendu.",
+      "note": "Raphaël Glucksmann n'a pas encore publié son programme complet, annoncé pour janvier 2027. Les propositions viennent de l'« Acte I » de Place publique, de son livret « Révolution écologique » (9 novembre 2026) et de ses annonces.",
       "sources": [
         {
           "titre": "« Acte I : notre vision pour la France », projet de Place publique (PDF)",
@@ -5436,6 +5436,10 @@
         {
           "titre": "Site de campagne de Raphaël Glucksmann",
           "url": "https://glucks2027.fr/"
+        },
+        {
+          "titre": "Demandez le programme, annonces de Raphaël Glucksmann",
+          "url": "https://demandezleprogramme.eu/candidats/glucksmann/"
         }
       ],
       "themes": [
@@ -5443,12 +5447,12 @@
           "id": "pouvoir_achat",
           "propositions": [
             {
-              "titre": "SMIC à 1 600 € net en deux ans",
-              "explication": "Hausse progressive du salaire minimum après l'élection.",
+              "titre": "SMIC à 1 700 € net",
+              "explication": "Hausse du salaire brut et baisse de la CSG combinées. L'Acte I de Place publique (2025) visait 1 600 €.",
               "icone": "billet",
               "probleme": "Un million de travailleurs vivent sous le seuil de pauvreté.",
               "pourquoi": "Place publique veut un « choc salarial » pour que le travail paie.",
-              "comment": "Relever progressivement le SMIC par décret.",
+              "comment": "Relever le SMIC brut par décret et baisser la CSG.",
               "cout": "Peu de coût direct pour l'État ; coût pour les employeurs.",
               "juridique": "Aucun obstacle : le SMIC est fixé par décret.",
               "but": "Que le travail sorte de la pauvreté."
@@ -5465,8 +5469,8 @@
               "but": "Mieux payer les métiers essentiels."
             },
             {
-              "titre": "Baisser la CSG sur les salaires",
-              "explication": "La CSG est un prélèvement sur la fiche de paie. Sa baisse serait financée par une taxation plus forte des très gros héritages.",
+              "titre": "CSG progressive sur les salaires",
+              "explication": "Moins de CSG sous 4 000 € net par mois : 85 à 150 € de plus annoncés, financés par une taxation plus forte des très gros héritages.",
               "icone": "impot",
               "probleme": "Les prélèvements sur le travail sont élevés.",
               "pourquoi": "Raphaël Glucksmann veut taxer moins le travail et plus l'héritage.",
@@ -5530,7 +5534,7 @@
           "id": "retraites",
           "propositions": [
             {
-              "titre": "Abroger la réforme des retraites de 2023",
+              "titre": "Abroger la réforme des retraites de 2023, retour à 62 ans",
               "explication": "Celle qui a porté l'âge légal à 64 ans.",
               "icone": "sablier",
               "probleme": "La réforme a porté l'âge légal à 64 ans.",
@@ -5670,6 +5674,21 @@
         {
           "id": "energie_climat",
           "propositions": [
+            {
+              "titre": "200 milliards d'investissement public en cinq ans",
+              "explication": "Pour sortir des énergies fossiles, selon le livret « Révolution écologique ».",
+              "icone": "maison"
+            },
+            {
+              "titre": "Chèque énergie de 200 à 500 €",
+              "explication": "500 € pour six millions de familles, 200 € pour dix millions d'autres.",
+              "icone": "maison"
+            },
+            {
+              "titre": "Un million de voitures électriques à 100 € par mois",
+              "explication": "Location aidée pendant cinq ans, sans apport.",
+              "icone": "maison"
+            },
             {
               "titre": "Une politique de sobriété et de rénovation",
               "explication": "Aider les familles et les communes à isoler leurs bâtiments et à consommer moins d'énergie.",
@@ -14879,307 +14898,6 @@
               "titre": "Contester la politique de la Banque centrale européenne",
               "explication": "Ne pas monter les taux face à une inflation due aux prix de l'énergie.",
               "icone": "banque"
-            }
-          ]
-        }
-      ]
-    },
-    "cazeneuve": {
-      "nom": "Bernard Cazeneuve",
-      "parti": "La Convention",
-      "couleur": "#6A5ACD",
-      "photo": {
-        "fichier": "images/candidats/cazeneuve.jpg",
-        "auteur": "Jérémy Barande",
-        "licence": "CC BY-SA 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg"
-      },
-      "note": "Propositions issues du projet présidentiel présenté par Bernard Cazeneuve, recensées par Votons 2027.",
-      "sources": [
-        {
-          "titre": "Le site de campagne de Bernard Cazeneuve",
-          "url": "https://bc2027.fr/"
-        },
-        {
-          "titre": "Mesures recensées par Votons 2027",
-          "url": "https://votons-2027.fr/candidats/cazeneuve/programme"
-        }
-      ],
-      "themes": [
-        {
-          "id": "pouvoir_achat",
-          "propositions": [
-            {
-              "titre": "Simplifier et automatiser les aides sociales",
-              "explication": "Les aides fondamentales seraient unifiées et versées automatiquement.",
-              "icone": "main",
-              "probleme": "Beaucoup de personnes ne réclament pas les aides auxquelles elles ont droit.",
-              "pourquoi": "Lutter contre la précarité.",
-              "comment": "Fusion des aides et versement automatique.",
-              "cout": "Coût lié à la hausse du recours aux aides.",
-              "juridique": "Pas d'obstacle juridique.",
-              "but": "Que chacun touche ce à quoi il a droit."
-            }
-          ]
-        },
-        {
-          "id": "travail",
-          "propositions": [
-            {
-              "titre": "Protéger les transitions professionnelles",
-              "explication": "À la manière scandinave, avec la formation tout au long de la vie.",
-              "icone": "diplome"
-            }
-          ]
-        },
-        {
-          "id": "retraites",
-          "propositions": [
-            {
-              "titre": "Privilégier la durée de cotisation plutôt que l'âge",
-              "explication": "Pour les retraites, plutôt que de reculer encore l'âge légal.",
-              "icone": "sablier"
-            }
-          ]
-        },
-        {
-          "id": "finances",
-          "propositions": [
-            {
-              "titre": "Compenser à l'euro près toute exonération de cotisations",
-              "explication": "Une « règle d'or sociale » pour protéger la Sécurité sociale.",
-              "icone": "coeur"
-            },
-            {
-              "titre": "Faire contribuer les très grandes fortunes",
-              "explication": "Taxer réellement les très hauts revenus du capital et les rentes.",
-              "icone": "pourcent"
-            }
-          ]
-        },
-        {
-          "id": "economie",
-          "propositions": [
-            {
-              "titre": "Un plan de réindustrialisation sur dix ans",
-              "explication": "Filières stratégiques sécurisées et règles stables.",
-              "icone": "usine"
-            }
-          ]
-        },
-        {
-          "id": "energie_climat",
-          "propositions": [
-            {
-              "titre": "Une écologie populaire et planifiée",
-              "explication": "Rénovation massive des logements et transports collectifs dans les territoires qui en manquent.",
-              "icone": "feuille"
-            },
-            {
-              "titre": "Un plan École-Climat-Solidarité sur dix ans",
-              "explication": "Des établissements rénovés, avec des cours végétalisées.",
-              "icone": "ecole"
-            }
-          ]
-        },
-        {
-          "id": "agriculture",
-          "propositions": [
-            {
-              "titre": "Des prix dignes pour les producteurs",
-              "explication": "Souveraineté alimentaire et préservation des terres agricoles.",
-              "icone": "epi"
-            }
-          ]
-        },
-        {
-          "id": "logement",
-          "propositions": [
-            {
-              "titre": "Un grand plan de construction et de rénovation",
-              "explication": "Social et écologique, avec des outils pour devenir propriétaire.",
-              "icone": "immeuble",
-              "probleme": "Les prix du logement sont trop élevés.",
-              "pourquoi": "Bernard Cazeneuve veut garantir la dignité.",
-              "comment": "Plan national.",
-              "cout": "Plusieurs milliards d'euros.",
-              "juridique": "Pas d'obstacle juridique.",
-              "but": "Faire baisser les prix du logement."
-            }
-          ]
-        },
-        {
-          "id": "sante",
-          "propositions": [
-            {
-              "titre": "Reconnaître les soignants et la santé mentale",
-              "explication": "Restaurer le sens des métiers du soin.",
-              "icone": "coeur"
-            },
-            {
-              "titre": "Prendre en charge le grand âge et soutenir les aidants",
-              "explication": "Un chantier considérable pour la dépendance.",
-              "icone": "aine"
-            }
-          ]
-        },
-        {
-          "id": "education",
-          "propositions": [
-            {
-              "titre": "Mieux former et mieux payer les enseignants",
-              "explication": "Esprit critique dès le collège et philosophie dès la seconde.",
-              "icone": "livre"
-            },
-            {
-              "titre": "2 000 € d'aide en plus pour chaque étudiant",
-              "explication": "Et la simplification des aides aux jeunes.",
-              "icone": "diplome"
-            }
-          ]
-        },
-        {
-          "id": "famille",
-          "propositions": [
-            {
-              "titre": "Aucune plainte pour violence contre un enfant sans réponse",
-              "explication": "Mobilisation de la justice, rappel des magistrats retraités, contrôle de tous les adultes au contact d'enfants.",
-              "icone": "bouclier",
-              "probleme": "Les plaintes pour violences sur enfants sont souvent classées.",
-              "pourquoi": "Bernard Cazeneuve fait de l'enfance une priorité.",
-              "comment": "Moyens judiciaires et contrôle des encadrants.",
-              "cout": "Plusieurs centaines de millions d'euros.",
-              "juridique": "Pas d'obstacle juridique.",
-              "but": "Protéger les enfants."
-            },
-            {
-              "titre": "Un cadre national pour la petite enfance",
-              "explication": "Personne au contact d'enfants sans compétences vérifiées.",
-              "icone": "poussette"
-            }
-          ]
-        },
-        {
-          "id": "securite",
-          "propositions": [
-            {
-              "titre": "Une police de proximité et plus de prévention",
-              "explication": "Effectifs dédiés et formés.",
-              "icone": "etoile"
-            },
-            {
-              "titre": "Protéger les magistrats contre les intimidations",
-              "explication": "Des moyens et une indépendance reconnue pour la justice.",
-              "icone": "balance"
-            }
-          ]
-        },
-        {
-          "id": "immigration",
-          "propositions": [
-            {
-              "titre": "Humanité, intégration et fermeté",
-              "explication": "Droit d'asile, apprentissage du français, respect des lois.",
-              "icone": "passeport"
-            }
-          ]
-        },
-        {
-          "id": "institutions",
-          "propositions": [
-            {
-              "titre": "Rétablir le septennat",
-              "explication": "Le mandat présidentiel repasserait à sept ans, et le Premier ministre engagerait sa responsabilité devant le Parlement.",
-              "icone": "calendrier",
-              "probleme": "Le quinquennat aligne présidentielle et législatives et concentre le pouvoir.",
-              "pourquoi": "Bernard Cazeneuve veut rééquilibrer les institutions.",
-              "comment": "Une révision de la Constitution.",
-              "cout": "Aucun.",
-              "juridique": "Nécessite une révision de la Constitution.",
-              "but": "Des institutions plus équilibrées."
-            },
-            {
-              "titre": "Deux normes supprimées pour une norme créée",
-              "explication": "Une revue systématique des règles.",
-              "icone": "ciseaux",
-              "probleme": "Les normes s'accumulent.",
-              "pourquoi": "Bernard Cazeneuve veut simplifier.",
-              "comment": "Règle de compensation dans l'administration.",
-              "cout": "Aucun.",
-              "juridique": "Pas d'obstacle juridique.",
-              "but": "Moins de complexité."
-            },
-            {
-              "titre": "Limiter la concentration des médias",
-              "explication": "Des plafonds fixés par la loi.",
-              "icone": "journal",
-              "probleme": "Quelques groupes possèdent beaucoup de médias.",
-              "pourquoi": "Défendre le pluralisme.",
-              "comment": "Une loi.",
-              "cout": "Aucun.",
-              "juridique": "Doit respecter le droit de propriété.",
-              "but": "Des médias pluralistes."
-            },
-            {
-              "titre": "Réformer la haute fonction publique",
-              "explication": "Passerelles avec le privé, les collectivités et les associations.",
-              "icone": "institution"
-            },
-            {
-              "titre": "Une nouvelle décentralisation",
-              "explication": "Clarifier qui fait quoi et faire confiance aux territoires.",
-              "icone": "mairie"
-            },
-            {
-              "titre": "Développer la puissance de calcul pour l'IA",
-              "explication": "Orienter l'épargne européenne vers les centres de calcul.",
-              "icone": "puce"
-            }
-          ]
-        },
-        {
-          "id": "europe_monde",
-          "propositions": [
-            {
-              "titre": "Réarmer à proportion de la menace",
-              "explication": "Industrie de défense consolidée et coopérations européennes.",
-              "icone": "defense",
-              "probleme": "La menace militaire augmente en Europe.",
-              "pourquoi": "Bernard Cazeneuve veut une défense crédible.",
-              "comment": "Loi de programmation militaire.",
-              "cout": "Plusieurs milliards d'euros.",
-              "juridique": "Pas d'obstacle juridique.",
-              "but": "La sécurité de la France."
-            },
-            {
-              "titre": "Réformer le Conseil de sécurité de l'ONU",
-              "explication": "Défendre l'ordre international fondé sur le droit.",
-              "icone": "globe"
-            },
-            {
-              "titre": "Une politique industrielle européenne commune",
-              "explication": "Et une concurrence moins dogmatique.",
-              "icone": "europe"
-            }
-          ]
-        },
-        {
-          "id": "societe",
-          "propositions": [
-            {
-              "titre": "Le féminisme au cœur des politiques publiques",
-              "explication": "Lutte contre les violences et les inégalités.",
-              "icone": "femme"
-            }
-          ]
-        },
-        {
-          "id": "outre_mer",
-          "propositions": [
-            {
-              "titre": "Les mêmes investissements outre-mer qu'ailleurs",
-              "explication": "Une présence égale sur tout le territoire.",
-              "icone": "palmier"
             }
           ]
         }

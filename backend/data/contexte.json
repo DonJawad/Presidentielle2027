@@ -1,15 +1,15 @@
 {
-  "date_arrete": "2026-12-17",
+  "date_arrete": "2026-12-25",
   "chiffres": [
     {
-      "valeur": "4,49 %",
+      "valeur": "4,66 %",
       "libelle": "Taux d'emprunt de l'État à 10 ans",
-      "detail": "7 décembre ; pic à 5,14 % le 22 octobre"
+      "detail": "23 décembre ; pic au-dessus de 5 % fin octobre"
     },
     {
       "valeur": "−0,2 %",
       "libelle": "PIB au troisième trimestre",
-      "detail": "Résultats détaillés de l'Insee (27 novembre), après −0,1 % en première estimation"
+      "detail": "Résultats détaillés de l'Insee (27 novembre) ; −0,2 % aussi au deuxième"
     },
     {
       "auto": "inflation",
@@ -18,9 +18,9 @@
       "detail": "Après 3,4 % en octobre, grâce au recul des prix de l'énergie"
     },
     {
-      "valeur": "121,7 %",
-      "libelle": "Dette publique prévue en 2027",
-      "detail": "115,7 % fin 2025"
+      "valeur": "119,6 %",
+      "libelle": "Dette publique, en part du PIB",
+      "detail": "Fin septembre 2026 ; environ 122 % prévus en 2027"
     }
   ],
   "dette_pib": [
@@ -45,5 +45,5 @@
       "prevision": true
     }
   ],
-  "sources": "Insee (PIB du troisième trimestre, résultats détaillés du 27 novembre ; inflation de novembre, résultats définitifs du 11 décembre), ministère de l'Économie (projet de budget 2027), Agence France Trésor (taux à 10 ans du 7 décembre), BCE (29 octobre), Moody's (23 octobre)."
+  "sources": "Insee (PIB du troisième trimestre, inflation de novembre, dette publique publiée le 18 décembre, note de conjoncture du 16 décembre), vie-publique.fr (budget 2027), Agence France Trésor (taux à 10 ans du 23 décembre), BCE (17 décembre), S&P (27 novembre), info.gouv.fr (dates de l'élection)."
 }

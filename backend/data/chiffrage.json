@@ -1,6 +1,6 @@
 {
   "_aide": "Approximation des recettes et des dépenses de chaque programme, en milliards d'euros par an une fois les mesures pleinement appliquées (vers 2030). Chaque poste a trois valeurs : basse, centrale, haute. En général, la fourchette va de l'estimation indépendante la plus prudente au montant annoncé par le candidat ; la valeur centrale est notre estimation. Types : « depense » (dépense nouvelle), « baisse_impots » (recette en moins), « recette » (impôt nouveau ou plus élevé), « economie » (dépense en moins). Ce n'est pas un chiffrage officiel : l'Institut Montaigne et d'autres publieront le leur au premier trimestre 2027.",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
 
   "reference": {
     "_aide": "Trajectoire de référence : projet de loi de finances pour 2027, puis déficit maintenu à 5,0 % du PIB (politique inchangée). PIB nominal 2026 approximatif, croissance nominale de 2,7 % par an (1 % en volume, 1,7 % de prix).",
@@ -108,22 +108,26 @@
       ]
     },
     "ps": {
-      "resume": "Pas de programme chiffré du candidat à ce jour ; l'estimation part du contre-budget socialiste (39,5 Md€ de recettes, 22 Md€ de dépenses) et des mesures annoncées.",
+      "resume": "Pas de chiffrage d'ensemble du candidat à ce jour (programme annoncé pour janvier 2027). L'estimation part du contre-budget socialiste et des annonces de l'automne : CSG progressive, retraite à 62 ans et 200 Md€ d'investissement vert en cinq ans, dont une partie serait empruntée.",
       "postes": [
         {"libelle": "Santé : recrutement de soignants, hôpital public", "type": "depense", "bas": 5, "moyen": 10, "haut": 15},
         {"libelle": "Abrogation de la réforme des retraites de 2023", "type": "depense", "bas": 10, "moyen": 15, "haut": 20},
-        {"libelle": "Éducation, rénovation des établissements, capital formation, transition", "type": "depense", "bas": 7, "moyen": 12, "haut": 20},
-        {"libelle": "Baisse de la CSG sur les salaires", "type": "baisse_impots", "bas": 8, "moyen": 12, "haut": 15},
+        {"libelle": "Éducation, rénovation des établissements, capital formation", "type": "depense", "bas": 5, "moyen": 8, "haut": 12},
+        {"libelle": "Plan « Révolution écologique » : 200 Md€ en cinq ans", "type": "depense", "bas": 15, "moyen": 25, "haut": 40, "note": "Bas et moyen : une partie est portée par l'épargne réglementée et un emprunt européen, hors budget de l'État."},
+        {"libelle": "CSG progressive sur les salaires", "type": "baisse_impots", "bas": 15, "moyen": 18, "haut": 23},
         {"libelle": "Taxe Zucman : 2 % au-delà de 100 M€ de patrimoine", "type": "recette", "bas": 5, "moyen": 12, "haut": 20},
-        {"libelle": "CSG sur les gros héritages", "type": "recette", "bas": 5, "moyen": 8, "haut": 10},
+        {"libelle": "Successions au-delà de 2 M€ (15 Md€ annoncés)", "type": "recette", "bas": 5, "moyen": 9, "haut": 15},
         {"libelle": "Taxe sur les géants du numérique", "type": "recette", "bas": 3, "moyen": 6, "haut": 10},
         {"libelle": "Autres recettes", "type": "recette", "bas": 2, "moyen": 5, "haut": 8},
-        {"libelle": "Économies diverses", "type": "economie", "bas": 0, "moyen": 1, "haut": 3}
+        {"libelle": "Économies diverses", "type": "economie", "bas": 0, "moyen": 1, "haut": 3},
+        {"libelle": "Contribution exceptionnelle sur les patrimoines de plus de 100 M€", "type": "recette", "bas": 4, "moyen": 7, "haut": 10, "note": "Environ 50 Md€ annoncés une seule fois, étalés ici sur cinq ans."}
       ],
       "sources": [
         {"titre": "Selectra, le contre-budget 2027 des députés socialistes", "url": "https://selectra.info/finance/actualites/marche/csg-progressive-2027-salaire-net-smic"},
         {"titre": "Trajectoires France, chiffrage du programme de Place publique", "url": "https://trajectoiresfrance.com/programmes/place-publique/"},
-        {"titre": "AdCF, la taxe Zucman rapporterait 10 à 20 Md€", "url": "https://www.adcf.org/taxe-zucman-etude-pertes-fiscales-presidentielle-2027/"}
+        {"titre": "AdCF, la taxe Zucman rapporterait 10 à 20 Md€", "url": "https://www.adcf.org/taxe-zucman-etude-pertes-fiscales-presidentielle-2027/"},
+        {"titre": "France Budget, programme de Raphaël Glucksmann", "url": "https://francebudget.fr/scenarios/ps-2027"},
+        {"titre": "Demandez le programme, fiche de Raphaël Glucksmann", "url": "https://demandezleprogramme.eu/candidats/glucksmann/"}
       ]
     },
     "lisnard": {

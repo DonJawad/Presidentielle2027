@@ -14,7 +14,7 @@
       "affirmation": "Il faut porter le SMIC à 1 700 € net.",
       "pour": "Les prix ont augmenté plus vite que les bas salaires, et un salaire plus élevé est dépensé tout de suite dans les commerces.",
       "contre": "Les petites entreprises ne pourraient pas suivre, et des emplois peu qualifiés disparaîtraient.",
-      "candidats": ["lfi"]
+      "candidats": ["lfi", "ps"]
     },
     {
       "id": "tva-energie", "theme": "pouvoir_achat",

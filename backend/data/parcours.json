@@ -1,6 +1,6 @@
 {
   "_aide": "Onglet Histoire : le parti et le parcours de chaque candidat, en six rubriques. Une entrée par candidat, avec le même identifiant que dans programmes.json (photo et identité viennent de là). Les dates des listes sont libres (« 1992 », « 2004–2017 », « Années 1980 ») ; celles de l'actualité au format AAAA-MM-JJ, avec leur source. Uniquement des faits vérifiables, sans jugement. Pour ajouter un candidat, copier un bloc existant.",
-  "date_collecte": "2026-12-17",
+  "date_collecte": "2026-12-25",
   "candidats": {
     "rn": {
       "parti": {
@@ -47,6 +47,14 @@
       ],
       "presidentielles": "Candidate en 2012 (17,90 %, 3e), 2017 (2e tour, 33,90 %) et 2022 (2e tour, 41,45 %). 2027 serait sa quatrième candidature.",
       "actualite": [
+        {
+          "date": "2026-12-16",
+          "texte": "La Cour de cassation refuse de transmettre ses questions au Conseil constitutionnel. Son pourvoi reste examiné le 4 mars 2027.",
+          "source": {
+            "titre": "Public Sénat",
+            "url": "https://www.publicsenat.fr/actualites/politique/affaire-des-assistants-parlementaires-du-fn-la-cour-de-cassation-rejette-la-question-prioritaire-de-constitutionnalite"
+          }
+        },
         {
           "date": "2026-11-17",
           "texte": "Présente en détail sa réforme des retraites : elle promet un retour de l'âge de départ à 62 ans, voire 60 ans, et la création d'un pilier de capitalisation, sans hausse des cotisations ni baisse des pensions annoncées.",
@@ -254,6 +262,14 @@
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
         {
+          "date": "2026-12-14",
+          "texte": "Constate qu'il n'y aura pas de primaire de la droite et du centre, maintient sa candidature et exclut de rallier Édouard Philippe.",
+          "source": {
+            "titre": "AFP via Boursorama",
+            "url": "https://www.boursorama.com/actualite-economique/actualites/presidentielle-attal-prend-acte-de-l-absence-de-primaire-et-entend-maintenir-sa-candidature-04accabce7be9456e4e4c225d7beb133"
+          }
+        },
+        {
           "date": "2026-11-12",
           "texte": "Présente sur franceinfo ses propositions pour les services publics : école, justice et logement.",
           "source": {
@@ -420,6 +436,22 @@
       ],
       "presidentielles": "Première candidature à la présidentielle.",
       "actualite": [
+        {
+          "date": "2026-12-18",
+          "texte": "Reçoit le soutien de l'ancien Premier ministre Bernard Cazeneuve.",
+          "source": {
+            "titre": "franceinfo",
+            "url": "https://www.franceinfo.fr/elections/presidentielle/bernard-cazeneuve-apporte-son-soutien-a-la-candidature-de-raphael-glucksmann-pour-la-presidentielle_8335101.html"
+          }
+        },
+        {
+          "date": "2026-11-09",
+          "texte": "Présente le livret « Révolution écologique » : 200 milliards d'euros d'investissement en cinq ans pour sortir des énergies fossiles.",
+          "source": {
+            "titre": "Demandez le programme",
+            "url": "https://demandezleprogramme.eu/candidats/glucksmann/"
+          }
+        },
         {
           "date": "2026-11-01",
           "date_libelle": "Début novembre 2026",
@@ -1327,54 +1359,6 @@
         {
           "titre": "LCP",
           "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
-        }
-      ]
-    },
-    "cazeneuve": {
-      "parti": {
-        "nom": "La Convention",
-        "positionnement": "Gauche sociale-démocrate, opposée à l'alliance avec La France insoumise.",
-        "histoire": [
-          ["2022", "Bernard Cazeneuve quitte le Parti socialiste, opposé à l'alliance Nupes."],
-          ["2022–2023", "Il fonde La Convention, mouvement social-démocrate."]
-        ]
-      },
-      "origines": {
-        "naissance": "Né le 2 juin 1963 à Senlis (Oise).",
-        "famille": "Les biographies publiées parlent peu de sa famille.",
-        "milieu": "Peu documenté",
-        "milieu_detail": "Pas d'information vérifiée sur le métier de ses parents."
-      },
-      "formation": [
-        ["Années 1980", "Diplômé de Sciences Po Bordeaux."]
-      ],
-      "emplois": [
-        ["Depuis 2017", "Avocat au cabinet August Debouzy."]
-      ],
-      "politique": [
-        ["2001–2012", "Maire de Cherbourg-Octeville (Manche)."],
-        ["1997–2002 et 2007–2012", "Député de la Manche."],
-        ["2012–2014", "Ministre délégué aux Affaires européennes, puis au Budget."],
-        ["2014–2016", "Ministre de l'Intérieur, pendant les attentats de 2015."],
-        ["2016–2017", "Premier ministre de François Hollande."],
-        ["2022", "Quitte le Parti socialiste."],
-        ["2026", "Se déclare prêt à être candidat à la présidentielle."]
-      ],
-      "presidentielles": "Première candidature à la présidentielle.",
-      "actualite": [
-        {
-          "date": "2026-07-20",
-          "texte": "Affirme que son « objectif est de devenir président de la République » et refuse la primaire socialiste.",
-          "source": {
-            "titre": "LCP",
-            "url": "https://lcp.fr/actualites/presidentielle-2027-l-objectif-de-bernard-cazeneuve-est-de-devenir-president-de-la"
-          }
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Bernard Cazeneuve, Wikipédia",
-          "url": "https://fr.wikipedia.org/wiki/Bernard_Cazeneuve"
         }
       ]
     },

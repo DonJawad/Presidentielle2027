@@ -2,8 +2,8 @@
   "_aide": "Onglet Sondages. Les trois instituts qui publient le plus d'intentions de vote pour la présidentielle de 2027 (d'après le recensement de Wikipédia). « alias » : les noms sous lesquels l'institut apparaît dans les tableaux. Les logos viennent de Wikimedia Commons.",
   "source": "https://en.wikipedia.org/w/api.php?action=parse&page=Opinion_polling_for_the_2027_French_presidential_election&prop=wikitext&format=json&formatversion=2",
   "page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election",
-  "date_premier_tour": "2027-04-18",
-  "date_second_tour": "2027-05-02",
+  "date_premier_tour": "2027-04-11",
+  "date_second_tour": "2027-04-25",
   "instituts": [
     {"id": "ifop", "nom": "Ifop", "alias": ["Ifop", "Ifop-Fiducial"], "couleur": "#E3001B",
      "description": "Institut français d'opinion publique, fondé en 1938 : le plus ancien institut de sondage français.",

@@ -1530,7 +1530,7 @@ de budget. Inflation 3,1 % en septembre (énergie +21,3 %, gazole +44,1 %).
 Manifestations du 17 octobre (550 000 à 600 000 personnes, violences dans une
 vingtaine de villes). Budget 2027 détricoté à l'Assemblée, première partie du
 PLFSS rejetée. Brent au-dessus de 110 $. Gazole à 2,378 €/L. Premier tour fixé au
-18 avril 2027.
+11 avril 2027.
 
 **Candidats.**
 - *Le Pen* : contre-budget publié le 6 octobre (125 mesures, déficit 3,7 % en 2027),
