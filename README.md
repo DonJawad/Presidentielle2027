@@ -86,10 +86,10 @@ Les fois suivantes, l'étape 3 suffit. Après un `git pull`, relancer aussi
 |---|---|
 | **À la une** | Les candidats, les chiffres clés de l'économie, ce qui a changé récemment |
 | **La situation** | L'état de l'économie française, lu avec deux grilles : keynésienne et néoclassique |
-| **Les programmes** | Les propositions de 28 personnalités, par thème. Pour les candidats du classement : le coût du programme et son effet sur le déficit et la dette jusqu'en 2032 |
+| **Les programmes** | Les propositions de 27 personnalités, par thème. Pour les candidats du classement : le coût du programme et son effet sur le déficit et la dette jusqu'en 2032 |
 | **Portraits** | Origines, études, métiers, parcours politique et actualité de chacun, avec les sources |
 | **Le classement** | Les notes sur 20, avec vos propres priorités |
-| **Pour moi** | Votre situation et votre avis sur dix sujets, puis le programme le plus favorable, mesure par mesure |
+| **Pour moi** | Swiper des idées à l'aveugle, puis découvrir ses matchs ; en option, l'effet sur son porte-monnaie |
 | **Sondages** | Les intentions de vote de l'Ifop, de Harris Interactive et d'Elabe, et leur évolution |
 | **Débats** | Se placer sur une affirmation, lire le camp d'en face, se replacer ; organiser une rencontre ; revoir les débats télévisés |
 | **Les prix** | L'inflation, votre panier, les prix par enseigne, les carburants et les matières premières |

@@ -52,7 +52,6 @@ function comptesHtml(id) {
 
   return `<section class="comptes" style="--c:${esc(c.couleur)}" aria-labelledby="t-comptes">
     <h2 class="bloc-titre" id="t-comptes">Les comptes du programme</h2>
-    <p class="comptes-resume">${esc(ch.resume)}</p>
     <div class="comptes-grille">
       <div>
         <p class="sous-titre">Par an, une fois les mesures appliquées (vers 2030)</p>
@@ -83,14 +82,15 @@ function comptesHtml(id) {
       <li><i class="cle-bande"></i>Entre favorable et prudent</li>
     </ul>
     <details class="approfondir">
-      <summary>Le détail poste par poste, et la méthode</summary>
+      <summary>Le détail et la méthode</summary>
+      <p>${esc(ch.resume)}</p>
       <div class="table-defile"><table class="table-comptes">
         <thead><tr><th>Mesure</th><th>Nature</th><th>Bas</th><th>Central</th><th>Haut</th></tr></thead>
         <tbody>${postes}</tbody>
       </table></div>
-      <p>Montants en milliards d'euros par an, une fois les mesures pleinement appliquées. La fourchette va en général de l'estimation indépendante la plus prudente au montant annoncé par le candidat.</p>
-      <p>Projection : le solde du programme s'applique progressivement (40 % en 2028, 70 % en 2029, en entier à partir de 2030) sur une trajectoire sans le programme (budget 2027, puis déficit de ${nf(ref.deficit_ensuite, 1)} % du PIB). La croissance nominale est fixée à ${nf(ref.croissance_nominale, 1)} % par an, et la dette supplémentaire coûte ${nf(ref.taux_interet_marginal, 1)} % d'intérêts. Ce calcul ne tient pas compte des effets des mesures sur la croissance, que chaque candidat juge favorables à son programme.</p>
-      <p>Ce n'est pas un chiffrage officiel : aucun organisme indépendant n'a encore chiffré les programmes complets (l'Institut Montaigne prévoit de le faire au premier trimestre 2027).</p>
+      <p>Milliards d'euros par an, mesures pleinement appliquées. Fourchette : de l'estimation indépendante la plus prudente au montant annoncé.</p>
+      <p>Projection : 40 % appliqué en 2028, 70 % en 2029, tout en 2030. Sans le programme : déficit de ${nf(ref.deficit_ensuite, 1)} % du PIB. Croissance nominale ${nf(ref.croissance_nominale, 1)} %, intérêts ${nf(ref.taux_interet_marginal, 1)} %. Les effets des mesures sur la croissance ne sont pas comptés.</p>
+      <p>Approximation, pas un chiffrage officiel. L'Institut Montaigne prévoit le sien début 2027.</p>
       <p class="sous-titre">Sources</p>
       <ul class="sources-comptes">${ch.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.titre)} ↗</a></li>`).join("")}
         ${ref.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.titre)} ↗</a></li>`).join("")}</ul>
@@ -159,11 +159,11 @@ function comparaisonComptesHtml() {
   }).join("");
   return `<section class="bloc comparaison-comptes" aria-labelledby="t-cmp-comptes">
     <h2 class="bloc-titre" id="t-cmp-comptes">Les comptes des programmes, côte à côte</h2>
-    <p class="panier-intro">Ce que chaque programme rapporterait (à droite du trait) ou coûterait (à gauche) aux comptes publics chaque année, une fois appliqué, et la dette qui en résulterait en ${ch.reference.annees[fin]}. Approximation, pas un chiffrage officiel.</p>
+    <p class="panier-intro">À gauche, il coûte. À droite, il rapporte. Approximation, pas un chiffrage officiel.</p>
     <ol class="cmp-liste">
       <li class="cmp-tete"><span>Candidat</span><span class="cmp-axe"><em>coûte</em><em>rapporte</em></span><span>Solde central</span><span>Dette ${ch.reference.annees[fin]}</span></li>
       ${lignes}
     </ol>
-    <p class="legende">Barre : du scénario prudent au scénario favorable. Trait : scénario central. Sans aucun programme, la dette atteindrait ${pctPib(ch.reference.dette[fin], 0)} du PIB en ${ch.reference.annees[fin]}. Cliquez sur un nom pour voir le détail.</p>
+    <p class="legende">Trait : scénario central. Sans programme, dette à ${pctPib(ch.reference.dette[fin], 0)} en ${ch.reference.annees[fin]}. Touchez un nom.</p>
   </section>`;
 }

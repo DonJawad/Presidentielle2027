@@ -19,7 +19,7 @@
       direct.js  — indicateurs en direct, journal, fraîcheur des données, recherche
       debats.js  — débats, rencontres, écran d'animation
       7. Classement    — curseurs de pondération, palmarès animé
-      8. Profil        — assistant en quatre étapes, résultat, lien de partage
+      8. Profil        — situation en trois étapes, résultat, lien de partage (le swipe des idées est dans idees.js)
       9. Prix          — mouvements sur sept jours, cartes, courbes
       9 bis.           — bande défilante, inflation, prix du quotidien, panier personnel
      10. Méthode       — tableau des thèmes
@@ -34,7 +34,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
 const ONGLETS = ["accueil", "situation", "programmes", "histoire", "classement", "profil", "sondages", "debattre", "matieres", "methode"];
 const SEUIL_ECART_SIGNIFICATIF = 0.5;   // en dessous, on refuse de désigner un vainqueur
-const ETAPES = 4;
+const ETAPES = 3;
 
 const etat = {
   themes: [], candidats: [], contexte: null, glossaire: [],
@@ -80,7 +80,7 @@ async function api(chemin, options = {}) {
   try {
     reponse = await fetch(chemin, { headers: { "Content-Type": "application/json" }, ...options });
   } catch {
-    throw new Error("Le site ne répond pas pour le moment. Vérifiez votre connexion à Internet, puis rechargez la page.");
+    throw new Error("Le site ne répond pas. Vérifiez votre connexion et rechargez.");
   }
   let corps = null;
   try { corps = await reponse.json(); } catch { /* réponse sans contenu */ }
@@ -173,6 +173,7 @@ function ouvrir(nom, { params = null, memoriser = true } = {}) {
     else b.removeAttribute("aria-current");
   });
   const basculer = () => {
+    document.body.dataset.onglet = nom;
     ONGLETS.forEach((o) => { $("#t-" + o).hidden = o !== nom; });
     window.scrollTo({ top: 0 });
   };
@@ -215,7 +216,7 @@ function rendreAccueil() {
   $("#titre-point").textContent = `Le point au ${fmtDate(c.date_arrete).replace(/ \d{4}$/, "")}`;
   $("#points").innerHTML = c.chiffres.map((f) => `
     <div class="point"><b>${esc(f.valeur)}</b><span>${esc(f.libelle)}. ${esc(f.detail)}.</span></div>`).join("")
-    + `<p class="legende">Sources : ${esc(c.sources)}</p>`;
+    + `<details class="mini"><summary>Sources</summary><p class="legende">${esc(c.sources)}</p></details>`;
 
   // Les panneaux : même format pour tous, ordre tiré au sort à chaque visite.
   const ordre = [...etat.candidats];
@@ -521,7 +522,7 @@ function afficherProgramme(id, themeId = null, propIndex = null, memoriser = tru
   etat.propositionProgramme = i;
 
   const corps = !prog.themes.length
-    ? `<div class="sans-programme"><p><strong>Pas encore de programme publié.</strong></p><p>Nous ajouterons ses propositions dès qu'elles seront rendues publiques.</p></div>`
+    ? `<div class="sans-programme"><p><strong>Pas encore de programme publié.</strong></p><p>On l'ajoute dès qu'il sort.</p></div>`
     : !bloc ? domainesHtml(prog) : i === null ? propositionsHtml(bloc) : detailHtml(bloc, i);
   $("#programme").innerHTML = `
     <div class="prog-tete" style="--parti:${esc(c.couleur)}">
@@ -531,12 +532,11 @@ function afficherProgramme(id, themeId = null, propIndex = null, memoriser = tru
         <p class="fiche-parti">${esc(c.parti)}${c.statut ? ` · ${esc(c.statut)}` : ""}</p>
         <p class="prog-compte">${prog.themes.length ? `${nombreDe(nbPropositions(prog), "proposition")} dans ${nombreDe(prog.themes.length, "domaine")}` : "Programme pas encore publié"}</p>
       </div>
-      ${c.remarque && !bloc ? `<p class="fiche-remarque">${esc(c.remarque)}</p>` : ""}
     </div>
     <div class="fiche-corps">
-      ${!bloc ? comptesHtml(c.id) : ""}
       ${corps}
-      ${!bloc && prog.note ? `<p class="prog-note">${esc(prog.note)}</p>` : ""}
+      ${!bloc ? comptesHtml(c.id) : ""}
+      ${!bloc && (c.remarque || prog.note) ? `<details class="approfondir"><summary>Où en est sa campagne ?</summary>${c.remarque ? `<p>${esc(c.remarque)}</p>` : ""}${prog.note ? `<p>${esc(prog.note)}</p>` : ""}</details>` : ""}
       ${i === null ? sourcesHtml(prog) : ""}
     </div>`;
   if (i !== null) appliquerGlossaire($("#programme .detail"));
@@ -638,7 +638,7 @@ function contenuRubrique(cle, p) {
       <li><time datetime="${esc(a.date)}">${esc(dateActu(a))}</time>
         <p>${esc(a.texte)}</p>
         <a href="${esc(a.source.url)}" target="_blank" rel="noopener noreferrer">${esc(a.source.titre)} ↗</a></li>`).join("")}</ul>
-      <p class="detail-avert">Actualité relevée le ${fmtDate(etat.parcours.date_collecte)}. Une enquête ou une mise en cause ne préjuge pas de la culpabilité.</p>`;
+      <p class="detail-avert">Relevé le ${fmtDate(etat.parcours.date_collecte)}. Une mise en cause n'est pas une culpabilité.</p>`;
   }
   const liste = p[cle] || [];
   const corps = liste.length ? reperesHtml(liste)
@@ -872,6 +872,9 @@ async function initialiserProfil(params) {
   if (params && params.has("age")) {
     remplirDepuisLien(params);
     calculerProfil();
+  } else if (params && params.has("avis")) {
+    etat.avis = avisDepuisTexte(params.get("avis"));
+    calculerIdees();
   }
 }
 
@@ -884,8 +887,6 @@ function construireFormulaire(options, types) {
     select.innerHTML = Object.entries(valeurs)
       .map(([v, libelle]) => `<option value="${esc(v)}">${esc(libelle)}</option>`).join("");
   }
-  etat.avis = etat.avis || {};
-  rendreAvis();
   $("#avis-sources").innerHTML = `Sujets choisis d'après : ${options.sources_sujets.map((s) =>
     `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}</a>`).join(" ; ")}.`;
   majPrecisions();
@@ -904,21 +905,13 @@ function construireFormulaire(options, types) {
   });
   $("#form-profil").addEventListener("submit", (e) => { e.preventDefault(); suivant(); });
   $("#f-statut").addEventListener("change", majPrecisions);
-  $("#f-avis").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-sujet]");
-    if (!b) return;
-    const sid = b.dataset.sujet;
-    const a = etat.avis[sid] || { position: null, importance: "moyen" };
-    if (b.dataset.pos !== undefined) a.position = b.dataset.pos || null;
-    if (b.dataset.imp) a.importance = b.dataset.imp;
-    etat.avis[sid] = a;
-    $$("#presets button").forEach((x) => x.setAttribute("aria-pressed", "false"));
-    rendreAvis();
-  });
   $("#beta").addEventListener("input", majBeta);
   $("#btn-suivant").addEventListener("click", suivant);
   $("#btn-precedent").addEventListener("click", () => afficherEtape(etat.etape - 1));
+  poserPuces();
   afficherEtape(0);
+  brancherIdees();
+  demarrerIdees();
 }
 
 function afficherEtape(i) {
@@ -941,7 +934,7 @@ function erreurEtape() {
   }
   if (etat.etape === 1) {
     const r = nombre("revenu_net");
-    if (r === null || r < 0) return "Indiquez votre revenu net mensuel, en euros. Mettez 0 si vous n'en avez pas.";
+    if (r === null || r < 0) return "Indiquez votre revenu net mensuel (0 si aucun).";
   }
   return null;
 }
@@ -968,30 +961,43 @@ function majPrecisions() {
   $("#champ-etudes").hidden = !PRECISIONS.etudes.includes(statut);
 }
 
-// Une carte par sujet : les avis possibles, « Pas d'avis », puis l'importance.
-function rendreAvis() {
-  const o = etat.options;
-  if (!o) return;
-  const nb = Object.values(etat.avis).filter((a) => a.position).length;
-  $("#f-avis").innerHTML = `<p class="avis-compte">${nb ? `${nb} avis donné${nb > 1 ? "s" : ""} sur ${o.sujets.length}` : "Aucun avis donné pour l'instant : sans avis, la partie « pays » utilise la note générale du classement."}</p>`
-    + o.sujets.map((s) => {
-      const a = etat.avis[s.id] || { position: null, importance: "moyen" };
-      return `<fieldset class="avis${a.position ? " repondu" : ""}">
-        <legend><span class="tuile-ico">${svgIcone(s.icone)}</span><span><b>${esc(s.nom)}</b><small>${esc(s.rang)}</small></span></legend>
-        <p class="avis-q">${esc(s.question)}</p>
-        <div class="avis-choix" role="group" aria-label="${esc(s.question)}">
-          ${s.options.map((op) => `<button type="button" data-sujet="${esc(s.id)}" data-pos="${esc(op.id)}" aria-pressed="${a.position === op.id}">${esc(op.libelle)}</button>`).join("")}
-          <button type="button" class="sans-avis" data-sujet="${esc(s.id)}" data-pos="" aria-pressed="${!a.position}">Pas d'avis</button>
-        </div>
-        ${a.position ? `<div class="avis-imp" role="group" aria-label="Importance de ce sujet pour vous"><span>Ça compte pour moi :</span>
-          ${Object.entries(o.importances).map(([k, v]) => `<button type="button" data-sujet="${esc(s.id)}" data-imp="${k}" aria-pressed="${a.importance === k}">${esc(v.libelle)}</button>`).join("")}</div>` : ""}
-      </fieldset>`;
+// Les listes courtes deviennent des boutons à toucher ; la vraie liste reste derrière, c'est elle qu'on lit.
+const MAX_PUCES = 9;
+function poserPuces() {
+  $$("#form-profil select").forEach((sel) => {
+    if (sel.options.length > MAX_PUCES) return;
+    sel.hidden = true;
+    const zone = document.createElement("div");
+    zone.className = "puces-choix";
+    zone.dataset.pour = sel.id;
+    zone.setAttribute("role", "group");
+    zone.setAttribute("aria-label", $(`label[for="${sel.id}"]`).textContent);
+    sel.after(zone);
+    zone.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      sel.value = b.dataset.v;
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      majPuces();
+    });
+  });
+  majPuces();
+}
+
+function majPuces() {
+  $$("#form-profil .puces-choix").forEach((zone) => {
+    const sel = $("#" + zone.dataset.pour);
+    zone.innerHTML = [...sel.options].map((o) => {
+      const [court, suite] = o.textContent.split(/ [:(] ?/, 2);
+      return `<button type="button" data-v="${esc(o.value)}" aria-pressed="${o.selected}"${suite ? ` title="${esc(o.textContent)}"` : ""}>${esc(court.trim())}</button>`;
     }).join("");
+  });
 }
 
 function majBeta() {
   const b = Number($("#beta").value);
-  $("#beta-label").textContent = `personnel ${b} % · vos idées ${100 - b} %`;
+  $("#beta-label").textContent = `porte-monnaie ${b} %, idées ${100 - b} %`;
 }
 
 function remplirFormulaire(profil, avis = null) {
@@ -1001,8 +1007,8 @@ function remplirFormulaire(profil, avis = null) {
     if (el && !(el instanceof RadioNodeList) && valeur !== null && valeur !== undefined) el.value = valeur;
   }
   majPrecisions();
+  majPuces();
   if (avis) etat.avis = avis;   // un profil type garde les avis déjà donnés
-  rendreAvis();
 }
 
 function choisirProfilType(id) {
@@ -1014,16 +1020,24 @@ function choisirProfilType(id) {
   calculerProfil();
 }
 
+// Les avis dans le lien de partage : sujet:position:importance, séparés par des virgules.
+const avisEnTexte = (avis) => Object.entries(avis || {}).filter(([, a]) => a.position)
+  .map(([sid, a]) => `${sid}:${a.position}:${a.importance}`).join(",");
+function avisDepuisTexte(texte) {
+  const avis = {};
+  (texte || "").split(",").filter(Boolean).forEach((x) => {
+    const [sid, position, importance] = x.split(":");
+    if (sid && position) avis[sid] = { position, importance: importance || "moyen" };
+  });
+  return avis;
+}
+
 function remplirDepuisLien(params) {
   const profil = {};
   for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
     if (params.has(cle)) profil[champ] = params.get(cle);
   }
-  const avis = {};
-  (params.get("avis") || "").split(",").filter(Boolean).forEach((x) => {
-    const [sid, position, importance] = x.split(":");
-    if (sid && position) avis[sid] = { position, importance: importance || "moyen" };
-  });
+  const avis = avisDepuisTexte(params.get("avis"));
   remplirFormulaire(profil, avis);
   if (params.has("beta")) { $("#beta").value = params.get("beta"); majBeta(); }
 }
@@ -1055,8 +1069,8 @@ function paramsPartage(profil, beta) {
   for (const [champ, cle] of Object.entries(CLES_PARTAGE)) {
     if (profil[champ] !== null && profil[champ] !== undefined && profil[champ] !== "") p.set(cle, profil[champ]);
   }
-  const avis = Object.entries(profil.avis || {}).map(([sid, a]) => `${sid}:${a.position}:${a.importance}`);
-  if (avis.length) p.set("avis", avis.join(","));
+  const avis = avisEnTexte(profil.avis);
+  if (avis) p.set("avis", avis);
   p.set("beta", beta);
   return p;
 }
@@ -1064,6 +1078,7 @@ function paramsPartage(profil, beta) {
 async function calculerProfil() {
   const profil = lireFormulaire();
   if (profil.age === null || profil.revenu_net === null) {
+    vueProfil("situation");
     afficherEtape(profil.age === null ? 0 : 1);
     suivant();   // affiche le message d'erreur de l'étape
     return;
@@ -1079,52 +1094,66 @@ async function envoyerProfil(profil) {
     const r = await api("/api/profil", { method: "POST", body: JSON.stringify({ profil, beta: beta / 100 }) });
     const params = paramsPartage(profil, beta);
     zone.innerHTML = rendreResultatProfil(r, params);
-    zone.hidden = false;
-    $("#assistant").hidden = true;
+    vueProfil("resultat");
     brancherResultat(params);
     brancherDeck(r);
     ecrireAdresse("profil", params);
-    // On amène la pile de profils en haut de l'écran : cartes et boutons ♥ / ✕ visibles d'un coup.
-    const pile = $("#titre-matchs");
-    window.scrollTo({ top: pile ? pile.getBoundingClientRect().top + window.scrollY - 12 : 0 });
+    remonterAuxMatchs();
   } catch (e) {
     $("#form-err").textContent = e.message;
     $("#form-err").hidden = false;
   }
 }
 
+// On amène la pile de profils en haut de l'écran : cartes et boutons ♥ / ✕ visibles d'un coup.
+function remonterAuxMatchs() {
+  const pile = $("#titre-matchs");
+  window.scrollTo({ top: pile ? pile.getBoundingClientRect().top + window.scrollY - 12 : 0 });
+}
+
 function brancherResultat(params) {
-  $("#btn-modifier").addEventListener("click", () => {
-    $("#profil-resultat").hidden = true;
-    $("#assistant").hidden = false;
-    afficherEtape(0);
-    ecrireAdresse("profil", null);
-  });
+  brancherSuiteProfil(params);
   $("#beta-res").addEventListener("input", (e) => {
     $("#beta").value = e.target.value;
     majBeta();
     $("#beta-res-label").textContent = $("#beta-label").textContent;
     recalculerProfilDiffere();
   });
-  $("#btn-partager").addEventListener("click", async () => {
-    const lien = `${location.origin}${location.pathname}#profil?${params.toString()}`;
-    const bouton = $("#btn-partager");
-    try {
-      await navigator.clipboard.writeText(lien);
-      bouton.textContent = "Lien copié";
-      setTimeout(() => { bouton.textContent = "Copier le lien de ce résultat"; }, 2200);
-    } catch {
-      // Presse-papiers indisponible (navigateur ancien, page non sécurisée) : on affiche le lien.
-      const boite = $("#lien-partage");
-      boite.hidden = false;
-      const champ = $("input", boite);
-      champ.value = lien;
-      champ.select();
-    }
-  });
+}
+
+async function copierLien(params) {
+  const lien = `${location.origin}${location.pathname}#profil?${params.toString()}`;
+  const bouton = $("#btn-partager");
+  try {
+    await navigator.clipboard.writeText(lien);
+    bouton.textContent = "Lien copié";
+    setTimeout(() => { bouton.textContent = "Copier le lien"; }, 2200);
+  } catch {
+    // Presse-papiers indisponible (navigateur ancien, page non sécurisée) : on affiche le lien.
+    const boite = $("#lien-partage");
+    boite.hidden = false;
+    const champ = $("input", boite);
+    champ.value = lien;
+    champ.select();
+  }
 }
 
 const recalculerProfilDiffere = debounce(() => etat.dernierProfil && envoyerProfil(etat.dernierProfil), 180);
+
+// Vos avis face à ceux du candidat, sujet par sujet.
+function accordsHtml(c) {
+  return c.accords && c.accords.length ? `
+        <div class="accords">
+          <p class="accords-titre">Vos avis et les siens <span>${Math.round(c.note_idees * 5)} % d'accord</span></p>
+          ${c.accords.map((a) => `
+            <div class="accord">
+              <span class="ac-sujet">${esc(a.sujet)}</span>
+              <span class="ac-barre" aria-hidden="true"><i style="width:${a.accord}%"></i></span>
+              <span class="ac-pct">${a.accord} %</span>
+              <span class="ac-detail">Vous : ${esc(a.vous)}<br>${esc(c.nom)} : ${esc(a.candidat)}. <em>${esc(a.pourquoi)}</em></span>
+            </div>`).join("")}
+        </div>` : "";
+}
 
 function rendreResultatProfil(r, params) {
   const [p1, p2] = r.resultats;
@@ -1136,31 +1165,21 @@ function rendreResultatProfil(r, params) {
   const libPays = idees ? "vos idées" : "pays";
   const moteurs = p1.detail.filter((l) => l.attendu > 0).slice(0, 2).map((l) => l.mesure.toLowerCase());
   const pourquoi = moteurs.length
-    ? `<p>Ce qui pèse le plus en sa faveur dans votre cas : ${esc(moteurs.join(", et "))}.</p>`
-    : `<p>Aucune mesure de ce programme ne vous touche directement : il arrive en tête grâce à ${idees ? "sa proximité avec vos idées" : "la note générale du classement"}.</p>`;
+    ? `<p>En sa faveur : ${esc(moteurs.join(", et "))}.</p>`
+    : `<p>Aucune mesure ne vous touche directement. Il est en tête grâce à ${idees ? "vos idées" : "sa note générale"}.</p>`;
   const plusProche = idees ? [...r.resultats].sort((a, b) => b.note_idees - a.note_idees)[0] : null;
   const proximite = plusProche
     ? `<p class="proche">Le plus proche de vos ${r.nb_avis} avis : <strong>${esc(plusProche.nom)}</strong>, ${Math.round(plusProche.note_idees * 5)} % d'accord.</p>`
-    : `<p class="legende">Vous n'avez donné aucun avis : la partie « pays » reprend la note générale du classement.</p>`;
+    : `<p class="legende">Sans avis de votre part, on utilise la note générale.</p>`;
 
   const verdict = serre
     ? `<p class="gros">Pas de vainqueur net</p>
-       <p>${esc(p1.nom)} (${nf(p1.note_finale, 2)}) et ${esc(p2.nom)} (${nf(p2.note_finale, 2)}) ne sont séparés que de ${nf(r.ecart_premier_second, 2)} point : trop peu pour les départager. Le détail des mesures ci-dessous est bien plus parlant que le classement lui-même.</p>`
+       <p>${esc(p1.nom)} (${nf(p1.note_finale, 2)}) et ${esc(p2.nom)} (${nf(p2.note_finale, 2)}) à ${nf(r.ecart_premier_second, 2)} point : trop serré.</p>`
     : `<p class="gros">${esc(p1.nom)} arrive en tête</p>
        <p>${nf(p1.note_finale, 1)} sur 20, devant ${esc(p2.nom)} (${nf(p2.note_finale, 1)}).</p>${pourquoi}`;
 
   const lignes = r.resultats.map((c, i) => {
-    const accords = c.accords && c.accords.length ? `
-        <div class="accords">
-          <p class="accords-titre">Vos avis et les siens <span>${Math.round(c.note_idees * 5)} % d'accord</span></p>
-          ${c.accords.map((a) => `
-            <div class="accord">
-              <span class="ac-sujet">${esc(a.sujet)}</span>
-              <span class="ac-barre" aria-hidden="true"><i style="width:${a.accord}%"></i></span>
-              <span class="ac-pct">${a.accord} %</span>
-              <span class="ac-detail">Vous : ${esc(a.vous)}<br>${esc(c.nom)} : ${esc(a.candidat)}. <em>${esc(a.pourquoi)}</em></span>
-            </div>`).join("")}
-        </div>` : "";
+    const accords = accordsHtml(c);
     const detail = c.detail.length
       ? c.detail.map((l) => `
           <div class="levier ${l.attendu > 0 ? "plus" : "moins"}">
@@ -1184,22 +1203,17 @@ function rendreResultatProfil(r, params) {
   }).join("");
 
   return `${rendreDeck(r)}
+    ${suiteProfilHtml(false)}
     <details class="approfondir detail-calcul">
-    <summary>Le détail du calcul, candidat par candidat</summary>
+    <summary>Le détail par candidat</summary>
     <div class="verdict">
       ${verdict}
       ${proximite}
-      <p class="legende">Votre revenu représente ${nf(pc.revenu_en_smic, 2)} SMIC net. Prix du gazole utilisé pour les chiffrages : ${nf(pc.prix_carburant_utilise, 2)} €/L (${esc(pc.prix_carburant_source)}).</p>
+      <p class="legende">Revenu : ${nf(pc.revenu_en_smic, 2)} SMIC net. Gazole : ${nf(pc.prix_carburant_utilise, 2)} €/L (${esc(pc.prix_carburant_source)}).</p>
       <div class="ctl sep">
-        <label for="beta-res">Votre intérêt personnel face à vos idées pour le pays<span id="beta-res-label">personnel ${beta} % · ${libPays} ${100 - beta} %</span></label>
+        <label for="beta-res">Mon porte-monnaie ou mes idées<span id="beta-res-label">porte-monnaie ${beta} %, ${libPays} ${100 - beta} %</span></label>
         <input type="range" id="beta-res" min="0" max="100" step="5" value="${beta}">
       </div>
-      <div class="verdict-actions">
-        <button type="button" class="btn" id="btn-modifier">Modifier mes réponses</button>
-        <button type="button" class="btn" id="btn-partager">Copier le lien de ce résultat</button>
-      </div>
-      <div class="lien-partage" id="lien-partage" hidden>Copiez ce lien :<input type="text" readonly aria-label="Lien de ce résultat"></div>
-      <p class="legende">Le lien rouvre ce résultat dans l'application, chez vous ou chez quiconque l'a installée. Il contient vos réponses en clair.</p>
     </div>
     <div class="resultats">${lignes}</div>
     </details>`;
@@ -1270,11 +1284,11 @@ function texteStatut(d) {
   if (d.en_cours) {
     return d.derniere_maj
       ? "Mise à jour en cours…"
-      : "Premier téléchargement en cours : cinq ans d'historique, cela peut prendre une minute.";
+      : "Premier téléchargement : environ une minute.";
   }
   if (!d.derniere_maj) {
     return d.derniere_tentative
-      ? "La collecte a échoué. Vérifiez votre connexion internet, puis cliquez sur « Mettre à jour maintenant »."
+      ? "La collecte a échoué. Touchez « Mettre à jour »."
       : "Aucune donnée collectée pour l'instant.";
   }
   let t = `Dernière mise à jour le ${fmtDate(d.derniere_maj)} à ${fmtHeure(d.derniere_maj)}.`;
@@ -1517,7 +1531,7 @@ function rendreInflation() {
   const c = etat.conso;
   const e = c.ensemble;
   if (!e) {
-    $("#infla-chiffre").innerHTML = `<span class="chargement">Pas encore de données de l'Insee. Cliquez sur « Mettre à jour maintenant ».</span>`;
+    $("#infla-chiffre").innerHTML = `<span class="chargement">Pas encore de données. Touchez « Mettre à jour ».</span>`;
     $("#infla-categories").innerHTML = "";
     return;
   }
@@ -1666,7 +1680,7 @@ async function calculerPanier() {
 
 function inflationPanierHtml(r) {
   if (!r || !r.detail || !r.detail.length) {
-    return `<p class="legende">Ajoutez des produits suivis par l'Insee (pain, fruits, viande, carburants…) pour mesurer votre inflation sur un an : les prix en magasin n'ont pas encore un an d'historique.</p>`;
+    return `<p class="legende">Ajoutez un produit Insee (pain, fruits, carburants…) pour voir votre inflation.</p>`;
   }
   const perso = r.inflation_perso, off = r.inflation_officielle;
   let verdict = "";
@@ -1709,7 +1723,7 @@ function enseignesPanierHtml(m) {
         <b>${euros(e.cout)}</b>
         ${e.complet ? "" : `<em title="Prix manquant chez cette enseigne : ${esc(e.manquants.join(", "))}">estimé</em>`}
       </li>`).join("")}</ul>
-    <p class="legende">Prix médian relevé dans chaque enseigne (Open Prices). « Estimé » : un produit n'y a pas été relevé, son prix moyen est utilisé à la place.</p>`;
+    <p class="legende">Prix médian relevé dans chaque enseigne (Open Prices). « Estimé » : prix moyen, faute de relevé.</p>`;
 }
 
 function rendreResultatPanier(r) {
@@ -1816,7 +1830,7 @@ function rendreEnseignes() {
       ? `<p class="chargement">Relevé des prix en magasin en cours (une à deux minutes la première fois)…</p>`
       : d.erreur
         ? erreurHtml(`Prix en magasin indisponibles : ${court(d.erreur)}`)
-        : `<p class="chargement">Pas encore de prix relevés. Cliquez sur « Mettre à jour maintenant ».</p>`;
+        : `<p class="chargement">Pas encore de prix relevés. Touchez « Mettre à jour ».</p>`;
     $("#ens-source").textContent = "";
     return;
   }
@@ -1865,9 +1879,9 @@ function rendreEnseignes() {
         </tbody>
       </table>
     </div>
-    <p class="legende ens-cle"><span class="ens-min-ex">En vert</span> : l'enseigne la moins chère pour ce produit. <span class="ens-peu-ex">En gris</span> : moins de trois relevés. Survolez un prix pour voir le nombre de relevés.</p>`;
-  $("#ens-source").textContent = `Source : ${d.source}. Relevés en France des ${d.fenetre_jours} derniers jours, hors bio et hors promotions ; prix médian de chaque enseigne. `
-    + `Les relevés mélangent marques nationales et marques de distributeur, et viennent surtout des magasins où vivent les contributeurs : c'est un ordre de grandeur, pas un prix officiel.`
+    <p class="legende ens-cle"><span class="ens-min-ex">En vert</span> : l'enseigne la moins chère pour ce produit. <span class="ens-peu-ex">En gris</span> : moins de trois relevés. </p>`;
+  $("#ens-source").textContent = `Source : ${d.source}. Prix médian sur ${d.fenetre_jours} jours, hors bio et promos. `
+    + `Un ordre de grandeur, pas un prix officiel.`
     + (d.jour ? ` Mis à jour le ${fmtDate(d.jour)}.` : "");
 }
 

@@ -36,13 +36,13 @@
   <div class="manchette-haut">
     <p class="manchette-infos"><span id="date-du-jour"></span><span id="compte-a-rebours">Premier tour le 11 avril 2027</span></p>
     <div class="manchette-outils">
-      <button class="fraicheur" type="button" id="fraicheur" title="Mettre à jour maintenant"><i></i><span>Mises à jour automatiques</span></button>
+      <button class="fraicheur" type="button" id="fraicheur" title="Mettre à jour"><i></i><span>Mises à jour automatiques</span></button>
       <button class="outil" type="button" data-ouvrir-recherche aria-label="Rechercher"><svg class="ico"><use href="#i-recherche"/></svg><span class="lib">Rechercher</span></button>
       <button class="outil theme" type="button" data-bascule-theme></button>
     </div>
   </div>
   <a class="marque" href="#accueil">Économie <span>2027</span></a>
-  <p class="manchette-devise">Les programmes de la présidentielle, expliqués simplement <span class="sep-point" aria-hidden="true">·</span> <span id="date-arrete">Comparateur économique</span></p>
+  <p class="manchette-devise">Les programmes, en clair <span class="sep-point" aria-hidden="true">·</span> <span id="date-arrete">Comparateur économique</span></p>
   <nav class="barre" aria-label="Rubriques">
     <ul class="nav">
       <li><button type="button" data-tab="accueil"><svg class="ico"><use href="#i-accueil"/></svg><span class="long">À la une</span><span class="court">Une</span></button></li>
@@ -73,19 +73,19 @@
   <div class="hero">
     <div class="hero-texte">
       <p class="hero-surtitre">Présidentielle 2027 · Notre guide</p>
-      <h1 id="titre-accueil">Le 11 avril 2027, vous votez. Voici ce que chaque programme changerait <mark>pour vous</mark>.</h1>
-      <p class="intro">Sept programmes économiques expliqués simplement, confrontés aux comptes publics et à votre situation. Aucune consigne de vote : des faits, des chiffres et leurs sources.</p>
+      <h1 id="titre-accueil">Le 11 avril, vous votez. Pour <mark>qui</mark> ?</h1>
+      <p class="intro">Swipez des idées, découvrez qui les porte.</p>
       <div class="hero-actions">
-        <button type="button" class="btn principal grand" data-aller="profil">Ce qui change pour moi <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn principal grand" data-aller="profil">Trouver mon match <span aria-hidden="true">→</span></button>
         <button type="button" class="btn hero-second" data-aller="programmes">Lire les programmes</button>
       </div>
-      <p class="hero-aide">Quatre questions simples, environ 3 minutes. Vos réponses ne sont pas enregistrées.</p>
+      <p class="hero-aide">10 sujets. Réponses non enregistrées.</p>
     </div>
     <div class="hero-carte" aria-label="Compte à rebours">
       <p class="hero-carte-titre">Le compte à rebours</p>
       <p class="hero-jours"><b id="hero-jours">150</b><span>jours avant le premier tour</span></p>
       <div class="hero-visages" id="hero-visages" aria-hidden="true"></div>
-      <p class="hero-carte-pied">7 candidats comparés sur les mêmes critères</p>
+      <p class="hero-carte-pied">7 candidats, mêmes critères</p>
     </div>
   </div>
 
@@ -94,7 +94,7 @@
   <section aria-labelledby="titre-cands">
     <div class="rang-titre">
       <h2 id="titre-cands">Les candidats</h2>
-      <p>Même place pour chacun. L'ordre est tiré au sort à chaque visite. Touchez un visage pour lire son programme.</p>
+      <p>Ordre tiré au sort. Touchez un visage.</p>
     </div>
     <div class="panneaux" id="accueil-cands"></div>
   </section>
@@ -105,7 +105,7 @@
       <p id="direct-etat">Chiffres mis à jour deux fois par jour.</p>
     </div>
     <div class="tuiles" id="direct"></div>
-    <p><button type="button" class="lien" data-aller="situation">Voir tous les indicateurs et le point complet</button></p>
+    <p><button type="button" class="lien" data-aller="situation">Tout voir</button></p>
   </section>
 
   <div class="engage">
@@ -125,109 +125,97 @@
   </div>
 
   <div class="choix">
-    <button type="button" data-aller="debattre"><strong>Débattre</strong><p>Placez-vous sur une affirmation, lisez d'abord le camp d'en face, voyez si vous bougez.</p><span>Choisir un débat</span></button>
-    <button type="button" data-aller="situation"><strong>Comprendre la situation</strong><p>Dette, inflation, taux : où en est l'économie avant le vote.</p><span>Lire le point complet</span></button>
-    <button type="button" data-aller="matieres"><strong>Suivre les prix</strong><p>Carburants, énergie, alimentation : ce qui a bougé cette semaine.</p><span>Voir les prix</span></button>
+    <button type="button" data-aller="debattre"><strong>Débattre</strong><p>Une affirmation, deux camps. Et vous ?</p><span>Choisir un débat</span></button>
+    <button type="button" data-aller="situation"><strong>Comprendre la situation</strong><p>L'économie en 10 secondes.</p><span>Voir</span></button>
+    <button type="button" data-aller="matieres"><strong>Suivre les prix</strong><p>Ce qui a bougé cette semaine.</p><span>Voir les prix</span></button>
   </div>
-  <p class="avertissement">Outil d'aide à la réflexion, pas un conseil de vote. Vérifiez les chiffres avant de les citer.</p>
+  <p class="avertissement">Pas un conseil de vote.</p>
 </section>
 
 <!-- ======================================================= SITUATION -->
 <section id="t-situation" class="lecture" role="region" aria-labelledby="titre-situation" hidden>
-  <h1 id="titre-situation">Où en est l'économie française</h1>
-  <p class="intro">À trois mois et demi du premier tour, la France cumule quatre difficultés en même temps. C'est le décor dans lequel chaque programme doit s'inscrire.</p>
-
-  <section class="direct-complet" aria-labelledby="titre-direct-complet">
-    <div class="rang-titre">
-      <h2 id="titre-direct-complet">Les indicateurs, mis à jour tout seuls</h2>
-      <p id="direct-etat-complet"></p>
-    </div>
-    <div class="tuiles" id="direct-complet"></div>
-    <p class="legende">Ces chiffres viennent directement de la BCE, d'Eurostat et de Yahoo Finance, deux fois par jour. Le texte ci-dessous est, lui, rédigé à la main : sa date figure sous le titre du site.</p>
-  </section>
+  <h1 id="titre-situation">Où en est l'économie ?</h1>
 
   <div class="bloc essentiel">
-    <h2 class="bloc-titre">L'essentiel en 30 secondes</h2>
+    <h2 class="bloc-titre">En 10 secondes</h2>
     <ul class="faits">
-      <li><strong>L'activité recule</strong> : −0,2 % au troisième trimestre, comme au deuxième.</li>
-      <li><strong>Les prix montent moins vite</strong> : <span data-inflation>2,8 % d'inflation en novembre</span>, après 3,4 % en octobre.</li>
-      <li><strong>Emprunter coûte cher</strong> : l'État paie 4,66 % à dix ans, après un pic au-dessus de 5 % en octobre.</li>
-      <li><strong>Le budget 2027 est adopté</strong>, sans vote (49.3) : il vise un déficit de 5 % du PIB, après 5,4 % en 2026.</li>
+      <li><strong>Activité</strong> : −0,2 % au troisième trimestre.</li>
+      <li><strong>Prix</strong> : <span data-inflation>2,8 % d'inflation en novembre</span>.</li>
+      <li><strong>Emprunt de l'État</strong> : 4,66 % à dix ans.</li>
+      <li><strong>Budget 2027</strong> : adopté par 49.3.</li>
     </ul>
   </div>
 
-  <h2>La dette et les marchés</h2>
+  <section class="direct-complet" aria-labelledby="titre-direct-complet">
+    <div class="rang-titre">
+      <h2 id="titre-direct-complet">En direct</h2>
+      <p id="direct-etat-complet"></p>
+    </div>
+    <div class="tuiles" id="direct-complet"></div>
+    <p class="legende">Sources : BCE, Eurostat, Yahoo Finance.</p>
+  </section>
+
+  <h2>La dette</h2>
   <div class="chart" id="graphe-dette"></div>
-  <p class="legende">Dette publique en % du PIB. Les barres claires sont des prévisions du gouvernement, établies avant la hausse des taux d'octobre.</p>
-  <ul class="faits">
-    <li><strong>Le taux à dix ans a dépassé 5 %</strong> le 21 octobre, une première depuis 2002. Il est redescendu à 4,66 % le 23 décembre. Cet été, il était autour de 4 %.</li>
-    <li><strong>L'écart avec l'Allemagne reste élevé</strong> : 1,34 point le 18 décembre, contre 0,76 point en août et 1,6 point le 21 octobre.</li>
-    <li><strong>La France a payé plus cher que l'Italie</strong> en octobre, d'environ 0,4 point, alors que l'Italie est plus endettée et moins bien notée.</li>
-    <li><strong>Les agences de notation surveillent</strong> : S&amp;P a gardé la note A+ le 27 novembre, mais avec une perspective négative, comme Fitch et Moody's. Une dégradation est donc possible.</li>
-  </ul>
-  <details class="approfondir">
-    <summary>Pourquoi un taux à 5 % change tout</summary>
-    <p>Entre 2015 et 2021, la France empruntait presque gratuitement. Ces emprunts arrivent à échéance et sont remplacés par de nouveaux, autour de 5 %. La facture grossit donc chaque année, même sans emprunter un euro de plus.</p>
-    <p>Les intérêts sont déjà le premier poste du budget de l'État, devant l'Éducation nationale. Ils ont augmenté de 18 % en un an au premier semestre.</p>
+  <p class="legende">En % du PIB. Barres claires : prévisions du gouvernement.</p>
+
+  <h2>Creuser un sujet</h2>
+  <details class="approfondir volet">
+    <summary>Dette et marchés</summary>
+    <ul class="faits">
+      <li><strong>Taux à dix ans</strong> : plus de 5 % le 21 octobre, une première depuis 2002. 4,66 % le 23 décembre.</li>
+      <li><strong>Face à l'Allemagne</strong> : 1,34 point de plus le 18 décembre, contre 0,76 en août.</li>
+      <li><strong>Face à l'Italie</strong> : la France a payé environ 0,4 point de plus en octobre.</li>
+      <li><strong>Notes</strong> : A+ chez S&amp;P, perspective négative, comme Fitch et Moody's.</li>
+      <li><strong>Intérêts</strong> : premier poste du budget de l'État, devant l'Éducation nationale.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>Au quotidien</summary>
+    <ul class="faits">
+      <li><strong>Croissance</strong> : −0,2 % deux trimestres de suite. C'est une récession technique.</li>
+      <li><strong>Inflation</strong> : 2,8 % en novembre. Énergie +18,6 %, gazole +28 %, gaz +31 % sur un an.</li>
+      <li><strong>Chômage</strong> : 8,2 %. L'Insee prévoit 8,5 % à la mi-2027.</li>
+      <li><strong>SMIC</strong> : 1 502 € net depuis le 1er décembre.</li>
+      <li><strong>Pouvoir d'achat</strong> : en recul sur l'année.</li>
+      <li><strong>Dans la rue</strong> : 550 000 à 600 000 manifestants le 17 octobre, selon l'Intérieur.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>Le choc extérieur</summary>
+    <ul class="faits">
+      <li><strong>Guerre au Moyen-Orient</strong> : le détroit d'Ormuz reste perturbé. Un baril sur cinq y passe.</li>
+      <li><strong>Pétrole</strong> : plus de 110 dollars fin octobre. Gazole à 1,94 € le litre le 23 décembre.</li>
+      <li><strong>BCE</strong> : taux de dépôt à 2,75 %, troisième hausse de 2026.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>La politique</summary>
+    <ul class="faits">
+      <li><strong>Budget 2027</strong> : adopté le 18 décembre par 49.3. Déficit visé : 5 % du PIB. Avis du Conseil constitutionnel attendu.</li>
+      <li><strong>À gauche</strong> : Raphaël Glucksmann, vainqueur de la primaire socialiste, a le soutien de Bernard Cazeneuve. Les Écologistes soutiennent Jean-Luc Mélenchon.</li>
+      <li><strong>À droite et au centre</strong> : pas de primaire. Attal, Philippe, Retailleau et Lisnard se présentent.</li>
+      <li><strong>Calendrier</strong> : parrainages jusqu'au 5 mars, liste officielle au plus tard le 19 mars, vote les 11 et 25 avril.</li>
+      <li><strong>Marine Le Pen</strong> : pourvoi examiné le 4 mars, décision attendue vers début avril.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>Pourquoi c'est difficile ?</summary>
+    <p>L'énergie coûte cher. Aider les ménages creuse la dette ; couper les dépenses freine l'activité.</p>
+    <p>Dépense publique : environ 57 % du PIB, la plus élevée de l'OCDE. Impôts : environ 44 %, parmi les plus lourds.</p>
   </details>
 
-  <h2>Au quotidien</h2>
-  <ul class="faits">
-    <li><strong>Croissance</strong> : −0,2 % au troisième trimestre, comme au deuxième. Deux trimestres de baisse de suite : c'est la définition d'une récession technique.</li>
-    <li><strong>Inflation</strong> : 2,8 % en novembre, après 3,4 % en octobre. Sur un an, l'énergie a pris 18,6 %, le gazole 28 % et le gaz 31 %.</li>
-    <li><strong>Chômage</strong> : 8,2 % au troisième trimestre. L'Insee prévoit 8,5 % à la mi-2027.</li>
-    <li><strong>Pouvoir d'achat</strong> : en recul sur l'année, selon l'Insee. Le SMIC est passé à 1 502 € net le 1er décembre (+1,6 %) ; pas de nouvelle hausse au 1er janvier.</li>
-    <li><strong>Dans la rue</strong> : 550 000 à 600 000 manifestants le 17 octobre, selon le ministère de l'Intérieur, avec des violences dans une vingtaine de villes.</li>
-  </ul>
-  <details class="approfondir">
-    <summary>Le point que personne n'aime dire</summary>
-    <p>La France a la dépense publique la plus élevée de l'OCDE, autour de 57 % du PIB, et des impôts parmi les plus lourds, autour de 44 %.</p>
-    <p>Il n'existe donc pas de solution indolore : baisser des dépenses auxquelles les gens tiennent, augmenter des impôts déjà élevés, ou laisser les intérêts grossir. Octobre a montré que ces trois chemins sont contestés en même temps, dans la rue et sur les marchés.</p>
-  </details>
-
-  <h2>Le choc extérieur</h2>
-  <ul class="faits">
-    <li><strong>Guerre au Moyen-Orient</strong> depuis le 28 février 2026 : le détroit d'Ormuz, par où passe un baril de pétrole sur cinq, reste perturbé.</li>
-    <li><strong>Pétrole</strong> : le Brent a dépassé 110 dollars fin octobre. À la pompe, le gazole est revenu à environ 1,94 € le litre le 23 décembre, après 2,38 € fin octobre.</li>
-    <li><strong>BCE</strong> : taux de dépôt relevé à 2,75 % le 17 décembre, troisième hausse de l'année. Christine Lagarde quittera la présidence le 7 février 2027.</li>
-  </ul>
-  <details class="approfondir">
-    <summary>Pourquoi cette combinaison est piégeuse</summary>
-    <p>La France subit un choc d'offre : ce n'est pas la demande qui manque, c'est l'énergie qui coûte cher.</p>
-    <p>Soutenir le pouvoir d'achat avec de l'argent public alimente l'inflation et inquiète les prêteurs. Réduire le déficit casse le peu de croissance qui reste et fait monter le chômage. Aucun candidat n'a de réponse gratuite.</p>
-  </details>
-
-  <h2>La politique</h2>
-  <ul class="faits">
-    <li><strong>Budget 2027</strong> : adopté définitivement le 18 décembre, sans vote des députés (49.3), après le rejet des dernières motions de censure. Il vise un déficit de 5 % du PIB.</li>
-    <li><strong>La suite</strong> : le Conseil constitutionnel, saisi le 21 décembre, doit se prononcer avant la promulgation.</li>
-    <li><strong>À gauche</strong> : Raphaël Glucksmann a gagné la primaire socialiste le 11 octobre (66 %). Le 13 décembre, les adhérents des Écologistes ont choisi à 67 % de soutenir Jean-Luc Mélenchon. Le 18 décembre, Bernard Cazeneuve a apporté son soutien à Raphaël Glucksmann.</li>
-    <li><strong>À droite et au centre</strong> : pas de primaire. Gabriel Attal en a pris acte le 14 décembre et maintient sa candidature, comme Édouard Philippe, Bruno Retailleau et David Lisnard.</li>
-    <li><strong>Calendrier</strong> : l'élection est avancée d'une semaine, premier tour le 11 avril et second tour le 25 avril 2027. Parrainages jusqu'au 5 mars, liste officielle au plus tard le 19 mars. La Cour de cassation examine le pourvoi de Marine Le Pen le 4 mars ; sa décision est attendue vers début avril.</li>
-  </ul>
-
-  <h2>Deux façons de lire la même crise</h2>
-  <p>Presque tout le débat économique se joue entre deux traditions. Aucune n'est « la bonne » : elles répondent à des questions différentes.</p>
+  <h2>Deux façons de voir</h2>
   <div class="duo">
     <div>
-      <h4>Relancer la demande <small>(lecture « keynésienne »)</small></h4>
-      <p>Ce qui fait tourner l'économie, c'est la demande.</p>
-      <ul>
-        <li>En période de ralentissement, l'État doit dépenser ou baisser les impôts pour relancer.</li>
-        <li>Un euro dépensé par l'État peut en produire plus d'un : c'est l'effet multiplicateur.</li>
-        <li>Les salaires sont aussi les revenus qui font vivre les commerces.</li>
-      </ul>
-      <p><em>Sa limite ici :</em> contre un choc d'énergie importée, distribuer du pouvoir d'achat fait surtout monter les prix.</p>
+      <h4>Relancer la demande <small>(keynésiens)</small></h4>
+      <p>L'État dépense, les ménages consomment, l'activité repart.</p>
+      <p><em>Limite :</em> face à une énergie importée chère, ça peut faire monter les prix.</p>
     </div>
     <div>
-      <h4>Renforcer la production <small>(lecture « néoclassique »)</small></h4>
-      <p>Ce qui fait la richesse à long terme, c'est la capacité à produire.</p>
-      <ul>
-        <li>Travailler, investir et embaucher doivent rester rentables.</li>
-        <li>Quand l'État emprunte beaucoup, le crédit devient plus cher pour tout le monde.</li>
-        <li>Un déficit d'aujourd'hui est un impôt de demain.</li>
-      </ul>
-      <p><em>Sa limite ici :</em> couper fort dans les dépenses en pleine stagnation peut faire baisser le PIB plus vite que la dette.</p>
+      <h4>Renforcer la production <small>(néoclassiques)</small></h4>
+      <p>Travailler, investir et embaucher doivent rapporter plus.</p>
+      <p><em>Limite :</em> couper fort en pleine stagnation peut faire baisser le PIB.</p>
     </div>
   </div>
 </section>
@@ -236,12 +224,12 @@
 <section id="t-programmes" class="contenu" role="region" aria-labelledby="titre-programmes" hidden>
   <h1 id="titre-programmes">Les programmes</h1>
   <div id="vue-galerie">
-    <p class="intro">Choisissez un candidat pour lire son programme : toutes ses propositions, rangées par thématique et expliquées simplement.</p>
+    <p class="intro">Touchez un candidat.</p>
     <h2 class="titre-galerie">Les principaux candidats</h2>
     <div class="galerie" id="galerie" aria-label="Choisir un candidat"></div>
     <div id="comparaison-comptes"></div>
     <h2 class="titre-galerie" id="titre-autres">Les autres candidatures</h2>
-    <p class="intro" id="intro-autres">Candidats déclarés ou en réflexion, du plus au moins fourni en propositions. Pour les programmes très longs, seules les mesures principales sont reprises.</p>
+    <p class="intro" id="intro-autres">Déclarés ou en réflexion.</p>
     <div class="galerie" id="galerie-autres" aria-label="Choisir un autre candidat"></div>
   </div>
 
@@ -252,7 +240,7 @@
 
   <details class="approfondir">
     <summary>Pourquoi deux groupes de candidats ?</summary>
-    <p>Les principaux candidats sont aussi notés dans le classement et le calcul personnalisé. Les autres candidatures apparaissent seulement ici, avec leurs propositions quand elles sont publiées. Olivier Faure et Ségolène Royal sont sortis de la course après la primaire socialiste.</p>
+    <p>Seuls les principaux sont notés et proposés dans « Pour moi ». Pour les programmes très longs, on garde les mesures principales.</p>
   </details>
 </section>
 
@@ -260,24 +248,24 @@
 <section id="t-histoire" class="contenu" role="region" aria-labelledby="titre-histoire" hidden>
   <h1 id="titre-histoire">Les partis et les candidats</h1>
   <div id="vue-histoire-galerie">
-    <p class="intro">D'où viennent les partis, qui sont les candidats : leurs origines, leurs études, leurs métiers, leur parcours politique et leur actualité. Uniquement des faits, avec leurs sources.</p>
+    <p class="intro">Origines, études, métiers, parcours. Que des faits sourcés.</p>
     <h2 class="titre-galerie">Les principaux candidats</h2>
     <div class="galerie" id="galerie-histoire" aria-label="Choisir un candidat"></div>
     <h2 class="titre-galerie" id="titre-histoire-autres" hidden>Les autres candidatures</h2>
-    <p class="intro">Pour les candidats les moins connus, peu de sources fiables existent : la fiche le signale plutôt que de compléter au hasard.</p>
+    <p class="intro">Peu documenté ? La fiche le dit.</p>
     <div class="galerie" id="galerie-histoire-autres" aria-label="Choisir un autre candidat"></div>
   </div>
   <div id="vue-histoire" hidden>
     <button type="button" class="btn petit retour" id="retour-galerie-histoire">Tous les candidats</button>
     <div class="bloc fiche" id="histoire" aria-live="polite"></div>
   </div>
-  <p class="legende">Le positionnement indiqué est la classification la plus courante dans la presse et chez les politologues ; quand un parti la conteste, c'est précisé.</p>
+  <p class="legende">Positionnement : classification la plus courante. Si un parti la conteste, c'est précisé.</p>
 </section>
 
 <!-- ======================================================= CLASSEMENT -->
 <section id="t-classement" class="contenu" role="region" aria-labelledby="titre-classement" hidden>
   <h1 id="titre-classement">Le classement</h1>
-  <p class="intro">Sur six sujets, chaque programme reçoit deux notes : répond-il à ce que les Français attendent, et est-il réalisable ? Le poids de chaque sujet part des enquêtes d'opinion de 2026. <strong>Ces priorités sont les vôtres</strong> : déplacez les curseurs, le classement se recalcule.</p>
+  <p class="intro">Bougez les curseurs, le classement change.</p>
 
   <div class="classement-grille">
     <div class="bloc">
@@ -300,69 +288,72 @@
   </div>
 
   <div class="note attention">
-    <h4>Lisez le classement pour ce qu'il est</h4>
-    <p>Avec les poids par défaut, les notes se tiennent dans une fourchette étroite, et c'est le résultat le plus instructif de l'exercice : <strong>aucun programme n'est absurde, aucun n'est parfait</strong>. Chacun est fort là où l'autre est faible. Les écarts n'apparaissent vraiment que lorsque vous décidez de ce qui compte pour vous. Un écart de quelques dixièmes n'est pas significatif.</p>
+    <h4>Les écarts sont serrés</h4>
+    <p>Quelques dixièmes d'écart ne veulent rien dire. Ce sont vos priorités qui font la différence.</p>
   </div>
 </section>
 
 <!-- ======================================================= PROFIL -->
 <section id="t-profil" class="contenu" role="region" aria-labelledby="titre-profil" hidden>
-  <h1 id="titre-profil">Trouvez votre match politique</h1>
+  <h1 id="titre-profil">Votre match politique</h1>
 
-  <div id="assistant">
-    <p class="intro">Créez votre profil comme sur une appli de rencontre. On vous présente ensuite les candidats, du plus compatible au moins compatible : likez celui qui vous plaît. La compatibilité mêle ce que chaque programme changerait <strong>pour votre porte-monnaie</strong> et ce que vous pensez des grands sujets.</p>
-    <p class="ou">Pressé·e ? Empruntez un profil tout fait :</p>
-    <div class="types" id="presets"></div>
+  <div id="vue-idees">
+    <p class="intro">Pour ou contre ? Les noms à la fin.</p>
+    <div class="idees-points" id="idees-points" aria-hidden="true"></div>
+    <div class="rencontre-zone">
+      <div class="pile-profils pile-idees" id="pile-idees" tabindex="0" aria-label="Idées à swiper. Flèche droite : pour. Flèche gauche : idée suivante. Flèche haut : prioritaire."></div>
+      <div class="pile-actions" id="idees-actions">
+        <button type="button" class="rond retour-swipe" id="btn-idee-retour" aria-label="Revenir en arrière" disabled>↺</button>
+        <button type="button" class="rond nope" id="btn-idee-non" aria-label="Non, voir une autre idée">✕</button>
+        <button type="button" class="rond top" id="btn-idee-top" aria-label="Oui, et c'est prioritaire pour moi">★</button>
+        <button type="button" class="rond like" id="btn-idee-oui" aria-label="Oui, pour cette idée">♥</button>
+      </div>
+      <p class="idees-cle"><span>✕ autre idée</span><span>★ prioritaire</span><span>♥ pour</span></p>
+      <p class="pile-compteur" id="idees-compteur"></p>
+      <button type="button" class="lien" id="btn-idee-sauter">Passer ce sujet</button>
+    </div>
+    <p class="ou"><button type="button" class="lien" id="btn-passer-idees">Commencer par ma situation</button></p>
+  </div>
 
+  <div id="vue-situation" hidden>
+    <p class="intro">Trois écrans pour estimer l'effet sur votre porte-monnaie.</p>
     <form id="form-profil" class="bloc" novalidate>
       <ol class="etapes" id="etapes">
-        <li>Moi</li><li>Ma vie</li><li>Mon quotidien</li><li>Ce que je recherche</li>
+        <li>Moi</li><li>Mon argent</li><li>Mon quotidien</li>
       </ol>
 
       <fieldset class="etape" data-etape="0">
-        <h2>Parlez-nous de vous</h2>
-        <p class="bulle-q">Commençons par les présentations. Votre âge et votre travail décident de la plupart des effets : retraite, salaire minimum, chômage.</p>
+        <h2>Vous êtes…</h2>
         <div class="grille-champs">
-          <div class="champ"><label for="f-age">J'ai… (âge)</label><input id="f-age" name="age" type="number" min="16" max="110" inputmode="numeric"></div>
-          <div class="champ"><label for="f-statut">En ce moment, je suis…</label><select id="f-statut" name="statut"></select></div>
-          <div class="champ" id="champ-taille" hidden><label for="f-taille_entreprise">Taille de votre entreprise</label><select id="f-taille_entreprise" name="taille_entreprise"></select><span class="aide">Une même mesure ne touche pas une TPE et une multinationale de la même façon.</span></div>
-          <div class="champ" id="champ-etudes" hidden><label for="f-etudes">Vos études</label><select id="f-etudes" name="etudes"></select><span class="aide">Certaines mesures ne concernent que l'université, ou que les alternants.</span></div>
-          <div class="champ"><label for="f-csp">Mon métier (actuel ou dernier)</label><select id="f-csp" name="csp"></select></div>
-          <div class="champ"><label for="f-debut_carriere">J'ai commencé à travailler à… (âge)</label><input id="f-debut_carriere" name="debut_carriere" type="number" min="14" max="45" inputmode="numeric"><span class="aide">Facultatif. Avant 20 ans, vous avez une carrière longue.</span></div>
+          <div class="champ"><label for="f-age">Mon âge</label><input id="f-age" name="age" type="number" min="16" max="110" inputmode="numeric"></div>
+          <div class="champ"><label for="f-statut">Ma situation</label><select id="f-statut" name="statut"></select></div>
+          <div class="champ" id="champ-taille" hidden><label for="f-taille_entreprise">Taille de l'entreprise</label><select id="f-taille_entreprise" name="taille_entreprise"></select></div>
+          <div class="champ" id="champ-etudes" hidden><label for="f-etudes">Mes études</label><select id="f-etudes" name="etudes"></select></div>
+          <div class="champ"><label for="f-csp">Mon métier</label><select id="f-csp" name="csp"></select></div>
+          <div class="champ"><label for="f-debut_carriere">Premier emploi à… (âge)</label><input id="f-debut_carriere" name="debut_carriere" type="number" min="14" max="45" inputmode="numeric"><span class="aide">Facultatif</span></div>
         </div>
       </fieldset>
 
       <fieldset class="etape" data-etape="1" hidden>
-        <h2>Côté cœur et porte-monnaie</h2>
-        <p class="bulle-q">On ne le dira à personne : rien n'est enregistré. Votre revenu, comparé au SMIC, change l'effet du salaire minimum et de nombreuses aides.</p>
+        <h2>Côté argent</h2>
         <div class="grille-champs">
-          <div class="champ"><label for="f-revenu_net">Je gagne, net par mois…</label><input id="f-revenu_net" name="revenu_net" type="number" min="0" step="10" inputmode="numeric"><span class="aide">Salaire, pension ou revenu d'activité, en euros.</span></div>
+          <div class="champ"><label for="f-revenu_net">Revenu net par mois (€)</label><input id="f-revenu_net" name="revenu_net" type="number" min="0" step="10" inputmode="numeric"></div>
           <div class="champ"><label for="f-enfants">Enfants à charge</label><input id="f-enfants" name="enfants" type="number" min="0" max="15" inputmode="numeric"></div>
-          <div class="champ"><label for="f-patrimoine">Mon patrimoine, logement compris</label><select id="f-patrimoine" name="patrimoine"></select></div>
+          <div class="champ"><label for="f-patrimoine">Patrimoine, logement compris</label><select id="f-patrimoine" name="patrimoine"></select></div>
         </div>
       </fieldset>
 
       <fieldset class="etape" data-etape="2" hidden>
-        <h2>Mon quotidien</h2>
-        <p class="bulle-q">Plutôt ville ou campagne ? L'énergie est le poste qui a le plus augmenté : chauffage et kilomètres changent beaucoup le résultat.</p>
+        <h2>Au quotidien</h2>
         <div class="grille-champs">
-          <div class="champ"><label for="f-logement">Je vis…</label><select id="f-logement" name="logement"></select></div>
-          <div class="champ"><label for="f-chauffage">Je me chauffe au…</label><select id="f-chauffage" name="chauffage"></select></div>
-          <div class="champ"><label for="f-zone">J'habite…</label><select id="f-zone" name="zone"></select></div>
-          <div class="champ"><label for="f-km_an">Je roule, en km par an…</label><input id="f-km_an" name="km_an" type="number" min="0" step="500" inputmode="numeric"><span class="aide">0 si vous n'avez pas de voiture.</span></div>
+          <div class="champ"><label for="f-logement">Logement</label><select id="f-logement" name="logement"></select></div>
+          <div class="champ"><label for="f-chauffage">Chauffage</label><select id="f-chauffage" name="chauffage"></select></div>
+          <div class="champ"><label for="f-zone">J'habite</label><select id="f-zone" name="zone"></select></div>
+          <div class="champ"><label for="f-km_an">Voiture, km par an</label><input id="f-km_an" name="km_an" type="number" min="0" step="500" inputmode="numeric"><span class="aide">0 si pas de voiture</span></div>
         </div>
       </fieldset>
 
-      <fieldset class="etape" data-etape="3" hidden>
-        <h2>Ce que je recherche</h2>
-        <p class="bulle-q">Dix sujets qui comptent pour les Français. Dites ce que vous attendez de votre futur·e président·e, et si c'est rédhibitoire pour vous. « Pas d'avis » est permis.</p>
-        <div class="avis-liste" id="f-avis"></div>
-        <p class="legende" id="avis-sources"></p>
-        <div class="ctl">
-          <label for="beta">Je cherche surtout quelqu'un qui… m'arrange personnellement, ou partage mes idées pour le pays<span id="beta-label"></span></label>
-          <input type="range" id="beta" min="0" max="100" step="5" value="60">
-        </div>
-      </fieldset>
+      <div hidden><label for="beta">Porte-monnaie ou idées<span id="beta-label"></span></label><input type="range" id="beta" min="0" max="100" step="5" value="60"></div>
 
       <p class="erreur-form" id="form-err" role="alert" hidden></p>
       <div class="actions-etape">
@@ -370,19 +361,29 @@
         <button type="button" class="btn principal" id="btn-suivant">Suivant</button>
       </div>
     </form>
+    <p class="ou">Ou essayez un profil tout fait :</p>
+    <div class="types" id="presets"></div>
+    <p><button type="button" class="lien" id="btn-vers-idees">Swiper des idées</button></p>
   </div>
 
   <div id="profil-resultat" aria-live="polite" hidden></div>
 
-  <div class="note">
-    <p>Ce calcul combine un intérêt économique direct estimé et la proximité entre vos avis et les positions des candidats. Ce n'est pas une consigne de vote : les positions retenues sont une lecture simplifiée des programmes, et bien des sujets (institutions, Europe, valeurs) n'y figurent pas. Quand un montant en euros vient du candidat lui-même, c'est indiqué : il n'a pas été vérifié de façon indépendante. Vos réponses servent uniquement au calcul : elles ne sont pas enregistrées.</p>
-  </div>
+  <details class="approfondir">
+    <summary>Comment c'est calculé ?</summary>
+    <ul class="faits">
+      <li><strong>Vos idées</strong> sont comparées à une lecture simplifiée des programmes.</li>
+      <li><strong>Votre porte-monnaie</strong> compte seulement si vous donnez votre situation.</li>
+      <li><strong>Vos réponses</strong> ne sont pas enregistrées. Seuls l'ordre des candidats proposés et votre like le sont, sans votre nom.</li>
+      <li><strong>Ce n'est pas une consigne de vote.</strong> Des sujets manquent : institutions, Europe, valeurs.</li>
+    </ul>
+    <p class="legende" id="avis-sources"></p>
+  </details>
 </section>
 
 <!-- ======================================================= PRIX -->
 <section id="t-matieres" class="contenu" role="region" aria-labelledby="titre-prix" hidden>
   <h1 id="titre-prix">Les prix de votre quotidien</h1>
-  <p class="intro">L'inflation du moment, les prix de ce que vous achetez vraiment, et votre propre panier pour savoir si vous la subissez plus que la moyenne.</p>
+  <p class="intro">Composez votre panier, voyez votre inflation.</p>
 
   <div class="ticker" id="ticker-zone" hidden>
     <span class="ticker-etiquette">Sur un an</span>
@@ -391,7 +392,7 @@
 
   <div class="etat">
     <p id="mat-statut"></p>
-    <button class="btn petit" type="button" id="btn-rafraichir">Mettre à jour maintenant</button>
+    <button class="btn petit" type="button" id="btn-rafraichir">Mettre à jour</button>
   </div>
 
   <section class="bloc infla" id="bloc-inflation" aria-labelledby="titre-inflation">
@@ -413,7 +414,7 @@
 
   <section class="bloc panier" id="bloc-panier" aria-labelledby="titre-panier">
     <h2 class="bloc-titre" id="titre-panier">Mon panier</h2>
-    <p class="panier-intro">Composez ce que vous achetez dans un mois : produits suivis par l'Insee, produits relevés en magasin (pâtes, riz, viande halal ou non…) ou vos propres produits. Les produits Insee donnent <strong>votre</strong> inflation sur un an ; les produits en magasin, le coût de votre panier selon l'enseigne. Votre panier reste enregistré dans ce navigateur.</p>
+    <p class="panier-intro">Vos achats du mois. Le panier reste dans ce navigateur.</p>
     <div class="panier-grille">
       <div class="panier-edition">
         <ul class="panier-lignes" id="panier-lignes"></ul>
@@ -432,7 +433,7 @@
             <button type="button" class="btn petit" id="perso-ajouter">Ajouter</button>
           </div>
           <p class="erreur-form" id="perso-err" role="alert" hidden></p>
-          <p class="aide">Compté dans le coût de votre panier, sans inflation : vous seul connaissez son prix.</p>
+          <p class="aide">Compté dans le coût, pas dans l'inflation.</p>
         </details>
         <div class="panier-actions">
           <button type="button" class="btn petit" id="panier-type">Panier type</button>
@@ -445,7 +446,7 @@
 
   <section class="bloc enseignes" id="bloc-enseignes" aria-labelledby="titre-enseignes">
     <h2 class="bloc-titre" id="titre-enseignes">Le prix selon l'enseigne</h2>
-    <p class="panier-intro">Le même produit chez E.Leclerc, Carrefour, Intermarché, Super U, Lidl et Auchan, au kilo ou au litre pour comparer des paquets de tailles différentes. La moyenne est celle des enseignes où le produit a été relevé.</p>
+    <p class="panier-intro">Même produit, six enseignes, au kilo ou au litre.</p>
     <div id="ens-contenu"><p class="chargement">Chargement des prix en magasin…</p></div>
     <p class="legende" id="ens-source"></p>
   </section>
@@ -454,7 +455,7 @@
     <h2>Les prix du quotidien</h2>
     <div class="puces" id="filtres-quotidien" role="group" aria-label="Filtrer les produits"></div>
   </div>
-  <p class="legende">Prix moyens de vente constatés par l'Insee dans les magasins de métropole, chaque mois.</p>
+  <p class="legende">Prix moyens Insee, chaque mois, en métropole.</p>
   <div class="cartes cartes-quotidien" id="quotidien"></div>
 
   <section class="bloc mouvements" id="mouvements" hidden aria-labelledby="titre-mouvements">
@@ -463,11 +464,11 @@
   </section>
 
   <h2>À la pompe aujourd'hui</h2>
-  <p class="legende">Moyenne nationale des stations, source officielle prix-carburants.gouv.fr. L'historique se construit à chaque collecte quotidienne.</p>
+  <p class="legende">Moyenne nationale, prix-carburants.gouv.fr.</p>
   <div class="cartes" id="pompe"></div>
 
   <h2>Les marchés mondiaux</h2>
-  <p class="legende">Les cours qui annoncent les prix de demain : une hausse du pétrole ou du blé arrive en magasin quelques semaines ou quelques mois plus tard.</p>
+  <p class="legende">Ils annoncent les prix de demain.</p>
   <div class="segments periodes" role="group" aria-label="Période des courbes">
     <button type="button" data-p="1m" aria-pressed="false">1 mois</button>
     <button type="button" data-p="6m" aria-pressed="false">6 mois</button>
@@ -480,7 +481,7 @@
 <!-- ======================================================= DÉBATTRE -->
 <section id="t-sondages" class="contenu" role="region" aria-labelledby="titre-sondages" hidden>
   <h1 id="titre-sondages">Les sondages</h1>
-  <p class="intro">Les intentions de vote mesurées par les trois instituts qui publient le plus de sondages sur la présidentielle. Choisissez un institut et une période : classement, plus fortes évolutions, et ce que donnerait la tendance si elle continuait jusqu'au vote.</p>
+  <p class="intro">Choisissez un institut et une période.</p>
   <div class="instituts" id="sond-instituts" role="tablist" aria-label="Choisir un institut"></div>
   <div class="segments" id="sond-periodes" role="group" aria-label="Période">
     <button type="button" data-p="1m" aria-pressed="false">1 mois</button>
@@ -490,14 +491,14 @@
   <div id="sond-contenu" aria-live="polite"><p class="chargement">Chargement des sondages…</p></div>
   <details class="approfondir">
     <summary>Pourquoi ces trois instituts ?</summary>
-    <p>Ce sont ceux qui ont publié le plus d'intentions de vote pour 2027 : Ifop, Harris Interactive (groupe Toluna) et Elabe. D'autres instituts (OpinionWay, Ipsos, Cluster17, Odoxa…) publient aussi.</p>
-    <p>Un sondage n'est pas une prédiction : c'est une photographie, avec une marge d'erreur d'environ 2 à 3 points pour un échantillon de 1 000 personnes.</p>
+    <p>Ce sont ceux qui publient le plus sur 2027.</p>
+    <p>Un sondage est une photo, à 2 ou 3 points près pour 1 000 personnes.</p>
   </details>
 </section>
 
 <section id="t-debattre" class="contenu" role="region" aria-labelledby="titre-debattre" hidden>
   <h1 id="titre-debattre">Débattre sans se fâcher</h1>
-  <p class="intro">Une affirmation, une ligne, deux camps. Vous vous placez, vous lisez d'abord les arguments d'en face, puis vous vous replacez. Personne ne désigne de vainqueur : on regarde seulement qui a bougé.</p>
+  <p class="intro">Placez-vous, lisez le camp d'en face, replacez-vous.</p>
 
   <div class="segments" role="group" aria-label="Affichage" id="debat-vues">
     <button type="button" data-vue="tele" aria-pressed="false">À la télé</button>
@@ -507,7 +508,7 @@
   </div>
 
   <div class="note" id="debat-local" hidden>
-    <p><strong>Vous êtes seul pour l'instant.</strong> Les positions et les rencontres ne sont visibles que par vous sur cette version. « Animer un débat » fonctionne dès maintenant, autour d'une table.</p>
+    <p><strong>Vous êtes seul pour l'instant.</strong> Vos positions ne sont visibles que par vous.</p>
   </div>
 
   <div id="vue-tele" hidden></div>
@@ -527,7 +528,7 @@
       <button type="button" class="btn principal" id="btn-proposer">Proposer une rencontre</button>
     </div>
     <div class="rencontres" id="liste-rencontres"></div>
-    <p class="legende">Pour une rencontre en vrai, choisissez un lieu public (café, médiathèque, maison de quartier). Le lieu précis et le lien de visio ne sont montrés qu'aux inscrits. Aucun nom réel ni adresse e-mail n'est demandé.</p>
+    <p class="legende">Choisissez un lieu public. L'adresse et le lien ne sont montrés qu'aux inscrits.</p>
   </div>
 
   <div id="vue-animer" hidden>
@@ -557,48 +558,53 @@
 <!-- ======================================================= MÉTHODE -->
 <section id="t-methode" class="lecture" role="region" aria-labelledby="titre-methode" hidden>
   <h1 id="titre-methode">La méthode</h1>
-  <p class="intro">Comment les notes et le calcul « Pour moi » sont faits, et ce qu'ils ne disent pas.</p>
+  <p class="intro"><strong>Ces notes sont des jugements argumentés, pas des faits.</strong></p>
 
-  <h2>La note de chaque programme</h2>
+  <h2>Les notes</h2>
   <ul class="faits">
-    <li><strong>Six sujets</strong> : pouvoir d'achat, finances publiques, emploi, retraites, industrie et énergie, climat.</li>
-    <li><strong>Deux notes sur 20 par sujet</strong> : l'intérêt pour les Français (la mesure répond-elle à une attente réelle ?) et la faisabilité (est-elle finançable et juridiquement possible ?).</li>
-    <li><strong>La note finale</strong> est la moyenne de ces douze notes, avec les poids que vous choisissez dans le classement.</li>
+    <li><strong>Six sujets</strong>, deux notes sur 20 chacun.</li>
+    <li><strong>Intérêt</strong> : la mesure répond-elle à une attente ?</li>
+    <li><strong>Faisabilité</strong> : est-elle finançable et légale ?</li>
   </ul>
   <div class="defile"><table class="meth" id="table-themes"></table></div>
 
-  <h2>Le calcul « Pour moi »</h2>
-  <ul class="faits">
-    <li><strong>Chaque programme est découpé en mesures</strong>, avec les situations qu'elles touchent et l'effet, positif ou négatif, sur chacune.</li>
-    <li><strong>Chaque mesure a une probabilité d'être appliquée</strong> : une mesure contraire au droit européen compte moins qu'une mesure qui se prend par simple décret.</li>
-    <li><strong>Les programmes non financés</strong> ont un effet négatif pour tout le monde : un trou budgétaire finit payé, par des impôts, des coupes ou des taux plus élevés.</li>
-    <li><strong>Les montants en euros</strong> sont calculés quand c'est simple (SMIC, TVA sur les carburants). Quand c'est le candidat qui les annonce, c'est indiqué.</li>
-  </ul>
-  <details class="approfondir">
-    <summary>Une limite à connaître</summary>
-    <p>Le profil ne tient pas compte de la nationalité. La préférence nationale proposée par le Rassemblement national aurait un effet très négatif pour les résidents étrangers, qui n'apparaît donc pas dans le calcul.</p>
+  <details class="approfondir volet">
+    <summary>Le calcul « Pour moi »</summary>
+    <ul class="faits">
+      <li><strong>Les idées</strong> : chaque réponse est comparée à la position du candidat. L'ordre des réponses est tiré au sort.</li>
+      <li><strong>Les mesures</strong> : chacune a un effet, positif ou négatif, selon votre situation.</li>
+      <li><strong>La probabilité</strong> : une mesure contraire au droit européen compte moins qu'un simple décret.</li>
+      <li><strong>Le non financé</strong> : il pénalise tout le monde : quelqu'un finit par payer.</li>
+      <li><strong>Les euros</strong> : calculés quand c'est simple. Les montants annoncés par un candidat sont signalés.</li>
+      <li><strong>Une limite</strong> : la nationalité n'est pas prise en compte. La préférence nationale du RN toucherait très négativement les résidents étrangers.</li>
+    </ul>
   </details>
-
-  <h2>Ce que ces notes ne disent pas</h2>
-  <ul class="faits">
-    <li><strong>Ce sont des jugements argumentés, pas des faits.</strong> Ils s'appuient sur des chiffrages publics (IFRAP, Institut Montaigne, Institut de l'Entreprise, France Budget), le droit européen et la jurisprudence du Conseil constitutionnel. Chaque note est accompagnée de sa justification.</li>
-    <li><strong>Un programme n'est pas une politique.</strong> Ce qui sera appliqué dépendra de la majorité issue des législatives.</li>
-    <li><strong>Seule l'économie est notée.</strong> Institutions, sécurité, immigration, santé, école et politique étrangère n'entrent pas dans le calcul.</li>
-    <li><strong>Les programmes bougent.</strong> Ceux de Raphaël Glucksmann et de David Lisnard sont annoncés pour janvier 2027, le chiffrage complet de La France insoumise pour début 2027.</li>
-  </ul>
-
-  <h2>D'où viennent les prix</h2>
-  <ul class="faits">
-    <li><strong>Marchés mondiaux</strong> : cours via Yahoo Finance (pétrole, gazole et essence de gros, gaz, blé, maïs, sucre, café, cacao, euro-dollar). Ce sont des prix avant taxes et marges.</li>
-    <li><strong>Décalage</strong> : ils se répercutent à la pompe en sept à quinze jours, dans l'alimentation en plusieurs mois.</li>
-    <li><strong>À la pompe</strong> : flux officiel du ministère de l'Économie, moyenne de toutes les stations déclarées.</li>
-  </ul>
-  <p class="avertissement">Sources principales : Insee, ministère de l'Économie, Banque de France, BCE, Agence France Trésor, Moody's, Fitch, programmes et plans chiffrés des candidats, analyses de l'Institut de l'Entreprise, de l'IFRAP, de l'Institut Montaigne et de France Budget, ministère de l'Intérieur. Outil d'aide à la réflexion, pas un conseil de vote.</p>
+  <details class="approfondir volet">
+    <summary>Ce que les notes ne disent pas</summary>
+    <ul class="faits">
+      <li><strong>Un programme n'est pas une politique</strong> : tout dépendra des législatives.</li>
+      <li><strong>Le classement ne note que l'économie</strong> : ni sécurité, ni immigration, ni santé, ni école.</li>
+      <li><strong>Les programmes bougent</strong> : Glucksmann et Lisnard sont attendus en janvier 2027, le chiffrage complet de LFI début 2027.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>Les prix</summary>
+    <ul class="faits">
+      <li><strong>Marchés</strong> : Yahoo Finance, avant taxes et marges.</li>
+      <li><strong>À la pompe</strong> : flux officiel du ministère de l'Économie.</li>
+      <li><strong>Décalage</strong> : une à deux semaines à la pompe, plusieurs mois en magasin.</li>
+    </ul>
+  </details>
+  <details class="approfondir volet">
+    <summary>Toutes les sources</summary>
+    <p>Insee, ministères de l'Économie et de l'Intérieur, Banque de France, BCE, Agence France Trésor, Moody's, Fitch, programmes des candidats, Institut de l'Entreprise, IFRAP, Institut Montaigne, France Budget, Conseil constitutionnel.</p>
+  </details>
+  <p class="avertissement">Outil d'aide à la réflexion, pas un conseil de vote.</p>
 </section>
 
 </main>
 
-<button type="button" class="cta-flottant" id="cta-flottant" data-aller="profil" hidden>Ce qui change pour moi <span aria-hidden="true">→</span></button>
+<button type="button" class="cta-flottant" id="cta-flottant" data-aller="profil" hidden>Trouver mon match <span aria-hidden="true">→</span></button>
 
 <div class="bulle" id="bulle" role="tooltip" hidden></div>
 
@@ -642,6 +648,7 @@
 
 <script src="app.js"></script>
 <script src="matchs.js"></script>
+<script src="idees.js"></script>
 <script src="direct.js"></script>
 <script src="debats.js"></script>
 <script src="sondages.js"></script>

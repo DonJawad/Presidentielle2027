@@ -179,6 +179,10 @@ class DemandePanier(BaseModel):
     lignes: list[LignePanier] = Field(max_length=60)
 
 
+class DemandeIdees(BaseModel):
+    avis: dict[str, Avis] = Field(max_length=30, description="Les idées likées, par sujet.")
+
+
 class DemandeProfil(BaseModel):
     profil: Profil
     beta: float | None = Field(None, ge=0, le=1, description="Part de l'intérêt personnel dans la note finale.")

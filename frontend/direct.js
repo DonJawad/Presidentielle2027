@@ -54,8 +54,8 @@ function afficherFraicheur(e) {
   const heures = e.heures_maj.map((h) => `${h} h`).join(" et ");
   bouton.title = `Mises à jour automatiques à ${heures}, et à l'ouverture de la page. Cliquer pour mettre à jour maintenant.`;
   const phrase = maj
-    ? `Mis à jour ${ilYA(maj)}. Prochaine mise à jour automatique à ${heures.replace(" et ", " ou ")}.`
-    : `Mise à jour automatique à ${heures}, et à chaque ouverture de la page.`;
+    ? `Mis à jour ${ilYA(maj)}.`
+    : `Mise à jour à ${heures}.`;
   $("#direct-etat").textContent = phrase;
   $("#direct-etat-complet").textContent = phrase;
 }
@@ -153,8 +153,8 @@ function rendreIndicateurs(d) {
   const zoneAccueil = $("#direct"), zoneComplete = $("#direct-complet");
   if (!dispo.length) {
     const attente = d.en_cours
-      ? "Première collecte en cours : les chiffres arrivent dans quelques secondes."
-      : "Les sources ne répondent pas pour l'instant (pas de connexion ?). Le point ci-dessous reste valable ; la prochaine tentative est automatique.";
+      ? "Les chiffres arrivent…"
+      : "Sources injoignables. Nouvel essai automatique.";
     zoneAccueil.innerHTML = `<p class="vide">${attente}</p>`;
     zoneComplete.innerHTML = `<p class="vide">${attente}</p>`;
     return;
@@ -233,15 +233,15 @@ const TYPES_JOURNAL = { programme: "Programme", candidat: "Candidature", context
 async function chargerJournal() {
   const zone = $("#journal");
   try {
-    const j = await api("/api/journal?limite=5");
+    const j = await api("/api/journal?limite=4");
     zone.innerHTML = j.entrees.map((e) => {
       const c = e.candidat ? candidat(e.candidat) : null;
       const corps = `<span class="journal-date">${esc(fmtDateCourt(e.date).replace(/ \d{4}$/, ""))}</span>
         <span class="journal-type t-${esc(e.type)}">${TYPES_JOURNAL[e.type] || ""}</span>
-        <strong>${esc(e.titre)}</strong><span class="journal-detail">${esc(e.detail)}</span>`;
+        <strong>${esc(e.titre)}</strong>`;
       return c
         ? `<button type="button" class="journal-ligne" data-candidat="${esc(c.id)}" data-date="${esc(e.date)}">${corps}</button>`
-        : `<div class="journal-ligne" data-date="${esc(e.date)}">${corps}</div>`;
+        : `<details class="journal-ligne" data-date="${esc(e.date)}"><summary>${corps}</summary><p class="journal-detail">${esc(e.detail)}</p></details>`;
     }).join("") || `<p class="vide">Aucun changement enregistré.</p>`;
   } catch (e) {
     zone.innerHTML = erreurHtml(e.message);

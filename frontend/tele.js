@@ -72,9 +72,9 @@ async function rendreVueTele() {
         <h2 class="bloc-titre">Les prochains débats</h2>
         ${t.prochains.length
           ? `<ul class="faits">${t.prochains.map((p) => `<li><strong>${esc(fmtDate(p.date))}</strong> : ${esc(p.titre)} (${esc(p.chaines.join(", "))})</li>`).join("")}</ul>`
-          : `<p class="vide">Aucun autre débat n'est annoncé pour l'instant. Cette liste est complétée dès qu'une chaîne fixe une date.</p>`}
+          : `<p class="vide">Rien d'annoncé pour l'instant.</p>`}
       </div>
-      <p class="legende">Les moments forts sont résumés à partir de la presse, avec la source de chacun. Aucune vidéo de chaîne n'est hébergée ici : quand un extrait officiel existe sur YouTube, il est intégré, sinon le lien mène au replay.</p>`;
+      <p class="legende">Résumés tirés de la presse, sources à l'appui.</p>`;
   } catch (e) {
     zone.innerHTML = erreurHtml(e.message);
   }
@@ -223,7 +223,7 @@ function ouvrirFil(id, depart = 0) {
       <section class="tv-diapo tv-fin" data-i="${d.moments.length + 1}" style="--c1:#1B2BB0;--c2:#A2338F">
         <div class="tv-diapo-corps">
           <h2 class="tv-titre">Vous avez tout vu.</h2>
-          <p class="tv-texte">Et vous, de quel côté êtes-vous ? Placez-vous sur une affirmation, lisez le camp d'en face, voyez si vous bougez.</p>
+          <p class="tv-texte">Et vous, de quel côté êtes-vous ?</p>
           <div class="tv-fin-actions">
             <button type="button" class="btn principal grand" data-fin="debattre">Débattre à mon tour</button>
             <button type="button" class="btn" data-fin="profil">Ce qui change pour moi</button>

@@ -67,7 +67,7 @@ function rendreSondages(d) {
   const per = LIB_PERIODE[d.periode];
   const max = Math.max(...d.classement.map((c) => c.valeur));
   const ref = d.reference
-    ? `Évolutions comparées au sondage ${esc(d.institut.nom)} du ${fmtDate(d.reference.date)}, le plus proche du début de la période parmi ceux qui la couvrent.${d.reference.absents.length ? ` La liste testée alors était différente (sans ${esc(d.reference.absents.map(nomCourt).join(", "))}) : une partie des écarts vient de là.` : ""}`
+    ? `Évolutions depuis le ${fmtDate(d.reference.date)}.${d.reference.absents.length ? ` Liste différente alors (sans ${esc(d.reference.absents.map(nomCourt).join(", "))}) : écarts à prendre avec prudence.` : ""}`
     : `Pas de sondage ${esc(d.institut.nom)} plus ancien que ${per} : évolutions indisponibles.`;
 
   const classement = d.classement.map((c, i) => `
@@ -98,7 +98,7 @@ function rendreSondages(d) {
     : `En tête si la tendance se poursuivait : <strong>${esc(duel.resultats[0].nom)}</strong>`}</p>
       <p class="legende">Second tour : tendance de ${nombreDe(duel.nb_sondages, "sondage")} ${esc(duel.origine === d.institut.nom ? d.institut.nom : "de tous les instituts")} sur ce duel ;
         dernier : ${esc(duel.dernier.institut)}, ${fmtDate(duel.dernier.date)}${duel.dernier.url ? ` (<a href="${esc(duel.dernier.url)}" target="_blank" rel="noopener noreferrer">source ↗</a>)` : ""}.</p>`
-    : `<p class="legende">Le duel ${esc(pr.qualifies.join(" – "))} n'a pas encore été testé au second tour : pas de projection possible.</p>`;
+    : `<p class="legende">Le duel ${esc(pr.qualifies.join(" – "))} n'a pas encore été testé.</p>`;
 
   return `
     <div class="sond-tete">
@@ -121,15 +121,14 @@ function rendreSondages(d) {
 
     <section class="bloc" aria-labelledby="t-courbe-sond">
       <h2 class="bloc-titre" id="t-courbe-sond">Évolution sur ${per}</h2>
-      <p class="legende">${nombreDe(d.nb_sondages_periode, "sondage")} ${esc(d.institut.nom)} sur la période. Survolez la courbe pour lire les valeurs.</p>
+      <p class="legende">${nombreDe(d.nb_sondages_periode, "sondage")} ${esc(d.institut.nom)} sur la période. Touchez la courbe.</p>
       <div id="sond-courbe">${courbesSondagesSvg(d)}</div>
       <p class="lecture-courbe" id="sond-lecture"></p>
     </section>
 
     <section class="bloc projection" aria-labelledby="t-proj">
       <h2 class="bloc-titre" id="t-proj">Si la tendance des ${per} se poursuivait jusqu'au ${fmtDate(pr.date_premier_tour)}</h2>
-      <p class="panier-intro">La tendance de chaque candidat sur la période est prolongée jusqu'au premier tour, puis celle du duel des deux premiers jusqu'au second tour.
-        Ce n'est pas une prévision : les campagnes changent, et les sondages ne sont pas des votes.</p>
+      <p class="panier-intro">On prolonge la tendance. Ce n'est pas une prévision.</p>
       <div class="proj-grille">
         <div>
           <h3 class="sond-h3">Premier tour projeté</h3>
@@ -139,7 +138,7 @@ function rendreSondages(d) {
               <span class="proj-barres" aria-hidden="true"><i class="actuel" style="width:${(p.actuel / maxP) * 100}%"></i><i class="projete" style="width:${(p.valeur / maxP) * 100}%"></i></span>
               <b>${pct(p.valeur)}</b><small>aujourd'hui ${pct(p.actuel)}</small>
             </li>`).join("")}</ul>
-          <p class="legende">Barre pâle : aujourd'hui. Barre pleine : projection. Les deux premiers sont qualifiés pour le second tour.</p>
+          <p class="legende">Pâle : aujourd'hui. Plein : projection.</p>
         </div>
         <div>
           <h3 class="sond-h3">Second tour projeté, le ${fmtDate(pr.date_second_tour)}</h3>
@@ -148,8 +147,8 @@ function rendreSondages(d) {
       </div>
       <details class="approfondir">
         <summary>Comment est faite cette projection ?</summary>
-        <p>Pour chaque candidat, on trace la droite qui résume le mieux ses scores dans les sondages ${esc(d.institut.nom)} de la période, puis on la prolonge jusqu'au jour du vote. Deux garde-fous évitent les emballements : il faut au moins trois sondages étalés sur 45 jours, sinon on garde le dernier score ; et d'ici l'élection, la tendance déplace un candidat d'au plus la moitié de ce qu'elle l'a déjà déplacé pendant la période, et jamais de plus de 5 points. Les scores sont ensuite remis à la même somme qu'aujourd'hui.</p>
-        <p>Un sondage teste souvent plusieurs listes de candidats. On retient la plus complète, sans faire de moyenne : le score d'un candidat dépend de ceux qu'il a en face de lui.</p>
+        <p>On trace la droite qui résume les scores ${esc(d.institut.nom)}, puis on la prolonge. Il faut trois sondages sur 45 jours. Le mouvement est limité à la moitié de celui déjà observé, et à 5 points. Les scores sont ensuite remis à la même somme.</p>
+        <p>Quand plusieurs listes sont testées, on garde la plus complète.</p>
       </details>
     </section>
 

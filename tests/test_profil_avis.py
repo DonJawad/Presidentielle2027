@@ -61,3 +61,24 @@ def test_avis_inconnu_refuse():
         profil.recommander({**BASE, "avis": {"impots": {"position": "rien", "importance": "moyen"}}})
     with pytest.raises(ValueError):
         profil.recommander({**BASE, "avis": {"astrologie": {"position": "x", "importance": "moyen"}}})
+
+
+def test_swipe_des_idees_sans_situation():
+    sujets = donnees.sujets()["sujets"]
+    for cid in ("lfi", "rn", "horizons"):
+        avis = {s["id"]: {"position": s["positions"][cid]["option"], "importance": "moyen"} for s in sujets}
+        r = profil.par_idees(avis)
+        assert next(x for x in r["resultats"] if x["id"] == cid)["note_finale"] == 20
+        assert all(cid in p["candidats"] for p in r["porteurs"])
+        assert all(x["detail"] == [] for x in r["resultats"])
+
+
+def test_swipe_sans_aucun_like():
+    with pytest.raises(ValueError, match="au moins une"):
+        profil.par_idees({})
+
+
+def test_chaque_idee_a_une_version_courte():
+    for s in donnees.sujets()["sujets"]:
+        for o in s["options"]:
+            assert 0 < len(o["court"]) <= 60, (s["id"], o["id"])

@@ -126,7 +126,7 @@ function rendreDebat(s) {
     corps = `
       <p class="consigne">Où vous situez-vous ? Touchez un point de la ligne.</p>
       ${ligneHtml("avant", { legende: "Votre position de départ" })}
-      <p class="legende">Les positions des autres et leurs arguments apparaissent une fois que vous êtes placé, pour que personne ne suive le groupe.</p>`;
+      <p class="legende">Les autres avis s'affichent après.</p>`;
   } else {
     // Le camp d'en face d'abord : c'est toute l'idée.
     const premier = p.avant >= 4 ? "contre" : p.avant <= 2 ? "pour" : null;
@@ -155,7 +155,7 @@ function rendreDebat(s) {
 
       <h2>${p.apres ? "Votre replacement" : "Et maintenant, où vous situez-vous ?"}</h2>
       ${p.apres ? bilanHtml(s) : `
-        <p>Vous avez lu les deux camps. Replacez-vous, au même endroit ou ailleurs : les deux sont de bonnes réponses.</p>
+        <p>Bougé ou pas ? Les deux sont de bonnes réponses.</p>
         ${ligneHtml("apres", { legende: "Votre position après lecture" })}`}
       ${p.apres ? `<details class="approfondir"><summary>Me replacer encore</summary>${ligneHtml("apres", { choisi: p.apres, legende: "Changer votre position après lecture" })}</details>` : ""}`;
   }
@@ -291,7 +291,7 @@ async function chargerRencontres() {
     const mode = debatsEtat.modeRencontres;
     const liste = await apiDebat(`/api/rencontres${mode ? `?mode=${mode}` : ""}`);
     zone.innerHTML = liste.map(rencontreHtml).join("") || `<div class="bloc vide-rencontres">
-      <p><strong>Aucune rencontre prévue${mode ? (mode === "en_vrai" ? " en vrai" : " en ligne") : ""}.</strong> Soyez le premier : choisissez une affirmation, un café ou un lien de visio, une date.</p>
+      <p><strong>Aucune rencontre prévue${mode ? (mode === "en_vrai" ? " en vrai" : " en ligne") : ""}.</strong> Lancez la première.</p>
       <button type="button" class="btn" data-proposer>Proposer une rencontre</button></div>`;
   } catch (e) {
     zone.innerHTML = erreurHtml(e.message);
@@ -452,10 +452,10 @@ function rendreScene() {
   } else {
     const glissement = moyenne(a.apres) - moyenne(a.avant);
     const lecture = !somme(a.apres) ? "Aucun replacement noté."
-      : Math.abs(glissement) < 0.1 ? "Le groupe n'a presque pas bougé dans l'ensemble. Cela n'empêche pas des déplacements individuels."
+      : Math.abs(glissement) < 0.1 ? "Le groupe n'a presque pas bougé."
       : `Dans l'ensemble, le groupe a glissé vers « ${glissement > 0 ? "d'accord" : "pas d'accord"} ».`;
     corps = `<div class="bilan-scene">${barresBilan(a.avant, "Avant")}${barresBilan(a.apres, "Après")}</div>
-      <p class="scene-consigne">${lecture} Personne n'a gagné : demandez plutôt à ceux qui ont bougé ce qui les a fait bouger.</p>`;
+      <p class="scene-consigne">${lecture} Demandez à ceux qui ont bougé pourquoi.</p>`;
     suivant = "Terminer";
   }
   $("#scene").innerHTML = `

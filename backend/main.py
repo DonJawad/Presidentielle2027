@@ -16,7 +16,7 @@ from . import (base, chiffrage, config, conso, debats, donnees, editorial, ensei
                notation, planification, sondages, synchro)
 from . import profil as moteur_profil
 from .modeles import (OPTIONS, DemandeArgument, DemandeClassement, DemandeInscription, DemandeMatch, DemandePanier,
-                      DemandePosition, DemandeProfil, DemandeRencontre)
+                      DemandePosition, DemandeIdees, DemandeProfil, DemandeRencontre)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
 log = logging.getLogger("app")
@@ -218,6 +218,15 @@ def lire_profils_types():
 def calculer_profil(demande: DemandeProfil):
     try:
         return moteur_profil.recommander(demande.profil.model_dump(), demande.beta)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@app.post("/api/profil/idees", tags=["Profil"])
+def calculer_idees(demande: DemandeIdees):
+    """Compatibilité à partir des seules idées swipées, sans situation personnelle."""
+    try:
+        return moteur_profil.par_idees({k: a.model_dump() for k, a in demande.avis.items()})
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
 

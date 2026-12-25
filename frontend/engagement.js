@@ -24,15 +24,15 @@
   const ecrire = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* navigation privée */ } };
 
   const RUBRIQUES = {
-    situation:  ["La situation",    "Dette, inflation, taux : le décor du vote en 30 secondes."],
-    programmes: ["Les programmes",  "Toutes les propositions, rangées par thème, expliquées simplement."],
-    histoire:   ["Portraits",       "D'où viennent les candidats : études, métiers, parcours."],
-    classement: ["Le classement",   "Bougez les curseurs : le classement change selon vos priorités."],
-    profil:     ["Pour moi",        "Votre match politique, façon appli de rencontre : swipez les candidats."],
-    sondages:   ["Les sondages",    "Qui monte, qui baisse, et où mène la tendance."],
-    debattre:   ["Débats",          "Placez-vous, lisez le camp d'en face, voyez si vous bougez."],
-    matieres:   ["Les prix",        "Votre inflation à vous, et votre panier selon l'enseigne."],
-    methode:    ["Méthode",         "Comment les notes sont calculées, et ce qu'elles ne disent pas."],
+    situation:  ["La situation",    "L'économie en 10 secondes."],
+    programmes: ["Les programmes",  "Toutes les propositions, par thème."],
+    histoire:   ["Portraits",       "Études, métiers, parcours."],
+    classement: ["Le classement",   "Bougez les curseurs."],
+    profil:     ["Pour moi",        "Swipez des idées, trouvez votre match."],
+    sondages:   ["Les sondages",    "Qui monte, qui baisse."],
+    debattre:   ["Débats",          "Deux camps. Et vous ?"],
+    matieres:   ["Les prix",        "Votre panier, votre inflation."],
+    methode:    ["Méthode",         "D'où viennent les notes."],
   };
   // Suites logiques d'une rubrique à l'autre ; celles pas encore vues passent devant.
   const SUITES = {
@@ -88,17 +88,17 @@
   // Uniquement des faits déjà présents sur le site, avec la rubrique où les retrouver.
   const QUESTIONS = [
     { q: "En octobre, la France a emprunté plus cher que…", choix: ["l'Allemagne", "l'Italie", "personne en zone euro"], bon: 1,
-      exp: "La France a payé environ 40 points de base de plus que l'Italie, pourtant plus endettée et moins bien notée.", aller: "situation" },
+      exp: "Environ 0,4 point de plus, alors que l'Italie est plus endettée.", aller: "situation" },
     { q: "Quel est aujourd'hui le premier poste du budget de l'État ?", choix: ["L'Éducation nationale", "La Défense", "Les intérêts de la dette"], bon: 2,
-      exp: "Les intérêts sont passés devant l'Éducation nationale. Ils ont augmenté de 18 % en un an au premier semestre.", aller: "situation" },
+      exp: "Devant l'Éducation nationale. +18 % en un an au premier semestre.", aller: "situation" },
     { q: "En novembre, de combien le prix du gazole avait-il augmenté sur un an ?", choix: ["8 %", "28 %", "44 %"], bon: 1,
-      exp: "28 %, après 47 % en octobre. L'énergie dans son ensemble a pris 18,6 %.", aller: "matieres" },
+      exp: "C'était 47 % en octobre.", aller: "matieres" },
     { q: "La dépense publique française représente environ quelle part du PIB ?", choix: ["45 %", "51 %", "57 %"], bon: 2,
-      exp: "Autour de 57 % : la plus élevée de l'OCDE, avec des impôts parmi les plus lourds, autour de 44 %.", aller: "situation" },
+      exp: "La plus élevée de l'OCDE.", aller: "situation" },
     { q: "En première lecture, combien de députés ont voté pour les recettes du budget 2027 ?", choix: ["Aucun", "Environ 120", "Une courte majorité"], bon: 0,
-      exp: "Aucun : 458 voix contre, 0 pour. Le budget a finalement été adopté le 18 décembre, sans vote, avec le 49.3.", aller: "situation" },
+      exp: "458 contre, 0 pour. Adopté ensuite par 49.3.", aller: "situation" },
     { q: "Avant octobre 2026, quand le taux à dix ans de la France avait-il dépassé 5 % pour la dernière fois ?", choix: ["En 2002", "En 2011", "En 2023"], bon: 0,
-      exp: "En 2002. Il a franchi 5 % le 21 octobre, contre environ 4 % cet été.", aller: "situation" },
+      exp: "Il a refranchi 5 % le 21 octobre.", aller: "situation" },
   ];
   const CLE_QUIZ = "p2027-quiz";
   const quiz = { i: lire(CLE_QUIZ, { i: 0 }).i % QUESTIONS.length, bons: 0, faits: 0 };
@@ -173,7 +173,7 @@
       <p class="engage-etiquette">Votre visite <span>tout vu</span></p>
       <p class="explo-titre">Vous avez fait le tour.</p>
       <div class="explo-piste complet"><i style="width:100%"></i></div>
-      <p class="explo-texte">Les indicateurs se mettent à jour deux fois par jour, les programmes au fil de la campagne : la rubrique « Ce qui a changé » vous dira quoi relire.</p>`;
+      <p class="explo-texte">Revenez : les chiffres bougent deux fois par jour.</p>`;
   }
 
   function marquerVue(nom) {

@@ -284,3 +284,33 @@ def recommander(profil: dict, beta: float | None = None) -> dict:
         "resultats": resultats,
         "ecart_premier_second": round(ecart, 2) if ecart is not None else None,
     }
+
+
+def par_idees(avis: dict) -> dict:
+    """Le résultat du swipe des idées : seulement la proximité avec les positions des candidats.
+
+    Aucune situation personnelle n'est demandée, donc aucun effet sur le porte-monnaie n'est calculé.
+    « porteurs » : pour chaque idée likée, les candidats qui la défendent (révélés après coup).
+    """
+    conf = donnees.sujets()
+    sujets = {s["id"]: s for s in conf["sujets"]}
+    avis = avis_valides(avis, sujets)
+    if not avis:
+        raise ValueError("Likez au moins une idée.")
+    resultats = []
+    for c in donnees.candidats():
+        note, accords = accord(c["id"], avis, sujets, conf["importances"])
+        if note is None:
+            continue
+        resultats.append({"id": c["id"], "nom": c["nom"], "parti": c["parti"], "couleur": c["couleur"],
+                          "note_finale": note, "note_idees": note, "detail": [], "accords": accords})
+    resultats.sort(key=lambda r: r["note_finale"], reverse=True)
+    porteurs = []
+    for sid, a in avis.items():
+        s = sujets[sid]
+        option = next(o for o in s["options"] if o["id"] == a["position"])
+        porteurs.append({"sujet": s["nom"], "icone": s["icone"], "idee": option.get("court") or option["libelle"],
+                         "importance": a.get("importance", "moyen"),
+                         "candidats": [r["id"] for r in resultats
+                                       if s["positions"].get(r["id"], {}).get("option") == a["position"]]})
+    return {"mode": "idees", "nb_avis": len(avis), "resultats": resultats, "porteurs": porteurs}

@@ -19,10 +19,10 @@
       "id": "pouvoir_achat", "nom": "Le pouvoir d'achat", "icone": "argent", "rang": "1re inquiétude des Français",
       "question": "Pour améliorer le pouvoir d'achat, que faudrait-il faire d'abord ?",
       "options": [
-        {"id": "smic_prix", "libelle": "Augmenter fortement le SMIC et bloquer le prix des produits de base"},
-        {"id": "tva", "libelle": "Baisser la TVA sur l'énergie et l'alimentation"},
-        {"id": "cotisations", "libelle": "Baisser les cotisations et la CSG pour augmenter le salaire net"},
-        {"id": "entreprises", "libelle": "Baisser le coût du travail pour que les entreprises augmentent elles-mêmes les salaires"}
+        {"id": "smic_prix", "libelle": "Augmenter fortement le SMIC et bloquer le prix des produits de base", "court": "Monter le SMIC et bloquer les prix de base"},
+        {"id": "tva", "libelle": "Baisser la TVA sur l'énergie et l'alimentation", "court": "Baisser la TVA sur l'énergie et l'alimentation"},
+        {"id": "cotisations", "libelle": "Baisser les cotisations et la CSG pour augmenter le salaire net", "court": "Baisser cotisations et CSG pour augmenter le net"},
+        {"id": "entreprises", "libelle": "Baisser le coût du travail pour que les entreprises augmentent elles-mêmes les salaires", "court": "Baisser le coût du travail pour que les salaires montent"}
       ],
       "positions": {
         "rn": {"option": "tva", "pourquoi": "TVA à 5,5 % sur l'énergie et les carburants, suppression de la TVA sur une centaine de produits de base."},
@@ -38,10 +38,10 @@
       "id": "insecurite", "nom": "L'insécurité", "icone": "bouclier", "rang": "2e inquiétude",
       "question": "Face à la délinquance, quelle réponse vous semble la bonne ?",
       "options": [
-        {"id": "prevention", "libelle": "Priorité à la prévention, à l'éducation et à l'insertion"},
-        {"id": "equilibre", "libelle": "Autant de prévention que de sanctions"},
-        {"id": "fermete", "libelle": "Plus de policiers et des peines plus sévères"},
-        {"id": "fermete_max", "libelle": "Fermeté maximale : peines planchers, plus de prisons, expulsion des délinquants étrangers"}
+        {"id": "prevention", "libelle": "Priorité à la prévention, à l'éducation et à l'insertion", "court": "Miser d'abord sur la prévention"},
+        {"id": "equilibre", "libelle": "Autant de prévention que de sanctions", "court": "Autant de prévention que de sanctions"},
+        {"id": "fermete", "libelle": "Plus de policiers et des peines plus sévères", "court": "Plus de policiers, des peines plus sévères"},
+        {"id": "fermete_max", "libelle": "Fermeté maximale : peines planchers, plus de prisons, expulsion des délinquants étrangers", "court": "Peines planchers, plus de prisons, expulsions"}
       ],
       "positions": {
         "rn": {"option": "fermete_max", "pourquoi": "Peines planchers, places de prison supplémentaires, expulsion des délinquants étrangers."},
@@ -57,10 +57,10 @@
       "id": "dette", "nom": "La dette et les déficits", "icone": "banque", "rang": "3e inquiétude",
       "question": "Que faire de la dette publique ?",
       "options": [
-        {"id": "investir", "libelle": "Ce n'est pas l'urgence : investir d'abord, quitte à s'endetter"},
-        {"id": "lentement", "libelle": "La réduire lentement, en faisant contribuer les plus aisés"},
-        {"id": "economies", "libelle": "La réduire surtout par des économies"},
-        {"id": "vite", "libelle": "La réduire vite, en coupant fortement dans les dépenses publiques"}
+        {"id": "investir", "libelle": "Ce n'est pas l'urgence : investir d'abord, quitte à s'endetter", "court": "Investir d'abord, quitte à s'endetter"},
+        {"id": "lentement", "libelle": "La réduire lentement, en faisant contribuer les plus aisés", "court": "Réduire la dette lentement, en taxant les plus aisés"},
+        {"id": "economies", "libelle": "La réduire surtout par des économies", "court": "Réduire la dette par des économies"},
+        {"id": "vite", "libelle": "La réduire vite, en coupant fortement dans les dépenses publiques", "court": "Réduire la dette vite, en coupant fort"}
       ],
       "positions": {
         "rn": {"option": "economies", "pourquoi": "Économies annoncées sur l'immigration, la fraude et la contribution à l'Union européenne ; financement jugé incomplet par les chiffrages indépendants."},
@@ -76,10 +76,10 @@
       "id": "immigration", "nom": "L'immigration", "icone": "frontiere", "rang": "4e inquiétude",
       "question": "Quelle politique d'immigration souhaitez-vous ?",
       "options": [
-        {"id": "accueillir", "libelle": "Accueillir davantage et faciliter les régularisations"},
-        {"id": "maintenir", "libelle": "Garder le niveau actuel en améliorant l'intégration"},
-        {"id": "reduire", "libelle": "Réduire l'immigration et durcir les règles"},
-        {"id": "reduire_fort", "libelle": "La réduire fortement : priorité nationale, référendum"}
+        {"id": "accueillir", "libelle": "Accueillir davantage et faciliter les régularisations", "court": "Accueillir et régulariser davantage"},
+        {"id": "maintenir", "libelle": "Garder le niveau actuel en améliorant l'intégration", "court": "Garder le niveau actuel, mieux intégrer"},
+        {"id": "reduire", "libelle": "Réduire l'immigration et durcir les règles", "court": "Réduire l'immigration, durcir les règles"},
+        {"id": "reduire_fort", "libelle": "La réduire fortement : priorité nationale, référendum", "court": "La réduire fortement : priorité nationale, référendum"}
       ],
       "positions": {
         "rn": {"option": "reduire_fort", "pourquoi": "Référendum sur l'immigration, priorité nationale pour l'emploi et le logement."},
@@ -95,9 +95,9 @@
       "id": "sante", "nom": "La santé", "icone": "hopital", "rang": "5e inquiétude",
       "question": "Pour le système de santé, quelle priorité ?",
       "options": [
-        {"id": "moyens_publics", "libelle": "Beaucoup plus de moyens pour l'hôpital public et les soignants"},
-        {"id": "organisation", "libelle": "Plus de moyens, mais surtout lutter contre les déserts médicaux"},
-        {"id": "efficacite", "libelle": "Mieux s'organiser sans dépenser plus, avec plus de place pour le privé"}
+        {"id": "moyens_publics", "libelle": "Beaucoup plus de moyens pour l'hôpital public et les soignants", "court": "Beaucoup plus de moyens pour l'hôpital public"},
+        {"id": "organisation", "libelle": "Plus de moyens, mais surtout lutter contre les déserts médicaux", "court": "Priorité aux déserts médicaux"},
+        {"id": "efficacite", "libelle": "Mieux s'organiser sans dépenser plus, avec plus de place pour le privé", "court": "Mieux s'organiser à budget égal, avec plus de privé"}
       ],
       "positions": {
         "rn": {"option": "organisation", "pourquoi": "Lutte contre les déserts médicaux et hausse des moyens des hôpitaux."},
@@ -113,10 +113,10 @@
       "id": "climat", "nom": "Le climat et l'environnement", "icone": "feuille", "rang": "6e inquiétude",
       "question": "Que pensez-vous de la transition écologique ?",
       "options": [
-        {"id": "accelerer", "libelle": "Il faut l'accélérer fortement, même si cela demande des efforts"},
-        {"id": "rythme", "libelle": "La poursuivre à un rythme raisonnable"},
-        {"id": "pause", "libelle": "Faire une pause : les normes écologiques coûtent trop cher"},
-        {"id": "exagere", "libelle": "Le sujet est exagéré : il faut supprimer les contraintes écologiques"}
+        {"id": "accelerer", "libelle": "Il faut l'accélérer fortement, même si cela demande des efforts", "court": "Accélérer fort, même si ça demande des efforts"},
+        {"id": "rythme", "libelle": "La poursuivre à un rythme raisonnable", "court": "Avancer à un rythme raisonnable"},
+        {"id": "pause", "libelle": "Faire une pause : les normes écologiques coûtent trop cher", "court": "Faire une pause sur les normes écologiques"},
+        {"id": "exagere", "libelle": "Le sujet est exagéré : il faut supprimer les contraintes écologiques", "court": "Supprimer les contraintes écologiques"}
       ],
       "positions": {
         "rn": {"option": "pause", "pourquoi": "Moratoire sur l'éolien, opposition aux zones à faibles émissions, nucléaire privilégié."},
@@ -132,10 +132,10 @@
       "id": "impots", "nom": "Les impôts", "icone": "impot", "rang": "7e inquiétude",
       "question": "Que faudrait-il faire des impôts ?",
       "options": [
-        {"id": "riches", "libelle": "Augmenter les impôts des plus riches et des grandes entreprises"},
-        {"id": "stable", "libelle": "Ne pas toucher à leur niveau, mais les stabiliser et mieux les répartir"},
-        {"id": "classes_moyennes", "libelle": "Baisser les impôts des classes moyennes et des familles"},
-        {"id": "baisse_generale", "libelle": "Les baisser pour tous, entreprises comprises"}
+        {"id": "riches", "libelle": "Augmenter les impôts des plus riches et des grandes entreprises", "court": "Taxer plus les riches et les grandes entreprises"},
+        {"id": "stable", "libelle": "Ne pas toucher à leur niveau, mais les stabiliser et mieux les répartir", "court": "Garder le même niveau, mieux réparti"},
+        {"id": "classes_moyennes", "libelle": "Baisser les impôts des classes moyennes et des familles", "court": "Baisser les impôts des classes moyennes"},
+        {"id": "baisse_generale", "libelle": "Les baisser pour tous, entreprises comprises", "court": "Baisser les impôts de tous, entreprises comprises"}
       ],
       "positions": {
         "rn": {"option": "classes_moyennes", "pourquoi": "Baisse de l'impôt sur le revenu entre 1 500 et 3 000 € nets, pas d'impôt avant 30 ans."},
@@ -151,10 +151,10 @@
       "id": "retraites", "nom": "Les retraites", "icone": "aine", "rang": "8e inquiétude",
       "question": "À quel âge devrait-on pouvoir partir à la retraite ?",
       "options": [
-        {"id": "soixante", "libelle": "60 ans"},
-        {"id": "soixante_deux", "libelle": "62 ans, en revenant sur la réforme de 2023"},
-        {"id": "soixante_quatre", "libelle": "64 ans, comme le prévoit la loi actuelle"},
-        {"id": "plus", "libelle": "65 ans ou plus, ou selon l'espérance de vie"}
+        {"id": "soixante", "libelle": "60 ans", "court": "Partir à 60 ans"},
+        {"id": "soixante_deux", "libelle": "62 ans, en revenant sur la réforme de 2023", "court": "Partir à 62 ans"},
+        {"id": "soixante_quatre", "libelle": "64 ans, comme le prévoit la loi actuelle", "court": "Partir à 64 ans, comme aujourd'hui"},
+        {"id": "plus", "libelle": "65 ans ou plus, ou selon l'espérance de vie", "court": "Partir à 65 ans ou plus"}
       ],
       "positions": {
         "rn": {"option": "soixante_deux", "pourquoi": "60 ans pour les carrières commencées avant 20 ans, 62 ans pour les autres."},
@@ -170,9 +170,9 @@
       "id": "education", "nom": "L'éducation", "icone": "ecole", "rang": "9e inquiétude",
       "question": "Pour l'école, quelle priorité ?",
       "options": [
-        {"id": "moyens", "libelle": "Plus de moyens : recruter et mieux payer les enseignants, réduire les classes"},
-        {"id": "equilibre", "libelle": "Des moyens, mais aussi plus d'exigence"},
-        {"id": "autorite", "libelle": "Priorité à l'autorité, aux savoirs fondamentaux et au mérite"}
+        {"id": "moyens", "libelle": "Plus de moyens : recruter et mieux payer les enseignants, réduire les classes", "court": "Plus de profs, mieux payés, des classes plus petites"},
+        {"id": "equilibre", "libelle": "Des moyens, mais aussi plus d'exigence", "court": "Plus de moyens, et plus d'exigence"},
+        {"id": "autorite", "libelle": "Priorité à l'autorité, aux savoirs fondamentaux et au mérite", "court": "Autorité, savoirs de base et mérite"}
       ],
       "positions": {
         "rn": {"option": "autorite", "pourquoi": "Uniforme, autorité des enseignants, priorité aux fondamentaux."},
@@ -188,9 +188,9 @@
       "id": "emploi", "nom": "L'emploi et le chômage", "icone": "mallette", "rang": "10e inquiétude",
       "question": "Pour l'emploi, que faut-il privilégier ?",
       "options": [
-        {"id": "proteger", "libelle": "Protéger les salariés et les chômeurs : droits renforcés, garantie d'emploi"},
-        {"id": "equilibre", "libelle": "Un équilibre entre protection et incitation à reprendre un emploi"},
-        {"id": "inciter", "libelle": "Inciter au retour à l'emploi : durcir l'assurance chômage, assouplir le droit du travail"}
+        {"id": "proteger", "libelle": "Protéger les salariés et les chômeurs : droits renforcés, garantie d'emploi", "court": "Mieux protéger salariés et chômeurs"},
+        {"id": "equilibre", "libelle": "Un équilibre entre protection et incitation à reprendre un emploi", "court": "Protéger, mais inciter à reprendre un emploi"},
+        {"id": "inciter", "libelle": "Inciter au retour à l'emploi : durcir l'assurance chômage, assouplir le droit du travail", "court": "Durcir le chômage, assouplir le droit du travail"}
       ],
       "positions": {
         "rn": {"option": "equilibre", "pourquoi": "Pas de durcissement majeur de l'assurance chômage, aides à l'apprentissage."},

@@ -39,7 +39,7 @@ function carteMatch(c, i, total) {
         <p class="pc-compat"><b>${pct}&nbsp;%</b> compatible
           <span class="pc-jauge" aria-hidden="true"><i style="width:${pct}%"></i></span></p>
         ${pour.length ? `<p class="pc-bio"><span>Ce qu'il y a pour vous</span>${esc(pour.join(" · "))}</p>`
-                      : `<p class="pc-bio"><span>Pour vous</span>Aucune mesure ne vous touche directement.</p>`}
+                      : deck.sansSituation ? "" : `<p class="pc-bio"><span>Pour vous</span>Aucune mesure directe.</p>`}
         ${contre.length ? `<p class="pc-bio pc-moins"><span>Moins bien pour vous</span>${esc(contre[0])}</p>` : ""}
         ${accords.length || desaccords.length ? `<ul class="pc-tags">
           ${accords.map((a) => `<li class="oui">♥ ${esc(a.sujet)}</li>`).join("")}
@@ -51,11 +51,12 @@ function carteMatch(c, i, total) {
 
 function rendreDeck(r) {
   const total = r.resultats.length;
+  deck.sansSituation = r.mode === "idees";
   return `
     <section class="rencontre-zone" aria-labelledby="titre-matchs">
       <div class="rencontre-tete">
         <h2 id="titre-matchs">Vos matchs</h2>
-        <p>${total} profils, du plus compatible au moins compatible. <b>♥</b> si le profil vous plaît, <b>✕</b> pour voir le suivant. Votre choix nous dit si le calcul a vu juste.</p>
+        <p>Du plus au moins compatible. Lequel vous plaît ?</p>
       </div>
       <div class="pile-profils" id="pile" tabindex="0" aria-label="Profils des candidats. Flèche droite pour liker, flèche gauche pour passer.">
         ${r.resultats.map((c, i) => carteMatch(c, i, total)).join("")}
@@ -83,7 +84,7 @@ function brancherDeck(r) {
     if (e.key === "ArrowRight") { e.preventDefault(); swiper(true); }
     if (e.key === "ArrowLeft") { e.preventDefault(); swiper(false); }
   });
-  brancherGlisser();
+  brancherGlisser($("#pile"), swiper);
   majPile();
 }
 
@@ -129,8 +130,7 @@ function annulerSwipe() {
 }
 
 // Glisser au doigt ou à la souris, avec les tampons LIKE / NOPE qui apparaissent.
-function brancherGlisser() {
-  const pile = $("#pile");
+function brancherGlisser(pile, surSwipe) {
   let depart = null, carte = null, dx = 0;
   pile.addEventListener("pointerdown", (e) => {
     carte = e.target.closest(".profil-carte.active");
@@ -154,7 +154,7 @@ function brancherGlisser() {
     depart = null; carte = null;
     c.style.setProperty("--like", 0);
     c.style.setProperty("--nope", 0);
-    if (Math.abs(dx) >= SEUIL_SWIPE) { swiper(dx > 0); return; }
+    if (Math.abs(dx) >= SEUIL_SWIPE) { surSwipe(dx > 0); return; }
     c.style.transition = "";
     c.style.transform = "";
   };
@@ -185,10 +185,10 @@ function montrerMatch(id, encore = false) {
   const rang = deck.ordre.indexOf(id) + 1;
   const premier = identite(deck.ordre[0]);
   const verdict = encore
-    ? `Vous avez aussi liké ${esc(c.nom)}. Seul votre premier like compte pour mesurer le calcul.`
+    ? `Un like de plus.`
     : rang === 1
-      ? `Le calcul avait vu juste : c'était votre meilleur match.`
-      : `Le calcul vous voyait plutôt avec ${esc(premier.nom)} : il s'est trompé de ${rang - 1} rang${rang > 2 ? "s" : ""}. Merci, c'est exactement ce qui nous permet de l'améliorer.`;
+      ? `C'était votre meilleur match.`
+      : `On vous voyait plutôt avec ${esc(premier.nom)}.`;
   const ecran = $("#match-ecran");
   ecran.innerHTML = `
     <div class="match-boite">
@@ -228,7 +228,7 @@ function finDePile() {
   if (deck.aime === null) envoyerMatch(null);
   fin.innerHTML = deck.aime === null
     ? `<p class="pf-titre">Personne ne vous a plu&nbsp;?</p>
-       <p>C'est noté : le calcul n'a pas trouvé votre profil idéal. Vos avis ne recouvrent peut-être pas les sujets qui comptent pour vous.</p>
+       <p>Ça arrive.</p>
        <p class="match-stats" id="match-stats">${texteStats(deck.precision)}</p>
        <button type="button" class="btn" id="btn-revoir">Revoir les profils</button>`
     : `<p class="pf-titre">Vous avez vu tous les profils</p>

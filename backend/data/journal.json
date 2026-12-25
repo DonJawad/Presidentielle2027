@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-25",
+    "type": "outil",
+    "titre": "« Pour moi » : swipez des idées",
+    "detail": "Dix sujets, une idée par carte. Les noms des candidats n'apparaissent qu'à la fin. Textes raccourcis partout."
+  },
+  {
+    "date": "2026-12-25",
     "type": "contexte",
     "titre": "L'élection est avancée d'une semaine",
     "detail": "Premier tour le 11 avril et second tour le 25 avril 2027, a annoncé l'Élysée le 23 décembre. Les parrainages ferment le 5 mars."
